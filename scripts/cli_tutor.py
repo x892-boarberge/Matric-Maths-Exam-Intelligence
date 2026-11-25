@@ -18,7 +18,10 @@ from src.tutor.n08_loader import get_library
 from src.tutor.mapping_adapter import v1_to_v2
 from src.tutor.question_loader import load_corpus
 from src.tutor.drill import run as run_drill
-from cli_navigation import pick_navigated_problem
+try:
+    from .cli_navigation import pick_navigated_problem
+except ImportError:
+    from cli_navigation import pick_navigated_problem
 from src.tutor.learner_store import open_store
 from src.tutor.session_open import warm_open, TUTOR_NAME
 from src.tutor.schemas import MasteryState
@@ -311,6 +314,7 @@ def collect_working(store=None, learner_id=None, session_id=None,
     print("  - Type 'done' when finished")
     print("  - Type 'answer: x = ...' for a single-answer attempt")
     print("  - Type any question ending in ? to ask Tanaka")
+    print("  - Type 'v' for a variant, 'undo' to fix last line, 'back' to previous question")
     print("  - Type 'q' to quit")
     print()
 
@@ -326,6 +330,20 @@ def collect_working(store=None, learner_id=None, session_id=None,
         if not stripped:
             continue
         low = stripped.lower()
+
+        # Universal navigation: undo last line, or return to previous question
+        if low in ("undo", "edit"):
+            if steps:
+                _removed = steps.pop()
+                _removed_text = getattr(_removed, "raw_text", str(_removed))
+                print(f"  [Removed line {len(steps)+1}: {_removed_text}]")
+            else:
+                print("  [Nothing to undo — you haven't written anything yet]")
+            continue
+
+        if low in ("b", "back", "prev"):
+            print("  [Returning to previous question...]")
+            return "PREV"
 
         # Question channel (? or /ask) - does NOT count as a working line
         if (stripped.startswith("?") or low.startswith("/ask")
@@ -779,10 +797,41 @@ def _show_playbook_if_available(problem):
         print("  Let's look at a similar problem together.")
         print("=" * 60)
 
-        if entry.get("variant_question"):
-            print(f"\n  Example: {entry['variant_question']}\n")
+        # lazy example fix: pull a random variant from the pool, not the current question
+        _example_q = entry.get("variant_question", "")
+        _example_demo = None
+        try:
+            import random as _rnd, json as _json
+            from pathlib import Path as _EP
+            _pid = getattr(problem, "problem_id", "") or ""
+            _sub_id = _pid.split("_Q")[-1] if "_Q" in _pid else _pid.split("_")[-1]
+            _yr = _pid.split("_")[0] if "_" in _pid else ""
+            _pp = _EP("data/processed/tutor/variant_pools")
+            _pool_p = _pp / f"{_yr}_{_sub_id}_pool.json"
+            if not _pool_p.exists():
+                _pool_p = _pp / f"{_sub_id}_pool.json"
+            if _pool_p.exists():
+                _pool_data = _json.loads(_pool_p.read_text(encoding="utf-8-sig"))
+                # Filter out variants identical to the current question
+                _candidates = [v for v in _pool_data
+                               if v.get("variant_question", "") != _example_q]
+                if _candidates:
+                    _v = _rnd.choice(_candidates)
+                    _example_q = _v.get("variant_question", _example_q)
+                    _example_demo = _v.get("demonstration") or _v.get("answer_book_layout")
+        except Exception:
+            pass
 
-        if entry.get("memo_steps"):
+        if _example_q:
+            print(f"\n  Example: {_example_q}\n")
+
+        if _example_demo:
+            print("  Worked Solution:")
+            _demo_lines = _example_demo if isinstance(_example_demo, list) else _example_demo.split("\n")
+            for line in _demo_lines:
+                print(f"            {line}")
+            print()
+        elif entry.get("memo_steps"):
             print("  Worked Solution:")
             for line in entry["memo_steps"]:
                 print(f"            {line}")
@@ -855,21 +904,61 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
 
         g = _grade(learner_text, problem.expected_answer)
         print()
-        print(f"  grade:  {g.kind.value}  ({g.matcher})")
-
         step_result = None
         try:
             step_result = _grade_steps(problem.problem_id, learner_lines)
         except Exception:
             step_result = None
 
+        # Fix: never print "uncertain" if we have step grader authority
+        _kind_str = g.kind.value
+        if _kind_str == "uncertain" and step_result and step_result.get("total_marks", 0) > 0:
+            _kind_str = "no_match"  # step grader is the source of truth
+        # Universal: honest grade — check step grader first
+        if step_result and step_result.get("total_marks", 0) > 0:
+            _sa = step_result.get("awarded_marks", 0)
+            _st = step_result.get("total_marks", 0)
+            if _sa == _st:
+                _kind_str = "match"
+            elif _sa > 0:
+                _kind_str = "partial"
+            else:
+                _kind_str = "no_match"
+        print(f"  grade:  {_kind_str}  ({g.matcher})")
+
         if step_result and step_result.get("total_marks", 0) > 0:
             awarded = step_result.get("awarded_marks", 0)
             total = step_result.get("total_marks", 0)
             print(f"  mark:   {awarded}/{total}")
+            
+            # Print hints for missing steps (do not give the full answer)
+            hints = {
+                "factorise": "Look at how you can write the quadratic as two brackets.",
+                "standard form": "Move all terms to one side: ax^2 + bx + c = 0.",
+                "critical values": "Set each bracket to zero to find the boundaries.",
+                "solution intervals": "Test a number outside and inside the roots to see where the inequality is true.",
+                "substitute into formula": "Show the substitution of a, b, and c into the quadratic formula.",
+                "apply exponential law": "Remember that 2^(2x) = (2^x)^2 and 2^(x+2) = 4 * 2^x.",
+                "isolate the root": "Get the square root by itself on one side of the equals sign.",
+                "squaring both sides": "Square the isolated root and the other side.",
+                "reject": "Check if the root makes the original equation invalid (e.g., negative inside a root)."
+            }
+            
             for s in step_result.get("steps", []):
-                print(f"    {s.get('match_status','?'):12s} "
-                      f"{s.get('desc','')[:55]}")
+                status = s.get('match_status','?')
+                desc = s.get('desc','')
+                marks = s.get('marks', 0)
+                
+                if status == "MATCHED":
+                    print(f"    ✓ MATCHED      {desc}")
+                else:
+                    hint = "Check your working for this step."
+                    for k, v in hints.items():
+                        if k in desc.lower():
+                            hint = v
+                            break
+                    print(f"    ✗ MISSED ({marks} mark) {desc}")
+                    print(f"      Hint: {hint}")
         else:
             print(f"  mark:   (no memo step scheme for {problem.problem_id})")
 
@@ -939,7 +1028,11 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                 if hw_choice == "1":
                     print("\n  Starting 5 practice questions...")
                     # Fire 5 variants
-                    pool_path = ROOT / "data" / "processed" / "tutor" / "variant_pools" / f"{sub_id}_pool.json"
+                    # Look for year-specific pool first, then fallback to generic
+                    _year = problem.problem_id.split("_")[0]
+                    _pool_path_yr = ROOT / "data" / "processed" / "tutor" / "variant_pools" / f"{_year}_{sub_id}_pool.json"
+                    _pool_path_gen = ROOT / "data" / "processed" / "tutor" / "variant_pools" / f"{sub_id}_pool.json"
+                    pool_path = _pool_path_yr if _pool_path_yr.exists() else _pool_path_gen
                     if pool_path.exists():
                         import json, random
                         with open(pool_path, encoding="utf-8") as f:
@@ -1005,7 +1098,7 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                 _lesson = None
                 try:
                     from src.tutor.diagnosis import get_teaching
-                    _lesson = get_teaching(misconception)
+                    _lesson = get_teaching(misconception, getattr(problem, "skill_id", None))
                 except Exception:
                     pass
                 if _lesson:
@@ -1015,6 +1108,20 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                     print(f"  Tanaka: {obj['learner_message']}")
                 else:
                     print(f"  Tanaka: There is a mistake here. Let's look at it together.")
+            
+            # DYNAMIC TUTOR FOCUS: only show escalation if this specific mistake matches the teacher's plan
+            if _PLAN_RUNNER_OK and misconception:
+                try:
+                    _dyn_drill = get_drill_for_skill(learner_id, getattr(problem, "skill_id", None))
+                    if _dyn_drill and _dyn_drill.get("misconception_id") == misconception:
+                        print()
+                        _dyn_lines = format_drill_instruction_for_display(_dyn_drill)
+                        for _dln in _dyn_lines:
+                            print(_dln)
+                        print()
+                except Exception:
+                    pass
+            
             print()
 
             # Try the specific question playbook first
@@ -1110,8 +1217,15 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
 
             _parts = problem.problem_id.split("_")
             _sub_id = _parts[2][1:] if len(_parts) >= 3 else problem.problem_id
-            _pool_path = ROOT / "data" / "processed" / "tutor" / "variant_pools" / f"{_sub_id}_pool.json"
+            # Look for year-specific pool first, then fallback to generic
+            _year = problem.problem_id.split("_")[0]
+            _pool_path_yr = ROOT / "data" / "processed" / "tutor" / "variant_pools" / f"{_year}_{_sub_id}_pool.json"
+            _pool_path_gen = ROOT / "data" / "processed" / "tutor" / "variant_pools" / f"{_sub_id}_pool.json"
+            _pool_path = _pool_path_yr if _pool_path_yr.exists() else _pool_path_gen
 
+            if not _pool_path.exists():
+                print("\n  [No variants available for this question yet. Moving on.]\n")
+                return "NEXT"
             if _pool_path.exists():
                 with open(_pool_path, encoding="utf-8") as _f:
                     _pool = _jv.load(_f)
@@ -1220,6 +1334,19 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                             break  # Break to outer loop to pick a new variant
                         if _ln.lower() == "done":
                             break
+                        if _ln.lower() in ("b", "back", "skip"):
+                            print("  [Skipping variant...]")
+                            break
+                        if _ln.lower() in ("undo", "edit"):
+                            if _var_lines:
+                                _removed = _var_lines.pop()
+                                print(f"  [Removed: {_removed}]")
+                                print(f"  Line {len(_var_lines)+1}: ", end="", flush=True)
+                                continue
+                            else:
+                                print("  [Nothing to undo]")
+                                print(f"  Line 1: ", end="", flush=True)
+                                continue
                         if _ln.startswith("answer:"):
                             _var_lines.append(_ln.split(":", 1)[1].strip())
                             break
@@ -1324,7 +1451,7 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                             _var_is_lesson = False
                             try:
                                 from src.tutor.diagnosis import get_teaching
-                                _lesson = get_teaching(_mid) if _mid else None
+                                _lesson = get_teaching(_mid, getattr(problem, "skill_id", None)) if _mid else None
                                 if _lesson:
                                     _var_voice = _lesson
                                     _var_is_lesson = True
@@ -1943,23 +2070,6 @@ def _run_whole_question(engine, store, learner_id, session_id, group, logger):
         marks_label = "[" + str(marks) + "]" if marks else "[?]"
         sub_id = subq.problem_id.split("_")[-1]
 
-        # Drill display: if a targeted drill is active for this skill,
-        # show the instruction above the question prompt.
-        if _PLAN_RUNNER_OK:
-            try:
-                _drill = get_drill_for_skill(learner_id, subq.skill_id)
-                if _drill:
-                    _lines = format_drill_instruction_for_display(_drill)
-                    if _lines:
-                        print()
-                        for _ln in _lines:
-                            print(_ln)
-                    _aid = _drill.get("action_id")
-                    if _aid and _aid not in _drill_action_ids_seen:
-                        _drill_action_ids_seen.add(_aid)
-                        _drills_shown_this_session.append(_drill)
-            except Exception:
-                pass
 
         print()
         print("-" * 60)
@@ -1986,6 +2096,15 @@ def _run_whole_question(engine, store, learner_id, session_id, group, logger):
             elif keep_going == "RETRY":
                 _variant_practice_this_subq = True  # Persist across retries
                 continue
+            elif keep_going == "PREV":
+                if _i > 0:
+                    _i -= 1  # Move back one subquestion
+                    _variant_practice_this_subq = False
+                    print("\n  [Returning to previous question...]\n")
+                    continue
+                else:
+                    print("\n  [Already at the first question of this block]\n")
+                    continue
             else:
                 _i += 1  # Move to next subquestion
                 _variant_practice_this_subq = False  # Reset for next subq

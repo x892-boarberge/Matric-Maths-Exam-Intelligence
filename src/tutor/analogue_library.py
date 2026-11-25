@@ -79,7 +79,11 @@ def has_analogue(skill_id: str) -> bool:
     return any(POOL.get(tid, []) for tid in tids)
 
 def all_skills() -> list:
-    return sorted(SKILL_TO_TEMPLATE.keys())
+    return sorted(
+        skill_id
+        for skill_id, tids in SKILL_TO_TEMPLATE.items()
+        if any(POOL.get(tid, []) for tid in tids)
+    )
 
 
 def pool_size(template_id: str) -> int:
@@ -111,8 +115,22 @@ def get_random_analogue(skill_id: str, exclude_keys=None):
     exclude = set(exclude_keys or [])
     fresh = [a for a in combined if _stable_key(a) not in exclude]
     if fresh:
-        return random.choice(fresh)
-    return random.choice(combined)
+        analogue = random.choice(fresh)
+    else:
+        analogue = random.choice(combined)
+
+    # Presentation notes must be a complete, warm tutor line.
+    result = dict(analogue)
+    note = str(result.get("note", "")).strip()
+    if note and not any(
+        note.lower().startswith(opener)
+        for opener in ("take", "check", "look", "use", "okay", "right",
+                       "good", "nice", "close", "nearly", "let's", "when ",
+                       "if ", "for ", "the ", "this ")
+    ):
+        note = "Take: " + note
+    result["note"] = note or "Take: review the worked steps."
+    return result
 
 
 

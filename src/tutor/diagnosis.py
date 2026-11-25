@@ -911,7 +911,9 @@ RULES: Dict[str, List[RuleSpec]] = {
             "Learner flipped the sign of a root when writing the "
             "factorisation of a quadratic in standard form.",
             lambda nr, expected, prompt="": (
-                _is_standard_form_prompt(prompt) and _quad_sign_flip(nr, expected)
+                not _is_factored_prompt(prompt)
+                and "x=" in _norm(nr)
+                and _quad_sign_flip(nr, expected)
             ),
         ),
 
@@ -1597,17 +1599,6 @@ def _bulletproof_sign_flip(nr, expected, prompt=""):
     e_abs = sorted([abs(x) for x in e_roots])
     return l_abs == e_abs and sorted(l_roots) != sorted(e_roots)
 
-# Override the quadratic rules with the bulletproof one
-if "algebra.quadratic.solve" in RULES:
-    for i, rule in enumerate(RULES["algebra.quadratic.solve"]):
-        if rule[0] == "M_SIGN_ERROR_READING_ROOT":
-            RULES["algebra.quadratic.solve"][i] = (
-                "M_SIGN_ERROR_READING_ROOT", 
-                ErrorType.CONCEPTUAL, 
-                "Sign flipped on a root.", 
-                _bulletproof_sign_flip
-            )
-
 # Appended missing structural rules
 if "algebra.surd.solve" in RULES:
     RULES["algebra.surd.solve"].append(
@@ -1618,21 +1609,6 @@ if "algebra.exponential.solve" in RULES:
     RULES["algebra.exponential.solve"].append(
         ("M_CALCULATION_ERROR", ErrorType.PROCEDURAL, "Wrong number calculated.", lambda nr, ex: len(_extract_roots(nr)) >= 1 and len(_extract_roots(ex)) >= 1 and set(_extract_roots(nr)) != set(_extract_roots(ex)))
     )
-
-
-# ─── FINAL BULLETPROOF OVERRIDE ─────────────────────────────────────────────
-def _final_sign_flip(nr, expected, *args):
-    l_roots = _extract_roots(nr)
-    e_roots = _extract_roots(expected)
-    if len(l_roots) != len(e_roots) or len(l_roots) < 2: return False
-    l_abs = sorted([abs(x) for x in l_roots])
-    e_abs = sorted([abs(x) for x in e_roots])
-    return l_abs == e_abs and sorted(l_roots) != sorted(e_roots)
-
-if "algebra.quadratic.solve" in RULES:
-    for i, r in enumerate(RULES["algebra.quadratic.solve"]):
-        if "SIGN_ERROR" in r[0]:
-            RULES["algebra.quadratic.solve"][i] = ("M_SIGN_ERROR_READING_ROOT", ErrorType.CONCEPTUAL, "Sign flipped", _final_sign_flip)
 
 
 # ─── TRIG BULLETPROOF OVERRIDES ─────────────────────────────────────────────
@@ -2221,6 +2197,63 @@ TEACHINGS = {
         "  Units are for real-world quantities (length, money, time), not for algebraic variables.\n\n"
         "  Check your working: did you write 'x = 5 cm' instead of just 'x = 5'?"
     ),
+    "M_INCORRECT_SUBSTITUTION": (
+        "You did not write the equation in standard form before substituting.\n\n"
+        "  The quadratic formula only works when the equation is in the form ax^2 + bx + c = 0.\n"
+        "  If you have 2x^2 + 1 = 4x, you must first move the 4x to the left: 2x^2 - 4x + 1 = 0.\n"
+        "  Only then can you identify a = 2, b = -4, c = 1.\n\n"
+        "  Check your working: did you set the equation to zero before using the formula?"
+    ),
+    "M_INEQ_TREATED_AS_EQUATION": (
+        "You solved for x, but this is an inequality, not an equation.\n\n"
+        "  When you factorise x^2 - 2x - 3 > 0, you find the critical values x = 3 and x = -1.\n"
+        "  But the answer is not 'x = 3 or x = -1'. The answer is an interval: x < -1 or x > 3.\n"
+        "  Draw a quick sketch of the parabola to see where it is above the x-axis.\n\n"
+        "  Check your working: did you write your answer as an inequality (x < ... or x > ...)?"
+    ),
+    "M_EXP_LAW_MISAPPLIED": (
+        "You applied the exponent laws incorrectly.\n\n"
+        "  Remember: 2^(2x) = (2^x)^2, not 2^(x^2). And 2^(x+2) = 4 * 2^x, not 2^x + 4.\n"
+        "  When exponents add, they multiply: 2^(x+2) = 2^x * 2^2 = 4 * 2^x.\n\n"
+        "  Check your working: did you expand the exponent rules correctly before substituting?"
+    ),
+    "M_EXTRANEOUS_ROOT_NOT_REJECTED": (
+        "You found a root, but you did not check if it is valid.\n\n"
+        "  When you square both sides of an equation (or multiply by a variable), you can introduce false roots.\n"
+        "  Always substitute your answers back into the ORIGINAL equation.\n"
+        "  If the original equation has a square root, the value inside the root cannot be negative, and the root itself cannot be negative.\n\n"
+        "  Check your working: did you test both roots in the original equation?"
+    ),
+    "M_INSUFFICIENT_WORKING__algebra.quadratic.solve": (
+        "You wrote the answer, but you skipped the quadratic formula steps.\n\n"
+        "  The examiner gives marks for the METHOD: 1 mark for standard form (ax^2 + bx + c = 0), 1 mark for correct substitution into the formula, then marks for each root.\n"
+        "  If you skip straight to the answer, you lose the method marks even when the answer is right.\n\n"
+        "  Check your working: did you write out the equation in standard form, then substitute into x = (-b ± sqrt(b^2 - 4ac)) / 2a?"
+    ),
+    "M_INSUFFICIENT_WORKING__algebra.quadratic.inequality": (
+        "You wrote the answer, but you skipped the inequality reasoning.\n\n"
+        "  The examiner gives marks for: 1 mark for factorising (or critical values), 1 mark for correct interval testing, 1 mark for the final inequality answer.\n"
+        "  Writing only the answer (e.g., 'x < -1 or x > 3') without showing how you found the critical values loses method marks.\n\n"
+        "  Check your working: did you solve the equation first, draw a number line or parabola, then read off the interval?"
+    ),
+    "M_INSUFFICIENT_WORKING__algebra.exponential.solve": (
+        "You wrote the answer, but you skipped the exponential substitution.\n\n"
+        "  The examiner gives marks for: 1 mark for the substitution (e.g., let k = 2^x), 1 mark for the resulting quadratic, 1 mark for solving it, and 1 mark for rejecting the invalid root.\n"
+        "  If you jump to the answer, you lose all of those method marks.\n\n"
+        "  Check your working: did you introduce a substitution, solve the quadratic, and reject any root that would make the exponential negative?"
+    ),
+    "M_INSUFFICIENT_WORKING__algebra.surd.solve": (
+        "You wrote the answer, but you skipped the surd manipulation.\n\n"
+        "  The examiner gives marks for: 1 mark for isolating the surd, 1 mark for squaring both sides, 1 mark for solving the resulting equation, 1 mark for rejecting any extraneous root.\n"
+        "  Skipping any step loses the method mark.\n\n"
+        "  Check your working: did you isolate the surd, square both sides, solve, and test each root in the ORIGINAL equation?"
+    ),
+    "M_INSUFFICIENT_WORKING__algebra.simultaneous.solve": (
+        "You wrote the answer, but you skipped the substitution steps.\n\n"
+        "  The examiner gives marks for: 1 mark for isolating one variable, 1 mark for substituting into the other equation, 1 mark for the resulting standard form, and then marks for each value of x and y.\n"
+        "  If you jump straight to the answer, you lose every method mark even if the answer is correct.\n\n"
+        "  Check your working: did you isolate a variable, substitute, solve for both values, and give the final answer as coordinate pairs?"
+    ),
     "M_INVERSE_ALWAYS_LOG": (
 "f-inverse(x) doesn't mean 'log'. It means 'the inverse of f'.\n\n"
 "  Each function family has its own inverse family:\n"
@@ -2344,8 +2377,17 @@ TEACHINGS = {
 }
 
 
-def get_teaching(rule_id):
-    """Return full teaching text for a rule, or None if no lesson authored."""
+def get_teaching(rule_id, skill_id=None):
+    """Return full teaching text for a rule, or None if no lesson authored.
+    
+    If skill_id is provided, try the skill-specific variant first
+    (e.g., M_INSUFFICIENT_WORKING__algebra.quadratic.solve),
+    then fall back to the generic one.
+    """
+    if skill_id and rule_id:
+        skill_key = f"{rule_id}__{skill_id}"
+        if skill_key in TEACHINGS:
+            return TEACHINGS[skill_key]
     return TEACHINGS.get(rule_id)
 
 

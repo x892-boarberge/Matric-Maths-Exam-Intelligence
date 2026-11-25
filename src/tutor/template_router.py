@@ -22,6 +22,11 @@ MAP_PATH = ROOT / "data" / "processed" / "tutor" / "analogue_template_map.csv"
 # corpus uses leaf-level ids. Documented here rather than hidden in
 # prefix arithmetic. Phase 2 will normalise the CSV and retire this.
 _ALIASES = {
+    "analytical_geom.distance": "analytical_distance",
+    "analytical_geom.midpoint": "analytical_midpoint",
+    "analytical_geom.gradient": "analytical_gradient",
+    "analytical_geom.inclination": "analytical_inclination",
+    "analytical_geom.circle.equation": "analytical_circle_equation",
     "trig.reduction":          "trig_reduction",
     "trig.reduction.simplify": "trig_reduction",
     "trig.reduction.cos":      "trig_reduction",

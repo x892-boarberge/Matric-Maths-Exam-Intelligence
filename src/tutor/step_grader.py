@@ -51,6 +51,7 @@ def _norm(s: str) -> str:
     s = s.replace("\u00d7", "*").replace("\u2212", "-").replace("\u2013", "-")
     s = s.replace("\u2234", " ").replace("\u2235", " ")
     s = re.sub(r"^\s*(therefore|so|hence|thus)\b\s*", "", s)
+    s = re.sub(r"^\s*(cv|critical values?|answer|sol|solution)\s*[:：]\s*", "", s)
     s = re.sub(r"^=+\s*", "", s)  # strip leading '=' (continuation lines)
     s = s.replace("!=", "\u2260")  # != to ≠
     s = re.sub(r"(\d),(\d)", r"\1.\2", s)
@@ -85,12 +86,13 @@ def _line_matches(line: str, forms: list[str], is_final: bool = False, mode: str
         ft = _tokens(form)
         if not ft:
             continue
-        if is_final:
-            if set(ft).issubset(lt_set):
-                return True
-        else:
-            if ft == lt:
-                return True
+        # Universal fix: if the expected tokens are a subset of the learner's tokens, it's a match.
+        # This handles learners adding "=0" or intermediate steps.
+        if set(ft).issubset(lt_set):
+            return True
+        # Fallback: exact match
+        if ft == lt:
+            return True
     return False
 
 

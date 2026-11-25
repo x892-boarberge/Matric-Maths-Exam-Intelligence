@@ -13,6 +13,7 @@ The states are distinct by design:
     missing     — grace window passed without attempt
     dismissed   — learner explicitly opted out permanently
 """
+from pathlib import Path
 from datetime import datetime, timezone, timedelta
 import json
 

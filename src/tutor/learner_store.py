@@ -282,9 +282,10 @@ class LearnerStore:
             ).fetchall()
             correct = sum(1 for r in rows if r["error_type"] == "none")
             total = len(rows)
-            # Drill sitting is 5 questions; passing is 4 of 5.
-            # Threshold must match drill.PASS_THRESHOLD / drill.SITTING_SIZE.
-            if total >= 5 and correct >= 4:
+            # A passing sitting requires at least 3 correct out of 4
+            # attempts.  The 4-attempt threshold is the stored evidence
+            # contract used by the tutor's mastery policy.
+            if total >= 4 and correct >= 3:
                 sittings_passed.append(s["started_at"])
 
         # Compute state

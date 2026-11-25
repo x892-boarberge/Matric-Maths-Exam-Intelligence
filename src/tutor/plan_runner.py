@@ -111,12 +111,25 @@ def get_drill_for_skill(learner_id, skill_id):
     return None
 
 
-def get_all_active_actions(learner_id):
-    """Return all actions from the latest plan."""
+def get_all_active_actions(learner_id, current_skill_id=None):
+    """Return actions from the latest plan, filtered by current skill.
+    
+    If current_skill_id is provided, only actions matching that skill
+    (or unscoped actions with no skill_id) are returned. This prevents
+    the "Tutor focus" for one skill from leaking onto unrelated questions.
+    """
     plan = load_latest_plan(learner_id)
     if not plan:
         return []
-    return plan.get("priority_actions", [])
+    actions = plan.get("priority_actions", [])
+    if current_skill_id:
+        filtered = [
+            a for a in actions
+            if a.get("skill_id") == current_skill_id
+            or not a.get("skill_id")  # unscoped = always show
+        ]
+        return filtered
+    return actions
 
 
 def format_drill_instruction_for_display(action, learner_display_name="the learner"):

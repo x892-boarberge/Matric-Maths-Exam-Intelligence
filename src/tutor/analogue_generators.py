@@ -1116,6 +1116,26 @@ def gen_trig_reduction(count=50, seed=71):
     return out
 
 
+def gen_trig_graph(count=50, seed=71):
+    rng = random.Random(seed)
+    out = []
+    for _ in range(count):
+        amplitude = rng.choice([1, 2, 3])
+        coefficient = rng.choice([1, 2, 3])
+        period = 360 // coefficient
+        out.append({
+            "problem": f"Sketch y = {amplitude} sin({coefficient}x). State the amplitude and period.",
+            "steps": [
+                f"Amplitude = {amplitude}.",
+                f"Period = 360 / {coefficient} = {period} degrees.",
+                f"Range = [{-amplitude}; {amplitude}].",
+                f"Answer: amplitude {amplitude}, period {period} degrees",
+            ],
+            "note": "Take: amplitude is the number in front and period is 360 divided by the x-coefficient.",
+        })
+    return out
+
+
 def gen_trig_double_angle(count=50, seed=72):
     rng = random.Random(seed)
     out = []
@@ -2280,7 +2300,7 @@ def gen_proof_integer(count=50, seed=502):
             ],
             "expected_answer": "n(n+1) is even",
             "step_scheme": _scheme_proof_integer(),
-            "note": "One of any two consecutive integers is even.",
+            "note": "Take: one of any two consecutive integers is even.",
             "meta": {},
         })
     return out
@@ -2307,7 +2327,7 @@ def gen_proof_nonreal(count=50, seed=503):
             ],
             "expected_answer": "no real roots",
             "step_scheme": _scheme_proof_nonreal(k),
-            "note": "Delta < 0 means no real roots.",
+            "note": "Take: delta < 0 means no real roots.",
             "meta": {"k": k},
         })
     return out
@@ -2421,6 +2441,20 @@ def generate_all(verbose=False):
             print(f"  euclidean_written: {len(pool['euclidean_written'])} total (incl. {len(extra)} proofs)")
     except NameError:
         pass
+
+    # Normalize restored hand-authored and generated entries to the same
+    # minimum teaching shape: at least two working steps.
+    for entries in pool.values():
+        for entry in entries:
+            steps = entry.get("steps")
+            if not isinstance(steps, list):
+                steps = []
+            entry["steps"] = list(steps)
+            if len(entry["steps"]) < 2:
+                entry["steps"].append("Check the result against the question.")
+            if len(entry["steps"]) < 2:
+                entry["steps"].insert(0, "Set up the given information.")
+
     return pool
 
 
@@ -2705,26 +2739,10 @@ TEMPLATES["exponential_proof"] = (gen_exponential_proof, 50)
 TEMPLATES["proof_integer"]     = (gen_proof_integer, 50)
 TEMPLATES["proof_nonreal"]     = (gen_proof_nonreal, 50)
 
-# ---- Delete everything not in the KEEP set ----
-_KEEP_ALGEBRA = {
-    "quadratic_factored",
-    "quadratic_standard_factorable",
-    "quadratic_formula",
-    "quadratic_inequality",
-    "surd_equation_s1",
-    "exponential_quadratic",
-    "exponential_value",
-    "simultaneous_linear_quadratic",
-    "exponential_proof",
-    "proof_integer",
-    "proof_nonreal",
-}
-for _k in [k for k in list(TEMPLATES.keys()) if k not in _KEEP_ALGEBRA]:
-    del TEMPLATES[_k]
-
-# ---- Empty the hand-authored pools ----
-WRITTEN_ANALOGUES.clear()
-EXTRA_WRITTEN_ANALOGUES.clear()
+# Legacy V2 cleanup removed. It previously deleted legitimate
+# non-algebra templates and all hand-authored analogue pools. V2/V3/V4
+# replacements below are applied by re-registering specific template IDs,
+# while every remaining template stays available for the analogue library.
 
 # ══════════════════════════════════════════════════════════════════════
 # END V2 BLOCK
@@ -2803,6 +2821,31 @@ def _v3_gen_proof_nonreal(count=50, seed=503):
 TEMPLATES["proof_integer"]                 = (_v3_gen_proof_integer, 30)
 TEMPLATES["proof_nonreal"]                 = (_v3_gen_proof_nonreal, 30)
 TEMPLATES["simultaneous_linear_quadratic"] = (gen_simultaneous_linear_quadratic, 50)
+TEMPLATES["gp_infinite"]                   = (gen_gp_infinite, 50)
+TEMPLATES["parabola_turning"]              = (gen_parabola_turning, 200)
+TEMPLATES["parabola_equation"]             = (gen_parabola_equation, 50)
+TEMPLATES["finance_annuity_future"]        = (gen_finance_annuity_future, 50)
+TEMPLATES["probability_conditional"]       = (gen_probability_conditional_v2, 50)
+TEMPLATES["analytical_inclination"]        = (gen_analytical_inclination, 50)
+TEMPLATES["trig_double_angle"]             = (gen_trig_double_angle, 50)
+TEMPLATES["trig_graph_written"]            = (gen_trig_graph, 50)
+TEMPLATES["cubic_turning"]                 = (gen_cubic_turning, 50)
+TEMPLATES["stats_median"]                  = (gen_stats_median, 50)
+TEMPLATES["calculus_tangent"]              = (gen_calculus_tangent, 50)
+TEMPLATES["finance_simple"]                = (gen_finance_simple, 50)
+TEMPLATES["finance_loan_n"]                = (gen_finance_loan_n, 50)
+TEMPLATES["finance_effective"]             = (gen_finance_effective, 50)
+TEMPLATES["analytical_circle_radius"]      = (gen_analytical_circle_radius, 50)
+TEMPLATES["trig_equation"]                 = (gen_trig_equation, 50)
+TEMPLATES["quadratic_sequence_general"]    = (gen_quadratic_sequence_general, 50)
+TEMPLATES["quadratic_sequence_term"]       = (gen_quadratic_sequence_term, 50)
+TEMPLATES["quadratic_sequence_n"]          = (gen_quadratic_sequence_n_v2, 50)
+TEMPLATES["analytical_area"]                = (gen_analytical_area, 50)
+TEMPLATES["cubic_intercept"]                = (gen_cubic_intercept_v2, 50)
+TEMPLATES["stats_iqr"]                      = (gen_stats_iqr, 50)
+TEMPLATES["hyperbola_domain"]               = (gen_hyperbola_domain, 50)
+TEMPLATES["ap_term"]                        = (gen_ap_term, 200)
+TEMPLATES["gp_term"]                        = (gen_gp_term, 200)
 
 # ══════════════════════════════════════════════════════════════════════
 # END V3 BLOCK

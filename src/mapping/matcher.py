@@ -93,4 +93,3 @@ def map_v2_final(text, paper, sig_df, token_map, struct_rules):
     # ---- Stage 3: unmapped ----
     return {"topic_id": None, "method": "unmapped",
             "confidence": None, "signature_id": None}
-    

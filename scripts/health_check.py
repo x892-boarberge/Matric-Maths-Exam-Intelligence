@@ -76,9 +76,14 @@ else:
     report("map", FAIL, f"{len(missing)} skills missing templates")
 
 # Check every template in map has a pool
-empty_pools = [t for t in set(SKILL_TO_TEMPLATE.values()) if not POOL.get(t)]
+mapped_templates = {
+    template_id
+    for template_ids in SKILL_TO_TEMPLATE.values()
+    for template_id in template_ids
+}
+empty_pools = [t for t in mapped_templates if not POOL.get(t)]
 if not empty_pools:
-    report("map", PASS, f"all {len(set(SKILL_TO_TEMPLATE.values()))} templates have pools")
+    report("map", PASS, f"all {len(mapped_templates)} templates have pools")
 else:
     report("map", WARN, f"empty pools: {empty_pools[:5]}")
 
@@ -282,11 +287,11 @@ print(f"  FAIL:          {fail}")
 print()
 
 if fail == 0:
-    print("  ✅ All checks passed.")
+    print("  PASS: All checks passed.")
 elif fail <= 3:
-    print(f"  ⚠️  {fail} failures — review above.")
+    print(f"  WARN: {fail} failures — review above.")
 else:
-    print(f"  ❌ {fail} failures — needs attention.")
+    print(f"  FAIL: {fail} failures — needs attention.")
 
 # Per-category breakdown
 print()
@@ -298,3 +303,4 @@ for cat, n in cats.most_common():
     print(f"    {cat:26s} {cat_pass}/{n} pass, {cat_fail} fail")
 
 print("=" * 72)
+sys.exit(1 if fail else 0)

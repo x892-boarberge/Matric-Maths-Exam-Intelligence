@@ -213,6 +213,11 @@ def m_numeric_multi_root(a: str, b: str):
         return False, 0.0, ""
     ap = _parts(a)
     bp = _parts(b)
+    # Accept comma-separated root lists such as "1, -6".
+    if len(ap) == 1 and "," in a:
+        ap = [p.strip() for p in re.split(r",\s*", _strip_label(a)) if p.strip()]
+    if len(bp) == 1 and "," in b:
+        bp = [p.strip() for p in re.split(r",\s*", _strip_label(b)) if p.strip()]
     if not ap or not bp:
         return False, 0.0, ""
     a_syms, b_syms = set(), set()
@@ -310,6 +315,9 @@ def m_symbolic(a: str, b: str):
     try:
         a_expr = _strip_label(_strip_subscripts(_normalise(a)))
         b_expr = _strip_label(_strip_subscripts(_normalise(b)))
+        # Sequence names T_n and S_n are implicit products in plain text.
+        a_expr = re.sub(r"\bt\*?n\b", "n", a_expr)
+        b_expr = re.sub(r"\bt\*?n\b", "n", b_expr)
         # Pre-declare single-letter and common variables
         local_dict = {
             "n": sp.Symbol("n"),

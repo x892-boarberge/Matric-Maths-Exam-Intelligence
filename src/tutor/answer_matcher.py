@@ -150,6 +150,12 @@ def compare(response: Any, expected: Any) -> Match:
     r = _light_normalise(response)
     e = _light_normalise(expected)
 
+    inequality_pattern = r"(?:<=|>=|<|>)"
+    expected_has_inequality = bool(re.search(inequality_pattern, e))
+    response_has_inequality = bool(re.search(inequality_pattern, r))
+    if expected_has_inequality and not response_has_inequality:
+        return Match.NO_MATCH
+
     # Layer 1 - direct after light normalisation
     if r == e:
         return Match.MATCH

@@ -540,12 +540,26 @@ def subquestion_info(problem_id):
 
 # --- Manual prompt overrides for garbled OCR (added 2026-11-02) ---
 PROMPT_OVERRIDES = {
-    ("2025", "1", "4", "4.1"): "Calculate the value of t. Point (3; t) lies on f(x) = log_{1/3}(x).",
+    ("2025", "1", "4", "4.1"): "Calculate the value of t. Point (3; t) lies on f(x) = log base 1/3 of x.",
     ("2025", "1", "4", "4.2"): "Write down the coordinates of A, the x-intercept of f.",
-    ("2025", "1", "4", "4.3"): "Determine the equation of f^-1, the inverse of f, in the form y = ...",
-    ("2025", "1", "4", "4.4"): "Write down the equation of the asymptote of f^-1.",
-    ("2025", "1", "4", "4.5"): "Draw the graph of f^-1 on the axes provided. Indicate the intercepts with the axes, the coordinates of ONE other point, and the asymptotes.",
-    ("2025", "1", "4", "4.6"): "h is obtained when f^-1 is translated 5 units to the right. Determine the y-values of h where x > 4.",
+    ("2025", "1", "4", "4.3"): "Determine the equation of f-inverse, the inverse of f, in the form y = ...",
+    ("2025", "1", "4", "4.4"): "Write down the equation of the asymptote of f-inverse.",
+    ("2025", "1", "4", "4.5"): "Draw the graph of f-inverse on the axes provided. Indicate the intercepts with the axes, the coordinates of ONE other point, and the asymptotes.",
+    ("2025", "1", "4", "4.6"): "h is obtained when f-inverse is translated 5 units to the right. Determine the y-values of h where x > 4.",
+    ("2025", "1", "1", "1.1.1"): "Solve for x: (x+5)(x-2) = 0",
+    ("2025", "1", "1", "1.1.2"): "Solve for x: 5x^2 + 2 = -9x (correct to TWO decimal places)",
+    ("2025", "1", "1", "1.1.3"): "Solve for x: 8x^2 > 2x",
+    ("2025", "1", "1", "1.1.4"): "Solve for x: 2 · 2^(2x) - 9 · 2^x + 4 = 0",
+    ("2025", "1", "1", "1.1.5"): "Solve for x: sqrt(1/sqrt(x) + 2) = 1/sqrt(x)",
+    ("2025", "1", "1", "1.2"): "Solve for x and y simultaneously: 2x + y = 3 and y^2 + xy = 2",
+    ("2025", "1", "1", "1.3"): "Consider the product (1 + 1/2)(1 + 1/3)(1 + 1/4)... Determine all values of n for which the product is an integer.",
+    ("2024", "1", "1", "1.1.1"): "Solve for x: x(x - 3) = 0",
+    ("2024", "1", "1", "1.1.2"): "Solve for x: 2x^2 + 1 = 4x (correct to TWO decimal places)",
+    ("2024", "1", "1", "1.1.3"): "Solve for x: x^2 - 2x - 3 > 0",
+    ("2024", "1", "1", "1.1.4"): "Solve for x: 2^(2x) - 2^(x+2) - 32 = 0",
+    ("2024", "1", "1", "1.1.5"): "Solve for x: sqrt(-2x + 4) - x = 2",
+    ("2024", "1", "1", "1.2"): "Solve for x and y simultaneously: x + y = -8 and xy = 15",
+    ("2024", "1", "1", "1.3"): "Consider the product (1 + 1/2)(1 + 1/3)(1 + 1/4)... Determine all values of n for which the product is an integer.",
 }
 
 

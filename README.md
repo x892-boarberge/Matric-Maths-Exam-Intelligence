@@ -24,7 +24,7 @@ This repository builds that chain.
 | 08 | Intervention specification | Complete |
 | 09 | Tutor behaviour policy | Complete |
 | — | Prompt contract + behavioural tests | Complete |
-| — | Minimal tutor engine | Next |
+| — | Rule-governed tutor engine | Implemented |
 | — | Math keyboard / handwriting capture | Later |
 | — | 2014-2022 historical expansion | Phase B research |  
 
@@ -83,6 +83,22 @@ Paper 2: Trigonometry; Analytical Geometry; Euclidean Geometry
 3. Open data/processed/priority/ and data/processed/intervention/
 4. Read docs/09_Tutor_Behaviour_Spec.md and docs/tutor_prompt_contract.md
 5. Run: python tests/tutor_test_suite.py
+
+## Supported commands
+
+```bash
+# Install the project and command-line entrypoint
+py -m pip install -e .
+
+# Run the full automated test suite
+py -m pytest -q
+
+# Run the project health check
+py scripts/health_check.py
+
+# Run the tutor CLI
+methodmarker
+```
 
 ## Licence / use
 
