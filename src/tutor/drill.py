@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import uuid
+from pathlib import Path
 from typing import Optional
 
 from .schemas import Problem, WorkingSubmission, WorkingStep
@@ -21,6 +23,8 @@ from .step_grader import grade_steps as grade_steps_fn, grade_steps_inline
 from .step_schemes import build_scheme
 from .diagnosis import diagnose
 from . import teaching_objectives
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _build_evidence(*, problem, submission, interpretation=None,
@@ -581,6 +585,27 @@ def _load_pool(template_id: str):
     return analogue_library.POOL.get(template_id, [])
 
 
+def _q2_subquestion_for_id(problem_id):
+    match = re.search(
+        r"(?:drill_)?2024_P1_Q2\.(1\.1|1\.2|2\.1|2\.2)",
+        str(problem_id or ""),
+    )
+    return "2." + match.group(1) if match else None
+
+
+def _load_pool_for_anchor(anchor, template_id):
+    """Use validated exact-source pools for exam questions; generic pool only for non-exam anchors."""
+    subquestion = _q2_subquestion_for_id(getattr(anchor, "problem_id", ""))
+    problem_id = str(getattr(anchor, "problem_id", "") or "")
+    year_scoped_exam_question = bool(re.fullmatch(r"\d{4}_P[12]_Q\d+(?:\.\d+)+", problem_id))
+    if subquestion is None and not year_scoped_exam_question:
+        return _load_pool(template_id)
+    from .variant_pool_identity import load_verified_pool
+
+    pool_dir = ROOT / "data" / "processed" / "tutor" / "variant_pools"
+    return load_verified_pool(pool_dir, anchor)
+
+
 def _extract_expected(analogue: dict) -> str:
     steps = analogue.get("steps", [])
     if not steps:
@@ -615,9 +640,28 @@ def _analogue_to_problem(analogue: dict, template_id: str, skill_id: str) -> Pro
 
     # Use the shape id when present so evidence traces back to the shape
     shape_id = analogue.get("shape_id") or template_id
+    source_question_id = analogue.get("source_question_id")
+    source_subquestion = analogue.get("source_subquestion")
+    if source_question_id and source_subquestion:
+        source_question_id = str(source_question_id).strip()
+        source_subquestion = str(source_subquestion).strip()
+        parent_match = re.search(r"_Q(\d+(?:\.\d+)*)$", source_question_id)
+        parent_path = parent_match.group(1) if parent_match else ""
+        if parent_path and source_subquestion == parent_path:
+            subquestion_suffix = ""
+        elif parent_path and source_subquestion.startswith(parent_path + "."):
+            subquestion_suffix = source_subquestion[len(parent_path):]
+        else:
+            subquestion_suffix = "." + source_subquestion
+        problem_id = (
+            f"drill_{source_question_id}{subquestion_suffix}_"
+            f"{uuid.uuid4().hex[:6]}"
+        )
+    else:
+        problem_id = f"drill_{shape_id}_{uuid.uuid4().hex[:6]}"
 
     return Problem(
-        problem_id=f"drill_{shape_id}_{uuid.uuid4().hex[:6]}",
+        problem_id=problem_id,
         skill_id=skill_id,
         topic="",
         subtopic="",
@@ -717,7 +761,7 @@ def _pick_sibling_for_anchor(anchor, exclude_keys=None):
         template_id = route_template(anchor.skill_id, anchor.prompt)
         if not template_id:
             return None
-        pool = _load_pool(template_id)
+        pool = _load_pool_for_anchor(anchor, template_id)
         if not pool:
             return None
         exclude = exclude_keys or set()
@@ -762,13 +806,14 @@ def _speak_diagnosis(kind: str):
 def _save_attempt(store, session_id, learner_id, skill_id,
                   response, rule_id, error_type,
                   misconception_id=None, hint_level=None,
-                  evidence=None):
+                  evidence=None, question_id=None, provenance="unknown",
+                  attempt_id=None):
     """
     Persist one attempt. For Claim 1, a failed evidence write must be
     visible. Do not swallow silently.
     """
     try:
-        store.save_attempt(
+        return store.save_attempt(
             session_id=session_id,
             learner_id=learner_id,
             skill_id=skill_id,
@@ -778,10 +823,61 @@ def _save_attempt(store, session_id, learner_id, skill_id,
             hint_level=hint_level,
             error_type=error_type,
             evidence=evidence,
+            question_id=question_id,
+            provenance=provenance,
+            attempt_id=attempt_id,
         )
     except Exception as exc:
         print(f"[WARN] evidence write failed for {skill_id}: {exc}")
         raise
+
+
+def record_teaching_objective_delivery(store, attempt_id, objective, outcome,
+                                       delivery_key="teaching-objective"):
+    """Record an objective only after ``teach`` returned a delivered lesson."""
+    if not attempt_id or not isinstance(outcome, dict) or not outcome.get("completed"):
+        return None
+    lesson = objective.get("lesson") or {}
+    example = lesson.get("example") or {}
+    probe = lesson.get("probe") or {}
+    if not any((lesson.get("concept"), lesson.get("why"),
+                example.get("problem"), probe.get("problem"))):
+        return None
+
+    assessment = None
+    if probe.get("problem") and outcome.get("probe_attempt"):
+        assessment = {
+            "kind": "teaching_objective_probe",
+            "available": True,
+            "correct": bool(outcome.get("probe_correct")),
+        }
+    action_type = "worked_example" if example.get("problem") else "hint"
+    objective_id = objective.get("objective_id")
+    return store.interventions.record_delivered_intervention(
+        attempt_id=attempt_id,
+        delivery_key=delivery_key,
+        action_type=action_type,
+        action_desc=("Teaching objective delivered" +
+                     (f": {objective_id}" if objective_id else "")),
+        version=store.interventions.content_version(objective),
+        assistance={"kind": "teaching_objective", "objective_id": objective_id},
+        post_teaching_assessment=assessment,
+        details={"objective_id": objective_id},
+    )
+
+
+def record_sibling_delivery(store, attempt_id, sibling, delivery_key="worked-sibling"):
+    """Record a worked sibling after the CLI has printed it."""
+    if not attempt_id or not sibling:
+        return None
+    return store.interventions.record_delivered_intervention(
+        attempt_id=attempt_id,
+        delivery_key=delivery_key,
+        action_type="worked_example",
+        action_desc="Worked sibling example shown",
+        version=store.interventions.content_version(sibling),
+        assistance={"kind": "worked_sibling"},
+    )
 
 
 # ============================================================
@@ -954,7 +1050,7 @@ def run(engine, store, learner_id, session_id, anchor, logger=None,
         print(f"  (No template for skill {anchor.skill_id} — skipping.)")
         return {"sittings_passed": 0, "correct": 0, "total": 0, "exit_reason": "no_template"}
 
-    pool = _load_pool(template_id)
+    pool = _load_pool_for_anchor(anchor, template_id)
     if not pool:
         print(f"  (No variants for {template_id} — skipping.)")
         return {"sittings_passed": 0, "correct": 0, "total": 0, "exit_reason": "empty_pool"}
@@ -1117,9 +1213,11 @@ def run(engine, store, learner_id, session_id, anchor, logger=None,
                         "matcher": result.matcher,
                     },
                 )
-                _save_attempt(store, session_id, learner_id, anchor.skill_id,
-                              learner_text, f"D_{result.matcher}", "none",
-                              evidence=evidence)
+                attempt_id = _save_attempt(
+                    store, session_id, learner_id, anchor.skill_id,
+                    learner_text, f"D_{result.matcher}", "none",
+                    evidence=evidence, question_id=drill_problem.problem_id,
+                )
 
                 print()
                 print(f"  ✓ Correct.  (sitting: {questions_correct}/{i})")
@@ -1139,24 +1237,25 @@ def run(engine, store, learner_id, session_id, anchor, logger=None,
                         step_result = None
                 if step_result is not None:
                     _print_step_feedback(step_result)
-                    try:
-                        missing = [
-                            s for s in step_result.get("steps", [])
-                            if s.get("match_status") == "NOT_MATCHED"
-                        ]
-                        for m in missing:
-                            store.interventions.log(
-                                learner_id=learner_id,
-                                skill_id=anchor.skill_id,
-                                action_type="memo_line_shown",
-                                action_desc="Showed memo version of missed step: " + m["desc"],
-                                question_id=drill_problem.problem_id,
-                                session_id=session_id,
-                                context={"step_index": m["index"],
-                                         "step_desc": m["desc"]},
-                            )
-                    except Exception:
-                        pass
+                    missing = [
+                        s for s in step_result.get("steps", [])
+                        if s.get("match_status") == "NOT_MATCHED"
+                    ]
+                    for m in missing:
+                        store.interventions.record_delivered_intervention(
+                            attempt_id=attempt_id,
+                            delivery_key=f"memo-step:{m['index']}",
+                            action_type="memo_line_shown",
+                            action_desc="Memo step feedback shown",
+                            version=store.interventions.content_version({
+                                "description": m.get("desc"),
+                                "forms": m.get("forms") or [],
+                                "marks": m.get("marks"),
+                            }),
+                            assistance={"kind": "memo_step_feedback"},
+                            details={"step_index": m["index"],
+                                     "step_desc": m.get("desc")},
+                        )
                     _close_open_interventions(
                         store, learner_id, anchor.skill_id, step_result,
                         drill_problem.problem_id, session_id,
@@ -1187,6 +1286,8 @@ def run(engine, store, learner_id, session_id, anchor, logger=None,
                         anchor.skill_id, learner_text,
                         drill_problem.expected_answer,
                         prompt=drill_problem.prompt,
+                        question_id=drill_problem.problem_id,
+                        learner_lines=[s.raw_text for s in submission.steps],
                     )
                 except Exception:
                     uncertain_diag = None
@@ -1220,9 +1321,12 @@ def run(engine, store, learner_id, session_id, anchor, logger=None,
                         "sibling_shown": not bool(uncertain_mid),
                     },
                 )
-                _save_attempt(store, session_id, learner_id, anchor.skill_id,
-                              learner_text, "D_UNCERTAIN", "uncertain",
-                              misconception_id=uncertain_mid, evidence=evidence)
+                attempt_id = _save_attempt(
+                    store, session_id, learner_id, anchor.skill_id,
+                    learner_text, "D_UNCERTAIN", "uncertain",
+                    misconception_id=uncertain_mid, evidence=evidence,
+                    question_id=drill_problem.problem_id,
+                )
 
                 if uncertain_mid:
                     # Name the error plainly, then teach.
@@ -1248,21 +1352,28 @@ def run(engine, store, learner_id, session_id, anchor, logger=None,
                             _sr_for_mark = None
                     _print_question_mark(_sr_for_mark,
                                          questions_correct, i, SITTING_SIZE)
-                    _obj = teaching_objectives.find_for(uncertain_mid)
+                    _obj = teaching_objectives.find_for(
+                        uncertain_mid, drill_problem.problem_id
+                    )
                     if _obj is not None:
                         try:
                             _out = teaching_objectives.teach(_obj)
+                        except Exception as _exc:
+                            print(f"  [WARN] teaching failed: {_exc}")
+                        else:
+                            record_teaching_objective_delivery(
+                                store, attempt_id, _obj, _out
+                            )
                             if _out.get("probe_correct"):
                                 print()
                                 print("  Try the same question again — or type "
                                       "'next' to move on.")
                                 continue
-                        except Exception as _exc:
-                            print(f"  [WARN] teaching failed: {_exc}")
                 else:
                     print()
                     print("  I want to be sure this is the shape the memo expects.")
-                _show_sibling(pool, shown_sibling_keys)
+                sibling = _show_sibling(pool, shown_sibling_keys)
+                record_sibling_delivery(store, attempt_id, sibling)
                 print()
                 print("  Try the same question again — or type 'next' to move on.")
                 continue
@@ -1280,7 +1391,9 @@ def run(engine, store, learner_id, session_id, anchor, logger=None,
             try:
                 diag = diagnose(anchor.skill_id, learner_text,
                                 drill_problem.expected_answer,
-                                prompt=drill_problem.prompt)
+                                prompt=drill_problem.prompt,
+                                question_id=drill_problem.problem_id,
+                                learner_lines=[s.raw_text for s in submission.steps])
                 if diag and diag.misconception_id:
                     misconception_id = diag.misconception_id
             except Exception:
@@ -1313,6 +1426,35 @@ def run(engine, store, learner_id, session_id, anchor, logger=None,
                 if not misconception_id and _smid:
                     misconception_id = _smid
 
+            attempt_evidence = _build_evidence(
+                problem=drill_problem,
+                submission=submission,
+                interpretation={
+                    "match_kind": result.kind.value,
+                    "matcher": result.matcher,
+                    "confidence": result.confidence,
+                    "reason": result.reason,
+                    "expected_answer": drill_problem.expected_answer,
+                },
+                diagnosis={
+                    "misconception_id": misconception_id,
+                    "kind": kind or "unknown",
+                    "rule_id": (f"D_{misconception_id}"
+                                if misconception_id else "D_NO_MATCH"),
+                },
+                decision={
+                    "action": "teach_and_retry" if misconception_id else "show_sibling",
+                    "reason": "graded response did not match the expected answer",
+                },
+            )
+            attempt_id = _save_attempt(
+                store, session_id, learner_id, anchor.skill_id,
+                learner_text,
+                f"D_{misconception_id}" if misconception_id else "D_NO_MATCH",
+                kind or "unknown", misconception_id=misconception_id,
+                evidence=attempt_evidence, question_id=drill_problem.problem_id,
+            )
+
             _speak_diagnosis(kind or "unknown")
             if misconception_id:
                 print(f"  Noticed: {misconception_id}")
@@ -1337,13 +1479,19 @@ def run(engine, store, learner_id, session_id, anchor, logger=None,
 
             taught_ok = False
             if misconception_id:
-                _obj = teaching_objectives.find_for(misconception_id)
+                _obj = teaching_objectives.find_for(
+                    misconception_id, drill_problem.problem_id
+                )
                 if _obj is not None:
                     try:
                         _outcome = teaching_objectives.teach(_obj)
                         taught_ok = bool(_outcome.get("probe_correct"))
                     except Exception as _exc:
                         print(f"  [WARN] teaching failed: {_exc}")
+                    else:
+                        record_teaching_objective_delivery(
+                            store, attempt_id, _obj, _outcome
+                        )
 
             try:
                 notes = check_presentation(
@@ -1360,7 +1508,8 @@ def run(engine, store, learner_id, session_id, anchor, logger=None,
                 pass
 
             if not taught_ok:
-                _show_sibling(pool, shown_sibling_keys)
+                sibling = _show_sibling(pool, shown_sibling_keys)
+                record_sibling_delivery(store, attempt_id, sibling)
             print()
             print("  Try the question again — or type 'next' to move on.")
 
@@ -1798,7 +1947,7 @@ def _find_meta_for_anchor(anchor):
 
 
 def grade_submission(store, learner_id, session_id, anchor,
-                     learner_lines, sbc_message=""):
+                     learner_lines, sbc_message="", attempt_id=None):
     """Grade one keyboard submission. Return a marker-style verdict."""
     from . import slash_commands as _sc
 
@@ -1912,7 +2061,8 @@ def grade_submission(store, learner_id, session_id, anchor,
     if sign_only:
         outcome["match"] = "NO_MATCH"
         _save_attempt(store, session_id, learner_id, anchor.skill_id,
-                      final_answer, "D_sign_flip", "sign_flip")
+                      final_answer, "D_sign_flip", "sign_flip",
+                      question_id=anchor.problem_id, attempt_id=attempt_id)
         outcome["diagnosis"] = _make_sign_flip_diagnosis(final_answer,
                                                          anchor.expected_answer)
 
@@ -1930,21 +2080,10 @@ def grade_submission(store, learner_id, session_id, anchor,
     elif result.kind == MatchKind.MATCH:
         outcome["match"] = "MATCH"
         _save_attempt(store, session_id, learner_id, anchor.skill_id,
-                      final_answer, "D_match", "none")
+                      final_answer, "D_match", "none",
+                      question_id=anchor.problem_id, attempt_id=attempt_id)
 
         if step_result is not None:
-            try:
-                for m in step_result.get("steps", []):
-                    if m.get("match_status") == "NOT_MATCHED":
-                        store.interventions.log(
-                            learner_id=learner_id, skill_id=anchor.skill_id,
-                            action_type="memo_line_shown",
-                            action_desc="Showed memo version of missed step: " + m["desc"],
-                            question_id=anchor.problem_id, session_id=session_id,
-                            context={"step_index": m["index"], "step_desc": m["desc"]},
-                        )
-            except Exception:
-                pass
             _close_open_interventions(store, learner_id, anchor.skill_id,
                                       step_result, anchor.problem_id, session_id)
 
@@ -1963,6 +2102,11 @@ def grade_submission(store, learner_id, session_id, anchor,
     elif result.kind == MatchKind.UNCERTAIN and not _num_set_matches:
         # Numbers differ from expected → wrong answer, not ambiguous form
         outcome["match"] = "NO_MATCH"
+        _save_attempt(
+            store, session_id, learner_id, anchor.skill_id, final_answer,
+            "D_UNCERTAIN", "no_match", question_id=anchor.problem_id,
+            attempt_id=attempt_id,
+        )
         outcome["diagnosis"] = (
             f"Your final answer ({final_answer}) does not match the memo "
             f"({anchor.expected_answer})."
@@ -1972,6 +2116,11 @@ def grade_submission(store, learner_id, session_id, anchor,
 
     elif result.kind == MatchKind.UNCERTAIN:
         outcome["match"] = "UNCERTAIN"
+        _save_attempt(
+            store, session_id, learner_id, anchor.skill_id, final_answer,
+            "D_UNCERTAIN", "uncertain", question_id=anchor.problem_id,
+            attempt_id=attempt_id,
+        )
         outcome["diagnosis"] = (
             "Your working does not clearly match the memo's expected form. "
             "Check the notation."
@@ -1993,7 +2142,8 @@ def grade_submission(store, learner_id, session_id, anchor,
         except Exception:
             pass
         _save_attempt(store, session_id, learner_id, anchor.skill_id,
-                      final_answer, "D_NO_MATCH", kind, misid)
+                      final_answer, "D_NO_MATCH", kind, misid,
+                      question_id=anchor.problem_id, attempt_id=attempt_id)
         if kind == "unknown":
             try:
                 store.discoveries.record(

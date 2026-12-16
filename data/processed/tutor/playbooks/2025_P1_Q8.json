@@ -1,73 +1,120 @@
 {
   "question_id": "2025_P1_Q8",
+  "source": {
+    "official_exam_pdf": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+    "official_exam_sha256": "48f257790ca4400cb9fab5bbaaf9955deeb1dff268f72da80e8e339cd8e95684",
+    "official_exam_printed_page": 8,
+    "official_memo_pdf": "data/raw/memos/2025_nov_p1_memo_maths.pdf",
+    "official_memo_sha256": "3ce14ca7f0866f4033906d5a569ff9e039859f020c69a5adfbc66d5b18110e39",
+    "official_memo_printed_pages": {
+      "8.1": 15,
+      "8.2.1": 15,
+      "8.2.2": 15
+    }
+  },
   "foundation_text": "First principles is the long route. Derivative rules are the short route. Read the question to know which to use.",
   "acronym_strip": [],
   "subquestions": {
     "8.1": {
-      "variant_question": "Determine f'(x) from first principles if f(x) = -3x^2 + 2x.",
-      "demonstration": "1. Formula: f'(x) = lim (h->0) [f(x+h) - f(x)] / h.\n2. f(x+h) = -3(x+h)^2 + 2(x+h) = -3x^2 - 6xh - 3h^2 + 2x + 2h.\n3. Subtract f(x) (in brackets!).\n4. Simplify and factor out h.",
+      "variant_question": "Determine f'(x) from first principles if f(x)=-2x+3.",
+      "demonstration": "Use f'(x)=lim(h->0)[f(x+h)-f(x)]/h. f(x+h)=-2(x+h)+3. Subtract f(x): -2x-2h+3-(-2x+3)=-2h. Then f'(x)=lim(h->0)(-2h)/h=-2.\nAlternative: simplify f(x+h)-f(x)=-2h first, then divide by h and take the limit.",
       "memo_marks": [
-        "1 mark formula",
-        "1 mark expansion",
-        "1 mark simplification",
-        "1 mark limit"
+        "1 mark for f(x+h)",
+        "1 mark for simplifying the numerator to -2h",
+        "1 mark for substituting into the difference quotient with denominator h",
+        "1 mark for f'(x)=-2"
       ],
-      "fast_path": "If you know the short rule (-6x+2), use it as a check, but you MUST write the full formula.",
-      "fatal_error": "DBE says: Candidates copy the formula wrong, or drop the limit notation early, or use the short rule when 'first principles' is asked.",
+      "fast_path": "Write the difference quotient with denominator h before substituting.",
+      "fatal_error": "The DBE diagnostic reports omitting h from the denominator or changing the given linear function into a quadratic.",
       "answer_book_layout": [
-        "f'(x) = lim (h -> 0) [f(x+h) - f(x)] / h",
-        "f(x+h) = -3(x+h)² + 2(x+h)",
-        "= -3x² - 6xh - 3h² + 2x + 2h",
-        "f'(x) = lim (h -> 0) [(-3x² - 6xh - 3h² + 2x + 2h) - (-3x² + 2x)] / h",
-        "f'(x) = lim (h -> 0) [-6xh - 3h² + 2h] / h",
-        "f'(x) = lim (h -> 0) h(-6x - 3h + 2) / h",
-        "f'(x) = lim (h -> 0) (-6x - 3h + 2)",
-        "_________________________",
-        "Final Answer: f'(x) = -6x + 2"
+        "f'(x)=lim(h->0)[f(x+h)-f(x)]/h",
+        "f(x+h)=-2(x+h)+3",
+        "f(x+h)-f(x)=-2h",
+        "f'(x)=lim(-2h)/h=-2"
       ],
-      "hack": "Write the formula first. Put f(x) in brackets when subtracting.",
-      "trap": "Dropping the limit notation.",
-      "presentation": "Show the expansion clearly."
+      "hack": "Keep the original function linear and cancel h only after factoring the numerator.",
+      "trap": "Replacing -2x+3 by a quadratic, or dividing by x instead of h.",
+      "presentation": "Show the definition, f(x+h), numerator simplification and limit.",
+      "question_id": "2025_P1_Q8.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "expected_answer": "f'(x)=-2",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q8_1_MISSING_H_DENOMINATOR",
+        "TO_2025_P1_Q8_1_CHANGES_LINEAR_TO_QUADRATIC"
+      ],
+      "diagram_status": "not_required",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "8",
+        "subquestion_ref": "8.1",
+        "source_section": "errors"
+      }
     },
-    "8.2": {
-      "variant_question": "Determine dy/dx if y = (4x^5 + 3)/x^2.",
-      "demonstration": "1. Split the fraction: y = 4x^3 + 3x^-2.\n2. Differentiate: dy/dx = 12x^2 - 6x^-3.",
+    "8.2.1": {
+      "skill_id": "calculus.derivative.rules",
+      "variant_question": "Determine g'(x) if g(x) = -3x^4 + 2x.",
+      "expected_answer": "g'(x) = -12x^3 + 2",
+      "parameters": {
+        "a": -3,
+        "b": 2
+      },
+      "demonstration": "Differentiate each term using d/dx(x^n) = nx^(n-1).\nd/dx(-3x^4) = -3(4)x^3 = -12x^3.\nd/dx(2x) = 2.\nTherefore g'(x) = -12x^3 + 2.",
       "memo_marks": [
-        "1 mark split",
-        "1 mark differentiate"
+        "1 mark for -12x^3",
+        "1 mark for +2"
       ],
-      "fast_path": "Split the fraction first. It's faster than the quotient rule.",
-      "fatal_error": "DBE says: Candidates differentiate the top and bottom separately and divide. That is a fatal error.",
+      "fast_path": "Apply the power rule to -3x^4 and differentiate 2x separately.",
+      "fatal_error": "No question-specific DBE error was verified for Q8.2.1. If the final answer is wrong but the working does not show the rule used, ask for the learner's steps instead of naming a cause.",
       "answer_book_layout": [
-        "y = (4x^5 + 3) / x²",
-        "y = 4x^3 + 3x^-2",
-        "dy/dx = 12x² - 6x^-3",
-        "_________________________",
-        "Final Answer: dy/dx = 12x² - 6/x³"
+        "g'(x) = -3(4)x^3 + 2",
+        "g'(x) = -12x^3 + 2"
       ],
-      "hack": "Split the fraction and use the power rule.",
-      "trap": "Quotient rule errors.",
-      "presentation": "Show the split."
+      "hack": "Multiply the coefficient by the exponent, then reduce the exponent by one.",
+      "trap": "Keep the negative coefficient on -3x^4; the derivative is -12x^3.",
+      "presentation": "Show each term's derivative and combine the terms.",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q8_2_1_POWER_COEFFICIENT_V1",
+        "TO_2025_P1_Q8_2_1_POWER_EXPONENT_V1"
+      ],
+      "diagram_status": "not_required"
     },
     "8.2.2": {
-      "variant_question": "Determine dy/dx if y = (3x^5 + 4) / x^2.",
-      "demonstration": "1. Split the fraction: y = 3x^5/x^2 + 4/x^2 = 3x^3 + 4x^-2.\n2. Differentiate term by term: d/dx(3x^3) = 9x^2; d/dx(4x^-2) = -8x^-3.\n3. Answer: dy/dx = 9x^2 - 8x^-3.",
+      "skill_id": "calculus.derivative.rules",
+      "variant_question": "Determine dy/dx if y=(2x^4+1)/x^2.",
+      "expected_answer": "dy/dx=4x-2x^(-3)",
+      "demonstration": "Divide each term in the numerator by x^2: y=2x^(4-2)+x^(-2)=2x^2+x^-2. Differentiate term by term: dy/dx=4x-2x^-3.",
       "memo_marks": [
-        "1 mark for splitting into 3x^3",
-        "1 mark for splitting into 4x^-2",
-        "1 mark for derivative of first term (9x^2)",
-        "1 mark for derivative of second term (-8x^-3)"
+        "1 mark for rewriting as 2x^2+x^-2",
+        "1 mark for derivative of 2x^2",
+        "1 mark for derivative of x^-2",
+        "1 mark for the combined derivative 4x-2x^-3"
       ],
-      "fast_path": "Split first. Divide each term of the numerator by the denominator, write exponents as negative powers, then differentiate term by term.",
-      "fatal_error": "DBE says: Candidates apply the quotient rule or try to differentiate before splitting, or they forget the negative power rule and derive x^-2 as -2x^-1.",
+      "fast_path": "Split the fraction, subtract exponents and then use the power rule.",
+      "fatal_error": "The DBE diagnostic reports difficulty rewriting the rational expression into differentiable powers.",
       "answer_book_layout": [
-        "y = (3x^5 + 4) / x^2",
-        "y = 3x^3 + 4x^-2",
-        "dy/dx = 9x^2 - 8x^-3"
+        "y=(2x^4+1)/x^2",
+        "y=2x^2+x^-2",
+        "dy/dx=4x-2x^-3",
+        "Final Answer: dy/dx=4x-2/x^3"
       ],
-      "hack": "Split before you differentiate. A quotient rule here is overkill — just divide each top term by x^2 and rewrite with negative exponents, then apply the power rule.",
-      "trap": "The trap is forgetting that x^-2 differentiates to -2x^-3, not to -2x^-1. Drop the exponent by 1, then multiply the coefficient by the original exponent.",
-      "presentation": "Show the split explicitly on its own line. The marker gives 2 marks for the split before any differentiation happens."
+      "hack": "Divide both numerator terms by x^2 before differentiating.",
+      "trap": "Leaving the expression as a quotient or failing to divide the constant term by x^2.",
+      "presentation": "Show the rewritten powers before the derivative.",
+      "diagram_status": "not_required",
+      "question_id": "2025_P1_Q8.2.2",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q8_2_2_REWRITE_POWERS"
+      ],
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "8",
+        "subquestion_ref": "8.2.2",
+        "source_section": "errors"
+      }
     }
   }
 }

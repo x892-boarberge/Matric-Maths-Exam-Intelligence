@@ -1,0 +1,50 @@
+{
+    "objective_id":  "TO_2021_P2_Q1_1_1_2_POPULATION_SD_V1",
+    "question_id":  "2021_P2_Q1.1.2",
+    "skill_id":  "stats.std_dev",
+    "source":  {
+                   "exam_page":  3,
+                   "memo_page":  3,
+                   "exam_sha256":  "1054BD93001C333EBE55775F6E8D7F3F19FE2C989E84EA91EA301230C4795ACA",
+                   "memo_sha256":  "3B91FE0382A7388787AAA361E06384ED8C6C4C9AD6AC2C75DA30C4DDC20DE69C"
+               },
+    "trigger_misconception":  null,
+    "authoring_provenance":  "official_question_and_authentic_memo; independent_author_recalculation; diagnostic_evidence_bounded",
+    "authoring_note":  "Draft formative support only. Independent QA pending; DBE findings are not learner-specific triggers.",
+    "dbe_source":  {
+                       "source_dataset":  "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+                       "source_csv_line":  697,
+                       "year":  2021,
+                       "paper":  "P2",
+                       "question_number":  "1",
+                       "subquestion_ref":  "1.1.2",
+                       "error_class":  "procedural",
+                       "documented_error_summary":  "Some candidates calculated mean/correlation instead of SD, or selected x_s instead of x_sigma.",
+                       "printed_page":  null,
+                       "page_reference_status":  "The processed row does not retain its printed report page.",
+                       "use_boundary":  "Cohort-level only; use visible work and a neutral probe before attribution."
+                   },
+    "diagnostic_policy":  {
+                              "population_evidence":  "Use the cited row as cohort context only.",
+                              "learner_evidence":  "Describe visible work; a wrong or blank answer alone does not reveal cause.",
+                              "inference_rule":  "Use a neutral prerequisite probe before inferring foundational weakness."
+                          },
+    "lesson":  {
+                   "concept":  "Calculate population SD for the complete 18-day record.",
+                   "why":  "The memo reports sigma for this described full group.",
+                   "example":  {
+                                   "problem":  "Calculate the standard deviation of the data.",
+                                   "work":  [
+                                                "Sum(x^2)=10,574; mean=22. Variance=10,574/18-22^2=931/9. Sigma=sqrt(931)/3=10.170765..., approximately 10.17."
+                                            ],
+                                   "status":  "Official question; author-recalculated, independent QA pending."
+                               },
+                   "probe":  {
+                                 "problem":  "Educator-authored practice probe, not an official exam item: Population SD of 2, 4, 6.",
+                                 "hint":  "Use the population formula and divide squared deviations by n.",
+                                 "expected":  "sqrt(8/3)."
+                             }
+               },
+    "diagnostic_boundary":  "Do not infer a misconception without visible supporting evidence.",
+    "learner_message":  "Calculate population SD for the complete 18-day record."
+}

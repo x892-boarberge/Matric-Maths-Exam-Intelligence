@@ -1,0 +1,787 @@
+{
+    "schema_version":  2,
+    "pool_id":  "2025_P2_Q5.1.1_S7_V1",
+    "source":  {
+                   "year":  2025,
+                   "paper":  "P2",
+                   "question_id":  "2025_P2_Q5",
+                   "subquestion":  "5.1.1",
+                   "exam_document":  "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+                   "exam_printed_page":  7,
+                   "exam_sha256":  "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+                   "official_memo_url":  "https://www.education.gov.za/LinkClick.aspx?fileticket=0Hh6qly8lfU%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742",
+                   "memo_printed_pages":  [
+                                              13
+                                          ],
+                   "memo_sha256":  "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+                   "official_marks":  2,
+                   "official_repository_copy":  "../Matric-Maths-Exam-Intelligence/data/raw/memos/2025_nov_p2_memo_maths_official_dbe.pdf (protected read-only source)",
+                   "excluded_local_memo_path":  "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+                   "excluded_local_memo_sha256":  "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+                   "official_exam_url":  "https://www.education.gov.za/LinkClick.aspx?fileticket=8t-92qfBEV0%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742"
+               },
+    "variant_authoring_provenance":  "Ten non-anchor acute-angle substitutions preserving the official complementary-angle, tangent-ratio and Pythagoras structure; k is symbolic.",
+    "examiner_fingerprint":  {
+                                 "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                 "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                 "diagram":  "No official diagram is required."
+                             },
+    "activation_status":  "draft_only_pending_independent_math_QA",
+    "formal_mastery_eligible":  false,
+    "selection":  {
+                      "selected_count":  10,
+                      "selection_status":  "Ten non-anchor variants for independent QA; inactive and not formal mastery-eligible."
+                  },
+    "variants":  [
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_46",
+                         "variant_id":  "2025_P2_Q5.1.1_THETA_46",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_1_TAN_COMPLEMENT_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  46,
+                                            "complement_deg":  44,
+                                            "half_angle_deg":  21,
+                                            "target_angle_deg":  2,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(46 degrees)=k, express cos(44 degrees) in terms of k. (2 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "k/sqrt(k^2+1)",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "tan(46)=k gives opposite:adjacent=k:1.",
+                                                 "Pythagoras gives hypotenuse sqrt(k^2+1); cos(44)=sin(46)=k/sqrt(k^2+1)."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  2,
+                                                   "source_mark_pattern":  "1 mark for Pythagoras third side; 1 mark for target ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Obtain hypotenuse from tan(theta)=k and Pythagoras.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use cos(90-theta)=sin(theta) and form the ratio.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "k/sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_48",
+                         "variant_id":  "2025_P2_Q5.1.1_THETA_48",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_1_TAN_COMPLEMENT_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  48,
+                                            "complement_deg":  42,
+                                            "half_angle_deg":  22,
+                                            "target_angle_deg":  6,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(48 degrees)=k, express cos(42 degrees) in terms of k. (2 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "k/sqrt(k^2+1)",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "tan(48)=k gives opposite:adjacent=k:1.",
+                                                 "Pythagoras gives hypotenuse sqrt(k^2+1); cos(42)=sin(48)=k/sqrt(k^2+1)."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  2,
+                                                   "source_mark_pattern":  "1 mark for Pythagoras third side; 1 mark for target ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Obtain hypotenuse from tan(theta)=k and Pythagoras.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use cos(90-theta)=sin(theta) and form the ratio.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "k/sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_52",
+                         "variant_id":  "2025_P2_Q5.1.1_THETA_52",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_1_TAN_COMPLEMENT_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  52,
+                                            "complement_deg":  38,
+                                            "half_angle_deg":  23,
+                                            "target_angle_deg":  14,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(52 degrees)=k, express cos(38 degrees) in terms of k. (2 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "k/sqrt(k^2+1)",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "tan(52)=k gives opposite:adjacent=k:1.",
+                                                 "Pythagoras gives hypotenuse sqrt(k^2+1); cos(38)=sin(52)=k/sqrt(k^2+1)."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  2,
+                                                   "source_mark_pattern":  "1 mark for Pythagoras third side; 1 mark for target ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Obtain hypotenuse from tan(theta)=k and Pythagoras.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use cos(90-theta)=sin(theta) and form the ratio.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "k/sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_54",
+                         "variant_id":  "2025_P2_Q5.1.1_THETA_54",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_1_TAN_COMPLEMENT_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  54,
+                                            "complement_deg":  36,
+                                            "half_angle_deg":  24,
+                                            "target_angle_deg":  18,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(54 degrees)=k, express cos(36 degrees) in terms of k. (2 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "k/sqrt(k^2+1)",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "tan(54)=k gives opposite:adjacent=k:1.",
+                                                 "Pythagoras gives hypotenuse sqrt(k^2+1); cos(36)=sin(54)=k/sqrt(k^2+1)."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  2,
+                                                   "source_mark_pattern":  "1 mark for Pythagoras third side; 1 mark for target ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Obtain hypotenuse from tan(theta)=k and Pythagoras.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use cos(90-theta)=sin(theta) and form the ratio.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "k/sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_56",
+                         "variant_id":  "2025_P2_Q5.1.1_THETA_56",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_1_TAN_COMPLEMENT_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  56,
+                                            "complement_deg":  34,
+                                            "half_angle_deg":  26,
+                                            "target_angle_deg":  22,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(56 degrees)=k, express cos(34 degrees) in terms of k. (2 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "k/sqrt(k^2+1)",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "tan(56)=k gives opposite:adjacent=k:1.",
+                                                 "Pythagoras gives hypotenuse sqrt(k^2+1); cos(34)=sin(56)=k/sqrt(k^2+1)."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  2,
+                                                   "source_mark_pattern":  "1 mark for Pythagoras third side; 1 mark for target ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Obtain hypotenuse from tan(theta)=k and Pythagoras.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use cos(90-theta)=sin(theta) and form the ratio.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "k/sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_58",
+                         "variant_id":  "2025_P2_Q5.1.1_THETA_58",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_1_TAN_COMPLEMENT_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  58,
+                                            "complement_deg":  32,
+                                            "half_angle_deg":  27,
+                                            "target_angle_deg":  26,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(58 degrees)=k, express cos(32 degrees) in terms of k. (2 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "k/sqrt(k^2+1)",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "tan(58)=k gives opposite:adjacent=k:1.",
+                                                 "Pythagoras gives hypotenuse sqrt(k^2+1); cos(32)=sin(58)=k/sqrt(k^2+1)."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  2,
+                                                   "source_mark_pattern":  "1 mark for Pythagoras third side; 1 mark for target ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Obtain hypotenuse from tan(theta)=k and Pythagoras.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use cos(90-theta)=sin(theta) and form the ratio.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "k/sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_60",
+                         "variant_id":  "2025_P2_Q5.1.1_THETA_60",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_1_TAN_COMPLEMENT_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  60,
+                                            "complement_deg":  30,
+                                            "half_angle_deg":  28,
+                                            "target_angle_deg":  30,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(60 degrees)=k, express cos(30 degrees) in terms of k. (2 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "k/sqrt(k^2+1)",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "tan(60)=k gives opposite:adjacent=k:1.",
+                                                 "Pythagoras gives hypotenuse sqrt(k^2+1); cos(30)=sin(60)=k/sqrt(k^2+1)."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  2,
+                                                   "source_mark_pattern":  "1 mark for Pythagoras third side; 1 mark for target ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Obtain hypotenuse from tan(theta)=k and Pythagoras.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use cos(90-theta)=sin(theta) and form the ratio.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "k/sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_62",
+                         "variant_id":  "2025_P2_Q5.1.1_THETA_62",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_1_TAN_COMPLEMENT_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  62,
+                                            "complement_deg":  28,
+                                            "half_angle_deg":  29,
+                                            "target_angle_deg":  34,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(62 degrees)=k, express cos(28 degrees) in terms of k. (2 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "k/sqrt(k^2+1)",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "tan(62)=k gives opposite:adjacent=k:1.",
+                                                 "Pythagoras gives hypotenuse sqrt(k^2+1); cos(28)=sin(62)=k/sqrt(k^2+1)."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  2,
+                                                   "source_mark_pattern":  "1 mark for Pythagoras third side; 1 mark for target ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Obtain hypotenuse from tan(theta)=k and Pythagoras.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use cos(90-theta)=sin(theta) and form the ratio.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "k/sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_64",
+                         "variant_id":  "2025_P2_Q5.1.1_THETA_64",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_1_TAN_COMPLEMENT_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  64,
+                                            "complement_deg":  26,
+                                            "half_angle_deg":  31,
+                                            "target_angle_deg":  38,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(64 degrees)=k, express cos(26 degrees) in terms of k. (2 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "k/sqrt(k^2+1)",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "tan(64)=k gives opposite:adjacent=k:1.",
+                                                 "Pythagoras gives hypotenuse sqrt(k^2+1); cos(26)=sin(64)=k/sqrt(k^2+1)."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  2,
+                                                   "source_mark_pattern":  "1 mark for Pythagoras third side; 1 mark for target ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Obtain hypotenuse from tan(theta)=k and Pythagoras.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use cos(90-theta)=sin(theta) and form the ratio.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "k/sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_66",
+                         "variant_id":  "2025_P2_Q5.1.1_THETA_66",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_1_TAN_COMPLEMENT_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  66,
+                                            "complement_deg":  24,
+                                            "half_angle_deg":  32,
+                                            "target_angle_deg":  42,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(66 degrees)=k, express cos(24 degrees) in terms of k. (2 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "k/sqrt(k^2+1)",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "tan(66)=k gives opposite:adjacent=k:1.",
+                                                 "Pythagoras gives hypotenuse sqrt(k^2+1); cos(24)=sin(66)=k/sqrt(k^2+1)."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  2,
+                                                   "source_mark_pattern":  "1 mark for Pythagoras third side; 1 mark for target ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Obtain hypotenuse from tan(theta)=k and Pythagoras.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use cos(90-theta)=sin(theta) and form the ratio.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "k/sqrt(k^2+1)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     }
+                 ]
+}

@@ -1,0 +1,8 @@
+{
+  "objective_id":"TO_2025_P1_Q7_3_1_MISSED_MONTHS_V1","skill_id":"finance.loan.n","question_id":"2025_P1_Q7.3.1",
+  "trigger_misconception":"M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS","authoring_provenance":"educator_authored_from_dbe_diagnostic",
+  "authoring_note":"The DBE diagnostic reports overlooking interest accrued during the three missed monthly payments.",
+  "dbe_source":{"source_label":"DBE diagnostic","source_dataset":"data/processed/diagnostics/diagnostic_errors_v9.csv","year":2025,"paper":"P1","question_number":"7","subquestion_ref":"7.3.1","source_section":"errors","error_class":"reading","page_reference_status":"not_recorded_in_v9_row","documented_error_summary":"Candidates overlooked that the loan accrued interest while the first three payments were missed."},
+  "lesson":{"concept":"Before valuing the repayment annuity, grow the loan through the three missed monthly periods: 900000(1+i)^3.","why":"No repayments reduce the balance during those months, but interest still accrues.","example":{"problem":"A loan balance is 100000 at i per month and three payments are missed.","work":["After the missed months, balance=100000(1+i)^3.","Use this grown balance as the present value of the later payments."]},"probe":{"problem":"If a loan is unpaid for three monthly periods at monthly rate i, what factor grows its balance?","hint":"Compound once for each missed month.","expected":"(1+i)^3"}},
+  "learner_message":"Grow the loan for each missed month before you set up the repayment annuity."
+}

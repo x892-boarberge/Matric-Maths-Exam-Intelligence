@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "playbook_id": "2025_P2_Q10_S7_V1",
+  "question_id": "2025_P2_Q10",
+  "question_version": "2025-11-P2-Q10-v1",
+  "authoring_status": "draft_awaiting_independent_mathematical_QA",
+  "activation_status": "draft_only_formative_practice_not_mastery_eligible",
+  "formal_mastery_eligible": false,
+  "source": {
+    "exam_document": "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+    "exam_printed_pages": [12],
+    "exam_sha256": "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+    "official_memo_document": "data/raw/memos/2025_nov_p2_memo_maths_official_dbe.pdf",
+    "memo_printed_pages": [21, 22],
+    "memo_sha256": "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+    "excluded_misidentified_memo": "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+    "excluded_misidentified_memo_sha256": "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+    "source_review": "Original examination printed page 12 and authentic bilingual DBE P2 marking-guideline printed pages 21–22 visually inspected."
+  },
+  "source_question_text": "PQRS is cyclic. T lies on the circle, QT is perpendicular to SR at V, and PT and ST are drawn. Given angle Q2=35 degrees and angle R=angle S1. 10.1 Calculate angle QTS with reasons (3). 10.2 Prove PQ parallel SR (3). 10.3 Prove PT is a diameter (2).",
+  "examiner_fingerprint": {
+    "shared_with_official": "Apply cyclic-quadrilateral and same-segment angle facts, use a right triangle from QT perpendicular to SR, prove parallel lines through supplementary co-interior angles, then prove a diameter using a right angle at the circumference.",
+    "status": "Author-inferred structural fingerprint, not a DBE label.",
+    "diagram": "Use the original source image on printed page 12 only; do not replace it with constructed coordinates or measured angles."
+  },
+  "teaching_policy": {
+    "missing_working": "missing evidence, not misconception",
+    "diagnosis": "Capture each angle statement, theorem/reason, and conclusion separately. Do not infer an angle theorem error from an answer-only response.",
+    "learner_misconceptions": "No Question 10 learner misconception data is claimed.",
+    "diagram_policy": "The source drawing is not to scale. Use only cyclicity, the stated perpendicularity, and the given equality."
+  },
+  "subquestions": [
+    {
+      "n": "10.1",
+      "question_id": "2025_P2_Q10.1",
+      "skill_id": "geometry.circle",
+      "marks": 3,
+      "official_prompt": "Calculate, with reasons, the size of angle QTS.",
+      "expected": "angle QTS=55 degrees.",
+      "worked_solution": [
+        "In triangle QVR, angle QVR=90 degrees because QT is perpendicular to SR, and angle VQR=Q2=35 degrees.",
+        "Thus angle QRS=angle QRV=180 degrees-90 degrees-35 degrees=55 degrees.",
+        "Angles QTS and QRS subtend the same chord QS, so angle QTS=55 degrees."
+      ],
+      "official_memo_ticks": [
+        "1 mark: calculate angle R=55 degrees by the angle sum in triangle QVR.",
+        "The remaining 2 marks support the correct same-segment statement and angle QTS=55 degrees."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q10_10_1_SAME_SEGMENT_ANGLE_V1",
+      "hints": ["Use the perpendicular at V and Q2=35 degrees to find angle R.", "Identify the common chord subtended by angles QTS and QRS."],
+      "diagnosis": "Separate the right-triangle calculation from the same-segment conclusion. The memo prints a second route using S2=35 degrees and a triangle angle sum; because that route depends on precise subangle labels, preserve it for independent diagram-label review before teaching it.",
+      "valid_alternative_methods": ["The authentic memo page 21 also displays S2=35 degrees by the same-segment theorem followed by an angle-sum step to reach QTS=55 degrees. The exact angle-label correspondence should be confirmed by independent QA before this route is attached to a learner explanation."],
+      "source_memo_printed_pages": [21],
+      "diagram_status": "Original question diagram, printed page 12.",
+      "marking_status": "draft_primary_route_checked_source_alternative_label_review_pending"
+    },
+    {
+      "n": "10.2",
+      "question_id": "2025_P2_Q10.2",
+      "skill_id": "geometry.circle",
+      "marks": 3,
+      "official_prompt": "Prove that PQ is parallel to SR.",
+      "expected": "PQ parallel to SR.",
+      "worked_solution": [
+        "From 10.1, angle R=55 degrees. Opposite angles of cyclic quadrilateral PQRS are supplementary, so angle SPQ=180 degrees-55 degrees=125 degrees.",
+        "The given condition gives angle S1=angle R=55 degrees.",
+        "Therefore angle SPQ+angle S1=125 degrees+55 degrees=180 degrees. These are co-interior angles on transversal PS, so PQ is parallel to SR."
+      ],
+      "official_memo_ticks": [
+        "The memo's first route uses angle SPQ=125 degrees from opposite angles of a cyclic quadrilateral, the given S1=R=55 degrees, and supplementary co-interior angles on transversal PS.",
+        "The memo also shows an alternate route using S1=R=55 degrees, opposite angles to obtain angle PQR=125 degrees, subtracting Q2=35 degrees to get Q1=90 degrees, and using the right angle with QT perpendicular to SR to establish the parallel lines. Total 3 marks."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q10_10_2_CYCLIC_PARALLELS_V1",
+      "hints": ["Use the angle R found in 10.1 and the opposite-angle property of a cyclic quadrilateral.", "Identify the co-interior pair made by transversal PS.", "State the parallel-line converse after showing the pair sums to 180 degrees."],
+      "diagnosis": "Record the cyclic-angle result, use of the given equality, and parallel criterion as separate evidence. A correct angle value with no reason is not full proof evidence.",
+      "valid_alternative_methods": ["Use the second official route described in the memorandum: derive Q1=90 degrees, then use QT perpendicular to SR and the converse corresponding-angle relation."],
+      "source_memo_printed_pages": [21],
+      "diagram_status": "Original question diagram, printed page 12.",
+      "marking_status": "draft_official_routes_and_three_mark_total_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "10.3",
+      "question_id": "2025_P2_Q10.3",
+      "skill_id": "geometry.circle",
+      "marks": 2,
+      "official_prompt": "Prove that PT is a diameter of the circle.",
+      "expected": "PT is a diameter.",
+      "worked_solution": [
+        "Because PQ is parallel to SR and QT is perpendicular to SR, QT is also perpendicular to PQ; hence angle PQT=Q1=90 degrees.",
+        "A chord subtending a right angle at the circumference is a diameter; therefore PT is a diameter."
+      ],
+      "official_memo_ticks": [
+        "1 mark: obtain a right angle at Q from PQ parallel to SR and QT perpendicular to SR.",
+        "1 mark: apply the converse of the angle-in-a-semicircle theorem to conclude PT is a diameter."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q10_10_3_DIAMETER_CONVERSE_V1",
+      "hints": ["Carry the perpendicularity through the parallel lines to identify angle PQT.", "Use the converse of the angle-in-a-semicircle theorem."],
+      "diagnosis": "Do not infer a diameter solely from the appearance of the drawing; look for the proven 90-degree angle and state the converse theorem.",
+      "valid_alternative_methods": ["The memo also derives angle S2=35 degrees, then angle PST=90 degrees, and applies the same converse theorem at S."],
+      "source_memo_printed_pages": [22],
+      "diagram_status": "Original question diagram, printed page 12.",
+      "marking_status": "draft_source_route_and_two_mark_total_transcribed_independent_QA_pending"
+    }
+  ],
+  "variant_pool_status": "No non-anchor variants authored; proof variants require separately constructed diagrams and independent review."
+}

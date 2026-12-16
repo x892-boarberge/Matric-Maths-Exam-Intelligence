@@ -1,0 +1,126 @@
+{
+  "question_id": "2022_P1_Q3",
+  "question_version": "2022-11-P1-Q3-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "mathematical_verification": "Author independently recalculated every answer from the original question and memorandum. The repository's memo-answer and step-mark exports conflict with the official memo, so no runtime or formal marking readiness is claimed.",
+  "source": {
+    "exam_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "exam_printed_pages": [4],
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "memo_printed_pages": [9],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A"
+  },
+  "foundation_text": "A quadratic term pattern has a linear sequence of first differences and a constant second difference. Keep the term sequence T_n separate from its first-difference sequence; here T_n=n^2+bn+9 and the first difference starts at 7.",
+  "acronym_strip": "For T_n=an^2+bn+c, the first difference is linear and the second difference is 2a. Here a=1, so D_p=2p+5 after b=4.",
+  "question_marks_source_total": 10,
+  "runtime_marking_status": "blocked_by_conflicting_2022_P1_Q3_memo_answer_and_step_mark_exports",
+  "integration_blocker": {
+    "affected_ids": ["2022_P1_Q3.2", "2022_P1_Q3.3", "2022_P1_Q3.4"],
+    "shared_files_not_modified": ["data/processed/memo_answers/memo_answers_2022_P1.csv", "data/processed/memo_step_marks/memo_step_marks_2022_P1.csv"],
+    "official_source": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "official_printed_page": 9,
+    "export_conflict": "The memo-answer CSV gives T_n=-n^2+26n-170 for 3.2, T73/T74 for 3.3, and 'add 2' for 3.4. The official memorandum instead gives T_n=n^2+4n+9, T_60=3849, the first-difference rule T_p=2p+5, and the 157 difference between T_76 and T_77. The step-mark CSV rows for Q3.2-Q3.4 describe a different sequence and cannot be used for these source questions."
+  },
+  "subquestions": {
+    "3.1": {
+      "question_id": "2022_P1_Q3.1",
+      "official_question": "Given T_n=n^2+bn+9 and first term of the first differences 7, show that b=4.",
+      "skill_id": "sequences.quadratic.difference",
+      "expected": "b = 4",
+      "demonstration": "T_1=1+b+9=b+10 and T_2=4+2b+9=2b+13. The first difference is T_2-T_1=b+3. Set b+3=7, hence b=4. Equivalently, for T_n=an^2+bn+c the first difference is 3a+b, and here a=1, so 3+b=7.",
+      "official_memo_methods": ["Use the given first difference in T_2-T_1=7, or use 3a+b=7 with a=1."],
+      "memo_marks": ["1 mark for relating the first difference to the formula", "1 mark for deriving b=4"],
+      "marks": 2,
+      "hints": ["Write T_1 and T_2 from the general term.", "Subtract T_1 from T_2 and set the result equal to 7."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1596,
+        "documented_error": "The report says candidates missed that the coefficient a is 1 and the first-difference relation is 3a+b=7; some used b=4 without demonstrating it.",
+        "use_boundary": "Do not infer this from a correct answer alone. If the prompt asks 'show', missing justification is missing evidence, not proof the learner cannot derive it."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Identify a=1, form the first-difference relation, and derive b=4.",
+        "incorrect_transformation": "Using b=4 as an assumed input rather than deriving it is observable only when shown in the work.",
+        "missing_evidence": "A bare b=4 does not reveal whether the learner used the correct relation.",
+        "alternative_method": "Both T_2-T_1 and the general 3a+b identity are official methods.",
+        "possible_foundation_probe": "Ask for T_1 and T_2 separately before diagnosing a weakness with quadratic first differences."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q3_1_QUADRATIC_DIFFERENCE_V1"],
+      "diagram_status": "not_required"
+    },
+    "3.2": {
+      "question_id": "2022_P1_Q3.2",
+      "official_question": "Determine the value of the 60th term of the number pattern.",
+      "skill_id": "sequences.quadratic.term",
+      "expected": "T_60 = 3849",
+      "demonstration": "Using b=4 from 3.1, T_n=n^2+4n+9. Therefore T_60=60^2+4(60)+9=3600+240+9=3849.",
+      "official_memo_methods": ["Substitute n=60 into the general term after using b=4. The official memo states answer only receives full marks."],
+      "memo_marks": ["2 marks for T_60=3849; answer only receives full marks"],
+      "marks": 2,
+      "hints": ["Replace b with its value from 3.1.", "Evaluate the three terms n^2, 4n and 9 at n=60."],
+      "dbe_diagnostic": null,
+      "diagnosis_contract": {
+        "correct_transformation": "Use the correct general term and substitute 60.",
+        "incorrect_transformation": "A wrong numeric value alone does not identify whether the issue is an index, coefficient, or arithmetic error.",
+        "missing_evidence": "No working is acceptable under the official memo for full marks; it gives no diagnostic trace of the route.",
+        "alternative_method": "Any correct evaluation of the general term is valid.",
+        "possible_foundation_probe": "If explanation is needed, ask for a nearby term with the substituted expression shown."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q3_2_SIXTIETH_TERM_V1"],
+      "diagram_status": "not_required"
+    },
+    "3.3": {
+      "question_id": "2022_P1_Q3.3",
+      "official_question": "Determine the general term for the sequence of first differences and write it in the form T_p=mp+q.",
+      "skill_id": "sequences.quadratic.difference",
+      "expected": "T_p = 2p + 5 (where T_p denotes a term in the first-difference sequence)",
+      "demonstration": "The quadratic terms begin T_1=14, T_2=21, T_3=30, T_4=41, so their first differences are 7, 9, 11, ... . These form an arithmetic sequence with first term 7 and common difference 2. Its pth term is 7+(p-1)2=2p+5. In this subquestion the printed T_p notation refers to the first-difference sequence.",
+      "official_memo_methods": ["List the first differences and second difference, then use the AP term formula. The official memo also indicates the correct formula alone earns full marks."],
+      "memo_marks": ["3 marks for T_p=2p+5; the memorandum's answer-only note permits full marks for the correct formula alone"],
+      "marks": 3,
+      "hints": ["Compute T_2-T_1, T_3-T_2, and T_4-T_3.", "Treat 7, 9, 11, ... as an arithmetic sequence.", "Use its first term and common difference to write the pth term."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1597,
+        "documented_error": "The diagnostic says many candidates answered 3.3 correctly; the concern described is the connection to 3.4.",
+        "use_boundary": "Do not state that a 3.3 misconception is common. Use the next part to probe transfer from D_p to a specific difference."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Find 7,9,11 and use common difference 2 to obtain 2p+5.",
+        "incorrect_transformation": "An incorrect formula is an observed result; its cause remains unknown until the learner's indexing and difference calculations are examined.",
+        "missing_evidence": "The official memo permits the formula alone for marks, so omitted derivation is not a marking error and cannot be treated as diagnostic proof.",
+        "alternative_method": "Directly simplify T_(p+1)-T_p to 2p+5; this is mathematically equivalent.",
+        "possible_foundation_probe": "Ask the learner to compute one difference and one second difference before discussing the formula."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q3_3_FIRST_DIFFERENCES_V1"],
+      "diagram_status": "not_required"
+    },
+    "3.4": {
+      "question_id": "2022_P1_Q3.4",
+      "official_question": "Which two consecutive terms have a first difference of 157?",
+      "skill_id": "sequences.quadratic.difference",
+      "expected": "Between T_76 and T_77",
+      "demonstration": "Use the first-difference rule from 3.3: 2p+5=157. Thus 2p=152 and p=76. The 76th first difference is T_77-T_76, so the requested pair is T_76 and T_77.",
+      "official_memo_methods": ["Set T_p=2p+5 equal to 157, solve p=76, and identify T_76 and T_77. An equivalent direct calculation from T_(n+1)-T_n is accepted."],
+      "memo_marks": ["1 mark for equating the first-difference formula to 157", "1 mark for p=76", "1 mark for identifying T_76 and T_77"],
+      "marks": 3,
+      "hints": ["Which formula describes the first differences, not the original terms?", "Set that formula equal to 157.", "A difference indexed 76 lies between which terms?"],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1597,
+        "documented_error": "The diagnostic says some candidates incorrectly set the quadratic general term n^2+4n+9 equal to 157 instead of using the first-difference rule.",
+        "use_boundary": "Code this only if the learner's work equates the term formula to 157. A final wrong pair alone does not establish that route."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Use T_p=2p+5 for differences and map p=76 to the adjacent terms T_76,T_77.",
+        "incorrect_transformation": "Setting T_n=157 is a visible term-versus-difference error when present in the work.",
+        "missing_evidence": "If no equation is shown, the source of a wrong index is unknown.",
+        "alternative_method": "Use T_(n+1)-T_n=157 and simplify; this is an official equivalent route.",
+        "possible_foundation_probe": "Ask the learner to label what D_p or T_p indexes before probing the algebra."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q3_4_TARGET_DIFFERENCE_V1"],
+      "diagram_status": "not_required"
+    }
+  }
+}

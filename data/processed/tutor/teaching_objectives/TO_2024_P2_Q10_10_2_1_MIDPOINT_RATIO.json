@@ -1,0 +1,43 @@
+{
+  "objective_id": "TO_2024_P2_Q10_10_2_1_MIDPOINT_RATIO_V1",
+  "skill_id": "euclidean.prop_theorem",
+  "question_id": "2024_P2_Q10.2.1",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "10",
+    "subquestion_ref": "10.2.1",
+    "source_section": "errors",
+    "source": "DBE diagnostic",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "Some candidates used the midpoint theorem without first showing both midpoints, assumed OR parallel WS from the picture, or presented the proof in a sequence with logical gaps."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "DBE diagnostic evidence is qualitative group reporting. Any learner example below is an educator-authored hypothetical, not an observed individual response. No active misconception trigger is asserted.",
+  "lesson": {
+    "concept": "Use the perpendicular-from-centre chord theorem and equal radii to establish two midpoints, then apply the midpoint theorem.",
+    "why": "The midpoint theorem is licensed only after both endpoints are shown to be midpoints on the two sides of the same triangle. A diagram’s appearance alone does not prove parallel lines.",
+    "example": {
+      "problem": "O is the centre of a circle, P and W are endpoints of a diameter, S is another point on the circumference, and OR is perpendicular to chord PS at R. Prove OR:WS=1:2.",
+      "work": [
+        "OR perpendicular to chord PS from the centre, so PR=RS; therefore R is the midpoint of PS.",
+        "OP=OW because both are radii, and P,O,W are collinear; therefore O is the midpoint of PW.",
+        "In triangle PWS, O and R are midpoints of PW and PS.",
+        "By the midpoint theorem, OR=WS/2 (and OR is parallel to WS).",
+        "Hence OR:WS=1:2."
+      ],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "Before naming the midpoint theorem, identify the two sides of triangle PWS and prove the midpoint on each side.",
+      "hint": "Use the perpendicular-from-centre property on chord PS for R, and use equal radii with collinearity on PW for O.",
+      "expected": "PR=RS and OP=OW, so R and O are the respective midpoints; then OR=WS/2 and OR:WS=1:2.",
+      "provenance": "hypothetical_educator_authored_probe"
+    }
+  },
+  "learner_message": "Write the midpoint facts before the theorem. The diagram does not itself grant OR parallel to WS; derive that from the midpoint theorem or from a complete angle argument."
+}

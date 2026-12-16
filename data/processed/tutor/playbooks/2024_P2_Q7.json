@@ -1,0 +1,225 @@
+{
+  "question_id": "2024_P2_Q7",
+  "question_version": "2024-11-P2-Q7-v1",
+  "source": {
+    "year": 2024,
+    "paper": "P2",
+    "exam_document": "data/raw/exams/2024_nov_p2_exam_maths.pdf",
+    "exam_printed_page": 9,
+    "memo_document": "data/raw/memos/2024_nov_p2_memo_maths.pdf",
+    "memo_printed_page": 16,
+    "source_page_visual": "data/processed/diagrams/verify/template_2024_P2_Q7.png",
+    "diagnostic_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "diagnostic_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "diagnostic_page_reference_status": "Processed Q7 diagnostic rows do not record reliable printed page numbers."
+  },
+  "source_question_text": "The printed page-9 diagram shows f(x)=tan x for x in [-180°;180°]. 7.1 Write the equation of the asymptote of f in [0°;180°]. 7.2 Write down the values of x in [-180°;0°] for which f(x)≤0. 7.3 Given g(x)=cos 2x+1: 7.3.1 write down the period of g; 7.3.2 draw g(x)=cos 2x+1 for x in [-180°;180°], clearly showing the intercepts with the axes and coordinates of the turning points. 7.4 Use the graphs to determine the general solution of 2cos^3 x-sin x=0.",
+  "total_marks": 11,
+  "ocr_source_note": {
+    "file": "data/processed/diagrams/pages/2024_nov_p2_exam_maths_p9.txt",
+    "issue": "The extracted text loses the inequality equality bar and superscript 3 in places.",
+    "resolution": "The rendered source page and memo confirm f(x)≤0 in 7.2 and 2cos^3 x-sin x=0 in 7.4."
+  },
+  "template_runtime_skill_differences": [
+    {"field":"subquestions[n=7.1].skill_id","template_value":"trig.graph","runtime_skill_id":"trig.graph.value"},
+    {"field":"subquestions[n=7.2].skill_id","template_value":"trig.inequality","runtime_skill_id":"trig.graph.inequality"},
+    {"field":"subquestions[n=7.3.1].skill_id","template_value":"trig.graph","runtime_skill_id":"trig.graph.period"},
+    {"field":"subquestions[n=7.3.2].skill_id","template_value":"trig.graph","runtime_skill_id":"trig.graph.sketch"},
+    {"field":"subquestions[n=7.4].skill_id","template_value":"trig.equation","runtime_skill_id":"trig.equation.general"}
+  ],
+  "integration_status": "All five pools are drafts pending P2 completion-ledger approval. Q7.3.2 has no shared step rows; Q7.4 shared step rows total 3 against the official 4. No shared files are changed and no loader, CLI pool activation, or full-paper readiness is certified.",
+  "graph_source_review": {
+    "source_image": "data/processed/diagrams/verify/template_2024_P2_Q7.png",
+    "image_status": "read-only rendered source page used for visual review",
+    "f_graph": {
+      "function": "f(x)=tan x",
+      "interval": "[-180°;180°]",
+      "vertical_asymptotes": [-90, 90],
+      "x_intercepts": [-180, 0, 180],
+      "shape": "three increasing tangent branches on the intervals separated by x=-90° and x=90°",
+      "review_note": "Feature locations follow the exact tangent function and printed axis labels; no graph measurements were used."
+    },
+    "g_graph": {
+      "function": "g(x)=cos 2x+1",
+      "interval": "[-180°;180°]",
+      "period_degrees": 180,
+      "range": "[0;2]",
+      "key_points": [
+        {"x_degrees":-180,"y":2,"role":"left endpoint"},
+        {"x_degrees":-135,"y":1,"role":"quarter-period point"},
+        {"x_degrees":-90,"y":0,"role":"x-intercept and minimum"},
+        {"x_degrees":-45,"y":1,"role":"quarter-period point"},
+        {"x_degrees":0,"y":2,"role":"y-intercept and maximum"},
+        {"x_degrees":45,"y":1,"role":"quarter-period point"},
+        {"x_degrees":90,"y":0,"role":"x-intercept and minimum"},
+        {"x_degrees":135,"y":1,"role":"quarter-period point"},
+        {"x_degrees":180,"y":2,"role":"right endpoint"}
+      ],
+      "turning_points_inside_interval": [
+        {"x_degrees":-90,"y":0},
+        {"x_degrees":0,"y":2},
+        {"x_degrees":90,"y":0}
+      ],
+      "visual_rendering_status": "NOT_VERIFIED: no rendered teaching graph was created in the authorized Q7 paths; exact points, intercepts, range, period, and shape specification are provided for independent visual review."
+    }
+  },
+  "subquestions": {
+    "7.1": {
+      "question_id": "2024_P2_Q7.1",
+      "skill_id": "trig.graph.value",
+      "question_text": "For f(x)=tan x on the source graph, write the equation of its asymptote in [0°;180°].",
+      "expected": "x=90°",
+      "demonstration": "tan x is undefined at x=90°+180°k. In [0°;180°], the asymptote is x=90°.",
+      "memo_marks_total": 1,
+      "memo_marks": ["1: state x=90°"],
+      "official_method": "Read the vertical asymptote in the specified interval from the tan graph.",
+      "acceptable_alternative_methods": ["Use the exact tangent asymptote condition x=90°+180°k, then select the value in [0°;180°]."],
+      "conceptual_explanation": "A tangent asymptote occurs where cosine is zero. Choose the asymptote that lies in the specified interval.",
+      "hint_ladder": [
+        "Identify the vertical asymptotes on the tan graph.",
+        "Use their 180° spacing and the specified interval.",
+        "Write the asymptote as an equation x=constant."
+      ],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv row for Q7.1",
+        "diagnostic_row_lookup": {"year":"2024","paper":"P2","question_number":"7","subquestion_ref":"7.1","source_section":"errors","source":"DBE diagnostic"},
+        "diagnostic_row_identity_status": "No stable row ID or printed-page field is provided by the processed dataset.",
+        "summary": "The report notes answers given as y=90° or only 90°, use of -90° despite the interval, and interval notation instead of an equation.",
+        "page_reference_status": "not recorded in the processed row",
+        "hypothetical_example": "An educator-authored hypothetical response writes y=90° or reports x=-90° for the interval [0°;180°].",
+        "example_status": "educator-authored hypothetical, not an observed individual response",
+        "correction": "Name the vertical line with x= and select the asymptote inside the stated interval."
+      },
+      "answer_book_layout": ["x=90°"],
+      "teaching_objective_ids": ["TO_2024_P2_Q7_7_1_ASYMPTOTE_V1"],
+      "diagram_status": "read the labelled source tan graph; derive locations from tan x rather than measuring the sketch",
+      "source_reference": {"exam_printed_page":9,"exam_subquestion":"7.1","memo_printed_page":16,"diagnostic_row":"Q7.1; page not recorded"}
+    },
+    "7.2": {
+      "question_id": "2024_P2_Q7.2",
+      "skill_id": "trig.graph.inequality",
+      "question_text": "Write down the values of x in [-180°;0°] for which f(x)=tan x≤0.",
+      "expected": "x=-180° or -90°<x≤0°",
+      "demonstration": "On [-180°;0°], tan x=0 at -180° and 0°. It is negative on (-90°;0°), and undefined at -90°. Therefore x=-180° or -90°<x≤0°.",
+      "memo_marks_total": 2,
+      "memo_marks": ["1: include x=-180°", "1: give -90°<x≤0°"],
+      "official_method": "Read the non-positive parts of the tan graph on the closed interval. The source memo accepts x=-180° or x∈(-90°;0°], including the zero at x=0° and excluding the asymptote at -90°.",
+      "acceptable_alternative_methods": ["Use the sign of tan x on each interval between zeros and the asymptote, then include the zeros where f(x)=0."],
+      "conceptual_explanation": "The inequality is non-strict. Thus zero-valued endpoints at -180° and 0° are included; -90° is excluded because tan is undefined there. The solution is a single endpoint together with an interval.",
+      "hint_ladder": [
+        "Mark the zeros and asymptote of tan x within [-180°;0°].",
+        "Check the sign on each branch and remember the inequality includes equality.",
+        "Write the isolated endpoint and interval with correct open/closed brackets."
+      ],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv row for Q7.2",
+        "diagnostic_row_lookup": {"year":"2024","paper":"P2","question_number":"7","subquestion_ref":"7.2","source_section":"errors","source":"DBE diagnostic"},
+        "diagnostic_row_identity_status": "No stable row ID or printed-page field is provided by the processed dataset.",
+        "summary": "The report notes omission of x=-180° and incorrect inclusion of -90° in the interval.",
+        "page_reference_status": "not recorded in the processed row",
+        "hypothetical_example": "An educator-authored hypothetical response gives x∈[-90°;0°], including the undefined asymptote and closing the left endpoint.",
+        "example_status": "educator-authored hypothetical, not an observed individual response",
+        "correction": "Keep -180° as a zero, exclude -90° as an asymptote, and include 0° because f(0)=0."
+      },
+      "answer_book_layout": ["x=-180°", "or -90°<x≤0°"],
+      "teaching_objective_ids": ["TO_2024_P2_Q7_7_2_NONPOSITIVE_INTERVAL_V1"],
+      "diagram_status": "read the source graph by branch and exact zero/asymptote locations; do not infer values by measuring",
+      "source_reference": {"exam_printed_page":9,"exam_subquestion":"7.2","memo_printed_page":16,"diagnostic_row":"Q7.2; page not recorded"}
+    },
+    "7.3.1": {
+      "question_id": "2024_P2_Q7.3.1",
+      "skill_id": "trig.graph.period",
+      "question_text": "For g(x)=cos 2x+1, write down its period.",
+      "expected": "180°",
+      "demonstration": "The period of cos(bx)+c is 360°/|b|. Here b=2, so the period is 180°.",
+      "memo_marks_total": 1,
+      "memo_marks": ["1: state 180°"],
+      "official_method": "The source memo awards one mark for the period 180°.",
+      "acceptable_alternative_methods": ["Observe that cos(2(x+180°))+1=cos(2x+360°)+1=cos 2x+1, and 180° is the fundamental period."],
+      "conceptual_explanation": "The factor 2 doubles the angle, so one full 360° cycle in the cosine argument takes 180° in x. The vertical shift +1 does not change period.",
+      "hint_ladder": ["Identify the coefficient of x inside cosine.","Use the 360°/coefficient period rule.","State the period as a single angle, not an interval."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv row for Q7.3.1",
+        "diagnostic_row_lookup": {"year":"2024","paper":"P2","question_number":"7","subquestion_ref":"7.3.1","source_section":"errors","source":"DBE diagnostic"},
+        "diagnostic_row_identity_status": "No stable row ID or printed-page field is provided by the processed dataset.",
+        "summary": "The report notes responses of 90° or 360° and interval answers instead of a period.",
+        "page_reference_status": "not recorded in the processed row",
+        "hypothetical_example": "An educator-authored hypothetical response gives 360° without accounting for the coefficient 2, or writes a domain interval as the period.",
+        "example_status": "educator-authored hypothetical, not an observed individual response",
+        "correction": "A period is one positive cycle length; divide 360° by the absolute coefficient of x."
+      },
+      "answer_book_layout": ["Period=360°/2=180°"],
+      "teaching_objective_ids": ["TO_2024_P2_Q7_7_3_1_PERIOD_V1"],
+      "diagram_status": "calculated from the function rule; no graph measurement",
+      "source_reference": {"exam_printed_page":9,"exam_subquestion":"7.3.1","memo_printed_page":16,"diagnostic_row":"Q7.3.1; page not recorded"}
+    },
+    "7.3.2": {
+      "question_id": "2024_P2_Q7.3.2",
+      "skill_id": "trig.graph.sketch",
+      "question_text": "Draw g(x)=cos 2x+1 on [-180°;180°], clearly showing the intercepts and coordinates of turning points.",
+      "expected": "Cosine wave of period 180° and range [0;2], with x-intercepts (-90°,0),(90°,0), y-intercept and central maximum (0°,2), minima at (-90°,0),(90°,0), and endpoints (-180°,2),(180°,2).",
+      "demonstration": "The period is 180° and the range is [0;2]. Evaluate g at quarter-period steps: (-180,2),(-135,1),(-90,0),(-45,1),(0,2),(45,1),(90,0),(135,1),(180,2). Plot these exact coordinates and join them with a smooth cosine curve. The x-intercepts are (-90,0) and (90,0); the y-intercept is (0,2).",
+      "memo_marks_total": 3,
+      "memo_marks": ["1: x-axis turning points/intercepts at x=-90° and x=90°", "1: correct smooth cosine shape", "1: y-axis turning point at (0;2)"],
+      "official_method": "The memo awards three marks for the two x-axis minima, correct graph shape, and y-axis maximum (0;2). The printed prompt also requires the axis intercepts and turning-point coordinates.",
+      "acceptable_alternative_methods": ["Construct the graph from the exact table of values over [-180°;180°]; label all requested intercepts and turning points, then draw the smooth curve."],
+      "conceptual_explanation": "The graph is a cosine curve with period 180°, shifted up by one. Its minimum is 0 and maximum is 2. It completes two full cycles on [-180°;180°]. The x-intercepts are where cos 2x=-1; the y-intercept is g(0)=2.",
+      "hint_ladder": ["Find the period and range before plotting.","Calculate values at endpoints, quarter-period points, and turning points from cos 2x+1.","Label both axis intercepts and the turning-point coordinates; connect points smoothly without measuring the paper diagram."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv row for Q7.3.2",
+        "diagnostic_row_lookup": {"year":"2024","paper":"P2","question_number":"7","subquestion_ref":"7.3.2","source_section":"errors","source":"DBE diagnostic"},
+        "diagnostic_row_identity_status": "No stable row ID or printed-page field is provided by the processed dataset.",
+        "summary": "The report notes that some candidates sketched y=cos 2x but omitted the vertical translation +1.",
+        "page_reference_status": "not recorded in the processed row",
+        "hypothetical_example": "An educator-authored hypothetical graph has range [-1;1], x-intercepts at -135°, -45°, 45°, 135°, and y-intercept 1 because the +1 shift was omitted.",
+        "example_status": "educator-authored hypothetical, not an observed individual response",
+        "correction": "Add 1 to every cosine value: the graph ranges from 0 to 2, with g(0)=2."
+      },
+      "answer_book_layout": ["Period=180°, range=[0;2]", "x-intercepts (-90°;0),(90°;0); y-intercept (0;2)", "Turning points (-90°;0),(0;2),(90°;0); endpoints (-180°;2),(180°;2)", "Quarter-period points (-135°;1),(-45°;1),(45°;1),(135°;1); draw a smooth cosine wave"],
+      "teaching_objective_ids": ["TO_2024_P2_Q7_7_3_2_GRAPH_CONSTRUCTION_V1"],
+      "diagram_status": "source graph construction reviewed; no new rendered graph was created",
+      "visual_rendering_status": "NOT_VERIFIED: exact points and graph specification are recorded, but no rendered teaching graph was created in the authorized Q7 paths.",
+      "key_point_table": [
+        {"x_degrees":-180,"y":2,"role":"left endpoint"},
+        {"x_degrees":-135,"y":1,"role":"quarter-period point"},
+        {"x_degrees":-90,"y":0,"role":"x-intercept and minimum"},
+        {"x_degrees":-45,"y":1,"role":"quarter-period point"},
+        {"x_degrees":0,"y":2,"role":"y-intercept and central maximum"},
+        {"x_degrees":45,"y":1,"role":"quarter-period point"},
+        {"x_degrees":90,"y":0,"role":"x-intercept and minimum"},
+        {"x_degrees":135,"y":1,"role":"quarter-period point"},
+        {"x_degrees":180,"y":2,"role":"right endpoint"}
+      ],
+      "source_reference": {"exam_printed_page":9,"exam_subquestion":"7.3.2","memo_printed_page":16,"diagnostic_row":"Q7.3.2; page not recorded"}
+    },
+    "7.4": {
+      "question_id": "2024_P2_Q7.4",
+      "skill_id": "trig.equation.general",
+      "question_text": "Use the graphs of f(x)=tan x and g(x)=cos 2x+1 to determine the general solution of 2cos^3 x-sin x=0.",
+      "expected": "x=45°+180°k, k∈Z",
+      "demonstration": "Since cos x=0 is not a solution of the original equation, divide by cos x: 2cos^2 x=tan x. Use 2cos^2 x=cos 2x+1 to get tan x=cos 2x+1, so the solutions are intersections of f and g. In [-180°;180°], the intersections are x=-135° and x=45°. Both graphs have period 180°, so x=45°+180°k, k∈Z.",
+      "memo_marks_total": 4,
+      "memo_marks": ["1: obtain 2cos^2 x=tan x", "1: subtract 1 from both sides", "1: rewrite 2cos^2 x-1 as cos 2x to obtain cos 2x+1=tan x", "1: state x=45°+180°k, k∈Z"],
+      "official_method": "The memo transforms the equation into the intersection condition tan x=cos 2x+1 and reads the general solution from the graphs. It also accepts factoring out cos x, rejecting cos x=0 in the original equation, and proceeding with the same identity.",
+      "acceptable_alternative_methods": ["Factor as cos x(2cos^2 x-tan x)=0 for cos x≠0; reject cos x=0 in the original equation, then use 2cos^2 x=tan x and the double-angle identity."],
+      "mathematical_enrichment": [{"method":"Set t=tan x after establishing cos x≠0; the equation becomes t^3+t-2=0=(t-1)(t^2+t+2), whose only real root is t=1, yielding x=45°+180°k.","verification_status":"NOT_VERIFIED against the official memo as a scored method; the prompt directs candidates to use the graphs.","scoring_status":"NOT_VERIFIED; no official marks assigned."}],
+      "conceptual_explanation": "The graph intersections solve the transformed equation. The tan and cos(2x)+1 graphs share period 180°, and within one displayed period their intersections are at -135° and 45°, which are equivalent modulo 180°. Check the forbidden cos x=0 case before dividing.",
+      "hint_ladder": ["Check whether cos x=0 can satisfy the original equation.","Divide only after that check and rewrite 2cos^2 x as 1+cos 2x.","Use both intersection points in one displayed period and extend by the common period 180°."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv row for Q7.4",
+        "diagnostic_row_lookup": {"year":"2024","paper":"P2","question_number":"7","subquestion_ref":"7.4","source_section":"errors","source":"DBE diagnostic"},
+        "diagnostic_row_identity_status": "No stable row ID or printed-page field is provided by the processed dataset.",
+        "summary": "The report notes difficulty linking the equation to the two graphs and responses that list only displayed intersection values rather than a general solution.",
+        "page_reference_status": "not recorded in the processed row",
+        "hypothetical_example": "An educator-authored hypothetical response gives only x=-135° and x=45° and omits the periodic family.",
+        "example_status": "educator-authored hypothetical, not an observed individual response",
+        "correction": "State the displayed intersections and then extend them using the shared period 180°."
+      },
+      "answer_book_layout": ["2cos^2 x=tan x", "cos 2x+1=tan x", "Intersections in the displayed interval: x=-135°,45°", "x=45°+180°k, k∈Z"],
+      "teaching_objective_ids": ["TO_2024_P2_Q7_7_4_GRAPH_EQUATION_V1"],
+      "graph_intersection_check": {"f_graph_intersections_degrees":[-135,45],"general_period_degrees":180,"general_solution":"x=45°+180°k, k∈Z"},
+      "diagram_status": "uses the supplied tan graph and constructed g graph; no graph coordinate is inferred by measuring",
+      "source_reference": {"exam_printed_page":9,"exam_subquestion":"7.4","memo_printed_page":16,"diagnostic_row":"Q7.4; page not recorded"}
+    }
+  }
+}

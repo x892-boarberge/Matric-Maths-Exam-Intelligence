@@ -1,0 +1,31 @@
+{
+  "objective_id": "TO_2024_P2_Q1_3_REGRESSION_PREDICTION_V1",
+  "skill_id": "stats.regression.predict",
+  "question_id": "2024_P2_Q1.3",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024, "paper": "P2", "question_number": "1", "subquestion_ref": "", "source_section": "errors",
+    "page_reference_status": "not recorded in processed row; the referenced row has a blank subquestion_ref",
+    "documented_error_summary": "An unnumbered Q1 errors row says candidates substituted x=29 correctly but still obtained an incorrect prediction, attributed to calculator use; x=29 matches the Q1.3 exam prompt."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "The diagnostic row's subquestion_ref is blank and the row does not name Q1.3; its x=29 detail matches that exam prompt. Examples are hypothetical; no individual response or active trigger is asserted.",
+  "lesson": {
+    "concept": "Use a regression line to estimate y for a specified x-value.",
+    "why": "A prediction substitutes the given input into the fitted model and evaluates the expression; the output is an estimated response.",
+    "example": {
+      "problem": "For ŷ=31.42−0.27x, predict y when x=20.",
+      "work": ["Substitute x=20: ŷ=31.42−0.27(20).", "Calculate ŷ=31.42−5.40=26.02."],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "Use ŷ=39.46−0.59x to predict push-ups when x=29 kg.",
+      "hint": "Replace x with 29, then check the multiplication and subtraction.",
+      "expected": "ŷ=39.46−0.59(29)=22.35"
+    }
+  },
+  "learner_message": "Put the given weight in for x, then check the multiplication and subtraction on the calculator."
+}

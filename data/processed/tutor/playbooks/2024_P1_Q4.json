@@ -1,0 +1,92 @@
+{
+  "question_id": "2024_P1_Q4",
+  "question_version": "2024-11-P1-Q4-v1",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "paper_file": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2024_nov_p1_memo_maths.pdf",
+    "exam_page": 4,
+    "memo_page": 7
+  },
+  "foundation_text": "For f(x)=a^x+c with a>0 and a≠1, a^x is always positive, so the range is y>c and the horizontal asymptote is y=c. The graph decreases when 0<a<1 and increases when a>1. Reflection across y=x swaps ordered coordinates.",
+  "acronym_strip": [
+    {"code": "BASE", "meaning": "The base a controls the direction: 0<a<1 decreases; a>1 increases."},
+    {"code": "SHIFT", "meaning": "The vertical shift c is the horizontal asymptote and the lower range boundary."},
+    {"code": "SWAP", "meaning": "Reflection in y=x changes (x;y) to (y;x)."}
+  ],
+  "subquestions": {
+    "4.1": {
+      "question_id": "2024_P1_Q4.1",
+      "skill_id": "functions.exponential.value",
+      "question_text": "Given f(x)=a^x-1 for a>0 and B(2; -5/9) lies on f, calculate the value of a.",
+      "paper_reads": "Given f(x)=a^x-1 for a>0. B(2; -5/9) is a point on f. Calculate a.",
+      "variant_question": "Given f(x)=a^x-1 for a>0 and B(2; -5/9) lies on f, calculate a.",
+      "expected": "a = 2/3",
+      "demonstration": "Substitute B(2; -5/9): -5/9 = a^2 - 1.\na^2 = 4/9.\na = 2/3 because a>0.",
+      "memo_marks": ["1 mark for substitution into f(x)=a^x-1", "1 mark for a=2/3 using a>0"],
+      "fast_path": "Use the point's x-coordinate as the exponent: (2/3)^2-1=-5/9.",
+      "hack": "After taking square roots, use the stated condition a>0 to choose the sign.",
+      "fatal_error": "Do not keep the negative square root; the question states a>0.",
+      "trap": "B's y-coordinate is -5/9, not the value of a.",
+      "presentation": "Show the point substitution, solve a^2, then apply a>0.",
+      "answer_book_layout": ["-5/9=a^2-1", "a^2=4/9", "a=2/3 since a>0"],
+      "diagram_status": "not_required",
+      "teaching_objective_ids": ["TO_2024_P1_Q4_1_POSITIVE_BASE"]
+    },
+    "4.2": {
+      "question_id": "2024_P1_Q4.2",
+      "skill_id": "functions.exponential.range",
+      "question_text": "For f(x)=(2/3)^x-1, write down the range of f.",
+      "paper_reads": "Write down the range of f.",
+      "variant_question": "For f(x)=(2/3)^x-1, write down the range of f.",
+      "expected": "y > -1",
+      "demonstration": "(2/3)^x > 0 for every real x.\nf(x)=(2/3)^x-1 > -1.\nRange: y>-1.",
+      "memo_marks": ["1 mark for y>-1"],
+      "fast_path": "The graph approaches y=-1 but never reaches it, so y>-1.",
+      "hack": "The vertical shift is the range boundary: subtract 1 from the positive exponential outputs.",
+      "fatal_error": "Do not use the range y>0; the graph is shifted down by 1.",
+      "trap": "The horizontal asymptote is not included because an exponential is never zero.",
+      "presentation": "Write a strict inequality and name the lower boundary.",
+      "answer_book_layout": ["(2/3)^x>0", "y=(2/3)^x-1>-1", "Range: y>-1"],
+      "diagram_status": "not_required",
+      "teaching_objective_ids": ["TO_2024_P1_Q4_2_SHIFTED_RANGE"]
+    },
+    "4.3": {
+      "question_id": "2024_P1_Q4.3",
+      "skill_id": "functions.exponential.sketch",
+      "question_text": "Sketch f(x)=(2/3)^x-1. Clearly show the intercepts with the axes and any asymptotes.",
+      "paper_reads": "Sketch the graph of f. Clearly show intercepts with the axes and asymptotes, if any.",
+      "variant_question": "Sketch f(x)=(2/3)^x-1. Show the intercepts, horizontal asymptote and correct graph direction.",
+      "expected": "decreasing; asymptote y=-1; y-intercept (0;0)",
+      "demonstration": "f(0)=1-1=0, so the intercept is (0;0).\nAs x tends to negative infinity, (2/3)^x grows; as x tends to positive infinity, it tends to 0.\nThe horizontal asymptote is y=-1 and the graph is decreasing because 0<2/3<1.",
+      "memo_marks": ["1 mark for (0;0)", "1 mark for asymptote y=-1", "1 mark for a decreasing exponential shape"],
+      "fast_path": "Plot (0;0), draw y=-1 as a horizontal asymptote, and sketch a decreasing exponential above it.",
+      "hack": "Mark (0;0) and y=-1 first, then use 0<2/3<1 to choose a decreasing curve.",
+      "fatal_error": "The base 2/3 is between 0 and 1, so the graph decreases as x increases.",
+      "trap": "The curve approaches but does not cross y=-1.",
+      "presentation": "Mark the intercept and asymptote before drawing the curve.",
+      "answer_book_layout": ["(0;0)", "Asymptote: y=-1", "Decreasing curve above y=-1"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q4_3_BASE_DIRECTION"]
+    },
+    "4.4": {
+      "question_id": "2024_P1_Q4.4",
+      "skill_id": "functions.exponential.value",
+      "question_text": "For f(x)=(2/3)^x-1, C lies on f at y=19/8. Determine C', the image of C when C is reflected about y=x.",
+      "paper_reads": "It is further given that C is a point on f at y=19/8. Determine coordinates of C', image of C when reflected about y=x.",
+      "variant_question": "The point C on f(x)=(2/3)^x-1 has y-coordinate 19/8. Find C' after reflecting C about y=x.",
+      "expected": "C' = (19/8; -3)",
+      "demonstration": "19/8=(2/3)^x-1.\n27/8=(2/3)^x=(3/2)^3, so x=-3.\nC=(-3;19/8). Reflection swaps coordinates: C'=(19/8;-3).",
+      "memo_marks": ["1 mark for substitution of y=19/8", "1 mark for x=-3", "1 mark for C'=(19/8;-3) after swapping coordinates"],
+      "fast_path": "Solve for C=(-3;19/8), then swap the coordinates for C'.",
+      "hack": "Solve C first, then write its coordinates in reverse order for C'.",
+      "fatal_error": "Do not leave C' at (-3;19/8); reflection about y=x swaps x and y.",
+      "trap": "The question asks for the reflected image C', not the original point C.",
+      "presentation": "Label C and C' separately and show the coordinate swap.",
+      "answer_book_layout": ["19/8=(2/3)^x-1", "x=-3, so C=(-3;19/8)", "C'=(19/8;-3)"],
+      "diagram_status": "not_required",
+      "teaching_objective_ids": ["TO_2024_P1_Q4_4_REFLECTION_SWAP"]
+    }
+  }
+}

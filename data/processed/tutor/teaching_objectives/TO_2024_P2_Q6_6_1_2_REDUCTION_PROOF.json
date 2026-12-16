@@ -1,0 +1,39 @@
+{
+  "objective_id": "TO_2024_P2_Q6_6_1_2_REDUCTION_PROOF_V1",
+  "skill_id": "trig.identity.prove",
+  "question_id": "2024_P2_Q6.1.2",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "6",
+    "subquestion_ref": "6.1.2",
+    "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "The report notes use of compound-angle expansions instead of reduction formulae and omitted intermediate sign steps when reducing a product."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "DBE evidence is qualitative group-level reporting. The example and probe are hypothetical educator-authored practice, not observed individual work. No active misconception trigger is asserted.",
+  "lesson": {
+    "concept": "Use reduction, co-function, and odd-function identities to transform a quotient into tan(x+y).",
+    "why": "Writing every sign change separately makes the sine-sum numerator and cosine-sum denominator visible.",
+    "example": {
+      "problem": "Simplify the source quotient at x=30° and y=15°.",
+      "work": [
+        "The numerator reduces to sin 30° cos 15°+cos 30° sin 15°=sin 45°.",
+        "The denominator reduces to cos 30° cos 15°-sin 30° sin 15°=cos 45°.",
+        "The quotient is tan 45°=1."
+      ],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "Write sin(-t) and cos(180°+t) separately before multiplying them.",
+      "hint": "Use oddness for sine and the 180° reduction identity for cosine.",
+      "expected": "sin(-t)=-sin t; cos(180°+t)=-cos t; their product is sin t cos t."
+    }
+  },
+  "learner_message": "Show each reduction and sign before collecting the numerator and denominator."
+}

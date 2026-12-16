@@ -1,0 +1,92 @@
+{
+  "question_id": "2024_P1_Q9",
+  "question_version": "2024-11-P1-Q9-v1",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "paper_file": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2024_nov_p1_memo_maths.pdf",
+    "exam_page": 8,
+    "memo_page": 16
+  },
+  "foundation_text": "The cubic has a local maximum at A(1;9), local minimum at B(5/2;8), and y-intercept C(0;7). Use turning-point x-values for monotonicity and f' zeros, their midpoint for the inflection point, and horizontal levels for vertical translations.",
+  "acronym_strip": [
+    {"code": "TURN", "meaning": "f' is zero at a smooth turning point."},
+    {"code": "INFLECT", "meaning": "For a cubic with two turning points, the inflection x-coordinate is midway between them."},
+    {"code": "SHIFT", "meaning": "y=f(x)+k has x-intercepts where f(x)=-k."}
+  ],
+  "subquestions": {
+    "9.1": {
+      "question_id": "2024_P1_Q9.1",
+      "skill_id": "calculus.cubic.increasing",
+      "question_text": "For which values of x is f decreasing, given turning points A(1;9) and B(5/2;8)?",
+      "paper_reads": "For which values of x is f decreasing?",
+      "variant_question": "Use the local maximum and local minimum x-coordinates to state where f is decreasing.",
+      "expected": "1 < x < 5/2",
+      "demonstration": "A is the local maximum at x=1.\nB is the local minimum at x=5/2.\nf decreases as x moves from the maximum to the minimum.\n1<x<5/2.",
+      "memo_marks": ["2 marks for the decreasing interval 1<x<5/2"],
+      "fast_path": "A cubic decreases between its local maximum and its local minimum.",
+      "fatal_error": "Do not report the outer intervals; those are where the shown cubic increases.",
+      "hack": "Read the turning-point x-values and include only the interval between them.",
+      "trap": "Turning points are not included in the interval where the derivative is strictly negative.",
+      "presentation": "State the open interval between x=1 and x=5/2.",
+      "answer_book_layout": ["Local maximum x=1", "Local minimum x=5/2", "Decreasing for 1<x<5/2"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q9_1_DECREASING_INTERVAL"]
+    },
+    "9.2": {
+      "question_id": "2024_P1_Q9.2",
+      "skill_id": "calculus.cubic.intercept",
+      "question_text": "Write down the x-intercepts of f', the derivative of f, given turning points at x=1 and x=5/2.",
+      "paper_reads": "Write down the x-intercepts of f', the derivative of f.",
+      "variant_question": "Use the turning points of f to identify the x-intercepts of f'.",
+      "expected": "(1;0) and (5/2;0)",
+      "demonstration": "At each turning point of f, f'(x)=0.\nThe turning-point x-values are 1 and 5/2.\nThe x-intercepts of f' are (1;0) and (5/2;0).",
+      "memo_marks": ["1 mark for x=1", "1 mark for x=5/2"],
+      "fast_path": "The derivative is zero at both turning points.",
+      "fatal_error": "Do not give the x-intercepts of f; the question asks where f' is zero.",
+      "hack": "Read the x-coordinates of A and B, then attach y=0 for f'.",
+      "trap": "The coordinates of A and B are not the roots of f; they are the roots of f'.",
+      "presentation": "Label both derivative intercepts as ordered pairs.",
+      "answer_book_layout": ["f'(1)=0", "f'(5/2)=0", "(1;0) and (5/2;0)"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q9_2_DERIVATIVE_ROOTS"]
+    },
+    "9.3": {
+      "question_id": "2024_P1_Q9.3",
+      "skill_id": "calculus.cubic.concave",
+      "question_text": "For which values of x is f concave up, given turning points at x=1 and x=5/2?",
+      "paper_reads": "For which values of x will f be concave up?",
+      "variant_question": "Find the inflection x-coordinate from the turning points and state where the cubic is concave up.",
+      "expected": "x > 7/4",
+      "demonstration": "The inflection x-coordinate is the midpoint: (1+5/2)/2=7/4.\nThe graph is concave up to the right of the inflection point.\nx>7/4.",
+      "memo_marks": ["1 mark for midpoint 7/4", "1 mark for x>7/4"],
+      "fast_path": "The inflection point is midway between the two turning points; the right-hand branch is concave up.",
+      "fatal_error": "Do not use the average of the y-coordinates; concavity changes at the midpoint of the x-values.",
+      "hack": "Average 1 and 5/2 to get 7/4, then use the graph's upward-curving side.",
+      "trap": "Concave up begins strictly to the right of the inflection point.",
+      "presentation": "Show the midpoint calculation and the inequality.",
+      "answer_book_layout": ["x_inflection=(1+5/2)/2=7/4", "Concave up for x>7/4"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q9_3_INFLECTION_MIDPOINT"]
+    },
+    "9.4": {
+      "question_id": "2024_P1_Q9.4",
+      "skill_id": "calculus.cubic.parameter",
+      "question_text": "Determine k such that y=f(x)+k has three positive x-intercepts, given a local maximum 9 at x=1, local minimum 8 at x=5/2, and f(0)=7.",
+      "paper_reads": "Determine k for which y=f(x)+k has THREE positive x-intercepts.",
+      "variant_question": "Use the local maximum, local minimum and y-intercept to find the vertical-shift interval giving three positive roots.",
+      "expected": "-9 < k < -8",
+      "demonstration": "x-intercepts of f+k satisfy f(x)=-k.\nFor three intersections the level -k must lie strictly between the local minimum 8 and local maximum 9.\nThe y-intercept 7 is below that level, so the left intersection is positive.\n8<-k<9, hence -9<k<-8.",
+      "memo_marks": ["2 marks for -9<k<-8"],
+      "fast_path": "Require the horizontal level -k to lie strictly between 8 and 9; then reverse signs to get k.",
+      "fatal_error": "Use the level -k, not k, because the graph is y=f(x)+k.",
+      "hack": "Translate the turning-point heights by k; three intersections occur only between the shifted maximum and minimum.",
+      "trap": "The inequalities are strict: at an endpoint two roots coincide, so there are not three distinct positive intercepts.",
+      "presentation": "State the interval for -k, then reverse the inequalities when solving for k.",
+      "answer_book_layout": ["8<-k<9", "-9<k<-8"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q9_4_VERTICAL_SHIFT_ROOTS"]
+    }
+  }
+}

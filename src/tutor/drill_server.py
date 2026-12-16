@@ -5,6 +5,7 @@ Also serves the keyboard HTML + libs so everything is same-origin.
 from __future__ import annotations
 
 import json
+import hashlib
 import sys
 import threading
 import traceback
@@ -19,10 +20,10 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from tutor import drill
-from tutor.learner_store import open_store
+from tutor.learner_store import open_production_store
 from tutor.schemas import Problem
 
-STORE = open_store(ROOT / "data" / "learner_store" / "learners.db")
+STORE_PATH = ROOT / "data" / "learner_store" / "learners.db"
 ENGINE = None
 LEARNER_ID = "tanaka"
 
@@ -37,12 +38,6 @@ ANCHORS = [
         expected_answer="x = -4 or x = 3",
     ),
 ]
-
-SESSION = {
-    "id": str(uuid.uuid4()),
-    "anchor": ANCHORS[0],
-}
-
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
@@ -102,18 +97,21 @@ class Handler(BaseHTTPRequestHandler):
             return self._serve_file(path[1:])
 
         if path.startswith("/next_question"):
-            a = SESSION["anchor"]
+            session = self.server.tutor_session
+            a = session["anchor"]
             return self._send(200, {
                 "problem_id":      a.problem_id,
                 "skill_id":        a.skill_id,
                 "prompt":          a.prompt,
                 "expected_answer": a.expected_answer,
-                "session_id":      SESSION["id"],
+                "session_id":      session["id"],
             })
 
         if path.startswith("/health"):
             return self._send(200, {"ok": True,
-                                    "anchor": SESSION["anchor"].problem_id})
+                                    "anchor": self.server.tutor_session[
+                                        "anchor"
+                                    ].problem_id})
 
         return self._send(404, {"error": "not found"})
 
@@ -125,42 +123,107 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, {"error": "bad json"})
 
         if self.path.startswith("/reset_session"):
-            SESSION["id"] = str(uuid.uuid4())
-            return self._send(200, {"session_id": SESSION["id"]})
+            self.server.tutor_session["id"] = str(uuid.uuid4())
+            return self._send(
+                200, {"session_id": self.server.tutor_session["id"]}
+            )
 
         if self.path.startswith("/grade"):
             lines = body.get("learner_lines_latex") or []
+            attempt_id = body.get("attempt_id")
+            if attempt_id is not None and (
+                not isinstance(attempt_id, str) or not attempt_id.strip()
+            ):
+                return self._send(400, {"error": "attempt_id must be a non-empty string"})
             import sys as _sys
             print(f"[grade] received {len(lines)} line(s) from {self.client_address}", file=_sys.stderr, flush=True)
             if not isinstance(lines, list):
                 return self._send(400, {"error": "learner_lines_latex must be a list"})
             sbc = body.get("sbc_message") or ""
             try:
+                session = self.server.tutor_session
+                store = self.server.tutor_store
+                learner_id = self.server.tutor_learner_id
+                anchor = session["anchor"]
                 result = drill.grade_submission(
-                    store=STORE,
-                    learner_id=LEARNER_ID,
-                    session_id=SESSION["id"],
-                    anchor=SESSION["anchor"],
+                    store=store,
+                    learner_id=learner_id,
+                    session_id=session["id"],
+                    anchor=anchor,
                     learner_lines=lines,
                     sbc_message=sbc,
+                    attempt_id=attempt_id,
                 )
+                event_notes = json.dumps({
+                    "drill_attempted": True,
+                    "drill_passed": result.get("match") == "MATCH",
+                    "skill_id": anchor.skill_id,
+                    "match": result.get("match"),
+                })
+                if not store.log_event(
+                    learner_id,
+                    anchor.skill_id,
+                    anchor.problem_id,
+                    "DRILL_OUTCOME",
+                    event_notes,
+                    session["id"],
+                    event_id=(
+                        "evt_drill_" + hashlib.sha256(
+                            attempt_id.encode("utf-8")
+                        ).hexdigest()
+                        if attempt_id is not None else None
+                    ),
+                ):
+                    return self._send(
+                        500, {"error": "learner event could not be persisted"}
+                    )
                 return self._send(200, result)
             except Exception as e:
                 import traceback as _tb
                 tb_str = _tb.format_exc()
                 print(tb_str)  # to notebook output
-                return self._send(500, {"error": str(e), "traceback": tb_str})
+                return self._send(
+                    500,
+                    {"error": "learner operation could not be persisted"},
+                )
 
         return self._send(404, {"error": "not found"})
 
 
+def create_server(
+    host="127.0.0.1", port=8765, *, store_path=STORE_PATH,
+    learner_id=LEARNER_ID,
+):
+    """Create the HTTP tutor after verifying its migration prerequisites."""
+    store = open_production_store(store_path)
+    try:
+        server = ThreadingHTTPServer((host, port), Handler)
+    except Exception:
+        store.close()
+        raise
+    server.daemon_threads = True
+    server.tutor_store = store
+    server.tutor_learner_id = learner_id
+    server.tutor_session = {
+        "id": str(uuid.uuid4()),
+        "anchor": ANCHORS[0],
+    }
+    return server
+
+
 def serve_forever(host="127.0.0.1", port=8765):
+    server = create_server(host, port)
     print(f"drill_server at http://{host}:{port}")
     print(f"  keyboard: http://{host}:{port}/")
-    print(f"  anchor:   {SESSION['anchor'].problem_id}  |  learner: {LEARNER_ID}")
-    server = ThreadingHTTPServer((host, port), Handler)
-    server.daemon_threads = True
-    server.serve_forever()
+    print(
+        f"  anchor:   {server.tutor_session['anchor'].problem_id}  |  "
+        f"learner: {server.tutor_learner_id}"
+    )
+    try:
+        server.serve_forever()
+    finally:
+        server.server_close()
+        server.tutor_store.close()
 
 
 def serve_in_thread(host="127.0.0.1", port=8765):

@@ -1,0 +1,48 @@
+{
+  "objective_id": "TO_2025_P2_Q2_2_1_3_HISTOGRAM_FROM_CUMULATIVE_V1",
+  "skill_id": "stats.histogram",
+  "question_id": "2025_P2_Q2.1.3",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2025, Part 1",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2025_maths_diagnostic_part1.pdf",
+    "year": 2025,
+    "paper": "P2",
+    "question_number": "2",
+    "subquestion_ref": "2.1.2;2.1.3",
+    "source_section": "errors and suggestions",
+    "page_reference_status": "not recorded in processed diagnostic row",
+    "documented_error_summary": "The report says candidates struggled to calculate class frequencies; many used cumulative frequencies as histogram heights; others drew bar graphs or ogives instead of histograms and received no marks. The processed rows have no printed-page reference."
+  },
+  "authoring_provenance": "educator_authored_from_official_2025_P2_source_and_DBE_diagnostic",
+  "authoring_note": "Diagnostic text is aggregate evidence about candidates, not evidence about this learner. No misconception trigger is asserted. Probe/example content authored here is not observed learner work.",
+  "lesson": {
+    "concept": "A histogram shows the count in each class interval. Recover class frequencies by consecutive differences in the cumulative counts; adjacent time classes give touching histogram bars.",
+    "why": "Cumulative counts overlap. Consecutive differences isolate disjoint classes. A histogram represents adjoining interval bins with bars that touch.",
+    "example": {
+      "problem": "The cumulative counts at 20,40,60,80,100 minutes are 18,43,61,69,73. Draw a histogram.",
+      "work": [
+        "Class counts: 18,43−18=25,61−43=18,69−61=8,73−69=4.",
+        "Use the five class counts as heights on 0–20,20–40,40–60,60–80,80–100 minute bins.",
+        "Touch adjacent bars."
+      ],
+      "provenance": "linked synthetic variant set 01"
+    },
+    "probe": {
+      "problem": "Cumulative counts at 10, 20 and 30 minutes are 12, 31 and 45. What are the first three class frequencies?",
+      "hint": "For example, the 20–40-minute frequency is CF(40)−CF(20). Use class counts as bar heights, not cumulative totals.",
+      "expected": "12, 31−12=19 and 45−31=14.",
+      "provenance": "educator_authored_prerequisite_probe_not_observed_learner_work"
+    }
+  },
+  "learner_message": "Convert the cumulative table into class counts first. Then draw bars for the five time intervals with no gaps.",
+  "diagnostic_contract": {
+    "correct_step": "record the mathematical step supported by submitted work",
+    "incorrect_step": "record the particular observed error only",
+    "missing_work": "missing evidence only; not a misconception",
+    "unrecognised_valid_method": "uncertain pending mathematical review",
+    "possible_foundational_weakness": "use the targeted probe before classifying",
+    "observation_policy": "preserve separate step observations; do not collapse the attempt into a final-answer label"
+  }
+}

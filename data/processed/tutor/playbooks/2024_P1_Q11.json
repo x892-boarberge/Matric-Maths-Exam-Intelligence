@@ -1,0 +1,59 @@
+{
+  "question_id": "2024_P1_Q11",
+  "question_version": "2024-11-P1-Q11-v1",
+  "source": {"year": 2024, "paper": "P1", "exam_page": 9, "memo_page": 17, "paper_file": "data/raw/exams/2024_nov_p1_exam_maths.pdf", "memo_file": "data/raw/memos/2024_nov_p1_memo_maths.pdf"},
+  "foundation_text": "Use mutually exclusive Venn regions. Pair counts described as 'but not' are pair-only regions. Add the triple intersection to each subject total, and use all learners in the union as the probability denominator.",
+  "subquestions": {
+    "11.1": {
+      "question_id": "2024_P1_Q11.1", "skill_id": "probability.venn",
+      "question_text": "Place the subject totals and pair-only counts into a three-set Venn diagram.",
+      "paper_reads": "Draw a Venn diagram to represent ALL the learners sitting for these examinations.",
+      "variant_question": "Determine the triple, pair-only and single-subject regions, then draw the three-set Venn diagram.",
+      "expected": "M only=11; T only=6; G only=9; MT only=5; MG only=4; TG only=3; MTG=2",
+      "demonstration": "Let the triple intersection be x. From Tourism: 6+5+3+x=16, so x=2.\nM only=22-5-4-2=11.\nG only=18-4-3-2=9.\nPlace the regions: M only 11, T only 6, G only 9, MT only 5, MG only 4, TG only 3, all three 2.",
+      "memo_marks": ["3 marks for the Venn diagram region values; detailed sub-allocation is not specified in the memorandum"],
+      "fast_path": "Use the Tourism total to find the triple region, then subtract intersection regions from M and G.",
+      "fatal_error": "Do not place a 'but not' pair count in the triple intersection.",
+      "hack": "Fill the centre first from the Tourism total, then the two remaining single-subject regions.",
+      "trap": "MT-only=5 is not the full M∩T intersection; the triple count must be added when calculating P(M∩T).",
+      "presentation": "Label all seven disjoint regions clearly; the universe is exactly their sum because everyone sits at least one subject.",
+      "answer_book_layout": ["MTG=2", "MT only=5; MG only=4; TG only=3", "M only=11; T only=6; G only=9"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q11_1_VENN_REGIONS"]
+    },
+    "11.2": {
+      "question_id": "2024_P1_Q11.2", "skill_id": "probability.set",
+      "question_text": "Find the probability that a randomly selected learner sits at least two subjects.",
+      "paper_reads": "Calculate the probability that a learner, chosen at random, will sit for examinations in at least TWO of the subjects.",
+      "variant_question": "Add the three pair-only regions and the triple region, then divide by the total number of learners.",
+      "expected": "7/20",
+      "demonstration": "At least two subjects includes all three pair-only regions and the triple region.\nFavourable=5+4+3+2=14. Total=40.\nP(at least two)=14/40=7/20=0.35.",
+      "memo_marks": ["1 mark for numerator 14", "1 mark for denominator 40 and probability 7/20"],
+      "fast_path": "Add the four intersection regions and divide by the union total.",
+      "fatal_error": "Do not omit the triple intersection or count a pair-only region twice.",
+      "hack": "At least two means the three pair-only regions plus the centre.",
+      "trap": "The denominator is 40, not a single subject total.",
+      "presentation": "Show the favourable region count, total learner count and simplified probability.",
+      "answer_book_layout": ["14=5+4+3+2", "14/40=7/20"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q11_2_AT_LEAST_TWO"]
+    },
+    "11.3": {
+      "question_id": "2024_P1_Q11.3", "skill_id": "probability.independence",
+      "question_text": "Test whether sitting Mathematics and Tourism are independent.",
+      "paper_reads": "Determine if the events: sitting for examinations in Mathematics and sitting for examinations in Tourism are independent. Support your answer with the necessary calculations.",
+      "variant_question": "Compare P(M)P(T) with P(M∩T), including the triple-intersection learners in M∩T.",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(22/40)(16/40)=11/50=0.22.\nP(M∩T)=(5+2)/40=7/40=0.175.\nThese are not equal, so M and T are not independent.",
+      "memo_marks": ["1 mark for P(M)P(T)", "1 mark for simplification", "1 mark for P(M∩T)", "1 mark for the conclusion"],
+      "fast_path": "Independence requires P(M∩T)=P(M)P(T); compare both values.",
+      "fatal_error": "Do not use only the MT-only count; M∩T includes the triple intersection.",
+      "hack": "Compute both sides of the independence equality from the full Venn regions.",
+      "trap": "A pair-only region is not the same as the full intersection.",
+      "presentation": "Show the product and intersection probabilities before stating the conclusion.",
+      "answer_book_layout": ["P(M)P(T)=22/40 x 16/40=11/50", "P(M∩T)=7/40", "11/50 ≠ 7/40; not independent"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q11_3_INDEPENDENCE"]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "objective_id": "TO_2024_P2_Q5_5_2_PRODUCT_IDENTITY_V1",
+  "skill_id": "trig.identity.simplify",
+  "question_id": "2024_P2_Q5.2",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "5",
+    "subquestion_ref": "5.2",
+    "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "The report notes failure to multiply numerator and denominator by 2, unnecessary compound-angle expansions, and confusion between α and cos α=p."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "DBE evidence is qualitative cohort reporting. The lesson example and probe are hypothetical educator-authored practice, not observed individual learner work. No automatic misconception trigger is asserted.",
+  "lesson": {
+    "concept": "Recognize a common sine-cosine product and simplify it using the double-angle identity before substituting a parameter.",
+    "why": "The common angle makes 2sin x cos x a single sine ratio and preserves the denominator correctly.",
+    "example": {
+      "problem": "If cos α=2/3, simplify [cos(α/2-45°)sin(α/2-45°)]/2.",
+      "work": [
+        "Let x=α/2-45°; multiply the numerator and denominator by 2 to obtain sin(2x)/4.",
+        "sin(2x)/4=sin(α-90°)/4=-cos α/4.",
+        "=-1/6."
+      ],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "If cos β=-4/5, evaluate the same expression with β in place of α.",
+      "hint": "Use the double-angle product first; substitute cos β only at the end.",
+      "expected": "-cos β/4=1/5"
+    }
+  },
+  "learner_message": "Keep α as an angle and p as the value of cos α; substitute p only after simplifying the product."
+}

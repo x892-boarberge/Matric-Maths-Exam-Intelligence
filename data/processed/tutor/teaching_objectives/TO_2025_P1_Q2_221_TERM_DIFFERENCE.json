@@ -1,0 +1,38 @@
+{
+  "objective_id": "TO_2025_P1_Q2_221_TERM_DIFFERENCE_V1",
+  "skill_id": "sequences.ap.difference",
+  "question_id": "2025_P1_Q2.2.1",
+  "trigger_misconception": "M_SEQ_ARITH_FORMULA",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2025,
+    "paper": "P1",
+    "question_number": "2",
+    "subquestion_ref": "2.2.1",
+    "source_section": "errors",
+    "error_class": "procedural",
+    "source_page_number": null,
+    "page_reference_status": "not_recorded_in_v9_row"
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The lesson addresses the DBE-documented confusion between the common difference and the difference between two indexed terms. It does not infer why an individual learner made the error.",
+  "lesson": {
+    "concept": "The common difference is the change between consecutive terms. The question asks for the difference between T14 and T6, which are eight positions apart.",
+    "why": "Reporting d gives the step size, not the requested gap between the two specified terms.",
+    "example": {
+      "problem": "For T_n=4n-1, find T14-T6.",
+      "work": [
+        "T14=4(14)-1=55.",
+        "T6=4(6)-1=23.",
+        "T14-T6=55-23=32. The common difference is 4, but it is not the answer."
+      ]
+    },
+    "probe": {
+      "problem": "For T_n=3n+2, find T10-T3.",
+      "hint": "Find both terms before subtracting.",
+      "expected": "28"
+    }
+  },
+  "learner_message": "The value 4 is the common difference. Evaluate the two requested terms, then calculate T14-T6."
+}

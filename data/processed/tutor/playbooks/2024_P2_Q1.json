@@ -1,0 +1,212 @@
+{
+  "question_id": "2024_P2_Q1",
+  "question_version": "2024-11-P2-Q1-v1",
+  "source": {
+    "year": 2024,
+    "paper": "P2",
+    "exam_document": "data/raw/exams/2024_nov_p2_exam_maths.pdf",
+    "exam_printed_page": 3,
+    "memo_document": "data/raw/memos/2024_nov_p2_memo_maths.pdf",
+    "memo_printed_page": 3,
+    "source_page_visual": "Original examination PDF, printed page 3; rendered and visually reviewed read-only.",
+    "diagnostic_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "diagnostic_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "diagnostic_page_reference_status": "Processed diagnostic rows contain no reliable printed-page or stable row-ID field."
+  },
+  "source_question_text": "A junior boys' rugby team's table gives the weights x (kg) and push-ups y per minute for 15 players. The least-squares regression line is drawn on the accompanying scatter plot. Parts 1.1–1.6 ask for the regression equation, correlation coefficient, prediction at x=29, mean y, the effect of adding 5 to every y-value on standard deviation, and the maximum increase needed by a player to reach the regression-line minimum target.",
+  "source_diagram_review": {
+    "source_page": "2024 November Mathematics P2, printed page 3",
+    "review_status": "The original examination page was rendered from the source PDF and visually inspected. The table, axes, plotted points and drawn regression line are legible.",
+    "data_table": {
+      "x_label": "Weight (in kg)",
+      "x_values": [34, 32, 40, 27, 33, 28, 27, 55, 39, 44, 30, 57, 28, 32, 31],
+      "y_label": "Number of push-ups per minute",
+      "y_values": [26, 21, 6, 20, 16, 26, 23, 7, 18, 14, 17, 8, 28, 25, 20]
+    },
+    "plot_reading": "The printed axes show weight from 0 to 60 kg and push-ups per minute from 0 to 30. The source plots the 15 table pairs and a descending least-squares regression line. For 1.6, the source/memo identify (40,6) as the point furthest below the line; no other point has a larger negative vertical residual.",
+    "accessibility_representation": "Read the table as 15 exact ordered pairs (weight, push-ups). The line models predicted push-ups for a given weight. Compare each observed y with its predicted y at the same x; the greatest shortfall is the (40,6) player. No point coordinates are estimated from the image when the table supplies them.",
+    "measurement_policy": "The printed graph is used for context and the memo's approximate target (40,16); exact point values come from the table. Do not infer unlisted measurements from grid spacing."
+  },
+  "total_marks": 10,
+  "integration_status": "Question-specific content and pools are additive and draft-only. Authored skill IDs match the runtime concept-specific IDs except 1.4: its correct content identity is stats.mean, while the existing shared template still says stats.regression.predict. The existing shared answer and step rows also label 1.4 as a prediction at x=36 although the official question asks for the mean y; the answer value happens to match 18.33. These Integrator-owned mappings were not changed. Pool activation, shared marking integration and end-to-end readiness are not certified.",
+  "subquestions": {
+    "1.1": {
+      "question_id": "2024_P2_Q1.1",
+      "skill_id": "stats.regression.equation",
+      "question_text": "Determine the equation of the least-squares regression line for the 15 (weight, push-ups) pairs.",
+      "expected": "ŷ = 39.46 − 0.59x",
+      "demonstration": "Enter the 15 weight values as x and the corresponding push-up values as y in linear-regression mode. The unrounded regression coefficients are a = 39.4560012438… and b = −0.5900186567… . Round each coefficient to two decimal places: a = 39.46 and b = −0.59. In the convention ŷ = a + bx, write ŷ = 39.46 − 0.59x.",
+      "verification": "Independent calculation from the source table gives x̄=35.8, ȳ=275/15=18.333333…, Sxx=1286.4 and Sxy=−759. Thus b=Sxy/Sxx=−0.5900186567… and a=ȳ−b x̄=39.4560012438… .",
+      "memo_marks_total": 3,
+      "memo_marks": [
+        "1 mark: a=39.46.",
+        "1 mark: b=−0.59.",
+        "1 mark: regression equation ŷ=39.46−0.59x."
+      ],
+      "official_method": "The memo lists a=39.456001… and b=−0.590018… and awards separate marks for a=39.46, b=−0.59, and the equation. The equation follows the form ŷ=a+bx.",
+      "acceptable_alternative_methods": [
+        "A calculator's linear-regression/statistics mode may be used to obtain a and b; state the rounded coefficients and equation, as in the memo.",
+        "The least-squares formulas b=Sxy/Sxx and a=ȳ−b x̄ are mathematically valid and reproduce the result. The memo does not separately enumerate this manual route, so its exact method-credit treatment is not asserted here."
+      ],
+      "conceptual_explanation": "In ŷ=a+bx, a is the predicted y-intercept and b is the change in predicted push-ups per additional kilogram. The negative b represents a downward trend. The line predicts y; it does not reproduce every player's observed value.",
+      "hint_ladder": [
+        "Put each weight in the x-list and its matching push-up count in the y-list; do not swap the lists.",
+        "Read the calculator's y-intercept a and gradient b. Keep the source's variable convention ŷ=a+bx.",
+        "Round a and b separately to two decimal places, then substitute them into ŷ=a+bx."
+      ],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, processed Q1.1 errors row",
+        "diagnostic_row_lookup": {"year": "2024", "paper": "P2", "question_number": "1", "subquestion_ref": "1.1", "source_section": "errors", "source": "DBE diagnostic"},
+        "diagnostic_row_identity_status": "The processed CSV has no stable row ID or printed-page field.",
+        "summary": "The report says candidates interchanged a and b, did not round each coefficient correctly to two decimal places, or entered the data incorrectly and obtained nearby values.",
+        "teaching_response": "Label a as the intercept and b as the gradient before writing the line. Check that the 15 x/y entries remain paired, then round both coefficients to two decimal places.",
+        "hypothetical_example": "An educator-authored response swaps the intercept and gradient or copies one mismatched x/y pair.",
+        "example_status": "hypothetical practice based on aggregate reporting, not an observed individual response"
+      },
+      "answer_book_layout": ["a=39.46", "b=−0.59", "ŷ=39.46−0.59x"],
+      "teaching_objective_ids": ["TO_2024_P2_Q1_1_REGRESSION_LINE_V1"],
+      "diagram_status": "The source scatter plot is visually reviewed; exact data are given in the table.",
+      "source_reference": {"exam_printed_page": 3, "exam_subquestion": "1.1", "memo_printed_page": 3, "diagnostic_row": "Q1.1 errors row; page not recorded in processed row"}
+    },
+    "1.2": {
+      "question_id": "2024_P2_Q1.2",
+      "skill_id": "stats.correlation.r",
+      "question_text": "Write down the correlation coefficient for the data.",
+      "expected": "r = −0.8",
+      "demonstration": "The paired data give r=−0.7979453714… . Rounded to one decimal place as in the official memo, r=−0.8.",
+      "verification": "Using the 15 source pairs, r=Sxy/√(Sxx Syy)=−0.7979453714…; it is negative and rounds to −0.8 to one decimal place.",
+      "memo_marks_total": 1,
+      "memo_marks": ["1 mark: (A) −0.8."],
+      "official_method": "The memo gives the correlation coefficient as −0.8 for one mark.",
+      "acceptable_alternative_methods": ["A calculator's correlation/statistics mode may be used; retain the negative sign and give the memo's rounded value −0.8."],
+      "conceptual_explanation": "The coefficient r describes the direction and strength of the linear association. Here it is near −1, so the association is strongly negative; the requested answer is the coefficient itself, not only its magnitude.",
+      "hint_ladder": [
+        "Use the same paired x and y lists as in 1.1.",
+        "Read r from the calculator's statistics output and keep its sign.",
+        "Round to the precision used by the memo: −0.8."
+      ],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, processed Q1.2 errors row",
+        "diagnostic_row_lookup": {"year": "2024", "paper": "P2", "question_number": "1", "subquestion_ref": "1.2", "source_section": "errors", "source": "DBE diagnostic"},
+        "diagnostic_row_identity_status": "The processed CSV has no stable row ID or printed-page field.",
+        "summary": "The report notes unrounded −0.797945… and −0.79 answers. Its prose gives the target as ‘0.8’ without a minus sign, while the official memo and source data give r=−0.8.",
+        "source_conflict": "Use the official memo and source calculation, both of which retain the negative sign. The diagnostic prose's signless ‘0.8’ is recorded as a wording inconsistency, not as an accepted positive answer.",
+        "teaching_response": "Read r rather than |r|. Preserve the negative sign and round the coefficient to the requested/memo precision.",
+        "hypothetical_example": "An educator-authored response reports the magnitude 0.8 but drops the negative sign.",
+        "example_status": "hypothetical practice; not an observed individual response"
+      },
+      "answer_book_layout": ["r=−0.8"],
+      "teaching_objective_ids": ["TO_2024_P2_Q1_2_CORRELATION_V1"],
+      "diagram_status": "The scatter plot visually trends downward; the coefficient is calculated from the paired table data.",
+      "source_reference": {"exam_printed_page": 3, "exam_subquestion": "1.2", "memo_printed_page": 3, "diagnostic_row": "Q1.2 errors row; page not recorded in processed row"}
+    },
+    "1.3": {
+      "question_id": "2024_P2_Q1.3",
+      "skill_id": "stats.regression.predict",
+      "question_text": "Use the least-squares regression line to predict the number of push-ups for a player weighing 29 kg.",
+      "expected": "22.35 push-ups per minute",
+      "demonstration": "Substitute x=29 in the rounded regression equation: ŷ=39.46−0.59(29)=39.46−17.11=22.35. The memo permits the calculator answer 22.35 directly for both marks.",
+      "verification": "39.46−0.59×29=22.35 exactly using the rounded coefficients shown in the official equation.",
+      "memo_marks_total": 2,
+      "memo_marks": ["Method A: 1 mark for substitution into 39.46−0.59(29), 1 mark for 22.35.", "OR/OF: calculator prediction 22.35 receives both marks."],
+      "official_method": "Substitute 29 into the rounded least-squares line, then evaluate. The memo also accepts the correct calculator prediction alone for two marks.",
+      "acceptable_alternative_methods": ["Use a calculator's regression-prediction feature on the source paired data to obtain 22.35; this direct answer is explicitly accepted by the memo."],
+      "conceptual_explanation": "A regression prediction uses the input weight as x and returns an estimated push-up count as y. It is an estimate and may be non-integer even though observed push-up counts are whole numbers.",
+      "hint_ladder": ["Identify the input as x=29 kg.", "Replace x in ŷ=39.46−0.59x with 29.", "Calculate 39.46−17.11 and keep the predicted value 22.35."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, processed Q1 errors row mentioning substitution x=29, which matches the Q1.3 source prompt",
+        "diagnostic_row_lookup": {"year": "2024", "paper": "P2", "question_number": "1", "subquestion_ref": "", "source_section": "errors", "source": "DBE diagnostic"},
+        "diagnostic_row_identity_status": "The processed CSV has no stable row ID or printed-page field; this row's subquestion_ref is blank. Its x=29 detail matches Q1.3, but the row itself does not label the subquestion.",
+        "summary": "The report says some candidates substituted x=29 correctly but still obtained a wrong prediction, attributing this to calculator use.",
+        "teaching_response": "Before accepting the output, check the entered regression equation, x-value, subtraction, and displayed rounding.",
+        "hypothetical_example": "An educator-authored response enters 29 into the wrong calculator list or misreads the prediction output.",
+        "example_status": "hypothetical practice based on aggregate reporting, not an observed individual response"
+      },
+      "answer_book_layout": ["ŷ=39.46−0.59(29)", "ŷ=22.35"],
+      "teaching_objective_ids": ["TO_2024_P2_Q1_3_REGRESSION_PREDICTION_V1"],
+      "diagram_status": "No graph reading is required; the model equation and given weight determine the prediction.",
+      "source_reference": {"exam_printed_page": 3, "exam_subquestion": "1.3", "memo_printed_page": 3, "diagnostic_row": "Q1 errors row mentioning x=29; subquestion reference and page not recorded in processed row"}
+    },
+    "1.4": {
+      "question_id": "2024_P2_Q1.4",
+      "skill_id": "stats.mean",
+      "question_text": "Write down the mean number of push-ups for the 15 players.",
+      "expected": "18.33 push-ups per minute",
+      "demonstration": "Add the 15 y-values: Σy=275. Divide by the number of players: 275/15=18.3333… . The mean is 18.33 push-ups per minute to two decimal places.",
+      "verification": "The y-list has 15 entries and sum 275, so its arithmetic mean is 275÷15=18.333333… .",
+      "memo_marks_total": 1,
+      "memo_marks": ["Correct answer only: 18.33 receives full marks."],
+      "official_method": "The memo gives ȳ=18.33 as a correct-answer-only one-mark item.",
+      "acceptable_alternative_methods": ["A calculator's one-variable statistics mean for the y-list gives 18.33. Use the push-up (y) values, not the weights (x)."],
+      "conceptual_explanation": "A bivariate table has two separate variables. The prompt asks for the mean number of push-ups, so average the 15 y-values; do not average the weights.",
+      "hint_ladder": ["Underline ‘number of push-ups’ in the prompt.", "That is the y-variable. Add the 15 push-up counts and divide by 15.", "275÷15=18.3333… , which is 18.33 to two decimal places."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, processed Q1.4 errors row",
+        "diagnostic_row_lookup": {"year": "2024", "paper": "P2", "question_number": "1", "subquestion_ref": "1.4", "source_section": "errors", "source": "DBE diagnostic"},
+        "diagnostic_row_identity_status": "The processed CSV has no stable row ID or printed-page field.",
+        "summary": "The report says many candidates calculated the mean of the x-values instead of the mean of the y-values.",
+        "teaching_response": "Match the requested quantity to its table label: push-ups is y. Select only the y-list and state the mean.",
+        "hypothetical_example": "An educator-authored response averages the 15 weights instead of the 15 push-up counts.",
+        "example_status": "hypothetical practice based on aggregate reporting, not an observed individual response"
+      },
+      "answer_book_layout": ["18.33"],
+      "teaching_objective_ids": ["TO_2024_P2_Q1_4_MEAN_Y_V1"],
+      "diagram_status": "The table labels distinguish x=weight from y=push-ups; the prompt asks for y.",
+      "source_reference": {"exam_printed_page": 3, "exam_subquestion": "1.4", "memo_printed_page": 3, "diagnostic_row": "Q1.4 errors row; page not recorded in processed row"}
+    },
+    "1.5": {
+      "question_id": "2024_P2_Q1.5",
+      "skill_id": "stats.standard_deviation.invariance",
+      "question_text": "Each player can do five more push-ups per minute. State how this increase affects the standard deviation of the push-up data.",
+      "expected": "No influence; the standard deviation stays the same.",
+      "demonstration": "Every observation is translated by the same constant: y′=y+5. Pairwise deviations from the new mean are unchanged: (y+5)−(ȳ+5)=y−ȳ. Therefore the standard deviation is unchanged.",
+      "verification": "Translation by a constant preserves both population and sample standard deviation; the official memo accepts ‘no influence’ or ‘standard deviation stays the same.’",
+      "memo_marks_total": 1,
+      "memo_marks": ["1 mark: ‘no influence’ or ‘standard deviation stays the same/remains the same’ (equivalent Afrikaans wording also shown in the memo)."],
+      "official_method": "State the effect in words. Recalculating the standard deviation without stating the effect does not answer the question.",
+      "acceptable_alternative_methods": ["Explain that adding the same constant shifts every value and the mean by 5, so every deviation from the mean and the standard deviation remains unchanged."],
+      "conceptual_explanation": "Standard deviation measures spread around the mean, not the location of the data. Adding 5 moves all values and the mean together, leaving their distances from the mean unchanged.",
+      "hint_ladder": ["Ask whether the same 5 is added to every player or only some players.", "The mean also increases by 5.", "Each value's difference from the mean is unchanged, so state that the standard deviation stays the same."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, processed Q1.5 errors row",
+        "diagnostic_row_lookup": {"year": "2024", "paper": "P2", "question_number": "1", "subquestion_ref": "1.5", "source_section": "errors", "source": "DBE diagnostic"},
+        "diagnostic_row_identity_status": "The processed CSV has no stable row ID or printed-page field.",
+        "summary": "The report says some candidates recalculated the standard deviation but did not state how the increase affected it; many did not attempt the item.",
+        "teaching_response": "Answer the requested effect explicitly: no influence; the standard deviation remains the same. A calculation alone is not the requested statement.",
+        "hypothetical_example": "An educator-authored response gives a new statistic without saying whether spread changed.",
+        "example_status": "hypothetical practice based on aggregate reporting, not an observed individual response"
+      },
+      "answer_book_layout": ["No influence; the standard deviation remains the same."],
+      "teaching_objective_ids": ["TO_2024_P2_Q1_5_STANDARD_DEVIATION_TRANSLATION_V1"],
+      "diagram_status": "No diagram is required; the transformation acts on all y-observations equally.",
+      "source_reference": {"exam_printed_page": 3, "exam_subquestion": "1.5", "memo_printed_page": 3, "diagnostic_row": "Q1.5 errors row; page not recorded in processed row"}
+    },
+    "1.6": {
+      "question_id": "2024_P2_Q1.6",
+      "skill_id": "stats.regression.outlier",
+      "question_text": "Using the regression line as the minimum target, determine the greatest increase in push-ups a player must achieve to reach that target.",
+      "expected": "10 additional push-ups per minute",
+      "demonstration": "Compare each observed push-up count with the regression-line prediction at that player's weight. The greatest shortfall is for the player at (40 kg, 6 push-ups). At x=40, the rounded regression line gives ŷ=39.46−0.59(40)=15.86, and the memo's graph reads a minimum whole-number target of 16 push-ups. Required increase=16−6=10 push-ups per minute.",
+      "verification": "Using the unrounded regression coefficients, ŷ(40)=15.8552549751… . The source table point (40,6) has the largest negative residual, about −9.8553; every other source point is closer to or above the line. The graph/memo target is (40,16), giving 16−6=10.",
+      "memo_marks_total": 2,
+      "memo_marks": ["1 mark: identify 6 as the furthest y-value below the least-squares line (the player at (40,6)).", "1 mark: the increase to the memo's target point (40,16) is 10."],
+      "official_method": "Use the plotted regression line to identify the player with the greatest shortfall: the y-value 6 at x=40 is furthest below. The target is 16 push-ups at that weight, so the required increase is 16−6=10.",
+      "acceptable_alternative_methods": ["Calculate the fitted y-value at x=40 from the rounded regression equation, interpret the minimum whole-number target as 16 as shown by the source graph/memo, and subtract the player's current 6."],
+      "conceptual_explanation": "The line gives the minimum target for each weight. The required increase is the vertical gap from an observed point below the line to the line, not the predicted target itself. Find the largest such gap, then subtract the player's current push-up count.",
+      "hint_ladder": ["For every table pair, compare the observed push-up y with the line's predicted y at the same weight x.", "The (40,6) point has the greatest shortfall; the graph/memo target at 40 kg is 16.", "Subtract the current count: 16−6=10 additional push-ups per minute."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, processed Q1.6 errors row",
+        "diagnostic_row_lookup": {"year": "2024", "paper": "P2", "question_number": "1", "subquestion_ref": "1.6", "source_section": "errors", "source": "DBE diagnostic"},
+        "diagnostic_row_identity_status": "The processed CSV has no stable row ID or printed-page field.",
+        "summary": "The report says many candidates stated the predicted value at x=40 but failed to subtract 6 to obtain the increase.",
+        "teaching_response": "Name the current count (6), the target (16), and the requested difference (16−6=10). Do not report 16 as the increase.",
+        "hypothetical_example": "An educator-authored response gives 16 as the required increase instead of subtracting the player's current 6.",
+        "example_status": "hypothetical practice based on aggregate reporting, not an observed individual response"
+      },
+      "answer_book_layout": ["The point (40,6) is furthest below the line; target at 40 kg is 16.", "Increase=16−6=10 push-ups per minute."],
+      "teaching_objective_ids": ["TO_2024_P2_Q1_6_MAXIMUM_REGRESSION_SHORTFALL_V1"],
+      "diagram_status": "The printed scatter plot and regression line are visually reviewed. The exact point comes from the table; the memo reads the target as (40,16).",
+      "source_reference": {"exam_printed_page": 3, "exam_subquestion": "1.6", "memo_printed_page": 3, "diagnostic_row": "Q1.6 errors row; page not recorded in processed row"}
+    }
+  }
+}

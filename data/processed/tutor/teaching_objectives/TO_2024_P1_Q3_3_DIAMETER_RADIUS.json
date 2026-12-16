@@ -1,0 +1,27 @@
+{
+  "objective_id": "TO_2024_P1_Q3_3_DIAMETER_RADIUS_V1",
+  "skill_id": "sequences.gp.term",
+  "question_id": "2024_P1_Q3.3",
+  "trigger_misconception": "M_2024_P1_Q3_DIAMETER_RADIUS",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2024,
+    "paper": "P1",
+    "question_number": "3",
+    "subquestion_ref": "3.3",
+    "source_section": "errors",
+    "error_class": "procedural",
+    "page_reference_status": "not_recorded_in_v9_row",
+    "documented_error_summary": "The source reports that candidates equated a general term for radii with the stated diameter and also made exponential-law errors."
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "This question-specific lesson addresses the DBE-documented radius/diameter confusion when shown in working; it does not infer an individual learner's cause from an incorrect answer alone.",
+  "lesson": {
+    "concept": "The geometric sequence describes radii. Convert the given diameter to a radius by dividing by 2 before using r_n.",
+    "why": "A circle's radius is half its diameter, so setting r_n equal to the full target diameter doubles the target radius.",
+    "example": {"problem": "Find the circle with diameter 1/16 cm when r_1=4 cm and radii halve.", "work": ["Target radius=(1/16)/2=1/32 cm.", "4(1/2)^(n-1)=1/32.", "(1/2)^(n-1)=1/128=(1/2)^7, so n=8."]},
+    "probe": {"problem": "A circle has diameter 3/20 cm. What radius should be substituted into a radius sequence?", "hint": "Divide the diameter by 2.", "expected": "3/40 cm"}
+  },
+  "learner_message": "The sequence lists radii, while the question gives a diameter. Halve the target first, then equate it to r_n."
+}

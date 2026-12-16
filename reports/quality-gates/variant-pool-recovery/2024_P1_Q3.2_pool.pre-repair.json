@@ -1,0 +1,3676 @@
+{
+  "schema_version": 1,
+  "pool_id": "2024_P1_Q3.2_S7",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "question_id": "2024_P1_Q3",
+    "subquestion": "3.2",
+    "exam_document": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "marking_source": "data/processed/memo_step_marks/memo_step_marks_2024_P1.csv",
+    "pool_authoring_note": "Thirty coordinated deterministic radius-pattern variations; values are linked by variant_set_id."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2024_P1_Q3.2_SET_01",
+      "variant_set_id": "2024_P1_Q3_LINKED_01",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 5 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 3 circles, correct to 2 decimal places.",
+      "expected_answer": "S_3 = 103.08",
+      "expected": "S_3 = 103.08",
+      "demonstration": "A_1 = pi(5)^2 = 25pi\nq_A = (1/2)^2 = 1/4\nS_3 = 25pi(1-(1/4)^3)/(1-1/4)\nS_3 = 103.08 cm^2",
+      "alternative_working": [
+        "A_1=pi(5)^2=25pi",
+        "S_3 = 100/3 pi (1-1/4^3)",
+        "S_3=103.08 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(5)^2",
+            "A_1=25pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_3=25pi(1-(1/4)^3)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_3=103.08",
+            "103.08cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(5)^2",
+            "A_1=25pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_3 = 100/3 pi (1-1/4^3)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_3=103.08",
+            "103.08cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(5)^2",
+            "area ratio q_A=1/2",
+            "S_3=A_1(1-(1/2)^3)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 5,
+        "circle_count": 3,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "103.08",
+        "variant_set_id": "2024_P1_Q3_LINKED_01"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_02",
+      "variant_set_id": "2024_P1_Q3_LINKED_02",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 6 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 4 circles, correct to 2 decimal places.",
+      "expected_answer": "S_4 = 150.21",
+      "expected": "S_4 = 150.21",
+      "demonstration": "A_1 = pi(6)^2 = 36pi\nq_A = (1/2)^2 = 1/4\nS_4 = 36pi(1-(1/4)^4)/(1-1/4)\nS_4 = 150.21 cm^2",
+      "alternative_working": [
+        "A_1=pi(6)^2=36pi",
+        "S_4 = 144/3 pi (1-1/4^4)",
+        "S_4=150.21 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(6)^2",
+            "A_1=36pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_4=36pi(1-(1/4)^4)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_4=150.21",
+            "150.21cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(6)^2",
+            "A_1=36pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_4 = 144/3 pi (1-1/4^4)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_4=150.21",
+            "150.21cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(6)^2",
+            "area ratio q_A=1/2",
+            "S_4=A_1(1-(1/2)^4)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 6,
+        "circle_count": 4,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "150.21",
+        "variant_set_id": "2024_P1_Q3_LINKED_02"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_03",
+      "variant_set_id": "2024_P1_Q3_LINKED_03",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 7 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 5 circles, correct to 2 decimal places.",
+      "expected_answer": "S_5 = 205.05",
+      "expected": "S_5 = 205.05",
+      "demonstration": "A_1 = pi(7)^2 = 49pi\nq_A = (1/2)^2 = 1/4\nS_5 = 49pi(1-(1/4)^5)/(1-1/4)\nS_5 = 205.05 cm^2",
+      "alternative_working": [
+        "A_1=pi(7)^2=49pi",
+        "S_5 = 196/3 pi (1-1/4^5)",
+        "S_5=205.05 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(7)^2",
+            "A_1=49pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_5=49pi(1-(1/4)^5)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_5=205.05",
+            "205.05cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(7)^2",
+            "A_1=49pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_5 = 196/3 pi (1-1/4^5)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_5=205.05",
+            "205.05cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(7)^2",
+            "area ratio q_A=1/2",
+            "S_5=A_1(1-(1/2)^5)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 7,
+        "circle_count": 5,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "205.05",
+        "variant_set_id": "2024_P1_Q3_LINKED_03"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_04",
+      "variant_set_id": "2024_P1_Q3_LINKED_04",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 8 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 6 circles, correct to 2 decimal places.",
+      "expected_answer": "S_6 = 268.02",
+      "expected": "S_6 = 268.02",
+      "demonstration": "A_1 = pi(8)^2 = 64pi\nq_A = (1/2)^2 = 1/4\nS_6 = 64pi(1-(1/4)^6)/(1-1/4)\nS_6 = 268.02 cm^2",
+      "alternative_working": [
+        "A_1=pi(8)^2=64pi",
+        "S_6 = 256/3 pi (1-1/4^6)",
+        "S_6=268.02 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(8)^2",
+            "A_1=64pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_6=64pi(1-(1/4)^6)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_6=268.02",
+            "268.02cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(8)^2",
+            "A_1=64pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_6 = 256/3 pi (1-1/4^6)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_6=268.02",
+            "268.02cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(8)^2",
+            "area ratio q_A=1/2",
+            "S_6=A_1(1-(1/2)^6)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 8,
+        "circle_count": 6,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "268.02",
+        "variant_set_id": "2024_P1_Q3_LINKED_04"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_05",
+      "variant_set_id": "2024_P1_Q3_LINKED_05",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 9 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 7 circles, correct to 2 decimal places.",
+      "expected_answer": "S_7 = 339.27",
+      "expected": "S_7 = 339.27",
+      "demonstration": "A_1 = pi(9)^2 = 81pi\nq_A = (1/2)^2 = 1/4\nS_7 = 81pi(1-(1/4)^7)/(1-1/4)\nS_7 = 339.27 cm^2",
+      "alternative_working": [
+        "A_1=pi(9)^2=81pi",
+        "S_7 = 324/3 pi (1-1/4^7)",
+        "S_7=339.27 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(9)^2",
+            "A_1=81pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_7=81pi(1-(1/4)^7)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_7=339.27",
+            "339.27cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(9)^2",
+            "A_1=81pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_7 = 324/3 pi (1-1/4^7)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_7=339.27",
+            "339.27cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(9)^2",
+            "area ratio q_A=1/2",
+            "S_7=A_1(1-(1/2)^7)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 9,
+        "circle_count": 7,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "339.27",
+        "variant_set_id": "2024_P1_Q3_LINKED_05"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_06",
+      "variant_set_id": "2024_P1_Q3_LINKED_06",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 10 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 8 circles, correct to 2 decimal places.",
+      "expected_answer": "S_8 = 418.87",
+      "expected": "S_8 = 418.87",
+      "demonstration": "A_1 = pi(10)^2 = 100pi\nq_A = (1/2)^2 = 1/4\nS_8 = 100pi(1-(1/4)^8)/(1-1/4)\nS_8 = 418.87 cm^2",
+      "alternative_working": [
+        "A_1=pi(10)^2=100pi",
+        "S_8 = 400/3 pi (1-1/4^8)",
+        "S_8=418.87 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(10)^2",
+            "A_1=100pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_8=100pi(1-(1/4)^8)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_8=418.87",
+            "418.87cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(10)^2",
+            "A_1=100pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_8 = 400/3 pi (1-1/4^8)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_8=418.87",
+            "418.87cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(10)^2",
+            "area ratio q_A=1/2",
+            "S_8=A_1(1-(1/2)^8)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 10,
+        "circle_count": 8,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "418.87",
+        "variant_set_id": "2024_P1_Q3_LINKED_06"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_07",
+      "variant_set_id": "2024_P1_Q3_LINKED_07",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 11 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 9 circles, correct to 2 decimal places.",
+      "expected_answer": "S_9 = 506.84",
+      "expected": "S_9 = 506.84",
+      "demonstration": "A_1 = pi(11)^2 = 121pi\nq_A = (1/2)^2 = 1/4\nS_9 = 121pi(1-(1/4)^9)/(1-1/4)\nS_9 = 506.84 cm^2",
+      "alternative_working": [
+        "A_1=pi(11)^2=121pi",
+        "S_9 = 484/3 pi (1-1/4^9)",
+        "S_9=506.84 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(11)^2",
+            "A_1=121pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_9=121pi(1-(1/4)^9)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_9=506.84",
+            "506.84cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(11)^2",
+            "A_1=121pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_9 = 484/3 pi (1-1/4^9)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_9=506.84",
+            "506.84cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(11)^2",
+            "area ratio q_A=1/2",
+            "S_9=A_1(1-(1/2)^9)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 11,
+        "circle_count": 9,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "506.84",
+        "variant_set_id": "2024_P1_Q3_LINKED_07"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_08",
+      "variant_set_id": "2024_P1_Q3_LINKED_08",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 12 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 10 circles, correct to 2 decimal places.",
+      "expected_answer": "S_10 = 603.19",
+      "expected": "S_10 = 603.19",
+      "demonstration": "A_1 = pi(12)^2 = 144pi\nq_A = (1/2)^2 = 1/4\nS_10 = 144pi(1-(1/4)^10)/(1-1/4)\nS_10 = 603.19 cm^2",
+      "alternative_working": [
+        "A_1=pi(12)^2=144pi",
+        "S_10 = 576/3 pi (1-1/4^10)",
+        "S_10=603.19 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(12)^2",
+            "A_1=144pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_10=144pi(1-(1/4)^10)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_10=603.19",
+            "603.19cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(12)^2",
+            "A_1=144pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_10 = 576/3 pi (1-1/4^10)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_10=603.19",
+            "603.19cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(12)^2",
+            "area ratio q_A=1/2",
+            "S_10=A_1(1-(1/2)^10)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 12,
+        "circle_count": 10,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "603.19",
+        "variant_set_id": "2024_P1_Q3_LINKED_08"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_09",
+      "variant_set_id": "2024_P1_Q3_LINKED_09",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 13 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 11 circles, correct to 2 decimal places.",
+      "expected_answer": "S_11 = 707.91",
+      "expected": "S_11 = 707.91",
+      "demonstration": "A_1 = pi(13)^2 = 169pi\nq_A = (1/2)^2 = 1/4\nS_11 = 169pi(1-(1/4)^11)/(1-1/4)\nS_11 = 707.91 cm^2",
+      "alternative_working": [
+        "A_1=pi(13)^2=169pi",
+        "S_11 = 676/3 pi (1-1/4^11)",
+        "S_11=707.91 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(13)^2",
+            "A_1=169pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_11=169pi(1-(1/4)^11)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_11=707.91",
+            "707.91cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(13)^2",
+            "A_1=169pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_11 = 676/3 pi (1-1/4^11)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_11=707.91",
+            "707.91cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(13)^2",
+            "area ratio q_A=1/2",
+            "S_11=A_1(1-(1/2)^11)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 13,
+        "circle_count": 11,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "707.91",
+        "variant_set_id": "2024_P1_Q3_LINKED_09"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_10",
+      "variant_set_id": "2024_P1_Q3_LINKED_10",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 14 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 12 circles, correct to 2 decimal places.",
+      "expected_answer": "S_12 = 821.00",
+      "expected": "S_12 = 821.00",
+      "demonstration": "A_1 = pi(14)^2 = 196pi\nq_A = (1/2)^2 = 1/4\nS_12 = 196pi(1-(1/4)^12)/(1-1/4)\nS_12 = 821.00 cm^2",
+      "alternative_working": [
+        "A_1=pi(14)^2=196pi",
+        "S_12 = 784/3 pi (1-1/4^12)",
+        "S_12=821.00 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(14)^2",
+            "A_1=196pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_12=196pi(1-(1/4)^12)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_12=821.00",
+            "821.00cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(14)^2",
+            "A_1=196pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_12 = 784/3 pi (1-1/4^12)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_12=821.00",
+            "821.00cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(14)^2",
+            "area ratio q_A=1/2",
+            "S_12=A_1(1-(1/2)^12)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 14,
+        "circle_count": 12,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "821.00",
+        "variant_set_id": "2024_P1_Q3_LINKED_10"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_11",
+      "variant_set_id": "2024_P1_Q3_LINKED_11",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 15 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 13 circles, correct to 2 decimal places.",
+      "expected_answer": "S_13 = 942.48",
+      "expected": "S_13 = 942.48",
+      "demonstration": "A_1 = pi(15)^2 = 225pi\nq_A = (1/2)^2 = 1/4\nS_13 = 225pi(1-(1/4)^13)/(1-1/4)\nS_13 = 942.48 cm^2",
+      "alternative_working": [
+        "A_1=pi(15)^2=225pi",
+        "S_13 = 900/3 pi (1-1/4^13)",
+        "S_13=942.48 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(15)^2",
+            "A_1=225pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_13=225pi(1-(1/4)^13)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_13=942.48",
+            "942.48cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(15)^2",
+            "A_1=225pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_13 = 900/3 pi (1-1/4^13)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_13=942.48",
+            "942.48cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(15)^2",
+            "area ratio q_A=1/2",
+            "S_13=A_1(1-(1/2)^13)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 15,
+        "circle_count": 13,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "942.48",
+        "variant_set_id": "2024_P1_Q3_LINKED_11"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_12",
+      "variant_set_id": "2024_P1_Q3_LINKED_12",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 16 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 14 circles, correct to 2 decimal places.",
+      "expected_answer": "S_14 = 1072.33",
+      "expected": "S_14 = 1072.33",
+      "demonstration": "A_1 = pi(16)^2 = 256pi\nq_A = (1/2)^2 = 1/4\nS_14 = 256pi(1-(1/4)^14)/(1-1/4)\nS_14 = 1072.33 cm^2",
+      "alternative_working": [
+        "A_1=pi(16)^2=256pi",
+        "S_14 = 1024/3 pi (1-1/4^14)",
+        "S_14=1072.33 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(16)^2",
+            "A_1=256pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_14=256pi(1-(1/4)^14)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_14=1072.33",
+            "1072.33cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(16)^2",
+            "A_1=256pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_14 = 1024/3 pi (1-1/4^14)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_14=1072.33",
+            "1072.33cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(16)^2",
+            "area ratio q_A=1/2",
+            "S_14=A_1(1-(1/2)^14)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 16,
+        "circle_count": 14,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "1072.33",
+        "variant_set_id": "2024_P1_Q3_LINKED_12"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_13",
+      "variant_set_id": "2024_P1_Q3_LINKED_13",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 17 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 15 circles, correct to 2 decimal places.",
+      "expected_answer": "S_15 = 1210.56",
+      "expected": "S_15 = 1210.56",
+      "demonstration": "A_1 = pi(17)^2 = 289pi\nq_A = (1/2)^2 = 1/4\nS_15 = 289pi(1-(1/4)^15)/(1-1/4)\nS_15 = 1210.56 cm^2",
+      "alternative_working": [
+        "A_1=pi(17)^2=289pi",
+        "S_15 = 1156/3 pi (1-1/4^15)",
+        "S_15=1210.56 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(17)^2",
+            "A_1=289pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_15=289pi(1-(1/4)^15)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_15=1210.56",
+            "1210.56cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(17)^2",
+            "A_1=289pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_15 = 1156/3 pi (1-1/4^15)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_15=1210.56",
+            "1210.56cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(17)^2",
+            "area ratio q_A=1/2",
+            "S_15=A_1(1-(1/2)^15)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 17,
+        "circle_count": 15,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "1210.56",
+        "variant_set_id": "2024_P1_Q3_LINKED_13"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_14",
+      "variant_set_id": "2024_P1_Q3_LINKED_14",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 18 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 16 circles, correct to 2 decimal places.",
+      "expected_answer": "S_16 = 1357.17",
+      "expected": "S_16 = 1357.17",
+      "demonstration": "A_1 = pi(18)^2 = 324pi\nq_A = (1/2)^2 = 1/4\nS_16 = 324pi(1-(1/4)^16)/(1-1/4)\nS_16 = 1357.17 cm^2",
+      "alternative_working": [
+        "A_1=pi(18)^2=324pi",
+        "S_16 = 1296/3 pi (1-1/4^16)",
+        "S_16=1357.17 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(18)^2",
+            "A_1=324pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_16=324pi(1-(1/4)^16)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_16=1357.17",
+            "1357.17cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(18)^2",
+            "A_1=324pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_16 = 1296/3 pi (1-1/4^16)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_16=1357.17",
+            "1357.17cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(18)^2",
+            "area ratio q_A=1/2",
+            "S_16=A_1(1-(1/2)^16)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 18,
+        "circle_count": 16,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "1357.17",
+        "variant_set_id": "2024_P1_Q3_LINKED_14"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_15",
+      "variant_set_id": "2024_P1_Q3_LINKED_15",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 19 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 17 circles, correct to 2 decimal places.",
+      "expected_answer": "S_17 = 1512.15",
+      "expected": "S_17 = 1512.15",
+      "demonstration": "A_1 = pi(19)^2 = 361pi\nq_A = (1/2)^2 = 1/4\nS_17 = 361pi(1-(1/4)^17)/(1-1/4)\nS_17 = 1512.15 cm^2",
+      "alternative_working": [
+        "A_1=pi(19)^2=361pi",
+        "S_17 = 1444/3 pi (1-1/4^17)",
+        "S_17=1512.15 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(19)^2",
+            "A_1=361pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_17=361pi(1-(1/4)^17)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_17=1512.15",
+            "1512.15cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(19)^2",
+            "A_1=361pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_17 = 1444/3 pi (1-1/4^17)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_17=1512.15",
+            "1512.15cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(19)^2",
+            "area ratio q_A=1/2",
+            "S_17=A_1(1-(1/2)^17)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 19,
+        "circle_count": 17,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "1512.15",
+        "variant_set_id": "2024_P1_Q3_LINKED_15"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_16",
+      "variant_set_id": "2024_P1_Q3_LINKED_16",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 20 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 18 circles, correct to 2 decimal places.",
+      "expected_answer": "S_18 = 1675.52",
+      "expected": "S_18 = 1675.52",
+      "demonstration": "A_1 = pi(20)^2 = 400pi\nq_A = (1/2)^2 = 1/4\nS_18 = 400pi(1-(1/4)^18)/(1-1/4)\nS_18 = 1675.52 cm^2",
+      "alternative_working": [
+        "A_1=pi(20)^2=400pi",
+        "S_18 = 1600/3 pi (1-1/4^18)",
+        "S_18=1675.52 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(20)^2",
+            "A_1=400pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_18=400pi(1-(1/4)^18)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_18=1675.52",
+            "1675.52cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(20)^2",
+            "A_1=400pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_18 = 1600/3 pi (1-1/4^18)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_18=1675.52",
+            "1675.52cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(20)^2",
+            "area ratio q_A=1/2",
+            "S_18=A_1(1-(1/2)^18)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 20,
+        "circle_count": 18,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "1675.52",
+        "variant_set_id": "2024_P1_Q3_LINKED_16"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_17",
+      "variant_set_id": "2024_P1_Q3_LINKED_17",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 21 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 19 circles, correct to 2 decimal places.",
+      "expected_answer": "S_19 = 1847.26",
+      "expected": "S_19 = 1847.26",
+      "demonstration": "A_1 = pi(21)^2 = 441pi\nq_A = (1/2)^2 = 1/4\nS_19 = 441pi(1-(1/4)^19)/(1-1/4)\nS_19 = 1847.26 cm^2",
+      "alternative_working": [
+        "A_1=pi(21)^2=441pi",
+        "S_19 = 1764/3 pi (1-1/4^19)",
+        "S_19=1847.26 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(21)^2",
+            "A_1=441pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_19=441pi(1-(1/4)^19)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_19=1847.26",
+            "1847.26cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(21)^2",
+            "A_1=441pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_19 = 1764/3 pi (1-1/4^19)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_19=1847.26",
+            "1847.26cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(21)^2",
+            "area ratio q_A=1/2",
+            "S_19=A_1(1-(1/2)^19)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 21,
+        "circle_count": 19,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "1847.26",
+        "variant_set_id": "2024_P1_Q3_LINKED_17"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_18",
+      "variant_set_id": "2024_P1_Q3_LINKED_18",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 22 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 20 circles, correct to 2 decimal places.",
+      "expected_answer": "S_20 = 2027.37",
+      "expected": "S_20 = 2027.37",
+      "demonstration": "A_1 = pi(22)^2 = 484pi\nq_A = (1/2)^2 = 1/4\nS_20 = 484pi(1-(1/4)^20)/(1-1/4)\nS_20 = 2027.37 cm^2",
+      "alternative_working": [
+        "A_1=pi(22)^2=484pi",
+        "S_20 = 1936/3 pi (1-1/4^20)",
+        "S_20=2027.37 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(22)^2",
+            "A_1=484pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_20=484pi(1-(1/4)^20)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_20=2027.37",
+            "2027.37cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(22)^2",
+            "A_1=484pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_20 = 1936/3 pi (1-1/4^20)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_20=2027.37",
+            "2027.37cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(22)^2",
+            "area ratio q_A=1/2",
+            "S_20=A_1(1-(1/2)^20)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 22,
+        "circle_count": 20,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "2027.37",
+        "variant_set_id": "2024_P1_Q3_LINKED_18"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_19",
+      "variant_set_id": "2024_P1_Q3_LINKED_19",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 23 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 21 circles, correct to 2 decimal places.",
+      "expected_answer": "S_21 = 2215.87",
+      "expected": "S_21 = 2215.87",
+      "demonstration": "A_1 = pi(23)^2 = 529pi\nq_A = (1/2)^2 = 1/4\nS_21 = 529pi(1-(1/4)^21)/(1-1/4)\nS_21 = 2215.87 cm^2",
+      "alternative_working": [
+        "A_1=pi(23)^2=529pi",
+        "S_21 = 2116/3 pi (1-1/4^21)",
+        "S_21=2215.87 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(23)^2",
+            "A_1=529pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_21=529pi(1-(1/4)^21)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_21=2215.87",
+            "2215.87cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(23)^2",
+            "A_1=529pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_21 = 2116/3 pi (1-1/4^21)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_21=2215.87",
+            "2215.87cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(23)^2",
+            "area ratio q_A=1/2",
+            "S_21=A_1(1-(1/2)^21)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 23,
+        "circle_count": 21,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "2215.87",
+        "variant_set_id": "2024_P1_Q3_LINKED_19"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_20",
+      "variant_set_id": "2024_P1_Q3_LINKED_20",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 24 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 22 circles, correct to 2 decimal places.",
+      "expected_answer": "S_22 = 2412.74",
+      "expected": "S_22 = 2412.74",
+      "demonstration": "A_1 = pi(24)^2 = 576pi\nq_A = (1/2)^2 = 1/4\nS_22 = 576pi(1-(1/4)^22)/(1-1/4)\nS_22 = 2412.74 cm^2",
+      "alternative_working": [
+        "A_1=pi(24)^2=576pi",
+        "S_22 = 2304/3 pi (1-1/4^22)",
+        "S_22=2412.74 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(24)^2",
+            "A_1=576pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_22=576pi(1-(1/4)^22)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_22=2412.74",
+            "2412.74cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(24)^2",
+            "A_1=576pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_22 = 2304/3 pi (1-1/4^22)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_22=2412.74",
+            "2412.74cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(24)^2",
+            "area ratio q_A=1/2",
+            "S_22=A_1(1-(1/2)^22)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 24,
+        "circle_count": 22,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "2412.74",
+        "variant_set_id": "2024_P1_Q3_LINKED_20"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_21",
+      "variant_set_id": "2024_P1_Q3_LINKED_21",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 25 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 23 circles, correct to 2 decimal places.",
+      "expected_answer": "S_23 = 2617.99",
+      "expected": "S_23 = 2617.99",
+      "demonstration": "A_1 = pi(25)^2 = 625pi\nq_A = (1/2)^2 = 1/4\nS_23 = 625pi(1-(1/4)^23)/(1-1/4)\nS_23 = 2617.99 cm^2",
+      "alternative_working": [
+        "A_1=pi(25)^2=625pi",
+        "S_23 = 2500/3 pi (1-1/4^23)",
+        "S_23=2617.99 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(25)^2",
+            "A_1=625pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_23=625pi(1-(1/4)^23)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_23=2617.99",
+            "2617.99cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(25)^2",
+            "A_1=625pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_23 = 2500/3 pi (1-1/4^23)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_23=2617.99",
+            "2617.99cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(25)^2",
+            "area ratio q_A=1/2",
+            "S_23=A_1(1-(1/2)^23)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 25,
+        "circle_count": 23,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "2617.99",
+        "variant_set_id": "2024_P1_Q3_LINKED_21"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_22",
+      "variant_set_id": "2024_P1_Q3_LINKED_22",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 26 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 24 circles, correct to 2 decimal places.",
+      "expected_answer": "S_24 = 2831.62",
+      "expected": "S_24 = 2831.62",
+      "demonstration": "A_1 = pi(26)^2 = 676pi\nq_A = (1/2)^2 = 1/4\nS_24 = 676pi(1-(1/4)^24)/(1-1/4)\nS_24 = 2831.62 cm^2",
+      "alternative_working": [
+        "A_1=pi(26)^2=676pi",
+        "S_24 = 2704/3 pi (1-1/4^24)",
+        "S_24=2831.62 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(26)^2",
+            "A_1=676pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_24=676pi(1-(1/4)^24)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_24=2831.62",
+            "2831.62cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(26)^2",
+            "A_1=676pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_24 = 2704/3 pi (1-1/4^24)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_24=2831.62",
+            "2831.62cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(26)^2",
+            "area ratio q_A=1/2",
+            "S_24=A_1(1-(1/2)^24)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 26,
+        "circle_count": 24,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "2831.62",
+        "variant_set_id": "2024_P1_Q3_LINKED_22"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_23",
+      "variant_set_id": "2024_P1_Q3_LINKED_23",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 27 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 25 circles, correct to 2 decimal places.",
+      "expected_answer": "S_25 = 3053.63",
+      "expected": "S_25 = 3053.63",
+      "demonstration": "A_1 = pi(27)^2 = 729pi\nq_A = (1/2)^2 = 1/4\nS_25 = 729pi(1-(1/4)^25)/(1-1/4)\nS_25 = 3053.63 cm^2",
+      "alternative_working": [
+        "A_1=pi(27)^2=729pi",
+        "S_25 = 2916/3 pi (1-1/4^25)",
+        "S_25=3053.63 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(27)^2",
+            "A_1=729pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_25=729pi(1-(1/4)^25)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_25=3053.63",
+            "3053.63cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(27)^2",
+            "A_1=729pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_25 = 2916/3 pi (1-1/4^25)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_25=3053.63",
+            "3053.63cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(27)^2",
+            "area ratio q_A=1/2",
+            "S_25=A_1(1-(1/2)^25)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 27,
+        "circle_count": 25,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "3053.63",
+        "variant_set_id": "2024_P1_Q3_LINKED_23"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_24",
+      "variant_set_id": "2024_P1_Q3_LINKED_24",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 28 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 26 circles, correct to 2 decimal places.",
+      "expected_answer": "S_26 = 3284.01",
+      "expected": "S_26 = 3284.01",
+      "demonstration": "A_1 = pi(28)^2 = 784pi\nq_A = (1/2)^2 = 1/4\nS_26 = 784pi(1-(1/4)^26)/(1-1/4)\nS_26 = 3284.01 cm^2",
+      "alternative_working": [
+        "A_1=pi(28)^2=784pi",
+        "S_26 = 3136/3 pi (1-1/4^26)",
+        "S_26=3284.01 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(28)^2",
+            "A_1=784pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_26=784pi(1-(1/4)^26)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_26=3284.01",
+            "3284.01cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(28)^2",
+            "A_1=784pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_26 = 3136/3 pi (1-1/4^26)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_26=3284.01",
+            "3284.01cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(28)^2",
+            "area ratio q_A=1/2",
+            "S_26=A_1(1-(1/2)^26)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 28,
+        "circle_count": 26,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "3284.01",
+        "variant_set_id": "2024_P1_Q3_LINKED_24"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_25",
+      "variant_set_id": "2024_P1_Q3_LINKED_25",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 29 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 27 circles, correct to 2 decimal places.",
+      "expected_answer": "S_27 = 3522.77",
+      "expected": "S_27 = 3522.77",
+      "demonstration": "A_1 = pi(29)^2 = 841pi\nq_A = (1/2)^2 = 1/4\nS_27 = 841pi(1-(1/4)^27)/(1-1/4)\nS_27 = 3522.77 cm^2",
+      "alternative_working": [
+        "A_1=pi(29)^2=841pi",
+        "S_27 = 3364/3 pi (1-1/4^27)",
+        "S_27=3522.77 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(29)^2",
+            "A_1=841pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_27=841pi(1-(1/4)^27)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_27=3522.77",
+            "3522.77cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(29)^2",
+            "A_1=841pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_27 = 3364/3 pi (1-1/4^27)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_27=3522.77",
+            "3522.77cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(29)^2",
+            "area ratio q_A=1/2",
+            "S_27=A_1(1-(1/2)^27)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 29,
+        "circle_count": 27,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "3522.77",
+        "variant_set_id": "2024_P1_Q3_LINKED_25"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_26",
+      "variant_set_id": "2024_P1_Q3_LINKED_26",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 30 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 28 circles, correct to 2 decimal places.",
+      "expected_answer": "S_28 = 3769.91",
+      "expected": "S_28 = 3769.91",
+      "demonstration": "A_1 = pi(30)^2 = 900pi\nq_A = (1/2)^2 = 1/4\nS_28 = 900pi(1-(1/4)^28)/(1-1/4)\nS_28 = 3769.91 cm^2",
+      "alternative_working": [
+        "A_1=pi(30)^2=900pi",
+        "S_28 = 3600/3 pi (1-1/4^28)",
+        "S_28=3769.91 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(30)^2",
+            "A_1=900pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_28=900pi(1-(1/4)^28)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_28=3769.91",
+            "3769.91cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(30)^2",
+            "A_1=900pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_28 = 3600/3 pi (1-1/4^28)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_28=3769.91",
+            "3769.91cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(30)^2",
+            "area ratio q_A=1/2",
+            "S_28=A_1(1-(1/2)^28)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 30,
+        "circle_count": 28,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "3769.91",
+        "variant_set_id": "2024_P1_Q3_LINKED_26"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_27",
+      "variant_set_id": "2024_P1_Q3_LINKED_27",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 31 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 29 circles, correct to 2 decimal places.",
+      "expected_answer": "S_29 = 4025.43",
+      "expected": "S_29 = 4025.43",
+      "demonstration": "A_1 = pi(31)^2 = 961pi\nq_A = (1/2)^2 = 1/4\nS_29 = 961pi(1-(1/4)^29)/(1-1/4)\nS_29 = 4025.43 cm^2",
+      "alternative_working": [
+        "A_1=pi(31)^2=961pi",
+        "S_29 = 3844/3 pi (1-1/4^29)",
+        "S_29=4025.43 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(31)^2",
+            "A_1=961pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_29=961pi(1-(1/4)^29)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_29=4025.43",
+            "4025.43cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(31)^2",
+            "A_1=961pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_29 = 3844/3 pi (1-1/4^29)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_29=4025.43",
+            "4025.43cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(31)^2",
+            "area ratio q_A=1/2",
+            "S_29=A_1(1-(1/2)^29)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 31,
+        "circle_count": 29,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "4025.43",
+        "variant_set_id": "2024_P1_Q3_LINKED_27"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_28",
+      "variant_set_id": "2024_P1_Q3_LINKED_28",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 32 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 30 circles, correct to 2 decimal places.",
+      "expected_answer": "S_30 = 4289.32",
+      "expected": "S_30 = 4289.32",
+      "demonstration": "A_1 = pi(32)^2 = 1024pi\nq_A = (1/2)^2 = 1/4\nS_30 = 1024pi(1-(1/4)^30)/(1-1/4)\nS_30 = 4289.32 cm^2",
+      "alternative_working": [
+        "A_1=pi(32)^2=1024pi",
+        "S_30 = 4096/3 pi (1-1/4^30)",
+        "S_30=4289.32 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(32)^2",
+            "A_1=1024pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_30=1024pi(1-(1/4)^30)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_30=4289.32",
+            "4289.32cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(32)^2",
+            "A_1=1024pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_30 = 4096/3 pi (1-1/4^30)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_30=4289.32",
+            "4289.32cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(32)^2",
+            "area ratio q_A=1/2",
+            "S_30=A_1(1-(1/2)^30)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 32,
+        "circle_count": 30,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "4289.32",
+        "variant_set_id": "2024_P1_Q3_LINKED_28"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_29",
+      "variant_set_id": "2024_P1_Q3_LINKED_29",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 33 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 31 circles, correct to 2 decimal places.",
+      "expected_answer": "S_31 = 4561.59",
+      "expected": "S_31 = 4561.59",
+      "demonstration": "A_1 = pi(33)^2 = 1089pi\nq_A = (1/2)^2 = 1/4\nS_31 = 1089pi(1-(1/4)^31)/(1-1/4)\nS_31 = 4561.59 cm^2",
+      "alternative_working": [
+        "A_1=pi(33)^2=1089pi",
+        "S_31 = 4356/3 pi (1-1/4^31)",
+        "S_31=4561.59 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(33)^2",
+            "A_1=1089pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_31=1089pi(1-(1/4)^31)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_31=4561.59",
+            "4561.59cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(33)^2",
+            "A_1=1089pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_31 = 4356/3 pi (1-1/4^31)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_31=4561.59",
+            "4561.59cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(33)^2",
+            "area ratio q_A=1/2",
+            "S_31=A_1(1-(1/2)^31)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 33,
+        "circle_count": 31,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "4561.59",
+        "variant_set_id": "2024_P1_Q3_LINKED_29"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.2_SET_30",
+      "variant_set_id": "2024_P1_Q3_LINKED_30",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.2",
+      "skill_id": "sequences.gp.sum",
+      "variant_question": "The first circle has radius 34 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 32 circles, correct to 2 decimal places.",
+      "expected_answer": "S_32 = 4842.24",
+      "expected": "S_32 = 4842.24",
+      "demonstration": "A_1 = pi(34)^2 = 1156pi\nq_A = (1/2)^2 = 1/4\nS_32 = 1156pi(1-(1/4)^32)/(1-1/4)\nS_32 = 4842.24 cm^2",
+      "alternative_working": [
+        "A_1=pi(34)^2=1156pi",
+        "S_32 = 4624/3 pi (1-1/4^32)",
+        "S_32=4842.24 cm^2"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(34)^2",
+            "A_1=1156pi"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the area ratio",
+          "marks": 1,
+          "forms": [
+            "q_A=(1/2)^2=1/4",
+            "q_A=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use the finite geometric sum",
+          "marks": 1,
+          "forms": [
+            "S_32=1156pi(1-(1/4)^32)/(1-1/4)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_32=4842.24",
+            "4842.24cm^2"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Find the first circle area",
+          "marks": 1,
+          "forms": [
+            "A_1=pi(34)^2",
+            "A_1=1156pi"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the simplified finite sum",
+          "marks": 2,
+          "forms": [
+            "S_32 = 4624/3 pi (1-1/4^32)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Round the total area",
+          "marks": 1,
+          "forms": [
+            "S_32=4842.24",
+            "4842.24cm^2"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "A_1=pi(34)^2",
+            "area ratio q_A=1/2",
+            "S_32=A_1(1-(1/2)^32)/(1-1/2)"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_AREA_RATIO",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 34,
+        "circle_count": 32,
+        "area_ratio_numerator": 1,
+        "area_ratio_denominator": 4,
+        "expected_area_sum": "4842.24",
+        "variant_set_id": "2024_P1_Q3_LINKED_30"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    }
+  ]
+}

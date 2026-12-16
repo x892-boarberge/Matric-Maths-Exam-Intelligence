@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2022_P1_Q1_112_FORMULA_ROUNDING_V1",
+  "skill_id": "algebra.quadratic.solve",
+  "question_id": "2022_P1_Q1.1.2",
+  "trigger_misconception": "M_2022_P1_Q1_112_SIGNED_COEFFICIENT_OR_ROUNDING",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The source diagnostic is tagged at Question 1 level, not specifically 1.1.2. It reports coefficient-sign, rounding, and calculator issues at cohort level; do not attribute a cause without visible evidence.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1574, "year": 2022, "paper": "P1", "question_number": "1", "subquestion_ref": null, "error_class": "general", "documented_error_summary": "Rounding/calculator difficulty; some candidates took b as 6 instead of -6."},
+  "lesson": {
+    "concept": "Use the signed coefficients from ax^2+bx+c=0 and round both roots only at the end.",
+    "why": "For 2x^2-6x+1=0, b=-6, so -b=6; the formula must preserve this sign.",
+    "example": {"problem": "Solve 2x^2-6x+1=0 to two decimals. Illustrative worked example using the official anchor.", "work": ["a=2, b=-6, c=1.", "x=(6 +/- sqrt(28))/4.", "The roots are about 2.8229 and 0.1771, so 2.82 or 0.18."]},
+    "probe": {"problem": "For 3x^2+5x-2=0, state a, b and c before using the formula.", "hint": "Copy each sign from standard form.", "expected": "a=3, b=5, c=-2."}
+  },
+  "diagnostic_boundary": "Record a sign error only if b or -b is visibly substituted incorrectly; record rounding only if shown. A final numeric answer alone cannot distinguish causes.",
+  "learner_message": "Keep the sign attached to each coefficient, then round both roots at the last step."
+}

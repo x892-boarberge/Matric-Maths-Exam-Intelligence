@@ -1,0 +1,40 @@
+{
+  "objective_id": "TO_2024_P2_Q7_7_4_GRAPH_EQUATION_V1",
+  "skill_id": "trig.equation.general",
+  "question_id": "2024_P2_Q7.4",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "7",
+    "subquestion_ref": "7.4",
+    "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "The report notes difficulty linking the equation to the two graphs and answers that list only displayed intersections rather than a general solution."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "DBE evidence is qualitative group reporting. The example and probe are hypothetical educator-authored practice, not observed individual responses. No active misconception trigger is asserted.",
+  "lesson": {
+    "concept": "Transform a trigonometric equation into an intersection of supplied graph functions, then extend roots by their shared period.",
+    "why": "Graph intersections show roots in one displayed interval; a general solution must include all periodic repeats.",
+    "example": {
+      "problem": "Solve 2cos^3 x-sin x=0 using tan x and cos 2x+1.",
+      "work": [
+        "cos x=0 is not a solution of the original equation; otherwise divide by cos x to obtain 2cos^2 x=tan x.",
+        "Use 2cos^2 x=cos 2x+1, so the equation is tan x=cos 2x+1.",
+        "The graph intersections in [-180°;180°] are -135° and 45°; they differ by 180°.",
+        "General solution: x=45°+180°k, k∈Z."
+      ],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "The graphs intersect at -135° and 45° in one display. How do these produce one general family?",
+      "hint": "Compare their difference with the common period 180°.",
+      "expected": "They are equivalent modulo 180°, so x=45°+180°k, k∈Z."
+    }
+  },
+  "learner_message": "Record the displayed intersections, check excluded cases, then extend by the shared period."
+}

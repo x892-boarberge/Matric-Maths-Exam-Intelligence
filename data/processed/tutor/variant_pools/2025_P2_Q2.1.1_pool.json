@@ -1,0 +1,855 @@
+{
+    "schema_version":  "1.0",
+    "pool_id":  "2025_P2_Q2.1.1_S7",
+    "family_id":  "2025_P2_Q2.1",
+    "source":  {
+                   "year":  2025,
+                   "paper":  "P2",
+                   "question_id":  "2025_P2_Q2",
+                   "subquestion":  "2.1.1",
+                   "exam_document":  "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+                   "exam_sha256":  "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+                   "exam_printed_page":  4,
+                   "official_memo_document":  "https://www.education.gov.za/LinkClick.aspx?fileticket=0Hh6qly8lfU%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742",
+                   "official_memo_sha256":  "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+                   "official_dbe_listing":  "https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/2025NovemberExamPapers.aspx",
+                   "memo_printed_page":  4,
+                   "local_memo_candidate":  "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+                   "local_memo_candidate_sha256":  "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+                   "local_memo_candidate_status":  "misidentified_as_2025_P1_preserved_and_not_used"
+               },
+    "skill_id":  "stats.cumulative.total",
+    "variant_authoring_provenance":  "source_faithful_parameter_variation",
+    "selection_policy":  "Exactly ten non-anchor variants selected for independent review; inactive for formal assessment pending QA.",
+    "official_anchor_excluded":  true,
+    "selected_variant_count":  10,
+    "variant_count":  10,
+    "independent_qa_status":  "awaiting_independent_math_QA",
+    "formal_assessment_status":  "inactive_pending_QA",
+    "examiner_fingerprint":  {
+                                 "fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                                 "official_source_question":  "2025_P2_Q2",
+                                 "features":  [
+                                                  "Cumulative frequency table at five 20-minute endpoints",
+                                                  "Calculate a total or interval from cumulative counts",
+                                                  "Convert cumulative counts to class frequencies",
+                                                  "Draw histogram bars on adjacent equal-width time bins",
+                                                  "Interpret skew direction from the histogram tail"
+                                              ],
+                                 "source_page":  4,
+                                 "verification_status":  "author checked against official question and memo; independent QA pending"
+                             },
+    "variant_count_note":  "Official anchor frequencies 16,24,19,8,3 are excluded; linked variant_set_id keeps the four Q2.1 subparts on the same synthetic table.",
+    "variants":  [
+                     {
+                         "variant_id":  "2025_P2_Q2.1.1_SET_01",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_01",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.1",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.cumulative.total",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 18; 0 \u003c t ≤ 40: 43; 0 \u003c t ≤ 60: 61; 0 \u003c t ≤ 80: 69; 0 \u003c t ≤ 100: 73. How many people visited this website on that day?",
+                         "expected_answer":  "73",
+                         "expected":  "73",
+                         "demonstration":  "The last cumulative frequency is 73, so the total number of visitors is 73.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "State the final cumulative frequency as total visitors",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "73",
+                                                               "73 people"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.1.total",
+                                                                    "criterion":  "Use the final cumulative frequency as the number of visitors",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo printed p.4 gives 70 (1)."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Read the final cumulative count."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           18,
+                                                                           43,
+                                                                           61,
+                                                                           69,
+                                                                           73
+                                                                       ],
+                                            "total":  73,
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  18
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  43
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  61
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  69
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  73
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_1_CUMULATIVE_TOTAL_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.1",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.1_SET_02",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_02",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.1",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.cumulative.total",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 15; 0 \u003c t ≤ 40: 37; 0 \u003c t ≤ 60: 57; 0 \u003c t ≤ 80: 66; 0 \u003c t ≤ 100: 70. How many people visited this website on that day?",
+                         "expected_answer":  "70",
+                         "expected":  "70",
+                         "demonstration":  "The last cumulative frequency is 70, so the total number of visitors is 70.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "State the final cumulative frequency as total visitors",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "70",
+                                                               "70 people"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.1.total",
+                                                                    "criterion":  "Use the final cumulative frequency as the number of visitors",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo printed p.4 gives 70 (1)."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Read the final cumulative count."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           15,
+                                                                           37,
+                                                                           57,
+                                                                           66,
+                                                                           70
+                                                                       ],
+                                            "total":  70,
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  15
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  37
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  57
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  66
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  70
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_1_CUMULATIVE_TOTAL_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.1",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.1_SET_03",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_03",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.1",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.cumulative.total",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 20; 0 \u003c t ≤ 40: 48; 0 \u003c t ≤ 60: 66; 0 \u003c t ≤ 80: 74; 0 \u003c t ≤ 100: 77. How many people visited this website on that day?",
+                         "expected_answer":  "77",
+                         "expected":  "77",
+                         "demonstration":  "The last cumulative frequency is 77, so the total number of visitors is 77.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "State the final cumulative frequency as total visitors",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "77",
+                                                               "77 people"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.1.total",
+                                                                    "criterion":  "Use the final cumulative frequency as the number of visitors",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo printed p.4 gives 70 (1)."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Read the final cumulative count."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           20,
+                                                                           48,
+                                                                           66,
+                                                                           74,
+                                                                           77
+                                                                       ],
+                                            "total":  77,
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  20
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  48
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  66
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  74
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  77
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_1_CUMULATIVE_TOTAL_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.1",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.1_SET_04",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_04",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.1",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.cumulative.total",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 17; 0 \u003c t ≤ 40: 44; 0 \u003c t ≤ 60: 65; 0 \u003c t ≤ 80: 74; 0 \u003c t ≤ 100: 78. How many people visited this website on that day?",
+                         "expected_answer":  "78",
+                         "expected":  "78",
+                         "demonstration":  "The last cumulative frequency is 78, so the total number of visitors is 78.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "State the final cumulative frequency as total visitors",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "78",
+                                                               "78 people"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.1.total",
+                                                                    "criterion":  "Use the final cumulative frequency as the number of visitors",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo printed p.4 gives 70 (1)."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Read the final cumulative count."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           17,
+                                                                           44,
+                                                                           65,
+                                                                           74,
+                                                                           78
+                                                                       ],
+                                            "total":  78,
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  17
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  44
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  65
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  74
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  78
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_1_CUMULATIVE_TOTAL_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.1",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.1_SET_05",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_05",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.1",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.cumulative.total",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 19; 0 \u003c t ≤ 40: 45; 0 \u003c t ≤ 60: 63; 0 \u003c t ≤ 80: 70; 0 \u003c t ≤ 100: 73. How many people visited this website on that day?",
+                         "expected_answer":  "73",
+                         "expected":  "73",
+                         "demonstration":  "The last cumulative frequency is 73, so the total number of visitors is 73.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "State the final cumulative frequency as total visitors",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "73",
+                                                               "73 people"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.1.total",
+                                                                    "criterion":  "Use the final cumulative frequency as the number of visitors",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo printed p.4 gives 70 (1)."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Read the final cumulative count."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           19,
+                                                                           45,
+                                                                           63,
+                                                                           70,
+                                                                           73
+                                                                       ],
+                                            "total":  73,
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  19
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  45
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  63
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  70
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  73
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_1_CUMULATIVE_TOTAL_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.1",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.1_SET_06",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_06",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.1",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.cumulative.total",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 14; 0 \u003c t ≤ 40: 37; 0 \u003c t ≤ 60: 57; 0 \u003c t ≤ 80: 67; 0 \u003c t ≤ 100: 72. How many people visited this website on that day?",
+                         "expected_answer":  "72",
+                         "expected":  "72",
+                         "demonstration":  "The last cumulative frequency is 72, so the total number of visitors is 72.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "State the final cumulative frequency as total visitors",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "72",
+                                                               "72 people"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.1.total",
+                                                                    "criterion":  "Use the final cumulative frequency as the number of visitors",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo printed p.4 gives 70 (1)."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Read the final cumulative count."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           14,
+                                                                           37,
+                                                                           57,
+                                                                           67,
+                                                                           72
+                                                                       ],
+                                            "total":  72,
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  14
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  37
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  57
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  67
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  72
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_1_CUMULATIVE_TOTAL_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.1",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.1_SET_07",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_07",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.1",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.cumulative.total",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 21; 0 \u003c t ≤ 40: 51; 0 \u003c t ≤ 60: 71; 0 \u003c t ≤ 80: 80; 0 \u003c t ≤ 100: 84. How many people visited this website on that day?",
+                         "expected_answer":  "84",
+                         "expected":  "84",
+                         "demonstration":  "The last cumulative frequency is 84, so the total number of visitors is 84.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "State the final cumulative frequency as total visitors",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "84",
+                                                               "84 people"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.1.total",
+                                                                    "criterion":  "Use the final cumulative frequency as the number of visitors",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo printed p.4 gives 70 (1)."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Read the final cumulative count."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           21,
+                                                                           51,
+                                                                           71,
+                                                                           80,
+                                                                           84
+                                                                       ],
+                                            "total":  84,
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  21
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  51
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  71
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  80
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  84
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_1_CUMULATIVE_TOTAL_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.1",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.1_SET_08",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_08",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.1",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.cumulative.total",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 16; 0 \u003c t ≤ 40: 42; 0 \u003c t ≤ 60: 64; 0 \u003c t ≤ 80: 74; 0 \u003c t ≤ 100: 78. How many people visited this website on that day?",
+                         "expected_answer":  "78",
+                         "expected":  "78",
+                         "demonstration":  "The last cumulative frequency is 78, so the total number of visitors is 78.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "State the final cumulative frequency as total visitors",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "78",
+                                                               "78 people"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.1.total",
+                                                                    "criterion":  "Use the final cumulative frequency as the number of visitors",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo printed p.4 gives 70 (1)."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Read the final cumulative count."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           16,
+                                                                           42,
+                                                                           64,
+                                                                           74,
+                                                                           78
+                                                                       ],
+                                            "total":  78,
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  16
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  42
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  64
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  74
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  78
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_1_CUMULATIVE_TOTAL_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.1",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.1_SET_09",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_09",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.1",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.cumulative.total",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 18; 0 \u003c t ≤ 40: 47; 0 \u003c t ≤ 60: 69; 0 \u003c t ≤ 80: 77; 0 \u003c t ≤ 100: 80. How many people visited this website on that day?",
+                         "expected_answer":  "80",
+                         "expected":  "80",
+                         "demonstration":  "The last cumulative frequency is 80, so the total number of visitors is 80.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "State the final cumulative frequency as total visitors",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "80",
+                                                               "80 people"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.1.total",
+                                                                    "criterion":  "Use the final cumulative frequency as the number of visitors",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo printed p.4 gives 70 (1)."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Read the final cumulative count."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           18,
+                                                                           47,
+                                                                           69,
+                                                                           77,
+                                                                           80
+                                                                       ],
+                                            "total":  80,
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  18
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  47
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  69
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  77
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  80
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_1_CUMULATIVE_TOTAL_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.1",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.1_SET_10",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_10",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.1",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.cumulative.total",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 20; 0 \u003c t ≤ 40: 47; 0 \u003c t ≤ 60: 68; 0 \u003c t ≤ 80: 78; 0 \u003c t ≤ 100: 82. How many people visited this website on that day?",
+                         "expected_answer":  "82",
+                         "expected":  "82",
+                         "demonstration":  "The last cumulative frequency is 82, so the total number of visitors is 82.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "State the final cumulative frequency as total visitors",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "82",
+                                                               "82 people"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.1.total",
+                                                                    "criterion":  "Use the final cumulative frequency as the number of visitors",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo printed p.4 gives 70 (1)."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Read the final cumulative count."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           20,
+                                                                           47,
+                                                                           68,
+                                                                           78,
+                                                                           82
+                                                                       ],
+                                            "total":  82,
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  20
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  47
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  68
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  78
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  82
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_1_CUMULATIVE_TOTAL_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.1",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     }
+                 ]
+}

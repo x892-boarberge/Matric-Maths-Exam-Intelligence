@@ -1,0 +1,31 @@
+{
+  "objective_id": "TO_2024_P2_Q1_2_CORRELATION_V1",
+  "skill_id": "stats.correlation.r",
+  "question_id": "2024_P2_Q1.2",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024, "paper": "P2", "question_number": "1", "subquestion_ref": "1.2", "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "The report notes unrounded −0.797945… and −0.79 answers but its text prints the target as 0.8 without a negative sign; the source calculation and official memo give −0.8."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "DBE evidence is aggregate reporting. Its signless target text is recorded as a source wording inconsistency; the official answer remains r=−0.8. Practice examples are hypothetical and do not create a misconception trigger.",
+  "lesson": {
+    "concept": "Read the correlation coefficient r, including its sign, and round as requested.",
+    "why": "The sign gives the direction of linear association; reporting only |r| loses that information.",
+    "example": {
+      "problem": "A dataset gives r=−0.8462. Write r to one decimal place.",
+      "work": ["Keep the negative sign.", "−0.8462 rounds to r=−0.8 to one decimal place."],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "For 2024 P2 Q1 the calculator gives r≈−0.797945. What coefficient should be written to one decimal place?",
+      "hint": "Round the coefficient but preserve its sign.",
+      "expected": "r=−0.8"
+    }
+  },
+  "learner_message": "Read r, not just its magnitude. Keep the negative sign and round the coefficient."
+}

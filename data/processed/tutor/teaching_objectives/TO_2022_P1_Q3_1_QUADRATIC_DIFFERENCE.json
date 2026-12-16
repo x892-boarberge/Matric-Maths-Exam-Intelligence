@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2022_P1_Q3_1_QUADRATIC_DIFFERENCE_V1",
+  "skill_id": "sequences.quadratic.difference",
+  "question_id": "2022_P1_Q3.1",
+  "trigger_misconception": "M_2022_P1_Q3_1_FIRST_DIFFERENCE_COEFFICIENTS",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The DBE diagnostic reports candidates failing to use a=1 and 3a+b=7. This is cohort evidence; only code a learner's coefficient use from visible work.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1596, "year": 2022, "paper": "P1", "question_number": "3", "subquestion_ref": "3.1", "error_class": "procedural", "documented_error_summary": "Candidates failed to identify a=1 and 3a+b=7; some substituted b=4 instead of showing why it follows."},
+  "lesson": {
+    "concept": "For T_n=an^2+bn+c, the first difference T_2-T_1 is 3a+b; here the coefficient a is 1.",
+    "why": "Use the given first difference to derive b rather than assuming the value the question asks you to show.",
+    "example": {"problem": "Given T_n=n^2+bn+9 and T_2-T_1=7, find b. Official anchor demonstration.", "work": ["T_1=1+b+9=b+10.", "T_2=4+2b+9=2b+13.", "T_2-T_1=b+3=7, so b=4."]},
+    "probe": {"problem": "For T_n=2n^2+bn+5, what is T_2-T_1 in terms of b?", "hint": "Substitute n=2 and n=1, then subtract.", "expected": "3a+b=6+b."}
+  },
+  "diagnostic_boundary": "If a learner writes b=4 without derivation, record the missing justification only; probe the difference formula before claiming they misunderstand it.",
+  "learner_message": "Use T2-T1 to connect the given first difference to b, and show where the coefficient of n squared enters."
+}

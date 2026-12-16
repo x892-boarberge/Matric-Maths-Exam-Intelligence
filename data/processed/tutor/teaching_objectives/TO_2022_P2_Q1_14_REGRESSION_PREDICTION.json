@@ -1,0 +1,49 @@
+{
+  "objective_id": "TO_2022_P2_Q1_14_REGRESSION_PREDICTION_V1",
+  "question_id": "2022_P2_Q1.4",
+  "skill_id": "stats.regression",
+  "source": {
+    "exam_page": 3,
+    "memo_page": 3,
+    "exam_sha256": "2AB6C4C7D1C8F202B20041BFCF46A1D5D390B8CA22D53EE80D75701EB851F000",
+    "memo_sha256": "683ADC90ABBDAB1804B14FF1015819FA3A732B707663138FCFE6EDDEBCAB7549"
+  },
+  "trigger_misconception": null,
+  "authoring_provenance": "official_question_and_authentic_memo; independent_author_recalculation; diagnostic_evidence_bounded",
+  "authoring_note": "Draft formative support only. DBE observations describe candidate groups; no learner-specific trigger is activated.",
+  "dbe_source": {
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_csv_line": 1662,
+    "year": 2022,
+    "paper": "P2",
+    "question_number": "1",
+    "subquestion_ref": "1.4",
+    "error_class": "procedural",
+    "documented_error_summary": "Some used a value other than 72; others substituted y=72 and solved for x.",
+    "page_reference_status": "not separately recorded by processed CSV",
+    "use_boundary": "Cohort-level evidence only; use visible learner work before attributing this error."
+  },
+  "diagnostic_policy": {
+    "population_evidence": "Use the cited report row only as cohort-level context.",
+    "learner_evidence": "Describe visible work; a wrong answer alone does not reveal its cause.",
+    "inference_rule": "Ask a neutral probe before attributing a foundational difficulty."
+  },
+  "lesson": {
+    "concept": "Use the regression relation in the direction of the requested prediction.",
+    "why": "The question supplies x=72 and asks for predicted y.",
+    "example": {
+      "problem": "Predict votes for a learner with popularity score 72.",
+      "work": [
+        "Rounded: ŷ=1.77+0.22(72)=17.61≈18. Unrounded coefficients give ŷ=17.922769…≈18."
+      ],
+      "status": "official examination item and independently recomputed method"
+    },
+    "probe": {
+      "problem": "Educator-authored practice probe, not an exam item: Use ŷ=3+0.4x to predict y when x=10.",
+      "hint": "Substitute the supplied x-value.",
+      "expected": "7."
+    }
+  },
+  "diagnostic_boundary": "Use the cited cohort evidence as context only; do not infer a misconception from an answer alone.",
+  "learner_message": "Substitute the given x-value and report predicted y."
+}

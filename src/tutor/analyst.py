@@ -15,6 +15,8 @@ require explicit intent — they read raw data.
 
 No LLM is invoked by any function in this module.
 """
+import json
+import math
 import sqlite3
 import statistics
 from pathlib import Path
@@ -23,6 +25,14 @@ from collections import defaultdict, Counter
 
 from .cohort_nodes import (
     DB, get_node, list_members, list_descendant_learners,
+    current_source_generation, _snapshot_freshness_status, get_rebuild_status,
+    _journal_freshness_evidence, _evidence_eligibility_policy,
+    EVIDENCE_ELIGIBILITY_POLICY_VERSION,
+    _source_generation_trigger_gaps,
+    _mandatory_source_generation_trigger_gaps,
+    _mastery_source_availability,
+    _snapshot_state_distribution_issues,
+    _unique_json_object,
 )
 
 
@@ -37,21 +47,306 @@ def _find_root():
 ROOT = _find_root()
 
 
+def _readonly_connection():
+    path = Path(DB).resolve()
+    if not path.is_file():
+        raise FileNotFoundError(f"Analytical database not found: {path}")
+    return sqlite3.connect(
+        path.as_uri() + "?mode=ro",
+        uri=True,
+        isolation_level=None,
+    )
+
+
+_GENERAL_SNAPSHOT_METRICS = frozenset({
+    "learner_count",
+    "active_count",
+    "attempt_count",
+    "pass_count",
+    "questions_asked",
+    "answers_given",
+    "answer_acceptance",
+    "improvement_after",
+})
+_MASTERY_DEPENDENT_METRICS = frozenset({"pending_retention"})
+_DEFAULT_COMPARISON_METRICS = (
+    "learner_count", "active_count", "attempt_count", "pass_count",
+)
+
+
+def _decode_source_missing(value):
+    if value is None:
+        return None
+    try:
+        decoded = json.loads(value) if isinstance(value, str) else value
+    except json.JSONDecodeError:
+        return None
+    return decoded if isinstance(decoded, list) else None
+
+
+def _snapshot_evidence_metadata(snapshot):
+    missing = snapshot.get("source_missing")
+    return {
+        "data_version": snapshot.get("data_version"),
+        "source_generation": snapshot.get("source_generation"),
+        "current_source_generation": snapshot.get("current_source_generation"),
+        "freshness_status": snapshot.get("freshness_status", "unknown"),
+        "source_missing": missing,
+        "source_coverage_status": (
+            "unknown" if missing is None else
+            "incomplete" if missing else "complete"
+        ),
+        "snapshot_source_missing": snapshot.get("snapshot_source_missing"),
+        "snapshot_source_coverage_status": snapshot.get(
+            "snapshot_source_coverage_status", "unknown"
+        ),
+        "source_tracking_gaps": snapshot.get("source_tracking_gaps", {}),
+        "current_source_availability": snapshot.get(
+            "current_source_availability", {}
+        ),
+        "last_rebuild_status": snapshot.get("last_rebuild_status", "unknown"),
+        "last_rebuild_error": snapshot.get("last_rebuild_error"),
+        "journal_freshness": snapshot.get(
+            "journal_freshness",
+            {"status": "unverified", "state": "unverified"},
+        ),
+        "evidence_provenance": snapshot.get("evidence_provenance"),
+        "evidence_eligibility_policy_version": (
+            EVIDENCE_ELIGIBILITY_POLICY_VERSION
+        ),
+        "evidence_eligibility": snapshot.get(
+            "evidence_eligibility",
+            _evidence_eligibility_policy(),
+        ),
+        "mastery_metric_status": snapshot.get("mastery_metric_status", "unknown"),
+        "mastery_freshness_status": snapshot.get(
+            "mastery_freshness_status", "unknown"
+        ),
+        "mastery_evidence_coverage": snapshot.get("mastery_evidence_coverage"),
+        "classification_status": snapshot.get("classification_status", "unknown"),
+    }
+
+
+def _comparison_evidence_metadata(node_a, node_b):
+    return {
+        "node_a_evidence": _snapshot_evidence_metadata(node_a),
+        "node_b_evidence": _snapshot_evidence_metadata(node_b),
+    }
+
+
+def _comparison_unavailable(node_a, node_b, metric, reason):
+    """Return an unavailable comparison without implying a numeric result."""
+    result = {
+        "error": "metric comparison unavailable",
+        "comparison_status": "unavailable",
+        "node_a": node_a.get("node_id"),
+        "node_b": node_b.get("node_id"),
+        "metric": metric,
+        "reason": reason,
+        "node_a_freshness": node_a.get("freshness_status", "unknown"),
+        "node_b_freshness": node_b.get("freshness_status", "unknown"),
+    }
+    result.update(_comparison_evidence_metadata(node_a, node_b))
+    return result
+
+
+def _numeric_metric_issue(snapshot, metric, cohort_label):
+    if metric not in snapshot:
+        return f"{cohort_label} snapshot does not contain metric {metric!r}"
+    value = snapshot[metric]
+    if value is None:
+        return f"{cohort_label} metric {metric!r} is unavailable (null)"
+    if type(value) not in (int, float) or not math.isfinite(value):
+        return f"{cohort_label} metric {metric!r} is not a finite number"
+    return None
+
+
+def _mastery_metric_issue(snapshot, cohort_label):
+    status = snapshot.get("mastery_metric_status", "unknown")
+    if status != "available":
+        return f"{cohort_label} mastery metric status is {status!r}"
+    freshness = snapshot.get("mastery_freshness_status", "unknown")
+    if freshness != "fresh":
+        return f"{cohort_label} mastery freshness status is {freshness!r}"
+    coverage = snapshot.get("mastery_evidence_coverage")
+    if not isinstance(coverage, dict) or coverage.get("status") != "complete":
+        coverage_status = (
+            coverage.get("status", "unknown")
+            if isinstance(coverage, dict) else "unknown"
+        )
+        return f"{cohort_label} mastery evidence coverage is {coverage_status!r}"
+    availability = snapshot.get("current_source_availability")
+    mastery_source = (
+        availability.get("mastery_decision")
+        if isinstance(availability, dict) else None
+    )
+    if (
+        not isinstance(mastery_source, dict)
+        or mastery_source.get("status") != "available"
+    ):
+        return f"{cohort_label} current mastery source is unavailable"
+    return None
+
+
+def _history_evidence_metadata(snapshots):
+    return [
+        {
+            "data_version": snapshot.get("data_version"),
+            **_snapshot_evidence_metadata(snapshot),
+        }
+        for snapshot in snapshots
+    ]
+
+
 def _get_snapshots(node_id, limit=10, conn=None):
     """Internal: fetch N most recent snapshots of a node, newest first."""
     close_after = False
     if conn is None:
-        conn = sqlite3.connect(DB)
+        conn = _readonly_connection()
         conn.row_factory = sqlite3.Row
         close_after = True
+    read_transaction_started = False
     try:
-        rows = conn.execute(
+        if not conn.in_transaction:
+            conn.execute("BEGIN")
+            read_transaction_started = True
+        cur = conn.execute(
             "SELECT * FROM cohort_node WHERE node_id = ? "
             "ORDER BY computed_at DESC LIMIT ?",
             (node_id, limit),
-        ).fetchall()
-        return [dict(r) for r in rows]
+        )
+        rows = cur.fetchall()
+        columns = [column[0] for column in cur.description]
+        generation = current_source_generation(conn)
+        trigger_gaps = _source_generation_trigger_gaps(conn)
+        general_tracking_gaps = _mandatory_source_generation_trigger_gaps(
+            trigger_gaps
+        )
+        mastery_available, mastery_issues = _mastery_source_availability(
+            conn, trigger_gaps
+        )
+        rebuild_status = get_rebuild_status(conn, node_id)
+        journal_evidence = _journal_freshness_evidence(
+            conn,
+            node_id,
+            snapshot_data_version=snapshot.get("data_version"),
+            snapshot_generation=snapshot.get("source_generation"),
+        )
+        snapshots = []
+        for row in rows:
+            snapshot = (
+                dict(row) if hasattr(row, "keys")
+                else dict(zip(columns, row))
+            )
+            snapshot_missing = _decode_source_missing(
+                snapshot.get("source_missing")
+            )
+            snapshot["snapshot_source_missing"] = snapshot_missing
+            snapshot["freshness_status"] = _snapshot_freshness_status(
+                snapshot.get("source_generation"), generation,
+                source_tracking_complete=not general_tracking_gaps,
+                rebuild_status=rebuild_status,
+                journal_evidence=journal_evidence,
+            )
+            snapshot["journal_freshness"] = journal_evidence
+            snapshot["evidence_eligibility"] = _evidence_eligibility_policy()
+            snapshot["source_tracking_gaps"] = trigger_gaps
+            snapshot["current_source_availability"] = {
+                "mastery_decision": {
+                    "status": "available" if mastery_available else "unavailable",
+                    "issues": mastery_issues,
+                }
+            }
+            mastery_captured = (
+                snapshot_missing is not None
+                and "mastery_decision" not in snapshot_missing
+            )
+            if snapshot_missing is not None:
+                current_missing = (
+                    [] if mastery_available else ["mastery_decision"]
+                )
+                snapshot["source_missing"] = sorted(
+                    set(snapshot_missing) | set(current_missing)
+                )
+            else:
+                snapshot["source_missing"] = None
+            snapshot["source_coverage_status"] = (
+                "unknown" if snapshot["source_missing"] is None else
+                "incomplete" if snapshot["source_missing"] else "complete"
+            )
+            try:
+                distribution = json.loads(
+                    snapshot.get("state_distribution") or "{}",
+                    object_pairs_hook=_unique_json_object,
+                )
+            except (json.JSONDecodeError, TypeError, ValueError):
+                distribution = None
+            distribution_issues = _snapshot_state_distribution_issues(
+                distribution, snapshot.get("learner_count"),
+                snapshot.get("active_count"),
+            )
+            active = snapshot.get("active_count")
+            unknown = (
+                distribution.get("unclassified")
+                if not distribution_issues else None
+            )
+            known = (
+                active - unknown
+                if type(active) is int and type(unknown) is int else None
+            )
+            if not mastery_captured or not mastery_available:
+                mastery_coverage = "unavailable"
+            elif distribution_issues:
+                mastery_coverage = "unknown"
+            elif active == 0 or known == 0:
+                mastery_coverage = "unavailable"
+            elif unknown:
+                mastery_coverage = "partial"
+            else:
+                mastery_coverage = "complete"
+            snapshot["mastery_evidence_coverage"] = {
+                "status": mastery_coverage,
+                "active_learners": active if type(active) is int else None,
+                "learners_with_qualifying_evidence": (
+                    known if mastery_captured and mastery_available
+                    and not distribution_issues else None
+                ),
+                "learners_without_qualifying_evidence": (
+                    unknown if mastery_captured and mastery_available
+                    and not distribution_issues else None
+                ),
+            }
+            snapshot["mastery_metric_status"] = {
+                "complete": "available", "partial": "partial",
+            }.get(mastery_coverage, "unavailable")
+            snapshot["mastery_freshness_status"] = (
+                snapshot["freshness_status"]
+                if mastery_captured and mastery_available else "unavailable"
+            )
+            if distribution_issues or not mastery_captured or not mastery_available:
+                snapshot["classification_status"] = "unavailable"
+            elif unknown and known:
+                snapshot["classification_status"] = "partial"
+            elif unknown:
+                snapshot["classification_status"] = "unavailable"
+            else:
+                snapshot["classification_status"] = "available"
+            snapshot["classification_validation_issues"] = distribution_issues
+            snapshot["last_rebuild_status"] = (
+                rebuild_status["status"] if rebuild_status else "unknown"
+            )
+            snapshot["last_rebuild_error"] = (
+                rebuild_status["error"] if rebuild_status else None
+            )
+            snapshots.append(snapshot)
+        return snapshots
+    except Exception:
+        if read_transaction_started and conn.in_transaction:
+            conn.rollback()
+        raise
     finally:
+        if read_transaction_started and conn.in_transaction:
+            conn.commit()
         if close_after:
             conn.close()
 
@@ -69,6 +364,32 @@ def list_snapshots(node_id, limit=20, conn=None):
             "active_count": s["active_count"],
             "attempt_count": s["attempt_count"],
             "pass_count": s["pass_count"],
+            "source_generation": s.get("source_generation"),
+            "freshness_status": s["freshness_status"],
+            "source_missing": s.get("source_missing"),
+            "source_coverage_status": _snapshot_evidence_metadata(s)[
+                "source_coverage_status"
+            ],
+            "source_tracking_gaps": s.get("source_tracking_gaps", {}),
+            "last_rebuild_status": s.get("last_rebuild_status", "unknown"),
+            "last_rebuild_error": s.get("last_rebuild_error"),
+            "journal_freshness": s.get(
+                "journal_freshness",
+                {"status": "unverified", "state": "unverified"},
+            ),
+            "evidence_eligibility_policy_version": (
+                EVIDENCE_ELIGIBILITY_POLICY_VERSION
+            ),
+            "evidence_eligibility": s.get(
+                "evidence_eligibility",
+                _evidence_eligibility_policy(),
+            ),
+            "mastery_metric_status": s.get("mastery_metric_status", "unknown"),
+            "mastery_freshness_status": s.get(
+                "mastery_freshness_status", "unknown"
+            ),
+            "mastery_evidence_coverage": s.get("mastery_evidence_coverage"),
+            "classification_status": s.get("classification_status", "unknown"),
         }
         for s in snaps
     ]
@@ -85,20 +406,39 @@ def find_anomaly(node_id, metric="attempt_count", window=7, threshold=2.0, conn=
     """
     snaps = _get_snapshots(node_id, limit=window + 1, conn=conn)
     if len(snaps) < 3:
-        return {
+        result = {
             "error": "insufficient history",
             "snapshots_found": len(snaps),
             "minimum_required": 3,
             "hint": "run rebuild_all_nodes.py multiple times to accumulate history",
         }
+        if snaps:
+            result.update(_snapshot_evidence_metadata(snaps[0]))
+            result["source_coverage_by_snapshot"] = _history_evidence_metadata(snaps)
+        return result
 
     latest = snaps[0]
+    if latest["freshness_status"] != "fresh":
+        result = {
+            "error": "latest snapshot is not fresh",
+            "freshness_status": latest["freshness_status"],
+            "node_id": node_id,
+        }
+        result.update(_snapshot_evidence_metadata(latest))
+        result["source_coverage_by_snapshot"] = _history_evidence_metadata(snaps)
+        return result
     baseline = snaps[1:]
     values = [s.get(metric) for s in baseline if s.get(metric) is not None]
     if not values:
-        return {"error": f"metric '{metric}' not found in baseline snapshots"}
+        result = {"error": f"metric '{metric}' not found in baseline snapshots"}
+        result.update(_snapshot_evidence_metadata(latest))
+        result["source_coverage_by_snapshot"] = _history_evidence_metadata(snaps)
+        return result
     if latest.get(metric) is None:
-        return {"error": f"metric '{metric}' not found in latest snapshot"}
+        result = {"error": f"metric '{metric}' not found in latest snapshot"}
+        result.update(_snapshot_evidence_metadata(latest))
+        result["source_coverage_by_snapshot"] = _history_evidence_metadata(snaps)
+        return result
 
     current = latest[metric]
     mean = statistics.mean(values)
@@ -109,7 +449,7 @@ def find_anomaly(node_id, metric="attempt_count", window=7, threshold=2.0, conn=
     else:
         z = (current - mean) / stdev
 
-    return {
+    result = {
         "node_id": node_id,
         "metric": metric,
         "current": current,
@@ -121,6 +461,9 @@ def find_anomaly(node_id, metric="attempt_count", window=7, threshold=2.0, conn=
         "snapshots_used": len(values),
         "window": window,
     }
+    result.update(_snapshot_evidence_metadata(latest))
+    result["source_coverage_by_snapshot"] = _history_evidence_metadata(snaps)
+    return result
 
 
 def compare(node_a, node_b, metric=None, conn=None):
@@ -131,40 +474,108 @@ def compare(node_a, node_b, metric=None, conn=None):
     If `metric` given, returns {a, b, delta} for that metric.
     Else returns per-metric diffs for learner/active/attempt/pass counts.
     """
-    a = get_node(node_a, conn=conn)
-    b = get_node(node_b, conn=conn)
-    if not a or not b:
-        return {
-            "error": "node not found",
-            "node_a_found": bool(a),
-            "node_b_found": bool(b),
-        }
+    close_after = False
+    if conn is None:
+        conn = _readonly_connection()
+        conn.row_factory = sqlite3.Row
+        close_after = True
+    read_transaction_started = False
+    try:
+        if not conn.in_transaction:
+            conn.execute("BEGIN")
+            read_transaction_started = True
+        a = get_node(node_a, conn=conn)
+        b = get_node(node_b, conn=conn)
+        if not a or not b:
+            result = {
+                "error": "node not found",
+                "node_a_found": bool(a),
+                "node_b_found": bool(b),
+            }
+            if a:
+                result["node_a_evidence"] = _snapshot_evidence_metadata(a)
+            if b:
+                result["node_b_evidence"] = _snapshot_evidence_metadata(b)
+            return result
 
-    if metric:
-        va = a.get(metric, 0) or 0
-        vb = b.get(metric, 0) or 0
-        return {
-            "node_a": node_a,
-            "node_b": node_b,
-            "metric": metric,
-            "a": va,
-            "b": vb,
-            "delta": vb - va,
-            "pct_change": round((vb - va) / va * 100, 2) if va else None,
-        }
+        if a["freshness_status"] != "fresh" or b["freshness_status"] != "fresh":
+            result = {
+                "error": "one or more snapshots are not fresh",
+                "node_a_freshness": a["freshness_status"],
+                "node_b_freshness": b["freshness_status"],
+            }
+            result.update(_comparison_evidence_metadata(a, b))
+            return result
 
-    metrics = ("learner_count", "active_count", "attempt_count", "pass_count")
-    diffs = {}
-    for m in metrics:
-        va = a.get(m, 0) or 0
-        vb = b.get(m, 0) or 0
-        diffs[m] = {
-            "a": va,
-            "b": vb,
-            "delta": vb - va,
-            "pct_change": round((vb - va) / va * 100, 2) if va else None,
+        if metric is not None:
+            supported_metrics = (
+                _GENERAL_SNAPSHOT_METRICS | _MASTERY_DEPENDENT_METRICS
+            )
+            if not isinstance(metric, str) or metric not in supported_metrics:
+                return _comparison_unavailable(
+                    a, b, metric,
+                    f"unsupported snapshot metric {metric!r}",
+                )
+
+            if metric in _MASTERY_DEPENDENT_METRICS:
+                for cohort_label, snapshot in (("node_a", a), ("node_b", b)):
+                    issue = _mastery_metric_issue(snapshot, cohort_label)
+                    if issue:
+                        return _comparison_unavailable(a, b, metric, issue)
+
+            issue = _numeric_metric_issue(a, metric, "node_a")
+            if issue:
+                return _comparison_unavailable(a, b, metric, issue)
+            issue = _numeric_metric_issue(b, metric, "node_b")
+            if issue:
+                return _comparison_unavailable(a, b, metric, issue)
+
+            va = a[metric]
+            vb = b[metric]
+            result = {
+                "node_a": node_a,
+                "node_b": node_b,
+                "metric": metric,
+                "a": va,
+                "b": vb,
+                "delta": vb - va,
+                "pct_change": round((vb - va) / va * 100, 2) if va else None,
+                "freshness_status": "fresh",
+            }
+            result.update(_comparison_evidence_metadata(a, b))
+            return result
+
+        diffs = {}
+        for m in _DEFAULT_COMPARISON_METRICS:
+            issue = _numeric_metric_issue(a, m, "node_a")
+            if issue:
+                return _comparison_unavailable(a, b, m, issue)
+            issue = _numeric_metric_issue(b, m, "node_b")
+            if issue:
+                return _comparison_unavailable(a, b, m, issue)
+            va = a[m]
+            vb = b[m]
+            diffs[m] = {
+                "a": va,
+                "b": vb,
+                "delta": vb - va,
+                "pct_change": round((vb - va) / va * 100, 2) if va else None,
+            }
+        result = {
+            "node_a": node_a, "node_b": node_b, "diffs": diffs,
+            "freshness_status": "fresh",
         }
-    return {"node_a": node_a, "node_b": node_b, "diffs": diffs}
+        result.update(_comparison_evidence_metadata(a, b))
+        return result
+    except Exception:
+        if read_transaction_started and conn.in_transaction:
+            conn.rollback()
+        raise
+    finally:
+        if read_transaction_started and conn.in_transaction:
+            conn.commit()
+        if close_after:
+            conn.close()
 
 
 def _learner_metrics(learner_ids, days=30, conn=None):
@@ -173,7 +584,7 @@ def _learner_metrics(learner_ids, days=30, conn=None):
     """
     close_after = False
     if conn is None:
-        conn = sqlite3.connect(DB)
+        conn = _readonly_connection()
         close_after = True
     try:
         since = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
@@ -245,7 +656,7 @@ def slice_learners(node_id, where=None, days=30, conn=None):
     """
     close_after = False
     if conn is None:
-        conn = sqlite3.connect(DB)
+        conn = _readonly_connection()
         close_after = True
     try:
         members = list_descendant_learners(node_id, conn=conn)
@@ -312,7 +723,7 @@ def correlate(node_id, metric_a, metric_b, days=30, conn=None):
     """
     close_after = False
     if conn is None:
-        conn = sqlite3.connect(DB)
+        conn = _readonly_connection()
         close_after = True
     try:
         members = list_descendant_learners(node_id, conn=conn)
@@ -398,3 +809,179 @@ def correlate(node_id, metric_a, metric_b, days=30, conn=None):
     finally:
         if close_after:
             conn.close()
+
+
+def diagnostic_evidence_report(question_id="2025_P1_Q2", conn=None):
+    """Summarise collected DBE evidence and current tutor coverage for one question.
+
+    This report never opens the configured learner database implicitly. If an
+    explicitly supplied learner-store connection is available, it returns only
+    aggregate attempt counts from records whose existing Brain provenance tier
+    is ``real_learner``. That tier is recorded provenance, not independent
+    identity verification, prevalence, causation, or evidence of effectiveness.
+    """
+    from .dbe_diagnostic_evidence import (
+        load_question_findings,
+        root_cause_hypotheses,
+        tutor_support_for_question,
+    )
+
+    evidence = load_question_findings(question_id)
+    support = tutor_support_for_question(question_id)
+    hypotheses = root_cause_hypotheses(question_id)
+
+    skill_reports = {}
+    for finding in evidence["findings"]:
+        skill_id = finding.get("skill_id")
+        if not skill_id or not finding.get("subquestion_ref"):
+            continue
+        dbe_subquestion = finding["subquestion_ref"]
+        tutor_subquestion = dbe_subquestion.removeprefix("2.")
+        tutor_question_id = f"{evidence['question_id']}.{tutor_subquestion}"
+        try:
+            from .question_loader import subquestion_info
+            template = subquestion_info(tutor_question_id) or {}
+        except Exception:
+            template = {}
+        entry = skill_reports.setdefault(skill_id, {
+            "skill_id": skill_id,
+            "subquestions": [],
+            "template_skill_ids": [],
+            "related_skill_ids": [],
+        })
+        if dbe_subquestion not in entry["subquestions"]:
+            entry["subquestions"].append(dbe_subquestion)
+        template_skill = template.get("skill_id")
+        if template_skill and template_skill not in entry["template_skill_ids"]:
+            entry["template_skill_ids"].append(template_skill)
+        for related in template.get("requires_skills", []):
+            if related and related not in entry["related_skill_ids"]:
+                entry["related_skill_ids"].append(related)
+
+    prerequisite_hypotheses = []
+    for hypothesis in hypotheses:
+        subquestion = next((
+            finding.get("subquestion_ref")
+            for finding in evidence["findings"]
+            if any(link.get("misconception_id") == hypothesis.get("misconception_id")
+                   for link in finding.get("misconception_links", []))
+        ), None)
+        prerequisite_hypotheses.append({
+            "subquestion_ref": subquestion,
+            "hypothesis_id": hypothesis.get("hypothesis_id"),
+            "misconception_id": hypothesis.get("misconception_id"),
+            "possible_weakness": hypothesis.get("hypothesis"),
+            "claim_type": hypothesis.get("claim_type"),
+            "established": False,
+            "probe": hypothesis.get("probe"),
+        })
+
+    recommendations = [
+        {
+            "finding_id": finding["finding_id"],
+            "scope": finding["scope"],
+            "subquestion_ref": finding["subquestion_ref"],
+            "recommendation": finding["source_text"],
+            "provenance": "DBE diagnostic; question-level unless a subquestion is present",
+        }
+        for finding in evidence["findings"]
+        if finding.get("source_section") == "suggestions"
+    ]
+
+    real_evidence = {
+        "status": "unavailable",
+        "attempt_records": None,
+        "attempts_by_skill": {},
+        "attempts_by_misconception": {},
+        "provenance_counts": None,
+        "reason": "No learner-store connection was supplied.",
+        "identity_independently_verified": False,
+        "interpretation_limit": (
+            "Recorded provenance counts are attempt records only; they do not establish "
+            "population prevalence, root cause, correlation, or teaching effectiveness."
+        ),
+    }
+    if conn is not None:
+        try:
+            attempt_table = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='attempt'"
+            ).fetchone()
+            if attempt_table is None:
+                real_evidence["reason"] = "The supplied database has no attempt table."
+            else:
+                columns = {
+                    row[1] for row in conn.execute("PRAGMA table_info(attempt)")
+                }
+                required = {"question_id", "skill_id", "misconception_id", "evidence_json"}
+                if not required.issubset(columns):
+                    real_evidence["reason"] = (
+                        "The supplied attempt schema lacks provenance or question fields."
+                    )
+                else:
+                    parent_id = evidence["question_id"]
+                    exact_prefix = parent_id + "."
+                    drill_prefix = "drill_" + parent_id + "."
+                    rows = conn.execute(
+                        "SELECT skill_id, misconception_id, evidence_json FROM attempt "
+                        "WHERE question_id = ? "
+                        "OR substr(question_id, 1, ?) = ? "
+                        "OR substr(question_id, 1, ?) = ?",
+                        (parent_id, len(exact_prefix), exact_prefix,
+                         len(drill_prefix), drill_prefix),
+                    ).fetchall()
+                    from .learner_store import provenance_from_evidence_json
+                    provenance_counts = Counter()
+                    skill_counts = Counter()
+                    misconception_counts = Counter()
+                    real_count = 0
+                    for row in rows:
+                        provenance = provenance_from_evidence_json(row[2])
+                        provenance_counts[provenance] += 1
+                        if provenance != "real_learner":
+                            continue
+                        real_count += 1
+                        if row[0]:
+                            skill_counts[row[0]] += 1
+                        if row[1]:
+                            misconception_counts[row[1]] += 1
+                    real_evidence.update({
+                        "status": (
+                            "available_by_recorded_provenance"
+                            if real_count else "none"
+                        ),
+                        "attempt_records": real_count,
+                        "attempts_by_skill": dict(skill_counts),
+                        "attempts_by_misconception": dict(misconception_counts),
+                        "provenance_counts": dict(provenance_counts),
+                        "reason": (
+                            "Counts use only the recorded real_learner provenance tier."
+                            if real_count else
+                            "No matching attempts are recorded with real_learner provenance."
+                        ),
+                    })
+        except sqlite3.Error as exc:
+            real_evidence["reason"] = (
+                f"The supplied learner evidence could not be read ({type(exc).__name__})."
+            )
+
+    return {
+        "question_id": evidence["question_id"],
+        "year": evidence["year"],
+        "paper": evidence["paper"],
+        "question_number": evidence["question_number"],
+        "dbe_documented_findings": evidence["findings"],
+        "skill_reports": list(skill_reports.values()),
+        "tutor_diagnosis_coverage": {
+            "supported": support["supported"],
+            "unsupported_or_untested": support["unsupported_or_unscoped"],
+        },
+        "candidate_root_causes_and_probes": prerequisite_hypotheses,
+        "candidate_teaching_improvements": recommendations,
+        "real_learner_evidence": real_evidence,
+        "source_status": evidence["source_status"],
+        "limitations": evidence["limitations"] + [
+            "DBE diagnostic findings describe examination cohorts, not individual learner observations.",
+            "Educator hypotheses are not established causes and do not promote teaching policy.",
+            "Attempt counts by recorded provenance are not population prevalence, correlation, or teaching-effectiveness estimates.",
+        ],
+    }

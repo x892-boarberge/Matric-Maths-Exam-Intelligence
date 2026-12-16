@@ -83,12 +83,19 @@ def mark_missing_overdue(conn, grace_days=None):
         if not due:
             continue
         if now > due + timedelta(days=grace_days):
-            conn.execute(
+            cursor = conn.execute(
                 "UPDATE mastery_decision SET retention_status = 'missing' "
                 "WHERE decision_id = ? AND retention_status = 'pending'",
                 (decision_id,),
             )
-            updated += 1
+            if cursor.rowcount == 1:
+                updated += 1
+            elif cursor.rowcount > 1:
+                if conn.in_transaction:
+                    conn.rollback()
+                raise RuntimeError(
+                    f"Ambiguous overdue update for {decision_id}"
+                )
     if updated:
         conn.commit()
     return updated
@@ -104,7 +111,7 @@ def log_retention_result(conn, decision_id, pass_result,
     evidence: dict with per-question results, marks, misconception_ids
     """
     status = "passed" if pass_result else "failed"
-    conn.execute(
+    cursor = conn.execute(
         """UPDATE mastery_decision
            SET retention_status = ?,
                retention_attempted_at = ?,
@@ -121,13 +128,19 @@ def log_retention_result(conn, decision_id, pass_result,
             decision_id,
         ),
     )
+    if cursor.rowcount != 1:
+        if conn.in_transaction:
+            conn.rollback()
+        raise RuntimeError(
+            f"Retention decision was not uniquely persisted: {decision_id}"
+        )
     conn.commit()
     return status
 
 
 def dismiss_decision(conn, decision_id, reason=""):
     """Mark a retention check as permanently dismissed (learner opted out)."""
-    conn.execute(
+    cursor = conn.execute(
         """UPDATE mastery_decision
            SET retention_status = 'dismissed',
                retention_attempted_at = ?,
@@ -135,6 +148,12 @@ def dismiss_decision(conn, decision_id, reason=""):
            WHERE decision_id = ?""",
         (_now().isoformat(), reason or "learner opted out", decision_id),
     )
+    if cursor.rowcount != 1:
+        if conn.in_transaction:
+            conn.rollback()
+        raise RuntimeError(
+            f"Retention decision was not uniquely dismissed: {decision_id}"
+        )
     conn.commit()
 
 

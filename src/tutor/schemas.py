@@ -128,6 +128,7 @@ class TutorAction:
     next_state: LearnerState
     rule_id: str
     session_event_id: str
+    attempt_id: Optional[str] = None
 import json
 from dataclasses import asdict
 

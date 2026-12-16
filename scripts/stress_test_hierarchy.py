@@ -8,6 +8,7 @@ Usage:  py scripts\\stress_test_hierarchy.py
 """
 import sqlite3
 import sys
+import tempfile
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
@@ -19,6 +20,8 @@ from src.tutor.cohort_nodes import (
     ensure_schema, create_node, add_member, rebuild_node,
     rebuild_cascade, get_node, get_ancestors, list_descendant_learners,
 )
+from src.tutor.learner_store import open_store
+from src.tutor.schema_migrations import create_fresh_database
 
 
 def _ts(days_ago=0):
@@ -26,39 +29,10 @@ def _ts(days_ago=0):
 
 
 def _create_temp_db(path):
-    if path.exists():
-        path.unlink()
-    conn = sqlite3.connect(path)
-    conn.executescript("""
-        CREATE TABLE attempt (
-            attempt_id TEXT PRIMARY KEY, session_id TEXT NOT NULL,
-            learner_id TEXT NOT NULL, skill_id TEXT NOT NULL,
-            timestamp TEXT NOT NULL, response TEXT, diagnosis_rule_id TEXT,
-            misconception_id TEXT, hint_level TEXT, error_type TEXT,
-            evidence_json TEXT, question_id TEXT
-        );
-        CREATE TABLE learner_events (
-            event_id TEXT PRIMARY KEY, learner_id TEXT NOT NULL, skill_id TEXT,
-            question_id TEXT, event_type TEXT NOT NULL, timestamp TEXT NOT NULL,
-            notes TEXT, session_id TEXT
-        );
-        CREATE TABLE mastery_decision (
-            decision_id TEXT PRIMARY KEY, learner_id TEXT NOT NULL,
-            skill_id TEXT NOT NULL, policy_version TEXT NOT NULL,
-            decided_at TEXT NOT NULL, tier_at_decision TEXT NOT NULL,
-            evidence_json TEXT, question_ids TEXT, skill_coverage TEXT,
-            retention_due_at TEXT NOT NULL,
-            retention_status TEXT NOT NULL DEFAULT 'pending',
-            retention_attempted_at TEXT, retention_pass_result INTEGER,
-            retention_question_ids TEXT, retention_evidence_json TEXT, notes TEXT
-        );
-        CREATE TABLE learner (
-            learner_id TEXT PRIMARY KEY,
-            created_at TEXT NOT NULL, last_seen TEXT NOT NULL
-        );
-    """)
-    conn.commit()
-    return conn
+    create_fresh_database(path)
+    store = open_store(path)
+    store.close()
+    return sqlite3.connect(path)
 
 
 def _populate_hierarchy(conn):
@@ -102,11 +76,10 @@ def _populate_hierarchy(conn):
     conn.commit()
 
 
-def main():
-    temp_db = ROOT / "data" / "learner_store" / "learners_hierarchy_stress.db"
+def _run(temp_db):
     print(f"Creating temp DB: {temp_db}")
     conn = _create_temp_db(temp_db)
-    ensure_schema(conn)
+    ensure_schema(conn, initialize_cohort=True)
     print("Building hierarchy + 1000 learners ...")
     _populate_hierarchy(conn)
 
@@ -199,6 +172,13 @@ def main():
                 print(f"\nRemoved {temp_db}")
             except PermissionError:
                 print(f"\n  (could not remove {temp_db})")
+
+
+def main():
+    with tempfile.TemporaryDirectory(
+        prefix="methodmarker_hierarchy_stress_"
+    ) as directory:
+        return _run(Path(directory) / "learners.db")
 
 
 if __name__ == "__main__":

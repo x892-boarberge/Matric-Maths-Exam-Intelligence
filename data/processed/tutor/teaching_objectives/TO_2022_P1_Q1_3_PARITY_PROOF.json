@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2022_P1_Q1_3_PARITY_PROOF_V1",
+  "skill_id": "algebra.exponential.proof",
+  "question_id": "2022_P1_Q1.3",
+  "trigger_misconception": "M_2022_P1_Q1_3_EXPONENT_LAW_OR_PARITY_JUSTIFICATION",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The DBE report notes exponent-law, factorisation, and parity-explanation difficulties at cohort level. Use the learner's written step to choose a probe; do not assume all three are present.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1578, "year": 2022, "paper": "P1", "question_number": "1", "subquestion_ref": "1.3", "error_class": "procedural", "documented_error_summary": "The diagnostic notes difficulty rewriting powers, factoring the expression, and explaining why the result is even."},
+  "lesson": {
+    "concept": "Use exponent laws to factor 5^n, then express the result as twice an integer.",
+    "why": "An algebraic simplification establishes the claim for every positive integer n rather than only tested examples.",
+    "example": {"problem": "Show 2*5^n-5^(n+1)+5^(n+2) is even. Illustrative worked example using the official anchor.", "work": ["=5^n(2-5+25).", "=22*5^n=2*(11*5^n).", "Since n is a positive integer, 11*5^n is an integer; the expression is even."]},
+    "probe": {"problem": "Rewrite 5^(n+2) as a product containing 5^n.", "hint": "Split n+2 into n and 2.", "expected": "5^n*25."}
+  },
+  "diagnostic_boundary": "If the answer says 'even' without proof, record that justification is absent; do not infer whether exponent laws or factorisation are weak until probed.",
+  "learner_message": "Show the common power, then finish by writing the expression as 2 times an integer."
+}

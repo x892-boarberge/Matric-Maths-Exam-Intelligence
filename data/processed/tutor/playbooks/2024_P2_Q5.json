@@ -1,0 +1,241 @@
+{
+  "question_id": "2024_P2_Q5",
+  "question_version": "2024-11-P2-Q5-v1",
+  "source": {
+    "year": 2024,
+    "paper": "P2",
+    "exam_document": "data/raw/exams/2024_nov_p2_exam_maths.pdf",
+    "exam_printed_page": 7,
+    "memo_document": "data/raw/memos/2024_nov_p2_memo_maths.pdf",
+    "memo_printed_pages": {
+      "5.1.1-5.1.3": 12,
+      "5.2": 13
+    },
+    "general_diagram_instruction": {
+      "document": "data/raw/exams/2024_nov_p2_exam_maths.pdf",
+      "printed_page": 2,
+      "item": 7,
+      "text": "Diagrams are not necessarily drawn to scale."
+    },
+    "diagnostic_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "diagnostic_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "diagnostic_page_reference_status": "The processed Q5 rows do not record a reliable printed page number."
+  },
+  "source_question_text": "5.1 In the diagram, line OP is given with P(-3;-4). KÔP = A. Determine, without using a calculator, the value of: 5.1.1 cos A; 5.1.2 cos 2A; 5.1.3 sin(A-B), if it is further given that sin B = 4/5 and 90° < B < 360°. 5.2 If cos α = p, express [cos(α/2 - 45°) sin(α/2 - 45°)]/2 in terms of p.",
+  "total_marks": 12,
+  "diagram": {
+    "status": "The source diagram is used for angle direction and quadrant only; it is not a measuring instrument.",
+    "source_image": "data/processed/diagrams/pages/2024_P2_p07.png",
+    "source_printed_page": 7,
+    "accessible_description": "The printed diagram has perpendicular x- and y-axes meeting at O, K on the positive x-axis, and P(-3;-4) in the third quadrant. The ray OP and positive ray OK form the marked directed angle KÔP=A; the arc shows the counter-clockwise turn from OK through the upper part of the plane to OP. The sketch is not to scale, so use the coordinates and quadrant signs rather than measuring the angle.",
+    "not_to_scale_instruction": "Exam printed page 2, item 7: diagrams are not necessarily drawn to scale."
+  },
+  "integration_status": "Content and pools are drafts pending P2 completion-ledger approval. Shared answer/aggregate marks for 5.2 require Integrator review; no loader, CLI readiness, or full-paper readiness is certified here.",
+  "subquestions": {
+    "5.1.1": {
+      "question_id": "2024_P2_Q5.1.1",
+      "skill_id": "trig.reduction.cos",
+      "question_text": "Determine, without using a calculator, cos A for P(-3;-4) and the directed angle KÔP=A.",
+      "expected": "cos A = -3/5",
+      "demonstration": "r=OP=sqrt((-3)^2+(-4)^2)=5. The radius is a length, so r>0. Since P is in quadrant III, the x-coordinate is negative. cos A=x/r=-3/5.",
+      "memo_marks_total": 2,
+      "memo_marks": [
+        "1: calculate r=5 by Pythagoras",
+        "1: state cos A=-3/5"
+      ],
+      "official_method": "Use the radius OP as the positive hypotenuse: r=sqrt(x^2+y^2)=5, then cos A=x/r=-3/5.",
+      "acceptable_alternative_methods": [
+        "Read the signed horizontal coordinate as the adjacent component and divide by the positive radius: cos A=-3/5. Show or state the radius length 5."
+      ],
+      "conceptual_explanation": "For a point on the terminal arm, x=r cos A and y=r sin A. Here r is a non-negative distance and is 5; the negative x-coordinate makes cos A negative. The angle is directed into quadrant III, so do not replace the signed coordinate with its absolute value.",
+      "hint_ladder": [
+        "Use P(-3;-4) to find the length OP; a distance cannot be negative.",
+        "Locate P in quadrant III and identify the signed horizontal coordinate.",
+        "Apply cos A=x/r and simplify the exact fraction."
+      ],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv row for Q5.1.1",
+        "source_row_id": "2024-P2-Q5-5.1.1",
+        "summary": "The DBE report records negative-radius answers and an incorrect cosine ratio/sign among common responses.",
+        "page_reference_status": "not recorded in the processed row",
+        "hypothetical_example": "An educator-authored hypothetical response writes r=-5 or cos A=+3/5.",
+        "example_status": "educator-authored hypothetical, not an observed individual response",
+        "correction": "Treat r as the positive distance 5 and retain the negative x-coordinate when calculating cosine."
+      },
+      "answer_book_layout": [
+        "r=sqrt(3^2+4^2)=5",
+        "cos A=-3/5"
+      ],
+      "teaching_objective_ids": [
+        "TO_2024_P2_Q5_5_1_1_SIGNED_RATIO_V1"
+      ],
+      "diagram_status": "required for interpreting the directed angle and the quadrant; no measurements from the sketch",
+      "diagram_accessible_description": "P(-3;-4) lies in quadrant III. The ray OP is the terminal arm of the marked directed angle from OK on the positive x-axis.",
+      "source_reference": {
+        "exam_printed_page": 7,
+        "exam_subquestion": "5.1.1",
+        "memo_printed_page": 12,
+        "diagnostic_row": "Q5.1.1; page not recorded"
+      }
+    },
+    "5.1.2": {
+      "question_id": "2024_P2_Q5.1.2",
+      "skill_id": "trig.double_angle",
+      "question_text": "Determine, without using a calculator, cos 2A, using P(-3;-4) and the result for cos A.",
+      "expected": "cos 2A = -7/25",
+      "demonstration": "cos 2A=2cos^2 A-1=2(-3/5)^2-1=18/25-25/25=-7/25.",
+      "memo_marks_total": 2,
+      "memo_marks": [
+        "1: substitute the known ratio or ratios into a valid double-angle formula",
+        "1: obtain cos 2A=-7/25"
+      ],
+      "official_method": "The memo accepts three two-mark routes: cos 2A=2cos^2 A-1; cos 2A=cos^2 A-sin^2 A; or cos 2A=1-2sin^2 A. Each route receives one mark for substitution into the formula and one for the answer.",
+      "acceptable_alternative_methods": [
+        "Use sin A=-4/5 and cos A=-3/5 in cos 2A=cos^2 A-sin^2 A, then simplify to -7/25.",
+        "Use sin A=-4/5 in cos 2A=1-2sin^2 A, then simplify to -7/25."
+      ],
+      "conceptual_explanation": "A double-angle identity combines the ratios at A to give a ratio at 2A. The identity is not linear: cos 2A is not 2cos A. Substitute the ratio value into the full identity and preserve the square.",
+      "hint_ladder": [
+        "Choose one of the three cosine double-angle identities from the formula sheet.",
+        "Substitute cos A=-3/5, or use both sin A=-4/5 and cos A=-3/5.",
+        "Square the ratios before simplifying to an exact fraction."
+      ],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv row for Q5.1.2",
+        "source_row_id": "2024-P2-Q5-5.1.2",
+        "summary": "The DBE report notes incorrect linear expansions such as cos 2A=2 cos A and substitution of a ratio as the angle in cosine.",
+        "page_reference_status": "not recorded in the processed row",
+        "hypothetical_example": "An educator-authored hypothetical response writes cos 2A=2cos A or evaluates cos(-3/5) instead of substituting into a double-angle identity.",
+        "example_status": "educator-authored hypothetical, not an observed individual response",
+        "correction": "Write the complete identity first, then substitute a ratio value for cos A or sin A and square it."
+      },
+      "answer_book_layout": [
+        "cos 2A=2cos^2 A-1",
+        "=2(-3/5)^2-1=-7/25"
+      ],
+      "teaching_objective_ids": [
+        "TO_2024_P2_Q5_5_1_2_DOUBLE_ANGLE_V1"
+      ],
+      "diagram_status": "uses the quadrant/sign information from the printed diagram; no angle measurement",
+      "diagram_accessible_description": "Use the source point P in quadrant III to retain the signs of both trigonometric ratios; the algebraic identity determines cos 2A.",
+      "source_reference": {
+        "exam_printed_page": 7,
+        "exam_subquestion": "5.1.2",
+        "memo_printed_page": 12,
+        "diagnostic_row": "Q5.1.2; page not recorded"
+      }
+    },
+    "5.1.3": {
+      "question_id": "2024_P2_Q5.1.3",
+      "skill_id": "trig.compound.sin",
+      "question_text": "Determine sin(A-B), given sin B=4/5 and 90°<B<360°.",
+      "expected": "sin(A-B) = 24/25",
+      "demonstration": "P is in quadrant III, so sin A=-4/5 and cos A=-3/5. Since sin B=4/5>0 and 90°<B<360°, B is in quadrant II; the 3-4-5 triangle gives cos B=-3/5. sin(A-B)=sin A cos B-cos A sin B=(-4/5)(-3/5)-(-3/5)(4/5)=12/25+12/25=24/25.",
+      "memo_marks_total": 4,
+      "memo_marks": [
+        "1: determine the negative horizontal component for B (memo sketch x=-3, hence cos B=-3/5)",
+        "1: state the sine difference formula",
+        "1: substitute the signed ratios into the formula",
+        "1: obtain 24/25"
+      ],
+      "official_method": "Sketch B in quadrant II from sin B=4/5 and 90°<B<360°; the 3-4-5 triangle gives cos B=-3/5. Apply sin(A-B)=sin A cos B-cos A sin B with sin A=-4/5 and cos A=-3/5.",
+      "acceptable_alternative_methods": [
+        "Use a unit-circle or right-triangle sketch to establish cos B=-3/5, then apply the same compound-angle identity with exact ratios. Do not assume a complementary relation between A and B."
+      ],
+      "conceptual_explanation": "The range excludes quadrant I and the sine is positive, so B must be in quadrant II; therefore its cosine is negative. A is in quadrant III from P. The compound-angle formula then uses all four signed ratios. A+B is not given as 90°.",
+      "hint_ladder": [
+        "Sketch a 3-4-5 triangle for B and use the interval to choose its quadrant.",
+        "Write sin A, cos A, sin B and cos B with their signs.",
+        "Use sin(A-B)=sin A cos B-cos A sin B and simplify both terms."
+      ],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv row for Q5.1.3",
+        "source_row_id": "2024-P2-Q5-5.1.3",
+        "summary": "The DBE report notes missed sketches for B, incorrect quadrant placement, and an unsupported assumption that A+B=90°.",
+        "page_reference_status": "not recorded in the processed row",
+        "hypothetical_example": "An educator-authored hypothetical response places B in quadrant III because it notices 90°<B but ignores sin B>0, or assumes A+B=90° without evidence.",
+        "example_status": "educator-authored hypothetical, not an observed individual response",
+        "correction": "Use both the sign of sine and the full interval to select quadrant II, then use the compound-angle formula."
+      },
+      "answer_book_layout": [
+        "B is in quadrant II; cos B=-3/5",
+        "sin(A-B)=sin A cos B-cos A sin B",
+        "=(-4/5)(-3/5)-(-3/5)(4/5)",
+        "=24/25"
+      ],
+      "teaching_objective_ids": [
+        "TO_2024_P2_Q5_5_1_3_QUADRANT_COMPOUND_V1"
+      ],
+      "diagram_status": "requires a supporting quadrant sketch for B; signs come from the interval and ratio, not measured angles",
+      "diagram_accessible_description": "For B, draw a right triangle with vertical component 4 and hypotenuse 5, then place its terminal arm in quadrant II; its horizontal component is -3. For A, retain P(-3;-4) in quadrant III.",
+      "geometric_construction": {
+        "given": [
+          "sin B=4/5",
+          "90°<B<360°"
+        ],
+        "steps": [
+          "Draw axes and a terminal arm for B in a quadrant consistent with both the positive sine and the stated interval.",
+          "Place a vertical component of 4 and hypotenuse 5; use Pythagoras to obtain horizontal magnitude 3.",
+          "Choose the negative horizontal component because B lies in quadrant II, so cos B=-3/5.",
+          "Keep the original P(-3;-4) diagram for A separate; do not infer that A and B are complementary."
+        ],
+        "construction_guard": "The sketch is schematic; it records signs and ratios only and must not be measured."
+      },
+      "source_reference": {
+        "exam_printed_page": 7,
+        "exam_subquestion": "5.1.3",
+        "memo_printed_page": 12,
+        "diagnostic_row": "Q5.1.3; page not recorded"
+      }
+    },
+    "5.2": {
+      "question_id": "2024_P2_Q5.2",
+      "skill_id": "trig.identity.simplify",
+      "question_text": "If cos α=p, express [cos(α/2-45°) sin(α/2-45°)]/2 in terms of p.",
+      "expected": "-p/4",
+      "demonstration": "Let x=α/2-45°. E=cos x sin x/2=(2cos x sin x)/4=sin(2x)/4=sin(α-90°)/4=-cos α/4=-p/4.",
+      "memo_marks_total": 4,
+      "memo_marks": [
+        "1: multiply the numerator and denominator by 2 to create the sine double-angle product",
+        "1: apply sin 2x=2sin x cos x",
+        "1: use sin(α-90°)=-cos α",
+        "1: substitute cos α=p and state -p/4"
+      ],
+      "official_method": "The memo's primary route multiplies by 2/2, applies the sine double-angle formula, uses the co-function relation, and substitutes p. It also accepts an expansion route using special-angle values and cos 2(α/2)=cos α. Both routes are worth four marks.",
+      "acceptable_alternative_methods": [
+        "Set u=α/2. Expand cos(u-45°)=(cos u+sin u)/√2 and sin(u-45°)=(sin u-cos u)/√2. Their product is (sin²u-cos²u)/2=-cos(2u)/2; dividing by 2 gives -cos α/4=-p/4."
+      ],
+      "conceptual_explanation": "The two factors share the same angle x. Their product is half of sin 2x, so the outer division by 2 produces sin 2x/4. Since 2x=α-90°, the co-function identity changes this to -cos α/4; only then substitute p for cos α.",
+      "hint_ladder": [
+        "Let x=α/2-45° and notice that the numerator contains sin x cos x.",
+        "Multiply by 2/2 so that 2sin x cos x becomes sin 2x.",
+        "Simplify sin(α-90°) to -cos α, then replace cos α by p."
+      ],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv row for Q5.2",
+        "source_row_id": "2024-P2-Q5-5.2",
+        "summary": "The DBE report notes missed multiplication by 2/2, unnecessary compound-angle expansions, and confusion between α and cos α=p.",
+        "page_reference_status": "not recorded in the processed row",
+        "hypothetical_example": "An educator-authored hypothetical response substitutes α=p or expands both factors and loses the common product-to-double-angle structure.",
+        "example_status": "educator-authored hypothetical, not an observed individual response",
+        "correction": "Preserve the outer denominator, form 2sin x cos x, and substitute p only after obtaining cos α."
+      },
+      "answer_book_layout": [
+        "[2cos x sin x]/4",
+        "=sin(2x)/4",
+        "=sin(α-90°)/4=-cos α/4",
+        "=-p/4"
+      ],
+      "teaching_objective_ids": [
+        "TO_2024_P2_Q5_5_2_PRODUCT_IDENTITY_V1"
+      ],
+      "diagram_status": "not required; this is an exact symbolic identity",
+      "source_reference": {
+        "exam_printed_page": 7,
+        "exam_subquestion": "5.2",
+        "memo_printed_page": 13,
+        "diagnostic_row": "Q5.2; page not recorded"
+      }
+    }
+  }
+}

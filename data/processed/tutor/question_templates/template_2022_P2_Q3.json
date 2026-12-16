@@ -1,5 +1,5 @@
 {
-  "stem": "A(4;2), B(6;-4), C(-2;-3). T midpoint of CB. Equation AC: 5x-6y=8. CD || BA. Angle of inclination of AB = alpha.",
+  "stem": "A(4;2), B(6;−4), C(−2;−3); T is the midpoint of CB; AC is 5x−6y=8; α is the inclination of AB; CD∥BA; AC and DT meet at S, the y-intercept of AC; P, F and R are the x-intercepts of DC, AC and AB.",
   "diagram": "analytical_triangle",
   "subquestions": [
     {
@@ -8,15 +8,15 @@
       "ranges": {},
       "marks": 2,
       "skill_id": "analytical.gradient",
-      "expected_fn": "-3",
+      "expected_fn": "−3",
       "steps": [
         {
-          "s": "m = (2-(-4))/(4-6)",
+          "s": "m_AB=(−4−2)/(6−4)",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "m = -3",
+          "s": "m_AB=−3",
           "r": null,
           "mark": "S"
         }
@@ -24,19 +24,19 @@
     },
     {
       "n": "3.1.2",
-      "prompt_template": "Size of alpha.",
+      "prompt_template": "Size of α.",
       "ranges": {},
       "marks": 2,
       "skill_id": "analytical.inclination",
-      "expected_fn": "108.43 deg",
+      "expected_fn": "108.43°",
       "steps": [
         {
-          "s": "tan alpha = -3",
+          "s": "tan α=m_AB=−3",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "alpha = 108.43",
+          "s": "α=108.43° (obtuse inclination)",
           "r": null,
           "mark": "S"
         }
@@ -50,19 +50,19 @@
     },
     {
       "n": "3.1.3",
-      "prompt_template": "Coordinates of T.",
+      "prompt_template": "Coordinates of T, the midpoint of CB.",
       "ranges": {},
       "marks": 2,
       "skill_id": "analytical.midpoint",
-      "expected_fn": "T(2; -7/2)",
+      "expected_fn": "T(2; −7/2)",
       "steps": [
         {
-          "s": "x_T = (-2+6)/2 = 2",
+          "s": "x_T=(−2+6)/2=2",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "y_T = (-3-4)/2 = -7/2",
+          "s": "y_T=(−3+(−4))/2=−7/2",
           "r": null,
           "mark": "S"
         }
@@ -78,19 +78,19 @@
     },
     {
       "n": "3.1.4",
-      "prompt_template": "Coordinates of S (y-intercept of AC).",
+      "prompt_template": "Coordinates of S, the y-intercept of AC.",
       "ranges": {},
       "marks": 2,
       "skill_id": "analytical.intercept",
-      "expected_fn": "S(0; -4/3)",
+      "expected_fn": "S(0; −4/3)",
       "steps": [
         {
-          "s": "x = 0 -> -6y = 8",
+          "s": "At a y-intercept x=0; 5(0)−6y=8",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "S(0; -4/3)",
+          "s": "S=(0,−4/3)",
           "r": null,
           "mark": "S"
         }
@@ -108,24 +108,24 @@
     },
     {
       "n": "3.2",
-      "prompt_template": "Equation of CD.",
+      "prompt_template": "Determine the equation of CD in the form y = mx + c.",
       "ranges": {},
       "marks": 3,
       "skill_id": "analytical.parallel",
-      "expected_fn": "y = -3x - 9",
+      "expected_fn": "y = −3x − 9",
       "steps": [
         {
-          "s": "m_CD = m_AB = -3",
-          "r": "parallel",
+          "s": "m_CD=m_AB=−3 because CD ∥ BA",
+          "r": "parallel lines have equal gradients",
           "mark": "S/R"
         },
         {
-          "s": "-3 = -3(-2) + c -> c = -9",
+          "s": "Use C(−2,−3): −3=−3(−2)+c, so c=−9",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "y = -3x - 9",
+          "s": "y=−3x−9",
           "r": null,
           "mark": "S"
         }
@@ -145,30 +145,30 @@
     },
     {
       "n": "3.3.1",
-      "prompt_template": "Size of DCA.",
+      "prompt_template": "Size of ∠DCA.",
       "ranges": {},
       "marks": 4,
       "skill_id": "analytical.angle",
-      "expected_fn": "68.62 deg",
+      "expected_fn": "68.62° (official memo’s staged rounding)",
       "steps": [
         {
-          "s": "tan theta = m_AC = 5/6",
+          "s": "tan θ=m_AC=5/6",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "theta = 39.81",
+          "s": "θ=39.81°",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "A = 108.43 - 39.81 = 68.62",
+          "s": "108.43°−39.81°=68.62°",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "DCA = 68.62",
-          "r": "alternate angles; DC || AB",
+          "s": "∠DCA=68.62° (alternate angles; DC ∥ AB)",
+          "r": "alternate angles; DC ∥ AB",
           "mark": "S/R"
         }
       ],
@@ -193,30 +193,30 @@
       "ranges": {},
       "marks": 5,
       "skill_id": "analytical.area",
-      "expected_fn": "5.83 units^2",
+      "expected_fn": "35/6 = 5.83 units²",
       "steps": [
         {
-          "s": "P(-3; 0)",
+          "s": "P=(−3,0)",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "Area PFC = (1/2)(4.6)(3) = 6.9",
+          "s": "Area △PFC=(1/2)(4.6)(3)=6.9",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "Area OFS = (1/2)(1.6)(4/3) = 1.07",
+          "s": "Area △OFS=(1/2)(1.6)(4/3)=1.0666…",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "Area POSC = 6.9 - 1.07",
+          "s": "Area POSC=Area △PFC−Area △OFS",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "= 5.83 units^2",
+          "s": "Area POSC=35/6≈5.83 units²",
           "r": null,
           "mark": "S"
         }
@@ -242,7 +242,21 @@
   "source": {
     "year": 2022,
     "paper": "P2",
-    "qnum": "3"
+    "qnum": "3",
+    "exam_file": "data/raw/exams/2022_nov_p2_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2022_nov_p2_memo_maths.pdf",
+    "exam_printed_pages": [
+      5
+    ],
+    "memo_printed_pages": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "exam_sha256": "2AB6C4C7D1C8F202B20041BFCF46A1D5D390B8CA22D53EE80D75701EB851F000",
+    "memo_sha256": "683ADC90ABBDAB1804B14FF1015819FA3A732B707663138FCFE6EDDEBCAB7549",
+    "content_status": "draft_formative_only"
   },
   "diagram_page": "2022_P2_p05.png",
   "diagram_image": "data/processed/diagrams/pages/2022_P2_p05.png",

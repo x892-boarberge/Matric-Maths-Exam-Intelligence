@@ -1,178 +1,154 @@
 {
-  "stem": "Cars of the same model at a dealership. Age (years) and selling price (rand).",
-  "diagram": "scatter_regression",
-  "diagram_spec": {
-    "points": [
-      [
-        2,
-        293000
-      ],
-      [
-        3,
-        265000
-      ],
-      [
-        3,
-        256000
-      ],
-      [
-        4,
-        219000
-      ],
-      [
-        4,
-        241000
-      ],
-      [
-        4,
-        246000
-      ],
-      [
-        6,
-        226000
-      ],
-      [
-        6,
-        176000
-      ],
-      [
-        7,
-        154000
-      ],
-      [
-        7,
-        180000
-      ],
-      [
-        8,
-        148000
-      ]
-    ],
-    "a": 331397.2,
-    "b": -22988.32,
-    "xlim": [
-      0,
-      9
-    ],
-    "ylim": [
-      0,
-      300000
-    ],
-    "x_label": "Age of car (years)",
-    "y_label": "Selling price of car (rand)",
-    "y_tick_step": 50000,
-    "grid": true
-  },
-  "subquestions": [
-    {
-      "n": "1.1",
-      "prompt_template": "Determine the equation of the least squares regression line.",
-      "ranges": {},
-      "marks": 3,
-      "skill_id": "stats.regression",
-      "expected_fn": "y_hat = 331397.20 - 22988.32x",
-      "steps": [
-        {
-          "s": "a = 331397.20",
-          "r": null,
-          "mark": "S"
-        },
-        {
-          "s": "b = -22988.32",
-          "r": null,
-          "mark": "S"
-        },
-        {
-          "s": "y_hat = 331397.20 - 22988.32x",
-          "r": null,
-          "mark": "S"
-        }
-      ]
-    },
-    {
-      "n": "1.2",
-      "prompt_template": "Predict the selling price of a 5-year-old car.",
-      "ranges": {},
-      "marks": 2,
-      "skill_id": "stats.regression",
-      "expected_fn": "R216 455.60",
-      "steps": [
-        {
-          "s": "y_hat = 331397.20 - 22988.32(5)",
-          "r": null,
-          "mark": "S"
-        },
-        {
-          "s": "y_hat = R216 455.60",
-          "r": null,
-          "mark": "S"
-        }
-      ],
-      "given_from": [
-        "1.1"
-      ],
-      "requires_skills": [
-        "stats.regression"
-      ]
-    },
-    {
-      "n": "1.3",
-      "prompt_template": "Use the correlation coefficient to show whether the prediction is valid.",
-      "ranges": {},
-      "marks": 2,
-      "skill_id": "stats.correlation",
-      "expected_fn": "Strong correlation, prediction valid.",
-      "steps": [
-        {
-          "s": "r = -0.95",
-          "r": null,
-          "mark": "S"
-        },
-        {
-          "s": "Strong correlation → prediction valid.",
-          "r": null,
-          "mark": "S"
-        }
-      ],
-      "given_from": [
-        "1.1",
-        "1.2"
-      ],
-      "requires_skills": [
-        "stats.regression"
-      ]
-    },
-    {
-      "n": "1.4",
-      "prompt_template": "Write down the estimated average yearly decrease in price.",
-      "ranges": {},
-      "marks": 1,
-      "skill_id": "stats.regression",
-      "expected_fn": "R22 988.32",
-      "steps": [
-        {
-          "s": "R22 988.32",
-          "r": null,
-          "mark": "S"
-        }
-      ],
-      "given_from": [
-        "1.1",
-        "1.2",
-        "1.3"
-      ],
-      "requires_skills": [
-        "stats.regression",
-        "stats.correlation"
-      ]
-    }
-  ],
-  "source": {
-    "year": 2025,
-    "paper": "P2",
-    "qnum": "1"
-  },
-  "diagram_page": "2025_P2_p03.png",
-  "diagram_image": "data/processed/diagrams/pages/2025_P2_p03.png",
-  "diagram_crop": null
+    "stem":  "Cars of the same model at a dealership. Age (years) and selling price (rand).",
+    "diagram":  null,
+    "diagram_source_status":  "Official page 3 contains a data table only. No answer-bearing derived regression plot is available in Exam Room.",
+    "subquestions":  [
+                         {
+                             "n":  "1.1",
+                             "prompt_template":  "Determine the equation of the least squares regression line.",
+                             "ranges":  {
+
+                                        },
+                             "marks":  3,
+                             "skill_id":  "stats.regression.equation",
+                             "teaching_objective_id":  "TO_2025_P2_Q1_1_REGRESSION_LINE_V1",
+                             "expected_fn":  "y_hat = 331397.20 - 22988.32x",
+                             "steps":  [
+                                           {
+                                               "s":  "a = 331397.20",
+                                               "r":  null,
+                                               "mark":  "S"
+                                           },
+                                           {
+                                               "s":  "b = -22988.32",
+                                               "r":  null,
+                                               "mark":  "S"
+                                           },
+                                           {
+                                               "s":  "y_hat = 331397.20 - 22988.32x",
+                                               "r":  null,
+                                               "mark":  "S"
+                                           }
+                                       ]
+                         },
+                         {
+                             "n":  "1.2",
+                             "prompt_template":  "Predict the selling price of a 5-year-old car.",
+                             "ranges":  {
+
+                                        },
+                             "marks":  2,
+                             "skill_id":  "stats.regression.predict",
+                             "teaching_objective_id":  "TO_2025_P2_Q1_2_REGRESSION_PREDICTION_V1",
+                             "expected_fn":  "R216 455.60",
+                             "official_acceptable_answers":  [
+                                                                 {
+                                                                     "answer":  "R216 455.60",
+                                                                     "method_group":  "A",
+                                                                     "route":  "substitution_using_displayed_rounded_regression_line",
+                                                                     "marks":  2,
+                                                                     "method_evidence_required":  true
+                                                                 },
+                                                                 {
+                                                                     "answer":  "R216 455.61",
+                                                                     "method_group":  "B",
+                                                                     "route":  "direct_calculator_regression",
+                                                                     "marks":  2,
+                                                                     "method_evidence_required":  false
+                                                                 }
+                                                             ],
+                             "steps":  [
+                                           {
+                                               "s":  "y_hat = 331397.20 - 22988.32(5)",
+                                               "r":  null,
+                                               "mark":  "S"
+                                           },
+                                           {
+                                               "s":  "y_hat = R216 455.60",
+                                               "r":  null,
+                                               "mark":  "S"
+                                           }
+                                       ],
+                             "given_from":  [
+                                                "1.1"
+                                            ],
+                             "requires_skills":  [
+                                                     "stats.regression"
+                                                 ]
+                         },
+                         {
+                             "n":  "1.3",
+                             "prompt_template":  "Use the correlation coefficient to show whether the prediction is valid.",
+                             "ranges":  {
+
+                                        },
+                             "marks":  2,
+                             "skill_id":  "stats.correlation.interpret",
+                             "teaching_objective_id":  "TO_2025_P2_Q1_3_CORRELATION_VALIDITY_V1",
+                             "expected_fn":  "Strong correlation, prediction valid.",
+                             "steps":  [
+                                           {
+                                               "s":  "r = -0.95",
+                                               "r":  null,
+                                               "mark":  "S"
+                                           },
+                                           {
+                                               "s":  "Strong correlation → prediction valid.",
+                                               "r":  null,
+                                               "mark":  "S"
+                                           }
+                                       ],
+                             "given_from":  [
+
+                                            ],
+                             "requires_skills":  [
+                                                     "stats.correlation"
+                                                 ]
+                         },
+                         {
+                             "n":  "1.4",
+                             "prompt_template":  "Write down the estimated average yearly decrease in price.",
+                             "ranges":  {
+
+                                        },
+                             "marks":  1,
+                             "skill_id":  "stats.regression.interpret",
+                             "teaching_objective_id":  "TO_2025_P2_Q1_4_REGRESSION_RATE_V1",
+                             "expected_fn":  "R22 988.32",
+                             "steps":  [
+                                           {
+                                               "s":  "R22 988.32",
+                                               "r":  null,
+                                               "mark":  "S"
+                                           }
+                                       ],
+                             "given_from":  [
+                                                "1.1"
+                                            ],
+                             "requires_skills":  [
+                                                     "stats.regression.equation"
+                                                 ]
+                         }
+                     ],
+    "source":  {
+                   "year":  2025,
+                   "paper":  "P2",
+                   "qnum":  "1",
+                   "exam_printed_page":  3,
+                   "exam_sha256":  "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+                   "official_memo":  {
+                                         "url":  "https://www.education.gov.za/LinkClick.aspx?fileticket=0Hh6qly8lfU%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742",
+                                         "printed_page":  3,
+                                         "sha256":  "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+                                         "protected_repository_copy":  "../Matric-Maths-Exam-Intelligence/data/raw/memos/2025_nov_p2_memo_maths_official_dbe.pdf"
+                                     },
+                   "excluded_local_memo":  {
+                                               "path":  "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+                                               "sha256":  "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+                                               "status":  "quarantined_misidentified_P1_exam_not_used"
+                                           }
+               },
+    "diagram_page":  "2025_P2_p03.png",
+    "diagram_image":  "data/processed/diagrams/pages/2025_P2_p03.png",
+    "diagram_crop":  null
 }

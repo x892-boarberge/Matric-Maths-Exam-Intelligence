@@ -1,0 +1,2956 @@
+{
+  "schema_version": 1,
+  "pool_id": "2024_P1_Q11.3_S7",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "question_id": "2024_P1_Q11",
+    "subquestion": "11.3",
+    "exam_document": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "marking_source": "data/processed/memo_step_marks/memo_step_marks_2024_P1.csv",
+    "pool_authoring_note": "Thirty linked set-count variants with disjoint-region parameters and explicit educator-authored partial credit."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2024_P1_Q11.3_SET_01",
+      "variant_set_id": "2024_P1_Q11_LINKED_01",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=12, T=9, G=10. MT but not G=2; MG but not T=1; TG but not M=2; only T=4. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(12/24)(9/24)=3/16.\nP(M and T)=(2+1)/24=1/8.\n3/16 not equal 1/8.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=3/16",
+        "P(M and T)=1/8",
+        "3/16 not equal 1/8",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(12/24)(9/24)=3/16",
+            "P(M)P(T)=3/16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(2+1)/24=1/8",
+            "P(M and T)=1/8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "3/16!=1/8",
+            "3/16 not equal 1/8",
+            "3/16 is not equal to 1/8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=2/24",
+            "I used only MT-only=2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 8,
+        "t_only": 4,
+        "g_only": 6,
+        "mt_only": 2,
+        "mg_only": 1,
+        "tg_only": 2,
+        "triple": 1,
+        "m_total": 12,
+        "t_total": 9,
+        "g_total": 10,
+        "population": 24,
+        "at_least_two": 6,
+        "intersection_mt": 3,
+        "probability_at_least_two": "1/4",
+        "variant_set_id": "2024_P1_Q11_LINKED_01"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_02",
+      "variant_set_id": "2024_P1_Q11_LINKED_02",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=24, T=18, G=20. MT but not G=3; MG but not T=4; TG but not M=4; only T=9. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(24/47)(18/47)=432/2209.\nP(M and T)=(3+2)/47=5/47.\n432/2209 not equal 5/47.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=432/2209",
+        "P(M and T)=5/47",
+        "432/2209 not equal 5/47",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(24/47)(18/47)=432/2209",
+            "P(M)P(T)=432/2209"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(3+2)/47=5/47",
+            "P(M and T)=5/47"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "432/2209!=5/47",
+            "432/2209 not equal 5/47",
+            "432/2209 is not equal to 5/47"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=3/47",
+            "I used only MT-only=3"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 15,
+        "t_only": 9,
+        "g_only": 10,
+        "mt_only": 3,
+        "mg_only": 4,
+        "tg_only": 4,
+        "triple": 2,
+        "m_total": 24,
+        "t_total": 18,
+        "g_total": 20,
+        "population": 47,
+        "at_least_two": 13,
+        "intersection_mt": 5,
+        "probability_at_least_two": "13/47",
+        "variant_set_id": "2024_P1_Q11_LINKED_02"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_03",
+      "variant_set_id": "2024_P1_Q11_LINKED_03",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=17, T=19, G=24. MT but not G=4; MG but not T=1; TG but not M=6; only T=6. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(17/43)(19/43)=323/1849.\nP(M and T)=(4+3)/43=7/43.\n323/1849 not equal 7/43.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=323/1849",
+        "P(M and T)=7/43",
+        "323/1849 not equal 7/43",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(17/43)(19/43)=323/1849",
+            "P(M)P(T)=323/1849"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(4+3)/43=7/43",
+            "P(M and T)=7/43"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "323/1849!=7/43",
+            "323/1849 not equal 7/43",
+            "323/1849 is not equal to 7/43"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=4/43",
+            "I used only MT-only=4"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 9,
+        "t_only": 6,
+        "g_only": 14,
+        "mt_only": 4,
+        "mg_only": 1,
+        "tg_only": 6,
+        "triple": 3,
+        "m_total": 17,
+        "t_total": 19,
+        "g_total": 24,
+        "population": 43,
+        "at_least_two": 14,
+        "intersection_mt": 7,
+        "probability_at_least_two": "14/43",
+        "variant_set_id": "2024_P1_Q11_LINKED_03"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_04",
+      "variant_set_id": "2024_P1_Q11_LINKED_04",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=29, T=23, G=18. MT but not G=5; MG but not T=4; TG but not M=3; only T=11. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(29/50)(23/50)=667/2500.\nP(M and T)=(5+4)/50=9/50.\n667/2500 not equal 9/50.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=667/2500",
+        "P(M and T)=9/50",
+        "667/2500 not equal 9/50",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(29/50)(23/50)=667/2500",
+            "P(M)P(T)=667/2500"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(5+4)/50=9/50",
+            "P(M and T)=9/50"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "667/2500!=9/50",
+            "667/2500 not equal 9/50",
+            "667/2500 is not equal to 9/50"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=5/50",
+            "I used only MT-only=5"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 16,
+        "t_only": 11,
+        "g_only": 7,
+        "mt_only": 5,
+        "mg_only": 4,
+        "tg_only": 3,
+        "triple": 4,
+        "m_total": 29,
+        "t_total": 23,
+        "g_total": 18,
+        "population": 50,
+        "at_least_two": 16,
+        "intersection_mt": 9,
+        "probability_at_least_two": "8/25",
+        "variant_set_id": "2024_P1_Q11_LINKED_04"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_05",
+      "variant_set_id": "2024_P1_Q11_LINKED_05",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=18, T=20, G=18. MT but not G=6; MG but not T=1; TG but not M=5; only T=8. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(18/42)(20/42)=10/49.\nP(M and T)=(6+1)/42=1/6.\n10/49 not equal 1/6.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=10/49",
+        "P(M and T)=1/6",
+        "10/49 not equal 1/6",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(18/42)(20/42)=10/49",
+            "P(M)P(T)=10/49"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(6+1)/42=1/6",
+            "P(M and T)=1/6"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "10/49!=1/6",
+            "10/49 not equal 1/6",
+            "10/49 is not equal to 1/6"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=6/42",
+            "I used only MT-only=6"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 10,
+        "t_only": 8,
+        "g_only": 11,
+        "mt_only": 6,
+        "mg_only": 1,
+        "tg_only": 5,
+        "triple": 1,
+        "m_total": 18,
+        "t_total": 20,
+        "g_total": 18,
+        "population": 42,
+        "at_least_two": 13,
+        "intersection_mt": 7,
+        "probability_at_least_two": "13/42",
+        "variant_set_id": "2024_P1_Q11_LINKED_05"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_06",
+      "variant_set_id": "2024_P1_Q11_LINKED_06",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=26, T=12, G=24. MT but not G=2; MG but not T=4; TG but not M=2; only T=5. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(26/48)(12/48)=13/96.\nP(M and T)=(2+3)/48=5/48.\n13/96 not equal 5/48.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=13/96",
+        "P(M and T)=5/48",
+        "13/96 not equal 5/48",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(26/48)(12/48)=13/96",
+            "P(M)P(T)=13/96"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(2+3)/48=5/48",
+            "P(M and T)=5/48"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "13/96!=5/48",
+            "13/96 not equal 5/48",
+            "13/96 is not equal to 5/48"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=2/48",
+            "I used only MT-only=2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 17,
+        "t_only": 5,
+        "g_only": 15,
+        "mt_only": 2,
+        "mg_only": 4,
+        "tg_only": 2,
+        "triple": 3,
+        "m_total": 26,
+        "t_total": 12,
+        "g_total": 24,
+        "population": 48,
+        "at_least_two": 11,
+        "intersection_mt": 5,
+        "probability_at_least_two": "11/48",
+        "variant_set_id": "2024_P1_Q11_LINKED_06"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_07",
+      "variant_set_id": "2024_P1_Q11_LINKED_07",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=19, T=21, G=17. MT but not G=3; MG but not T=1; TG but not M=4; only T=10. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(19/41)(21/41)=399/1681.\nP(M and T)=(3+4)/41=7/41.\n399/1681 not equal 7/41.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=399/1681",
+        "P(M and T)=7/41",
+        "399/1681 not equal 7/41",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(19/41)(21/41)=399/1681",
+            "P(M)P(T)=399/1681"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(3+4)/41=7/41",
+            "P(M and T)=7/41"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "399/1681!=7/41",
+            "399/1681 not equal 7/41",
+            "399/1681 is not equal to 7/41"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=3/41",
+            "I used only MT-only=3"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 11,
+        "t_only": 10,
+        "g_only": 8,
+        "mt_only": 3,
+        "mg_only": 1,
+        "tg_only": 4,
+        "triple": 4,
+        "m_total": 19,
+        "t_total": 21,
+        "g_total": 17,
+        "population": 41,
+        "at_least_two": 12,
+        "intersection_mt": 7,
+        "probability_at_least_two": "12/41",
+        "variant_set_id": "2024_P1_Q11_LINKED_07"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_08",
+      "variant_set_id": "2024_P1_Q11_LINKED_08",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=27, T=18, G=23. MT but not G=4; MG but not T=4; TG but not M=6; only T=7. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(27/52)(18/52)=243/1352.\nP(M and T)=(4+1)/52=5/52.\n243/1352 not equal 5/52.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=243/1352",
+        "P(M and T)=5/52",
+        "243/1352 not equal 5/52",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(27/52)(18/52)=243/1352",
+            "P(M)P(T)=243/1352"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(4+1)/52=5/52",
+            "P(M and T)=5/52"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "243/1352!=5/52",
+            "243/1352 not equal 5/52",
+            "243/1352 is not equal to 5/52"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=4/52",
+            "I used only MT-only=4"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 18,
+        "t_only": 7,
+        "g_only": 12,
+        "mt_only": 4,
+        "mg_only": 4,
+        "tg_only": 6,
+        "triple": 1,
+        "m_total": 27,
+        "t_total": 18,
+        "g_total": 23,
+        "population": 52,
+        "at_least_two": 15,
+        "intersection_mt": 5,
+        "probability_at_least_two": "15/52",
+        "variant_set_id": "2024_P1_Q11_LINKED_08"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_09",
+      "variant_set_id": "2024_P1_Q11_LINKED_09",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=19, T=13, G=21. MT but not G=5; MG but not T=1; TG but not M=3; only T=4. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(19/42)(13/42)=247/1764.\nP(M and T)=(5+1)/42=1/7.\n247/1764 not equal 1/7.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=247/1764",
+        "P(M and T)=1/7",
+        "247/1764 not equal 1/7",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(19/42)(13/42)=247/1764",
+            "P(M)P(T)=247/1764"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(5+1)/42=1/7",
+            "P(M and T)=1/7"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "247/1764!=1/7",
+            "247/1764 not equal 1/7",
+            "247/1764 is not equal to 1/7"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=5/42",
+            "I used only MT-only=5"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 12,
+        "t_only": 4,
+        "g_only": 16,
+        "mt_only": 5,
+        "mg_only": 1,
+        "tg_only": 3,
+        "triple": 1,
+        "m_total": 19,
+        "t_total": 13,
+        "g_total": 21,
+        "population": 42,
+        "at_least_two": 10,
+        "intersection_mt": 6,
+        "probability_at_least_two": "5/21",
+        "variant_set_id": "2024_P1_Q11_LINKED_09"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_10",
+      "variant_set_id": "2024_P1_Q11_LINKED_10",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=31, T=22, G=20. MT but not G=6; MG but not T=4; TG but not M=5; only T=9. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(31/54)(22/54)=341/1458.\nP(M and T)=(6+2)/54=4/27.\n341/1458 not equal 4/27.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=341/1458",
+        "P(M and T)=4/27",
+        "341/1458 not equal 4/27",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(31/54)(22/54)=341/1458",
+            "P(M)P(T)=341/1458"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(6+2)/54=4/27",
+            "P(M and T)=4/27"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "341/1458!=4/27",
+            "341/1458 not equal 4/27",
+            "341/1458 is not equal to 4/27"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=6/54",
+            "I used only MT-only=6"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 19,
+        "t_only": 9,
+        "g_only": 9,
+        "mt_only": 6,
+        "mg_only": 4,
+        "tg_only": 5,
+        "triple": 2,
+        "m_total": 31,
+        "t_total": 22,
+        "g_total": 20,
+        "population": 54,
+        "at_least_two": 17,
+        "intersection_mt": 8,
+        "probability_at_least_two": "17/54",
+        "variant_set_id": "2024_P1_Q11_LINKED_10"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_11",
+      "variant_set_id": "2024_P1_Q11_LINKED_11",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=19, T=13, G=19. MT but not G=2; MG but not T=1; TG but not M=2; only T=6. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(19/40)(13/40)=247/1600.\nP(M and T)=(2+3)/40=1/8.\n247/1600 not equal 1/8.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=247/1600",
+        "P(M and T)=1/8",
+        "247/1600 not equal 1/8",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(19/40)(13/40)=247/1600",
+            "P(M)P(T)=247/1600"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(2+3)/40=1/8",
+            "P(M and T)=1/8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "247/1600!=1/8",
+            "247/1600 not equal 1/8",
+            "247/1600 is not equal to 1/8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=2/40",
+            "I used only MT-only=2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 13,
+        "t_only": 6,
+        "g_only": 13,
+        "mt_only": 2,
+        "mg_only": 1,
+        "tg_only": 2,
+        "triple": 3,
+        "m_total": 19,
+        "t_total": 13,
+        "g_total": 19,
+        "population": 40,
+        "at_least_two": 8,
+        "intersection_mt": 5,
+        "probability_at_least_two": "1/5",
+        "variant_set_id": "2024_P1_Q11_LINKED_11"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_12",
+      "variant_set_id": "2024_P1_Q11_LINKED_12",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=31, T=22, G=18. MT but not G=3; MG but not T=4; TG but not M=4; only T=11. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(31/52)(22/52)=341/1352.\nP(M and T)=(3+4)/52=7/52.\n341/1352 not equal 7/52.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=341/1352",
+        "P(M and T)=7/52",
+        "341/1352 not equal 7/52",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(31/52)(22/52)=341/1352",
+            "P(M)P(T)=341/1352"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(3+4)/52=7/52",
+            "P(M and T)=7/52"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "341/1352!=7/52",
+            "341/1352 not equal 7/52",
+            "341/1352 is not equal to 7/52"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=3/52",
+            "I used only MT-only=3"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 20,
+        "t_only": 11,
+        "g_only": 6,
+        "mt_only": 3,
+        "mg_only": 4,
+        "tg_only": 4,
+        "triple": 4,
+        "m_total": 31,
+        "t_total": 22,
+        "g_total": 18,
+        "population": 52,
+        "at_least_two": 15,
+        "intersection_mt": 7,
+        "probability_at_least_two": "15/52",
+        "variant_set_id": "2024_P1_Q11_LINKED_12"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_13",
+      "variant_set_id": "2024_P1_Q11_LINKED_13",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=20, T=19, G=18. MT but not G=4; MG but not T=1; TG but not M=6; only T=8. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(20/44)(19/44)=95/484.\nP(M and T)=(4+1)/44=5/44.\n95/484 not equal 5/44.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=95/484",
+        "P(M and T)=5/44",
+        "95/484 not equal 5/44",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(20/44)(19/44)=95/484",
+            "P(M)P(T)=95/484"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(4+1)/44=5/44",
+            "P(M and T)=5/44"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "95/484!=5/44",
+            "95/484 not equal 5/44",
+            "95/484 is not equal to 5/44"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=4/44",
+            "I used only MT-only=4"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 14,
+        "t_only": 8,
+        "g_only": 10,
+        "mt_only": 4,
+        "mg_only": 1,
+        "tg_only": 6,
+        "triple": 1,
+        "m_total": 20,
+        "t_total": 19,
+        "g_total": 18,
+        "population": 44,
+        "at_least_two": 12,
+        "intersection_mt": 5,
+        "probability_at_least_two": "3/11",
+        "variant_set_id": "2024_P1_Q11_LINKED_13"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_14",
+      "variant_set_id": "2024_P1_Q11_LINKED_14",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=19, T=15, G=23. MT but not G=5; MG but not T=4; TG but not M=3; only T=5. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(19/41)(15/41)=285/1681.\nP(M and T)=(5+2)/41=7/41.\n285/1681 not equal 7/41.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=285/1681",
+        "P(M and T)=7/41",
+        "285/1681 not equal 7/41",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(19/41)(15/41)=285/1681",
+            "P(M)P(T)=285/1681"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(5+2)/41=7/41",
+            "P(M and T)=7/41"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "285/1681!=7/41",
+            "285/1681 not equal 7/41",
+            "285/1681 is not equal to 7/41"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=5/41",
+            "I used only MT-only=5"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 8,
+        "t_only": 5,
+        "g_only": 14,
+        "mt_only": 5,
+        "mg_only": 4,
+        "tg_only": 3,
+        "triple": 2,
+        "m_total": 19,
+        "t_total": 15,
+        "g_total": 23,
+        "population": 41,
+        "at_least_two": 14,
+        "intersection_mt": 7,
+        "probability_at_least_two": "14/41",
+        "variant_set_id": "2024_P1_Q11_LINKED_14"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_15",
+      "variant_set_id": "2024_P1_Q11_LINKED_15",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=25, T=24, G=16. MT but not G=6; MG but not T=1; TG but not M=5; only T=10. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(25/47)(24/47)=600/2209.\nP(M and T)=(6+3)/47=9/47.\n600/2209 not equal 9/47.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=600/2209",
+        "P(M and T)=9/47",
+        "600/2209 not equal 9/47",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(25/47)(24/47)=600/2209",
+            "P(M)P(T)=600/2209"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(6+3)/47=9/47",
+            "P(M and T)=9/47"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "600/2209!=9/47",
+            "600/2209 not equal 9/47",
+            "600/2209 is not equal to 9/47"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=6/47",
+            "I used only MT-only=6"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 15,
+        "t_only": 10,
+        "g_only": 7,
+        "mt_only": 6,
+        "mg_only": 1,
+        "tg_only": 5,
+        "triple": 3,
+        "m_total": 25,
+        "t_total": 24,
+        "g_total": 16,
+        "population": 47,
+        "at_least_two": 15,
+        "intersection_mt": 9,
+        "probability_at_least_two": "15/47",
+        "variant_set_id": "2024_P1_Q11_LINKED_15"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_16",
+      "variant_set_id": "2024_P1_Q11_LINKED_16",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=19, T=15, G=21. MT but not G=2; MG but not T=4; TG but not M=2; only T=7. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(19/39)(15/39)=95/507.\nP(M and T)=(2+4)/39=2/13.\n95/507 not equal 2/13.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=95/507",
+        "P(M and T)=2/13",
+        "95/507 not equal 2/13",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(19/39)(15/39)=95/507",
+            "P(M)P(T)=95/507"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(2+4)/39=2/13",
+            "P(M and T)=2/13"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "95/507!=2/13",
+            "95/507 not equal 2/13",
+            "95/507 is not equal to 2/13"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=2/39",
+            "I used only MT-only=2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 9,
+        "t_only": 7,
+        "g_only": 11,
+        "mt_only": 2,
+        "mg_only": 4,
+        "tg_only": 2,
+        "triple": 4,
+        "m_total": 19,
+        "t_total": 15,
+        "g_total": 21,
+        "population": 39,
+        "at_least_two": 12,
+        "intersection_mt": 6,
+        "probability_at_least_two": "4/13",
+        "variant_set_id": "2024_P1_Q11_LINKED_16"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_17",
+      "variant_set_id": "2024_P1_Q11_LINKED_17",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=21, T=12, G=21. MT but not G=3; MG but not T=1; TG but not M=4; only T=4. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(21/44)(12/44)=63/484.\nP(M and T)=(3+1)/44=1/11.\n63/484 not equal 1/11.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=63/484",
+        "P(M and T)=1/11",
+        "63/484 not equal 1/11",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(21/44)(12/44)=63/484",
+            "P(M)P(T)=63/484"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(3+1)/44=1/11",
+            "P(M and T)=1/11"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "63/484!=1/11",
+            "63/484 not equal 1/11",
+            "63/484 is not equal to 1/11"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=3/44",
+            "I used only MT-only=3"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 16,
+        "t_only": 4,
+        "g_only": 15,
+        "mt_only": 3,
+        "mg_only": 1,
+        "tg_only": 4,
+        "triple": 1,
+        "m_total": 21,
+        "t_total": 12,
+        "g_total": 21,
+        "population": 44,
+        "at_least_two": 9,
+        "intersection_mt": 4,
+        "probability_at_least_two": "9/44",
+        "variant_set_id": "2024_P1_Q11_LINKED_17"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_18",
+      "variant_set_id": "2024_P1_Q11_LINKED_18",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=20, T=21, G=20. MT but not G=4; MG but not T=4; TG but not M=6; only T=9. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(20/43)(21/43)=420/1849.\nP(M and T)=(4+2)/43=6/43.\n420/1849 not equal 6/43.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=420/1849",
+        "P(M and T)=6/43",
+        "420/1849 not equal 6/43",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(20/43)(21/43)=420/1849",
+            "P(M)P(T)=420/1849"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(4+2)/43=6/43",
+            "P(M and T)=6/43"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "420/1849!=6/43",
+            "420/1849 not equal 6/43",
+            "420/1849 is not equal to 6/43"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=4/43",
+            "I used only MT-only=4"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 10,
+        "t_only": 9,
+        "g_only": 8,
+        "mt_only": 4,
+        "mg_only": 4,
+        "tg_only": 6,
+        "triple": 2,
+        "m_total": 20,
+        "t_total": 21,
+        "g_total": 20,
+        "population": 43,
+        "at_least_two": 16,
+        "intersection_mt": 6,
+        "probability_at_least_two": "16/43",
+        "variant_set_id": "2024_P1_Q11_LINKED_18"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_19",
+      "variant_set_id": "2024_P1_Q11_LINKED_19",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=26, T=17, G=19. MT but not G=5; MG but not T=1; TG but not M=3; only T=6. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(26/47)(17/47)=442/2209.\nP(M and T)=(5+3)/47=8/47.\n442/2209 not equal 8/47.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=442/2209",
+        "P(M and T)=8/47",
+        "442/2209 not equal 8/47",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(26/47)(17/47)=442/2209",
+            "P(M)P(T)=442/2209"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(5+3)/47=8/47",
+            "P(M and T)=8/47"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "442/2209!=8/47",
+            "442/2209 not equal 8/47",
+            "442/2209 is not equal to 8/47"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=5/47",
+            "I used only MT-only=5"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 17,
+        "t_only": 6,
+        "g_only": 12,
+        "mt_only": 5,
+        "mg_only": 1,
+        "tg_only": 3,
+        "triple": 3,
+        "m_total": 26,
+        "t_total": 17,
+        "g_total": 19,
+        "population": 47,
+        "at_least_two": 12,
+        "intersection_mt": 8,
+        "probability_at_least_two": "12/47",
+        "variant_set_id": "2024_P1_Q11_LINKED_19"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_20",
+      "variant_set_id": "2024_P1_Q11_LINKED_20",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=25, T=26, G=29. MT but not G=6; MG but not T=4; TG but not M=5; only T=11. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(25/57)(26/57)=650/3249.\nP(M and T)=(6+4)/57=10/57.\n650/3249 not equal 10/57.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=650/3249",
+        "P(M and T)=10/57",
+        "650/3249 not equal 10/57",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(25/57)(26/57)=650/3249",
+            "P(M)P(T)=650/3249"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(6+4)/57=10/57",
+            "P(M and T)=10/57"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "650/3249!=10/57",
+            "650/3249 not equal 10/57",
+            "650/3249 is not equal to 10/57"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=6/57",
+            "I used only MT-only=6"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 11,
+        "t_only": 11,
+        "g_only": 16,
+        "mt_only": 6,
+        "mg_only": 4,
+        "tg_only": 5,
+        "triple": 4,
+        "m_total": 25,
+        "t_total": 26,
+        "g_total": 29,
+        "population": 57,
+        "at_least_two": 19,
+        "intersection_mt": 10,
+        "probability_at_least_two": "1/3",
+        "variant_set_id": "2024_P1_Q11_LINKED_20"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_21",
+      "variant_set_id": "2024_P1_Q11_LINKED_21",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=22, T=13, G=13. MT but not G=2; MG but not T=1; TG but not M=2; only T=8. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(22/41)(13/41)=286/1681.\nP(M and T)=(2+1)/41=3/41.\n286/1681 not equal 3/41.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=286/1681",
+        "P(M and T)=3/41",
+        "286/1681 not equal 3/41",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(22/41)(13/41)=286/1681",
+            "P(M)P(T)=286/1681"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(2+1)/41=3/41",
+            "P(M and T)=3/41"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "286/1681!=3/41",
+            "286/1681 not equal 3/41",
+            "286/1681 is not equal to 3/41"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=2/41",
+            "I used only MT-only=2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 18,
+        "t_only": 8,
+        "g_only": 9,
+        "mt_only": 2,
+        "mg_only": 1,
+        "tg_only": 2,
+        "triple": 1,
+        "m_total": 22,
+        "t_total": 13,
+        "g_total": 13,
+        "population": 41,
+        "at_least_two": 6,
+        "intersection_mt": 3,
+        "probability_at_least_two": "6/41",
+        "variant_set_id": "2024_P1_Q11_LINKED_21"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_22",
+      "variant_set_id": "2024_P1_Q11_LINKED_22",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=21, T=14, G=23. MT but not G=3; MG but not T=4; TG but not M=4; only T=5. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(21/43)(14/43)=294/1849.\nP(M and T)=(3+2)/43=5/43.\n294/1849 not equal 5/43.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=294/1849",
+        "P(M and T)=5/43",
+        "294/1849 not equal 5/43",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(21/43)(14/43)=294/1849",
+            "P(M)P(T)=294/1849"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(3+2)/43=5/43",
+            "P(M and T)=5/43"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "294/1849!=5/43",
+            "294/1849 not equal 5/43",
+            "294/1849 is not equal to 5/43"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=3/43",
+            "I used only MT-only=3"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 12,
+        "t_only": 5,
+        "g_only": 13,
+        "mt_only": 3,
+        "mg_only": 4,
+        "tg_only": 4,
+        "triple": 2,
+        "m_total": 21,
+        "t_total": 14,
+        "g_total": 23,
+        "population": 43,
+        "at_least_two": 13,
+        "intersection_mt": 5,
+        "probability_at_least_two": "13/43",
+        "variant_set_id": "2024_P1_Q11_LINKED_22"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_23",
+      "variant_set_id": "2024_P1_Q11_LINKED_23",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=27, T=23, G=16. MT but not G=4; MG but not T=1; TG but not M=6; only T=10. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(27/49)(23/49)=621/2401.\nP(M and T)=(4+3)/49=1/7.\n621/2401 not equal 1/7.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=621/2401",
+        "P(M and T)=1/7",
+        "621/2401 not equal 1/7",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(27/49)(23/49)=621/2401",
+            "P(M)P(T)=621/2401"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(4+3)/49=1/7",
+            "P(M and T)=1/7"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "621/2401!=1/7",
+            "621/2401 not equal 1/7",
+            "621/2401 is not equal to 1/7"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=4/49",
+            "I used only MT-only=4"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 19,
+        "t_only": 10,
+        "g_only": 6,
+        "mt_only": 4,
+        "mg_only": 1,
+        "tg_only": 6,
+        "triple": 3,
+        "m_total": 27,
+        "t_total": 23,
+        "g_total": 16,
+        "population": 49,
+        "at_least_two": 14,
+        "intersection_mt": 7,
+        "probability_at_least_two": "2/7",
+        "variant_set_id": "2024_P1_Q11_LINKED_23"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_24",
+      "variant_set_id": "2024_P1_Q11_LINKED_24",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=26, T=19, G=21. MT but not G=5; MG but not T=4; TG but not M=3; only T=7. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(26/46)(19/46)=247/1058.\nP(M and T)=(5+4)/46=9/46.\n247/1058 not equal 9/46.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=247/1058",
+        "P(M and T)=9/46",
+        "247/1058 not equal 9/46",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(26/46)(19/46)=247/1058",
+            "P(M)P(T)=247/1058"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(5+4)/46=9/46",
+            "P(M and T)=9/46"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "247/1058!=9/46",
+            "247/1058 not equal 9/46",
+            "247/1058 is not equal to 9/46"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=5/46",
+            "I used only MT-only=5"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 13,
+        "t_only": 7,
+        "g_only": 10,
+        "mt_only": 5,
+        "mg_only": 4,
+        "tg_only": 3,
+        "triple": 4,
+        "m_total": 26,
+        "t_total": 19,
+        "g_total": 21,
+        "population": 46,
+        "at_least_two": 16,
+        "intersection_mt": 9,
+        "probability_at_least_two": "8/23",
+        "variant_set_id": "2024_P1_Q11_LINKED_24"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_25",
+      "variant_set_id": "2024_P1_Q11_LINKED_25",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=28, T=16, G=21. MT but not G=6; MG but not T=1; TG but not M=5; only T=4. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(28/51)(16/51)=448/2601.\nP(M and T)=(6+1)/51=7/51.\n448/2601 not equal 7/51.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=448/2601",
+        "P(M and T)=7/51",
+        "448/2601 not equal 7/51",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(28/51)(16/51)=448/2601",
+            "P(M)P(T)=448/2601"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(6+1)/51=7/51",
+            "P(M and T)=7/51"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "448/2601!=7/51",
+            "448/2601 not equal 7/51",
+            "448/2601 is not equal to 7/51"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=6/51",
+            "I used only MT-only=6"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 20,
+        "t_only": 4,
+        "g_only": 14,
+        "mt_only": 6,
+        "mg_only": 1,
+        "tg_only": 5,
+        "triple": 1,
+        "m_total": 28,
+        "t_total": 16,
+        "g_total": 21,
+        "population": 51,
+        "at_least_two": 13,
+        "intersection_mt": 7,
+        "probability_at_least_two": "13/51",
+        "variant_set_id": "2024_P1_Q11_LINKED_25"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_26",
+      "variant_set_id": "2024_P1_Q11_LINKED_26",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=23, T=16, G=16. MT but not G=2; MG but not T=4; TG but not M=2; only T=9. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(23/41)(16/41)=368/1681.\nP(M and T)=(2+3)/41=5/41.\n368/1681 not equal 5/41.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=368/1681",
+        "P(M and T)=5/41",
+        "368/1681 not equal 5/41",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(23/41)(16/41)=368/1681",
+            "P(M)P(T)=368/1681"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(2+3)/41=5/41",
+            "P(M and T)=5/41"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "368/1681!=5/41",
+            "368/1681 not equal 5/41",
+            "368/1681 is not equal to 5/41"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=2/41",
+            "I used only MT-only=2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 14,
+        "t_only": 9,
+        "g_only": 7,
+        "mt_only": 2,
+        "mg_only": 4,
+        "tg_only": 2,
+        "triple": 3,
+        "m_total": 23,
+        "t_total": 16,
+        "g_total": 16,
+        "population": 41,
+        "at_least_two": 11,
+        "intersection_mt": 5,
+        "probability_at_least_two": "11/41",
+        "variant_set_id": "2024_P1_Q11_LINKED_26"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_27",
+      "variant_set_id": "2024_P1_Q11_LINKED_27",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=16, T=17, G=20. MT but not G=3; MG but not T=1; TG but not M=4; only T=6. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(16/37)(17/37)=272/1369.\nP(M and T)=(3+4)/37=7/37.\n272/1369 not equal 7/37.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=272/1369",
+        "P(M and T)=7/37",
+        "272/1369 not equal 7/37",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(16/37)(17/37)=272/1369",
+            "P(M)P(T)=272/1369"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(3+4)/37=7/37",
+            "P(M and T)=7/37"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "272/1369!=7/37",
+            "272/1369 not equal 7/37",
+            "272/1369 is not equal to 7/37"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=3/37",
+            "I used only MT-only=3"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 8,
+        "t_only": 6,
+        "g_only": 11,
+        "mt_only": 3,
+        "mg_only": 1,
+        "tg_only": 4,
+        "triple": 4,
+        "m_total": 16,
+        "t_total": 17,
+        "g_total": 20,
+        "population": 37,
+        "at_least_two": 12,
+        "intersection_mt": 7,
+        "probability_at_least_two": "12/37",
+        "variant_set_id": "2024_P1_Q11_LINKED_27"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_28",
+      "variant_set_id": "2024_P1_Q11_LINKED_28",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=24, T=22, G=26. MT but not G=4; MG but not T=4; TG but not M=6; only T=11. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(24/56)(22/56)=33/196.\nP(M and T)=(4+1)/56=5/56.\n33/196 not equal 5/56.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=33/196",
+        "P(M and T)=5/56",
+        "33/196 not equal 5/56",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(24/56)(22/56)=33/196",
+            "P(M)P(T)=33/196"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(4+1)/56=5/56",
+            "P(M and T)=5/56"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "33/196!=5/56",
+            "33/196 not equal 5/56",
+            "33/196 is not equal to 5/56"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=4/56",
+            "I used only MT-only=4"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 15,
+        "t_only": 11,
+        "g_only": 15,
+        "mt_only": 4,
+        "mg_only": 4,
+        "tg_only": 6,
+        "triple": 1,
+        "m_total": 24,
+        "t_total": 22,
+        "g_total": 26,
+        "population": 56,
+        "at_least_two": 15,
+        "intersection_mt": 5,
+        "probability_at_least_two": "15/56",
+        "variant_set_id": "2024_P1_Q11_LINKED_28"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_29",
+      "variant_set_id": "2024_P1_Q11_LINKED_29",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=16, T=17, G=13. MT but not G=5; MG but not T=1; TG but not M=3; only T=8. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(16/35)(17/35)=272/1225.\nP(M and T)=(5+1)/35=6/35.\n272/1225 not equal 6/35.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=272/1225",
+        "P(M and T)=6/35",
+        "272/1225 not equal 6/35",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(16/35)(17/35)=272/1225",
+            "P(M)P(T)=272/1225"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(5+1)/35=6/35",
+            "P(M and T)=6/35"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "272/1225!=6/35",
+            "272/1225 not equal 6/35",
+            "272/1225 is not equal to 6/35"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=5/35",
+            "I used only MT-only=5"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 9,
+        "t_only": 8,
+        "g_only": 8,
+        "mt_only": 5,
+        "mg_only": 1,
+        "tg_only": 3,
+        "triple": 1,
+        "m_total": 16,
+        "t_total": 17,
+        "g_total": 13,
+        "population": 35,
+        "at_least_two": 10,
+        "intersection_mt": 6,
+        "probability_at_least_two": "2/7",
+        "variant_set_id": "2024_P1_Q11_LINKED_29"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q11.3_SET_30",
+      "variant_set_id": "2024_P1_Q11_LINKED_30",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q11",
+      "source_subquestion": "11.3",
+      "skill_id": "probability.independence",
+      "variant_question": "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals M=28, T=18, G=23. MT but not G=6; MG but not T=4; TG but not M=5; only T=5. Determine whether M and T are independent, showing the necessary calculations.",
+      "expected_answer": "not independent",
+      "expected": "not independent",
+      "demonstration": "P(M)P(T)=(28/50)(18/50)=126/625.\nP(M and T)=(6+2)/50=4/25.\n126/625 not equal 4/25.\nM and T are not independent.",
+      "alternative_working": [
+        "P(M)P(T)=126/625",
+        "P(M and T)=4/25",
+        "126/625 not equal 4/25",
+        "The events are not independent"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Multiply the marginal probabilities",
+          "marks": 1,
+          "forms": [
+            "(28/50)(18/50)=126/625",
+            "P(M)P(T)=126/625"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Find the full intersection",
+          "marks": 1,
+          "forms": [
+            "(6+2)/50=4/25",
+            "P(M and T)=4/25"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Compare the probabilities",
+          "marks": 1,
+          "forms": [
+            "126/625!=4/25",
+            "126/625 not equal 4/25",
+            "126/625 is not equal to 4/25"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the conclusion",
+          "marks": 1,
+          "forms": [
+            "not independent"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(M and T)=6/50",
+            "I used only MT-only=6"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q11"
+        }
+      ],
+      "parameters": {
+        "m_only": 16,
+        "t_only": 5,
+        "g_only": 12,
+        "mt_only": 6,
+        "mg_only": 4,
+        "tg_only": 5,
+        "triple": 2,
+        "m_total": 28,
+        "t_total": 18,
+        "g_total": 23,
+        "population": 50,
+        "at_least_two": 17,
+        "intersection_mt": 8,
+        "probability_at_least_two": "17/50",
+        "variant_set_id": "2024_P1_Q11_LINKED_30"
+      },
+      "diagram_status": "shared_venn_context_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    }
+  ]
+}

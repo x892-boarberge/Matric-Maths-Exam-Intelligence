@@ -1,0 +1,233 @@
+{
+  "question_id": "2022_P1_Q8",
+  "question_version": "2022-11-P1-Q8-v1",
+  "content_state": "draft_formative_only",
+  "independent_review_status": "pending",
+  "source": {
+    "year": 2022,
+    "paper": "P1",
+    "paper_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "exam_pages": [
+      8
+    ],
+    "memo_pages": [
+      18,
+      19
+    ],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A"
+  },
+  "marking_source_note": "The original DBE exam and authentic memo are the content authorities; calculations and memo routes were independently recomputed during authoring. This asset is draft/formative-only. The shared memo-step CSV was not consulted.",
+  "foundation_text": "The supplied graph in Q8 is f'. Its zeros give stationary x-values of f, and its vertex encodes the axis and maximum ordinate used in Q8.3.",
+  "subquestions": {
+    "8.1": {
+      "question_id": "2022_P1_Q8.1",
+      "skill_id": "calculus.derivative",
+      "question_text": "The graph of y=f'(x)=mx^2+nx+k passes through P(-1/3;0), Q(1;0) and R(0;1). Determine m, n and k.",
+      "paper_reads": "The graph of y=f'(x)=mx^2+nx+k passes through P(-1/3;0), Q(1;0) and R(0;1). Determine m, n and k.",
+      "expected": "m=-3, n=2, k=1",
+      "demonstration": "Use the roots to write f'(x)=m(x+1/3)(x-1). R(0,1) gives 1=m(1/3)(-1), hence m=-3. Expand to f'(x)=-3x^2+2x+1, so n=2,k=1. The memo also accepts k=1, m+n=-1 and m-3n=-9, solved to n=2,m=-3.",
+      "memo_marks": [
+        "1: substitute roots P and Q to form the factored quadratic.",
+        "1: substitute R(0,1).",
+        "1: obtain m=-3.",
+        "1: expand to f'(x)=-3(x^2-2x/3-1/3).",
+        "1: obtain n=2.",
+        "1: obtain k=1."
+      ],
+      "official_routes": [
+        "Use the intercept roots, then the point R to determine m and expand.",
+        "Solve the three point conditions as the memo alternative."
+      ],
+      "fast_path": "The intercepts set the factors; R sets the scale factor.",
+      "hint_ladder": [
+        "Write the factored quadratic from both roots.",
+        "Substitute R(0,1).",
+        "Expand and identify all three coefficients."
+      ],
+      "common_observable_errors": [
+        "The work sets m=-1 only because the parabola opens down.",
+        "The work substitutes the cubic from Q8.2 into the coefficient calculation."
+      ],
+      "diagnosis": {
+        "evidence_basis": "official_exam_and_authentic_memo; answers independently recomputed; diagnostic evidence is bounded population context",
+        "diagnostic_source": "data/raw/diagnostic_reports/2022_maths_diagnostic_part1.pdf",
+        "diagnostic_sha256": "1236F2BE498F82CB0FD1D2DD8056191EAF343CA20CB8071C6684690C7940E296",
+        "diagnostic_reference": "Printed p. 206; processed diagnostic row year=2022, question_number=8.0.",
+        "population_evidence": "The DBE report describes assuming the leading coefficient is -1 from the maximum shape or using the separate cubic in Q8.2 to find m,n,k.",
+        "observable_codes": [],
+        "interpretation_limit": "Use these labels only when the assumption or substitution is visible; an incorrect coefficient triple alone is insufficient.",
+        "missing_work": "unclassified"
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P1_Q8_1_QUADRATIC_FROM_POINTS"
+      ],
+      "official_memo_alternative_routes": [
+        {
+          "route": "Simultaneous equations from P,Q,R",
+          "memo_marks": [
+            "1: k=1.",
+            "1: m+n=-1.",
+            "1: m-3n=-9.",
+            "1: 4n=8.",
+            "1: n=2.",
+            "1: m=-3."
+          ]
+        }
+      ]
+    },
+    "8.2.1": {
+      "question_id": "2022_P1_Q8.2.1",
+      "skill_id": "calculus.cubic",
+      "question_text": "If it is further given that f(x)=-x^3+x^2+x+2, determine the coordinates of the turning points of f.",
+      "paper_reads": "If it is further given that f(x)=-x^3+x^2+x+2, determine the coordinates of the turning points of f.",
+      "expected": "Turning points at (-1/3,49/27) and (1,3)",
+      "demonstration": "The zeros of f' read from its graph are x=-1/3 and x=1, the turning-point x-coordinates of f. Evaluate f(-1/3)=49/27 and f(1)=3, giving (-1/3,49/27) and (1,3).",
+      "memo_marks": [
+        "1: identify the turning-point x-coordinates from the f' graph.",
+        "1: give (-1/3,49/27).",
+        "1: give (1,3)."
+      ],
+      "official_routes": [
+        "Read the zeros of the supplied f' graph and evaluate the given f at each."
+      ],
+      "fast_path": "Read x-values from f'; use f for the y-values.",
+      "hint_ladder": [
+        "Where does f' meet the x-axis?",
+        "Use which function for the y-coordinates?",
+        "Evaluate f at -1/3 and 1."
+      ],
+      "common_observable_errors": [
+        "The learner differentiates f to find x-values while ignoring the supplied f' graph."
+      ],
+      "diagnosis": {
+        "evidence_basis": "official_exam_and_authentic_memo; answers independently recomputed; diagnostic evidence is bounded population context",
+        "diagnostic_source": "data/raw/diagnostic_reports/2022_maths_diagnostic_part1.pdf",
+        "diagnostic_sha256": "1236F2BE498F82CB0FD1D2DD8056191EAF343CA20CB8071C6684690C7940E296",
+        "diagnostic_reference": "Printed p. 206; processed diagnostic row year=2022, question_number=8.0.",
+        "population_evidence": "The DBE report says many candidates differentiated the cubic to find x-coordinates rather than reading the supplied f' graph.",
+        "observable_codes": [],
+        "interpretation_limit": "This is a reported population pattern. Label only when the method is visible; do not infer it from an answer alone.",
+        "missing_work": "unclassified"
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P1_Q8_2_1_TURNING_POINTS_FROM_F_DERIVATIVE"
+      ]
+    },
+    "8.2.2": {
+      "question_id": "2022_P1_Q8.2.2",
+      "skill_id": "calculus.cubic",
+      "question_text": "If it is further given that f(x)=-x^3+x^2+x+2, draw f and indicate the coordinates of its turning points and its intercepts with the axes.",
+      "paper_reads": "If it is further given that f(x)=-x^3+x^2+x+2, draw f and indicate the coordinates of its turning points and its intercepts with the axes.",
+      "expected": "Negative cubic; x-intercept (2,0), y-intercept (0,2), turning points (-1/3,49/27) and (1,3)",
+      "demonstration": "Factor -x^3+x^2+x+2=(x-2)(-x^2-x-1). The quadratic factor has discriminant -3, so x=2 is the only real root. The y-intercept is (0,2). Plot both turning points from 8.2.1; the negative leading term means the curve rises on the left and falls on the right.",
+      "memo_marks": [
+        "1: x=2.",
+        "1: one x-intercept.",
+        "1: two turning points.",
+        "1: y-intercept (0,2).",
+        "1: negative-cubic shape."
+      ],
+      "official_routes": [
+        "Find the real root, include intercepts and turning points, and sketch the negative-cubic end behaviour."
+      ],
+      "fast_path": "Show the single real x-intercept, y-intercept, both turning points and correct ends.",
+      "hint_ladder": [
+        "Factor and test the remaining quadratic for real roots.",
+        "Evaluate f(0).",
+        "Plot the turning points and use the negative leading coefficient for end behaviour."
+      ],
+      "common_observable_errors": [
+        "The sketch omits the x-intercept and the work contains no real-root calculation."
+      ],
+      "diagnosis": {
+        "evidence_basis": "official_exam_and_authentic_memo; answers independently recomputed; diagnostic evidence is bounded population context",
+        "diagnostic_source": "data/raw/diagnostic_reports/2022_maths_diagnostic_part1.pdf",
+        "diagnostic_sha256": "1236F2BE498F82CB0FD1D2DD8056191EAF343CA20CB8071C6684690C7940E296",
+        "diagnostic_reference": "Printed p. 206; processed diagnostic row year=2022, question_number=8.0.",
+        "population_evidence": "The DBE report says many candidates failed to calculate the cubic x-intercept and then could not sketch the graph correctly.",
+        "observable_codes": [],
+        "interpretation_limit": "Apply only when the omission or incorrect intercept is visible in the learner work or graph.",
+        "missing_work": "unclassified"
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P1_Q8_2_2_CUBIC_SKETCH"
+      ]
+    },
+    "8.3.1": {
+      "question_id": "2022_P1_Q8.3.1",
+      "skill_id": "calculus.tangent",
+      "question_text": "Points E and W are variable points on f' and lie on the same horizontal line. h is tangent to f' at E; g is tangent to f' at W; h and g intersect at D(a;b). Write down a.",
+      "paper_reads": "Points E and W are variable points on f' and lie on the same horizontal line. h is tangent to f' at E; g is tangent to f' at W; h and g intersect at D(a;b). Write down a.",
+      "expected": "a=1/3",
+      "demonstration": "Equal-height points on f' are symmetric about its axis; their tangents intersect on that axis. x=-n/(2m)=-2/(2(-3))=1/3, so a=1/3. The memo also accepts f''(a)=-6a+2=0.",
+      "memo_marks": [
+        "1: answer a=1/3."
+      ],
+      "official_routes": [
+        "Read the axis of symmetry of f'.",
+        "Memo alternative: solve f''(a)=-6a+2=0."
+      ],
+      "fast_path": "The tangent intersection lies on the symmetry axis of f'.",
+      "hint_ladder": [
+        "How are equal-height points positioned around the axis?",
+        "Find the axis of y=-3x^2+2x+1.",
+        "State its x-coordinate as a."
+      ],
+      "common_observable_errors": [
+        "The work does not connect the equal-height points and tangent intersection to the axis of f'."
+      ],
+      "diagnosis": {
+        "evidence_basis": "official_exam_and_authentic_memo; answers independently recomputed; diagnostic evidence is bounded population context",
+        "diagnostic_source": "data/raw/diagnostic_reports/2022_maths_diagnostic_part1.pdf",
+        "diagnostic_sha256": "1236F2BE498F82CB0FD1D2DD8056191EAF343CA20CB8071C6684690C7940E296",
+        "diagnostic_reference": "Printed p. 206; processed diagnostic row year=2022, question_number=8.0.",
+        "population_evidence": "The DBE report describes Q8.3 as a reading and graphical-interpretation challenge based on the parabola turning point.",
+        "observable_codes": [],
+        "interpretation_limit": "Apply only if the interpretation step is visible; an incorrect a alone does not establish the cause.",
+        "missing_work": "unclassified"
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P1_Q8_3_1_AXIS_OF_SYMMETRY"
+      ]
+    },
+    "8.3.2": {
+      "question_id": "2022_P1_Q8.3.2",
+      "skill_id": "calculus.tangent",
+      "question_text": "Points E and W are variable points on f' and lie on the same horizontal line. h is tangent to f' at E; g is tangent to f' at W; h and g intersect at D(a;b). Determine the value(s) of b for which h and g will no longer be tangents to f'.",
+      "paper_reads": "Points E and W are variable points on f' and lie on the same horizontal line. h is tangent to f' at E; g is tangent to f' at W; h and g intersect at D(a;b). Determine the value(s) of b for which h and g will no longer be tangents to f'.",
+      "expected": "b<4/3",
+      "demonstration": "The vertex of f'(x)=-3x^2+2x+1 is at x=1/3 and f'(1/3)=4/3. The official memo gives b<4/3: below this maximum ordinate, the specified equal-height contact points cannot produce the tangent intersection.",
+      "memo_marks": [
+        "1: vertex ordinate 4/3.",
+        "1: inequality b<4/3."
+      ],
+      "official_routes": [
+        "Find the vertex height of f' and use it as the boundary in the inequality."
+      ],
+      "fast_path": "b is an ordinate: compare it with 4/3, not with the vertex x-coordinate 1/3.",
+      "hint_ladder": [
+        "Find the vertex of f'.",
+        "Evaluate f'(1/3).",
+        "Use the official inequality below that threshold."
+      ],
+      "common_observable_errors": [
+        "The work compares b with the wrong vertex coordinate or omits the ordinate 4/3."
+      ],
+      "diagnosis": {
+        "evidence_basis": "official_exam_and_authentic_memo; answers independently recomputed; diagnostic evidence is bounded population context",
+        "diagnostic_source": "data/raw/diagnostic_reports/2022_maths_diagnostic_part1.pdf",
+        "diagnostic_sha256": "1236F2BE498F82CB0FD1D2DD8056191EAF343CA20CB8071C6684690C7940E296",
+        "diagnostic_reference": "Printed p. 206; processed diagnostic row year=2022, question_number=8.0.",
+        "population_evidence": "The DBE report describes Q8.3 as a reading and graphical-interpretation challenge based on the parabola turning point.",
+        "observable_codes": [],
+        "interpretation_limit": "Apply only when the comparison or vertex calculation is visible; a wrong inequality alone is insufficient to infer its cause.",
+        "missing_work": "unclassified"
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P1_Q8_3_2_TANGENT_INTERSECTION_ORDINATE"
+      ]
+    }
+  }
+}

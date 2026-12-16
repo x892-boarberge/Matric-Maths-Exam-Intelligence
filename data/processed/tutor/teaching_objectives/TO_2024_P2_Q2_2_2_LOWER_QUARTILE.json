@@ -1,0 +1,35 @@
+{
+  "objective_id": "TO_2024_P2_Q2_2_2_LOWER_QUARTILE_V1",
+  "skill_id": "stats.quartile",
+  "question_id": "2024_P2_Q2.2",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "2",
+    "subquestion_ref": "2.2;2.3",
+    "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "The report notes errors determining the lower quartile and IQR; for the IQR some candidates subtracted positions rather than quartile values or gave the range or semi-IQR."
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "Qualitative cohort evidence is used as teaching guidance only. No active learner misconception is asserted; examples and probes are educator-authored, not observed responses.",
+  "lesson": {
+    "concept": "The lower quartile is read from an ogive at cumulative frequency N/4; its value is the corresponding horizontal-axis coordinate.",
+    "why": "One quarter of the observations lie at or below Q1. The count N/4 tells where to read vertically, while the ogive gives Q1 in the units of the horizontal axis.",
+    "example": {
+      "problem": "An ogive for 80 delivery times has x=32 at cumulative frequency 20. Estimate the lower quartile.",
+      "work": ["N/4=80/4=20", "Read across from CF=20 to the curve and down: x=32", "Q1=32 minutes"],
+      "provenance": "educator_authored_example"
+    },
+    "probe": {
+      "problem": "An ogive represents 64 readings. At cumulative frequency 16, the horizontal coordinate is 27. Estimate Q1.",
+      "hint": "Find one quarter of 64, then read the corresponding x-value.",
+      "expected": "27"
+    }
+  },
+  "learner_message": "Find N/4 on the cumulative-frequency axis and read the corresponding x-value. The quartile is a data value, not the count N/4."
+}

@@ -175,6 +175,12 @@ MATCH, NO_MATCH, UNCERTAIN all produce complete evidence. Closed 2026-10-07.
 | algebra.proof.integer | 0 | 0 | - | - |
 | nine other topics | 0 | 0 | - | - |
 
+**Question-level content milestone (2026-11-29):** November 2024 P1 Q2 now
+has a uniquely versioned playbook, question-scoped teaching objectives,
+memo-aligned grading for both accepted sigma indexings, and 30 validated
+practice variants per subquestion. This item does not change the Sequences
+section's broader Rules / Objectives / Map / Verified status above.
+
 ### Phase 3 - Shape catalogue
 Build `data/processed/tutor/shape_specs.json`. Every shape as data.
 One shape done: `surd_equation_s1`.

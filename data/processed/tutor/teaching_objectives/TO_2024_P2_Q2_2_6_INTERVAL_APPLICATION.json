@@ -1,0 +1,35 @@
+{
+  "objective_id": "TO_2024_P2_Q2_2_6_INTERVAL_APPLICATION_V1",
+  "skill_id": "stats.interval",
+  "question_id": "2024_P2_Q2.6",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "2",
+    "subquestion_ref": "2.6",
+    "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "The report says some candidates used 2.5×30=75 minutes by not interpreting 'part thereof' as a whole interval; it also records an unsupported 110−20=90 route that did not receive marks."
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The partial-interval response is documented cohort evidence, not a claim about any individual. The reconstruction of the unsupported subtraction is explanatory; no active learner trigger is asserted.",
+  "lesson": {
+    "concept": "When a rule counts each interval 'or part thereof', divide the excess by the interval length and round the number of intervals upward.",
+    "why": "Any positive remainder belongs to another interval. Only after counting full and partial intervals should the reward per interval be applied.",
+    "example": {
+      "problem": "A 95-minute trip earns 30 minutes of home work for each 20-minute interval or part above 60 minutes.",
+      "work": ["Time above 60=95−60=35", "Intervals=ceil(35/20)=2", "Allowed time=2×30=60 minutes"],
+      "provenance": "educator_authored_example"
+    },
+    "probe": {
+      "problem": "A 100-minute trip earns 30 minutes for each 20-minute interval or part above 60 minutes. Find the allowed time.",
+      "hint": "Find the excess above 60, count every partial interval as one full interval, then multiply by 30.",
+      "expected": "60 minutes"
+    }
+  },
+  "learner_message": "'Or part thereof' means round the interval count up. Show the excess, the ceiling interval count and the final multiplication so the answer is supported."
+}

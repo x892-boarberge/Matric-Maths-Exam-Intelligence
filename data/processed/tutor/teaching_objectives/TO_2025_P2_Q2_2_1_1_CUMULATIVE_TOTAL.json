@@ -1,0 +1,47 @@
+{
+  "objective_id": "TO_2025_P2_Q2_2_1_1_CUMULATIVE_TOTAL_V1",
+  "skill_id": "stats.cumulative.total",
+  "question_id": "2025_P2_Q2.1.1",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2025, Part 1",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2025_maths_diagnostic_part1.pdf",
+    "year": 2025,
+    "paper": "P2",
+    "question_number": "2",
+    "subquestion_ref": "2.1.2;2.1.3",
+    "source_section": "errors and suggestions",
+    "page_reference_status": "not recorded in processed diagnostic row",
+    "documented_error_summary": "The DBE Diagnostic Report 2025 Q2 row says the total number of visitors was incorrectly answered as 252 instead of 70. The processed row groups this with difficulties in cumulative-table interpretation; it has no diagnostic printed-page reference."
+  },
+  "authoring_provenance": "educator_authored_from_official_2025_P2_source_and_DBE_diagnostic",
+  "authoring_note": "Diagnostic text is aggregate evidence about candidates, not evidence about this learner. No misconception trigger is asserted. Probe/example content authored here is not observed learner work.",
+  "lesson": {
+    "concept": "The final cumulative frequency is the total number of observations because it counts every visitor up to the last time boundary.",
+    "why": "Cumulative frequency adds the observations across the whole range; the last entry therefore gives the complete group size.",
+    "example": {
+      "problem": "A cumulative-frequency table ends with 70 at its last time boundary. State the number represented.",
+      "work": [
+        "The last cumulative count is the total.",
+        "Total visitors=70."
+      ],
+      "provenance": "official_question_method_expressed_in_an_educator_example"
+    },
+    "probe": {
+      "problem": "A cumulative table ends with 84 at its final boundary. How many observations are represented?",
+      "hint": "The final cumulative count includes every person counted at earlier boundaries.",
+      "expected": "84 observations.",
+      "provenance": "educator_authored_prerequisite_probe_not_observed_learner_work"
+    }
+  },
+  "learner_message": "Read the last cumulative count. It already includes all visitors counted at earlier boundaries.",
+  "diagnostic_contract": {
+    "correct_step": "record the mathematical step supported by submitted work",
+    "incorrect_step": "record the particular observed error only",
+    "missing_work": "missing evidence only; not a misconception",
+    "unrecognised_valid_method": "uncertain pending mathematical review",
+    "possible_foundational_weakness": "use the targeted probe before classifying",
+    "observation_policy": "preserve separate step observations; do not collapse the attempt into a final-answer label"
+  }
+}

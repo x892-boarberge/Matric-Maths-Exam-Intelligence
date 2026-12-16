@@ -1,0 +1,2400 @@
+{
+  "schema_version": 1,
+  "pool_id": "2024_P1_Q12.3_S6",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "question_id": "2024_P1_Q12",
+    "exam_document": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "marking_source": "data/processed/memo_step_marks/memo_step_marks_2024_P1.csv",
+    "pool_authoring_note": "Coordinated percentage-increase variants linked to Q12.2 by variant_set_id."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_01",
+      "variant_set_id": "2024_P1_Q12_COUNT_01",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_01, allow the previously excluded letters D, F, I, Q, U, V; it may not start with W or Z, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "75.44%",
+      "expected": "75.44%",
+      "demonstration": "New first-letter choices = 26 - 2 = 24.\nNew second-letter choices = 25.\nNew count = 24 x 25 x 9 x 5 = 27000.\nPercentage increase = (27000 - 15390) / 15390 x 100 = 75.44%.",
+      "alternative_working": [
+        "New count = 27000",
+        "Increase = 27000 - 15390 = 11610",
+        "11610 / 15390 x 100 = 75.44%",
+        "75.44%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "27000"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "75.44%",
+            "75.44"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 27000",
+            "Percentage increase = (27000 - 15390) / 27000 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "D",
+          "F",
+          "I",
+          "Q",
+          "U",
+          "V"
+        ],
+        "initial_forbidden_letters": [
+          "W",
+          "Z"
+        ],
+        "first_letter_choices": 18,
+        "second_letter_choices": 19,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 15390,
+        "new_total": 27000,
+        "percentage_increase": 75.44,
+        "variant_set_id": "2024_P1_Q12_COUNT_01"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_02",
+      "variant_set_id": "2024_P1_Q12_COUNT_02",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_02, allow the previously excluded letters G, H; it may not start with C, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "18.15%",
+      "expected": "18.15%",
+      "demonstration": "New first-letter choices = 26 - 1 = 25.\nNew second-letter choices = 25.\nNew count = 25 x 25 x 9 x 5 = 28125.\nPercentage increase = (28125 - 23805) / 23805 x 100 = 18.15%.",
+      "alternative_working": [
+        "New count = 28125",
+        "Increase = 28125 - 23805 = 4320",
+        "4320 / 23805 x 100 = 18.15%",
+        "18.15%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "28125"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "18.15%",
+            "18.15"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 28125",
+            "Percentage increase = (28125 - 23805) / 28125 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "G",
+          "H"
+        ],
+        "initial_forbidden_letters": [
+          "C"
+        ],
+        "first_letter_choices": 23,
+        "second_letter_choices": 23,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 23805,
+        "new_total": 28125,
+        "percentage_increase": 18.15,
+        "variant_set_id": "2024_P1_Q12_COUNT_02"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_03",
+      "variant_set_id": "2024_P1_Q12_COUNT_03",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_03, allow the previously excluded letters J, K; it may not start with D or E, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "18.58%",
+      "expected": "18.58%",
+      "demonstration": "New first-letter choices = 26 - 2 = 24.\nNew second-letter choices = 25.\nNew count = 24 x 25 x 9 x 5 = 27000.\nPercentage increase = (27000 - 22770) / 22770 x 100 = 18.58%.",
+      "alternative_working": [
+        "New count = 27000",
+        "Increase = 27000 - 22770 = 4230",
+        "4230 / 22770 x 100 = 18.58%",
+        "18.58%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "27000"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "18.58%",
+            "18.58"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 27000",
+            "Percentage increase = (27000 - 22770) / 27000 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "J",
+          "K"
+        ],
+        "initial_forbidden_letters": [
+          "D",
+          "E"
+        ],
+        "first_letter_choices": 22,
+        "second_letter_choices": 23,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 22770,
+        "new_total": 27000,
+        "percentage_increase": 18.58,
+        "variant_set_id": "2024_P1_Q12_COUNT_03"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_04",
+      "variant_set_id": "2024_P1_Q12_COUNT_04",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_04, allow the previously excluded letters M, N; it may not start with E or F or G, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "19.05%",
+      "expected": "19.05%",
+      "demonstration": "New first-letter choices = 26 - 3 = 23.\nNew second-letter choices = 25.\nNew count = 23 x 25 x 9 x 5 = 25875.\nPercentage increase = (25875 - 21735) / 21735 x 100 = 19.05%.",
+      "alternative_working": [
+        "New count = 25875",
+        "Increase = 25875 - 21735 = 4140",
+        "4140 / 21735 x 100 = 19.05%",
+        "19.05%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "25875"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "19.05%",
+            "19.05"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 25875",
+            "Percentage increase = (25875 - 21735) / 25875 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "M",
+          "N"
+        ],
+        "initial_forbidden_letters": [
+          "E",
+          "F",
+          "G"
+        ],
+        "first_letter_choices": 21,
+        "second_letter_choices": 23,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 21735,
+        "new_total": 25875,
+        "percentage_increase": 19.05,
+        "variant_set_id": "2024_P1_Q12_COUNT_04"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_05",
+      "variant_set_id": "2024_P1_Q12_COUNT_05",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_05, allow the previously excluded letters P, Q; it may not start with F or G or H or I, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "19.57%",
+      "expected": "19.57%",
+      "demonstration": "New first-letter choices = 26 - 4 = 22.\nNew second-letter choices = 25.\nNew count = 22 x 25 x 9 x 5 = 24750.\nPercentage increase = (24750 - 20700) / 20700 x 100 = 19.57%.",
+      "alternative_working": [
+        "New count = 24750",
+        "Increase = 24750 - 20700 = 4050",
+        "4050 / 20700 x 100 = 19.57%",
+        "19.57%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "24750"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "19.57%",
+            "19.57"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 24750",
+            "Percentage increase = (24750 - 20700) / 24750 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "P",
+          "Q"
+        ],
+        "initial_forbidden_letters": [
+          "F",
+          "G",
+          "H",
+          "I"
+        ],
+        "first_letter_choices": 20,
+        "second_letter_choices": 23,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 20700,
+        "new_total": 24750,
+        "percentage_increase": 19.57,
+        "variant_set_id": "2024_P1_Q12_COUNT_05"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_06",
+      "variant_set_id": "2024_P1_Q12_COUNT_06",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_06, allow the previously excluded letters S, T; it may not start with G or H or I or J or K, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "20.14%",
+      "expected": "20.14%",
+      "demonstration": "New first-letter choices = 26 - 5 = 21.\nNew second-letter choices = 25.\nNew count = 21 x 25 x 9 x 5 = 23625.\nPercentage increase = (23625 - 19665) / 19665 x 100 = 20.14%.",
+      "alternative_working": [
+        "New count = 23625",
+        "Increase = 23625 - 19665 = 3960",
+        "3960 / 19665 x 100 = 20.14%",
+        "20.14%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "23625"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "20.14%",
+            "20.14"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 23625",
+            "Percentage increase = (23625 - 19665) / 23625 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "S",
+          "T"
+        ],
+        "initial_forbidden_letters": [
+          "G",
+          "H",
+          "I",
+          "J",
+          "K"
+        ],
+        "first_letter_choices": 19,
+        "second_letter_choices": 23,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 19665,
+        "new_total": 23625,
+        "percentage_increase": 20.14,
+        "variant_set_id": "2024_P1_Q12_COUNT_06"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_07",
+      "variant_set_id": "2024_P1_Q12_COUNT_07",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_07, allow the previously excluded letters V, W, X; it may not start with H, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "29.13%",
+      "expected": "29.13%",
+      "demonstration": "New first-letter choices = 26 - 1 = 25.\nNew second-letter choices = 25.\nNew count = 25 x 25 x 9 x 5 = 28125.\nPercentage increase = (28125 - 21780) / 21780 x 100 = 29.13%.",
+      "alternative_working": [
+        "New count = 28125",
+        "Increase = 28125 - 21780 = 6345",
+        "6345 / 21780 x 100 = 29.13%",
+        "29.13%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "28125"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "29.13%",
+            "29.13"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 28125",
+            "Percentage increase = (28125 - 21780) / 28125 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "V",
+          "W",
+          "X"
+        ],
+        "initial_forbidden_letters": [
+          "H"
+        ],
+        "first_letter_choices": 22,
+        "second_letter_choices": 22,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 21780,
+        "new_total": 28125,
+        "percentage_increase": 29.13,
+        "variant_set_id": "2024_P1_Q12_COUNT_07"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_08",
+      "variant_set_id": "2024_P1_Q12_COUNT_08",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_08, allow the previously excluded letters Y, Z, A; it may not start with J or K, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "29.87%",
+      "expected": "29.87%",
+      "demonstration": "New first-letter choices = 26 - 2 = 24.\nNew second-letter choices = 25.\nNew count = 24 x 25 x 9 x 5 = 27000.\nPercentage increase = (27000 - 20790) / 20790 x 100 = 29.87%.",
+      "alternative_working": [
+        "New count = 27000",
+        "Increase = 27000 - 20790 = 6210",
+        "6210 / 20790 x 100 = 29.87%",
+        "29.87%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "27000"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "29.87%",
+            "29.87"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 27000",
+            "Percentage increase = (27000 - 20790) / 27000 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "Y",
+          "Z",
+          "A"
+        ],
+        "initial_forbidden_letters": [
+          "J",
+          "K"
+        ],
+        "first_letter_choices": 21,
+        "second_letter_choices": 22,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 20790,
+        "new_total": 27000,
+        "percentage_increase": 29.87,
+        "variant_set_id": "2024_P1_Q12_COUNT_08"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_09",
+      "variant_set_id": "2024_P1_Q12_COUNT_09",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_09, allow the previously excluded letters B, C, D; it may not start with M or N or O, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "30.68%",
+      "expected": "30.68%",
+      "demonstration": "New first-letter choices = 26 - 3 = 23.\nNew second-letter choices = 25.\nNew count = 23 x 25 x 9 x 5 = 25875.\nPercentage increase = (25875 - 19800) / 19800 x 100 = 30.68%.",
+      "alternative_working": [
+        "New count = 25875",
+        "Increase = 25875 - 19800 = 6075",
+        "6075 / 19800 x 100 = 30.68%",
+        "30.68%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "25875"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "30.68%",
+            "30.68"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 25875",
+            "Percentage increase = (25875 - 19800) / 25875 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "B",
+          "C",
+          "D"
+        ],
+        "initial_forbidden_letters": [
+          "M",
+          "N",
+          "O"
+        ],
+        "first_letter_choices": 20,
+        "second_letter_choices": 22,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 19800,
+        "new_total": 25875,
+        "percentage_increase": 30.68,
+        "variant_set_id": "2024_P1_Q12_COUNT_09"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_10",
+      "variant_set_id": "2024_P1_Q12_COUNT_10",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_10, allow the previously excluded letters E, F, G; it may not start with N or O or P or Q, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "31.58%",
+      "expected": "31.58%",
+      "demonstration": "New first-letter choices = 26 - 4 = 22.\nNew second-letter choices = 25.\nNew count = 22 x 25 x 9 x 5 = 24750.\nPercentage increase = (24750 - 18810) / 18810 x 100 = 31.58%.",
+      "alternative_working": [
+        "New count = 24750",
+        "Increase = 24750 - 18810 = 5940",
+        "5940 / 18810 x 100 = 31.58%",
+        "31.58%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "24750"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "31.58%",
+            "31.58"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 24750",
+            "Percentage increase = (24750 - 18810) / 24750 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "E",
+          "F",
+          "G"
+        ],
+        "initial_forbidden_letters": [
+          "N",
+          "O",
+          "P",
+          "Q"
+        ],
+        "first_letter_choices": 19,
+        "second_letter_choices": 22,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 18810,
+        "new_total": 24750,
+        "percentage_increase": 31.58,
+        "variant_set_id": "2024_P1_Q12_COUNT_10"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_11",
+      "variant_set_id": "2024_P1_Q12_COUNT_11",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_11, allow the previously excluded letters H, I, J; it may not start with O or P or Q or R or S, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "32.58%",
+      "expected": "32.58%",
+      "demonstration": "New first-letter choices = 26 - 5 = 21.\nNew second-letter choices = 25.\nNew count = 21 x 25 x 9 x 5 = 23625.\nPercentage increase = (23625 - 17820) / 17820 x 100 = 32.58%.",
+      "alternative_working": [
+        "New count = 23625",
+        "Increase = 23625 - 17820 = 5805",
+        "5805 / 17820 x 100 = 32.58%",
+        "32.58%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "23625"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "32.58%",
+            "32.58"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 23625",
+            "Percentage increase = (23625 - 17820) / 23625 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "H",
+          "I",
+          "J"
+        ],
+        "initial_forbidden_letters": [
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S"
+        ],
+        "first_letter_choices": 18,
+        "second_letter_choices": 22,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 17820,
+        "new_total": 23625,
+        "percentage_increase": 32.58,
+        "variant_set_id": "2024_P1_Q12_COUNT_11"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_12",
+      "variant_set_id": "2024_P1_Q12_COUNT_12",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_12, allow the previously excluded letters K, L, M, N; it may not start with Q, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "41.72%",
+      "expected": "41.72%",
+      "demonstration": "New first-letter choices = 26 - 1 = 25.\nNew second-letter choices = 25.\nNew count = 25 x 25 x 9 x 5 = 28125.\nPercentage increase = (28125 - 19845) / 19845 x 100 = 41.72%.",
+      "alternative_working": [
+        "New count = 28125",
+        "Increase = 28125 - 19845 = 8280",
+        "8280 / 19845 x 100 = 41.72%",
+        "41.72%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "28125"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "41.72%",
+            "41.72"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 28125",
+            "Percentage increase = (28125 - 19845) / 28125 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "K",
+          "L",
+          "M",
+          "N"
+        ],
+        "initial_forbidden_letters": [
+          "Q"
+        ],
+        "first_letter_choices": 21,
+        "second_letter_choices": 21,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 19845,
+        "new_total": 28125,
+        "percentage_increase": 41.72,
+        "variant_set_id": "2024_P1_Q12_COUNT_12"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_13",
+      "variant_set_id": "2024_P1_Q12_COUNT_13",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_13, allow the previously excluded letters N, O, P, Q; it may not start with R or S, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "42.86%",
+      "expected": "42.86%",
+      "demonstration": "New first-letter choices = 26 - 2 = 24.\nNew second-letter choices = 25.\nNew count = 24 x 25 x 9 x 5 = 27000.\nPercentage increase = (27000 - 18900) / 18900 x 100 = 42.86%.",
+      "alternative_working": [
+        "New count = 27000",
+        "Increase = 27000 - 18900 = 8100",
+        "8100 / 18900 x 100 = 42.86%",
+        "42.86%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "27000"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "42.86%",
+            "42.86"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 27000",
+            "Percentage increase = (27000 - 18900) / 27000 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "N",
+          "O",
+          "P",
+          "Q"
+        ],
+        "initial_forbidden_letters": [
+          "R",
+          "S"
+        ],
+        "first_letter_choices": 20,
+        "second_letter_choices": 21,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 18900,
+        "new_total": 27000,
+        "percentage_increase": 42.86,
+        "variant_set_id": "2024_P1_Q12_COUNT_13"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_14",
+      "variant_set_id": "2024_P1_Q12_COUNT_14",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_14, allow the previously excluded letters Q, R, S, T; it may not start with O or P or U, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "44.11%",
+      "expected": "44.11%",
+      "demonstration": "New first-letter choices = 26 - 3 = 23.\nNew second-letter choices = 25.\nNew count = 23 x 25 x 9 x 5 = 25875.\nPercentage increase = (25875 - 17955) / 17955 x 100 = 44.11%.",
+      "alternative_working": [
+        "New count = 25875",
+        "Increase = 25875 - 17955 = 7920",
+        "7920 / 17955 x 100 = 44.11%",
+        "44.11%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "25875"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "44.11%",
+            "44.11"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 25875",
+            "Percentage increase = (25875 - 17955) / 25875 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "initial_forbidden_letters": [
+          "O",
+          "P",
+          "U"
+        ],
+        "first_letter_choices": 19,
+        "second_letter_choices": 21,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 17955,
+        "new_total": 25875,
+        "percentage_increase": 44.11,
+        "variant_set_id": "2024_P1_Q12_COUNT_14"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_15",
+      "variant_set_id": "2024_P1_Q12_COUNT_15",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_15, allow the previously excluded letters T, U, V, W; it may not start with P or Q or R or S, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "45.50%",
+      "expected": "45.50%",
+      "demonstration": "New first-letter choices = 26 - 4 = 22.\nNew second-letter choices = 25.\nNew count = 22 x 25 x 9 x 5 = 24750.\nPercentage increase = (24750 - 17010) / 17010 x 100 = 45.50%.",
+      "alternative_working": [
+        "New count = 24750",
+        "Increase = 24750 - 17010 = 7740",
+        "7740 / 17010 x 100 = 45.50%",
+        "45.50%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "24750"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "45.50%",
+            "45.50"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 24750",
+            "Percentage increase = (24750 - 17010) / 24750 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "T",
+          "U",
+          "V",
+          "W"
+        ],
+        "initial_forbidden_letters": [
+          "P",
+          "Q",
+          "R",
+          "S"
+        ],
+        "first_letter_choices": 18,
+        "second_letter_choices": 21,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 17010,
+        "new_total": 24750,
+        "percentage_increase": 45.5,
+        "variant_set_id": "2024_P1_Q12_COUNT_15"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_16",
+      "variant_set_id": "2024_P1_Q12_COUNT_16",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_16, allow the previously excluded letters W, X, Y, Z; it may not start with Q or R or S or T or U, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "47.06%",
+      "expected": "47.06%",
+      "demonstration": "New first-letter choices = 26 - 5 = 21.\nNew second-letter choices = 25.\nNew count = 21 x 25 x 9 x 5 = 23625.\nPercentage increase = (23625 - 16065) / 16065 x 100 = 47.06%.",
+      "alternative_working": [
+        "New count = 23625",
+        "Increase = 23625 - 16065 = 7560",
+        "7560 / 16065 x 100 = 47.06%",
+        "47.06%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "23625"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "47.06%",
+            "47.06"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 23625",
+            "Percentage increase = (23625 - 16065) / 23625 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "initial_forbidden_letters": [
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U"
+        ],
+        "first_letter_choices": 17,
+        "second_letter_choices": 21,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 16065,
+        "new_total": 23625,
+        "percentage_increase": 47.06,
+        "variant_set_id": "2024_P1_Q12_COUNT_16"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_17",
+      "variant_set_id": "2024_P1_Q12_COUNT_17",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_17, allow the previously excluded letters Z, A, B, C, D; it may not start with V, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "56.25%",
+      "expected": "56.25%",
+      "demonstration": "New first-letter choices = 26 - 1 = 25.\nNew second-letter choices = 25.\nNew count = 25 x 25 x 9 x 5 = 28125.\nPercentage increase = (28125 - 18000) / 18000 x 100 = 56.25%.",
+      "alternative_working": [
+        "New count = 28125",
+        "Increase = 28125 - 18000 = 10125",
+        "10125 / 18000 x 100 = 56.25%",
+        "56.25%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "28125"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "56.25%",
+            "56.25"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 28125",
+            "Percentage increase = (28125 - 18000) / 28125 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "Z",
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "initial_forbidden_letters": [
+          "V"
+        ],
+        "first_letter_choices": 20,
+        "second_letter_choices": 20,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 18000,
+        "new_total": 28125,
+        "percentage_increase": 56.25,
+        "variant_set_id": "2024_P1_Q12_COUNT_17"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_18",
+      "variant_set_id": "2024_P1_Q12_COUNT_18",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_18, allow the previously excluded letters C, D, E, F, G; it may not start with X or Y, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "57.89%",
+      "expected": "57.89%",
+      "demonstration": "New first-letter choices = 26 - 2 = 24.\nNew second-letter choices = 25.\nNew count = 24 x 25 x 9 x 5 = 27000.\nPercentage increase = (27000 - 17100) / 17100 x 100 = 57.89%.",
+      "alternative_working": [
+        "New count = 27000",
+        "Increase = 27000 - 17100 = 9900",
+        "9900 / 17100 x 100 = 57.89%",
+        "57.89%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "27000"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "57.89%",
+            "57.89"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 27000",
+            "Percentage increase = (27000 - 17100) / 27000 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "initial_forbidden_letters": [
+          "X",
+          "Y"
+        ],
+        "first_letter_choices": 19,
+        "second_letter_choices": 20,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 17100,
+        "new_total": 27000,
+        "percentage_increase": 57.89,
+        "variant_set_id": "2024_P1_Q12_COUNT_18"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_19",
+      "variant_set_id": "2024_P1_Q12_COUNT_19",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_19, allow the previously excluded letters F, G, H, I, J; it may not start with Y or Z or A, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "59.72%",
+      "expected": "59.72%",
+      "demonstration": "New first-letter choices = 26 - 3 = 23.\nNew second-letter choices = 25.\nNew count = 23 x 25 x 9 x 5 = 25875.\nPercentage increase = (25875 - 16200) / 16200 x 100 = 59.72%.",
+      "alternative_working": [
+        "New count = 25875",
+        "Increase = 25875 - 16200 = 9675",
+        "9675 / 16200 x 100 = 59.72%",
+        "59.72%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "25875"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "59.72%",
+            "59.72"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 25875",
+            "Percentage increase = (25875 - 16200) / 25875 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "F",
+          "G",
+          "H",
+          "I",
+          "J"
+        ],
+        "initial_forbidden_letters": [
+          "Y",
+          "Z",
+          "A"
+        ],
+        "first_letter_choices": 18,
+        "second_letter_choices": 20,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 16200,
+        "new_total": 25875,
+        "percentage_increase": 59.72,
+        "variant_set_id": "2024_P1_Q12_COUNT_19"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_20",
+      "variant_set_id": "2024_P1_Q12_COUNT_20",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_20, allow the previously excluded letters I, J, K, L, M; it may not start with Z or A or B or C, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "61.76%",
+      "expected": "61.76%",
+      "demonstration": "New first-letter choices = 26 - 4 = 22.\nNew second-letter choices = 25.\nNew count = 22 x 25 x 9 x 5 = 24750.\nPercentage increase = (24750 - 15300) / 15300 x 100 = 61.76%.",
+      "alternative_working": [
+        "New count = 24750",
+        "Increase = 24750 - 15300 = 9450",
+        "9450 / 15300 x 100 = 61.76%",
+        "61.76%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "24750"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "61.76%",
+            "61.76"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 24750",
+            "Percentage increase = (24750 - 15300) / 24750 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "I",
+          "J",
+          "K",
+          "L",
+          "M"
+        ],
+        "initial_forbidden_letters": [
+          "Z",
+          "A",
+          "B",
+          "C"
+        ],
+        "first_letter_choices": 17,
+        "second_letter_choices": 20,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 15300,
+        "new_total": 24750,
+        "percentage_increase": 61.76,
+        "variant_set_id": "2024_P1_Q12_COUNT_20"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_21",
+      "variant_set_id": "2024_P1_Q12_COUNT_21",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_21, allow the previously excluded letters L, M, N, O, P; it may not start with A or B or C or D or E, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "64.06%",
+      "expected": "64.06%",
+      "demonstration": "New first-letter choices = 26 - 5 = 21.\nNew second-letter choices = 25.\nNew count = 21 x 25 x 9 x 5 = 23625.\nPercentage increase = (23625 - 14400) / 14400 x 100 = 64.06%.",
+      "alternative_working": [
+        "New count = 23625",
+        "Increase = 23625 - 14400 = 9225",
+        "9225 / 14400 x 100 = 64.06%",
+        "64.06%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "23625"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "64.06%",
+            "64.06"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 23625",
+            "Percentage increase = (23625 - 14400) / 23625 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "L",
+          "M",
+          "N",
+          "O",
+          "P"
+        ],
+        "initial_forbidden_letters": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "first_letter_choices": 16,
+        "second_letter_choices": 20,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 14400,
+        "new_total": 23625,
+        "percentage_increase": 64.06,
+        "variant_set_id": "2024_P1_Q12_COUNT_21"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_22",
+      "variant_set_id": "2024_P1_Q12_COUNT_22",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_22, allow the previously excluded letters O, P, Q, R, S, T; it may not start with C, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "73.13%",
+      "expected": "73.13%",
+      "demonstration": "New first-letter choices = 26 - 1 = 25.\nNew second-letter choices = 25.\nNew count = 25 x 25 x 9 x 5 = 28125.\nPercentage increase = (28125 - 16245) / 16245 x 100 = 73.13%.",
+      "alternative_working": [
+        "New count = 28125",
+        "Increase = 28125 - 16245 = 11880",
+        "11880 / 16245 x 100 = 73.13%",
+        "73.13%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "28125"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "73.13%",
+            "73.13"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 28125",
+            "Percentage increase = (28125 - 16245) / 28125 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "initial_forbidden_letters": [
+          "C"
+        ],
+        "first_letter_choices": 19,
+        "second_letter_choices": 19,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 16245,
+        "new_total": 28125,
+        "percentage_increase": 73.13,
+        "variant_set_id": "2024_P1_Q12_COUNT_22"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_23",
+      "variant_set_id": "2024_P1_Q12_COUNT_23",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_23, allow the previously excluded letters R, S, T, U, V, W; it may not start with D or E or F, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "78.02%",
+      "expected": "78.02%",
+      "demonstration": "New first-letter choices = 26 - 3 = 23.\nNew second-letter choices = 25.\nNew count = 23 x 25 x 9 x 5 = 25875.\nPercentage increase = (25875 - 14535) / 14535 x 100 = 78.02%.",
+      "alternative_working": [
+        "New count = 25875",
+        "Increase = 25875 - 14535 = 11340",
+        "11340 / 14535 x 100 = 78.02%",
+        "78.02%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "25875"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "78.02%",
+            "78.02"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 25875",
+            "Percentage increase = (25875 - 14535) / 25875 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W"
+        ],
+        "initial_forbidden_letters": [
+          "D",
+          "E",
+          "F"
+        ],
+        "first_letter_choices": 17,
+        "second_letter_choices": 19,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 14535,
+        "new_total": 25875,
+        "percentage_increase": 78.02,
+        "variant_set_id": "2024_P1_Q12_COUNT_23"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_24",
+      "variant_set_id": "2024_P1_Q12_COUNT_24",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_24, allow the previously excluded letters U, V, W, X, Y, Z; it may not start with E or F or G or H, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "80.92%",
+      "expected": "80.92%",
+      "demonstration": "New first-letter choices = 26 - 4 = 22.\nNew second-letter choices = 25.\nNew count = 22 x 25 x 9 x 5 = 24750.\nPercentage increase = (24750 - 13680) / 13680 x 100 = 80.92%.",
+      "alternative_working": [
+        "New count = 24750",
+        "Increase = 24750 - 13680 = 11070",
+        "11070 / 13680 x 100 = 80.92%",
+        "80.92%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "24750"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "80.92%",
+            "80.92"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 24750",
+            "Percentage increase = (24750 - 13680) / 24750 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "initial_forbidden_letters": [
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "first_letter_choices": 16,
+        "second_letter_choices": 19,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 13680,
+        "new_total": 24750,
+        "percentage_increase": 80.92,
+        "variant_set_id": "2024_P1_Q12_COUNT_24"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_25",
+      "variant_set_id": "2024_P1_Q12_COUNT_25",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_25, allow the previously excluded letters X, Y, Z, A, B, C; it may not start with I or J or K or L or M, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "84.21%",
+      "expected": "84.21%",
+      "demonstration": "New first-letter choices = 26 - 5 = 21.\nNew second-letter choices = 25.\nNew count = 21 x 25 x 9 x 5 = 23625.\nPercentage increase = (23625 - 12825) / 12825 x 100 = 84.21%.",
+      "alternative_working": [
+        "New count = 23625",
+        "Increase = 23625 - 12825 = 10800",
+        "10800 / 12825 x 100 = 84.21%",
+        "84.21%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "23625"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "84.21%",
+            "84.21"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 23625",
+            "Percentage increase = (23625 - 12825) / 23625 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "X",
+          "Y",
+          "Z",
+          "A",
+          "B",
+          "C"
+        ],
+        "initial_forbidden_letters": [
+          "I",
+          "J",
+          "K",
+          "L",
+          "M"
+        ],
+        "first_letter_choices": 15,
+        "second_letter_choices": 19,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 12825,
+        "new_total": 23625,
+        "percentage_increase": 84.21,
+        "variant_set_id": "2024_P1_Q12_COUNT_25"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_26",
+      "variant_set_id": "2024_P1_Q12_COUNT_26",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_26, allow the previously excluded letters A, B, C, D, E, F, G; it may not start with O, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "92.90%",
+      "expected": "92.90%",
+      "demonstration": "New first-letter choices = 26 - 1 = 25.\nNew second-letter choices = 25.\nNew count = 25 x 25 x 9 x 5 = 28125.\nPercentage increase = (28125 - 14580) / 14580 x 100 = 92.90%.",
+      "alternative_working": [
+        "New count = 28125",
+        "Increase = 28125 - 14580 = 13545",
+        "13545 / 14580 x 100 = 92.90%",
+        "92.90%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "28125"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "92.90%",
+            "92.90"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 28125",
+            "Percentage increase = (28125 - 14580) / 28125 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "initial_forbidden_letters": [
+          "O"
+        ],
+        "first_letter_choices": 18,
+        "second_letter_choices": 18,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 14580,
+        "new_total": 28125,
+        "percentage_increase": 92.9,
+        "variant_set_id": "2024_P1_Q12_COUNT_26"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_27",
+      "variant_set_id": "2024_P1_Q12_COUNT_27",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_27, allow the previously excluded letters D, E, F, G, H, I, J; it may not start with P or Q, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "96.08%",
+      "expected": "96.08%",
+      "demonstration": "New first-letter choices = 26 - 2 = 24.\nNew second-letter choices = 25.\nNew count = 24 x 25 x 9 x 5 = 27000.\nPercentage increase = (27000 - 13770) / 13770 x 100 = 96.08%.",
+      "alternative_working": [
+        "New count = 27000",
+        "Increase = 27000 - 13770 = 13230",
+        "13230 / 13770 x 100 = 96.08%",
+        "96.08%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "27000"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "96.08%",
+            "96.08"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 27000",
+            "Percentage increase = (27000 - 13770) / 27000 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J"
+        ],
+        "initial_forbidden_letters": [
+          "P",
+          "Q"
+        ],
+        "first_letter_choices": 17,
+        "second_letter_choices": 18,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 13770,
+        "new_total": 27000,
+        "percentage_increase": 96.08,
+        "variant_set_id": "2024_P1_Q12_COUNT_27"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_28",
+      "variant_set_id": "2024_P1_Q12_COUNT_28",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_28, allow the previously excluded letters G, H, I, J, K, L, M; it may not start with Q or R or S, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "99.65%",
+      "expected": "99.65%",
+      "demonstration": "New first-letter choices = 26 - 3 = 23.\nNew second-letter choices = 25.\nNew count = 23 x 25 x 9 x 5 = 25875.\nPercentage increase = (25875 - 12960) / 12960 x 100 = 99.65%.",
+      "alternative_working": [
+        "New count = 25875",
+        "Increase = 25875 - 12960 = 12915",
+        "12915 / 12960 x 100 = 99.65%",
+        "99.65%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "25875"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "99.65%",
+            "99.65"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 25875",
+            "Percentage increase = (25875 - 12960) / 25875 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M"
+        ],
+        "initial_forbidden_letters": [
+          "Q",
+          "R",
+          "S"
+        ],
+        "first_letter_choices": 16,
+        "second_letter_choices": 18,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 12960,
+        "new_total": 25875,
+        "percentage_increase": 99.65,
+        "variant_set_id": "2024_P1_Q12_COUNT_28"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_29",
+      "variant_set_id": "2024_P1_Q12_COUNT_29",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_29, allow the previously excluded letters J, K, L, M, N, O, P; it may not start with R or S or T or U, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "103.70%",
+      "expected": "103.70%",
+      "demonstration": "New first-letter choices = 26 - 4 = 22.\nNew second-letter choices = 25.\nNew count = 22 x 25 x 9 x 5 = 24750.\nPercentage increase = (24750 - 12150) / 12150 x 100 = 103.70%.",
+      "alternative_working": [
+        "New count = 24750",
+        "Increase = 24750 - 12150 = 12600",
+        "12600 / 12150 x 100 = 103.70%",
+        "103.70%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "24750"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "103.70%",
+            "103.70"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 24750",
+            "Percentage increase = (24750 - 12150) / 24750 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P"
+        ],
+        "initial_forbidden_letters": [
+          "R",
+          "S",
+          "T",
+          "U"
+        ],
+        "first_letter_choices": 15,
+        "second_letter_choices": 18,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 12150,
+        "new_total": 24750,
+        "percentage_increase": 103.7,
+        "variant_set_id": "2024_P1_Q12_COUNT_29"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.3_COUNT_30",
+      "variant_set_id": "2024_P1_Q12_COUNT_30",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code variant in linked set 2024_P1_Q12_COUNT_30, allow the previously excluded letters M, N, O, P, Q, R, S; it may not start with L or T or U or V or W, letters and digits may not be repeated, and the final digit must remain odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "108.33%",
+      "expected": "108.33%",
+      "demonstration": "New first-letter choices = 26 - 5 = 21.\nNew second-letter choices = 25.\nNew count = 21 x 25 x 9 x 5 = 23625.\nPercentage increase = (23625 - 11340) / 11340 x 100 = 108.33%.",
+      "alternative_working": [
+        "New count = 23625",
+        "Increase = 23625 - 11340 = 12285",
+        "12285 / 11340 x 100 = 108.33%",
+        "108.33%"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "New code count",
+          "marks": 1,
+          "forms": [
+            "23625"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Percentage increase",
+          "marks": 1,
+          "forms": [
+            "108.33%",
+            "108.33"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "New count = 23625",
+            "Percentage increase = (23625 - 11340) / 23625 x 100"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+          "authoring_provenance": "educator_hypothesis_not_a_dbe_specific_error_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S"
+        ],
+        "initial_forbidden_letters": [
+          "L",
+          "T",
+          "U",
+          "V",
+          "W"
+        ],
+        "first_letter_choices": 14,
+        "second_letter_choices": 18,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 11340,
+        "new_total": 23625,
+        "percentage_increase": 108.33,
+        "variant_set_id": "2024_P1_Q12_COUNT_30"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    }
+  ]
+}

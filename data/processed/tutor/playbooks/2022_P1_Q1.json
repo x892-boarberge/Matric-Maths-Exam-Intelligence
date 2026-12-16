@@ -1,0 +1,214 @@
+{
+  "question_id": "2022_P1_Q1",
+  "question_version": "2022-11-P1-Q1-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "mathematical_verification": "Author independently recalculated every answer and checked each mark total against the original DBE memorandum. Independent QA and runtime marking review are still required.",
+  "source": {
+    "exam_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "exam_printed_pages": [3],
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "memo_printed_pages": [2, 3, 4, 5, 6],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A"
+  },
+  "foundation_text": "This question combines quadratic equations and inequalities, a surd equation, simultaneous equations, parity proof, and writing exponential expressions in prime bases.",
+  "acronym_strip": "Quadratic equation: set equal to zero and solve. Strict quadratic inequality: find critical values, then select intervals. Surd equation: isolate the radical, square, and check. Simultaneous equations: substitute one relation into the other and report ordered pairs. Exponential identity: rewrite with common prime bases.",
+  "question_marks_source_total": 25,
+  "subquestions": {
+    "1.1.1": {
+      "question_id": "2022_P1_Q1.1.1",
+      "official_question": "Solve for x: (3x - 6)(x + 2) = 0.",
+      "skill_id": "algebra.quadratic.solve",
+      "expected": "x = 2 or x = -2",
+      "demonstration": "Use the zero-product property: 3x - 6 = 0 or x + 2 = 0. The first equation gives x = 2; the second gives x = -2. Therefore x = 2 or x = -2.",
+      "official_memo_methods": ["Set each factor equal to zero."],
+      "memo_marks": ["1 mark for x = 2", "1 mark for x = -2"],
+      "marks": 2,
+      "hints": ["What property applies when a product equals zero?", "Set each bracket to zero separately."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1573,
+        "documented_error": "Some candidates expanded the brackets and then factorised incorrectly.",
+        "use_boundary": "This is a cohort-level report. Diagnose this learner only if their visible expansion/factorisation supports that interpretation."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Each factor is set to zero and each resulting linear equation is solved.",
+        "incorrect_transformation": "A visible incorrect expansion or factorisation is an observed error; do not infer it from an answer alone.",
+        "missing_evidence": "No working means the method is unknown, even if one or both roots are missing.",
+        "alternative_method": "An equivalent method that correctly identifies both roots is valid evidence; send unrecognised notation for review.",
+        "possible_foundation_probe": "If factor work is incorrect, probe expansion and factorisation separately before inferring a foundational weakness."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q1_111_ZERO_PRODUCT_V1"],
+      "diagram_status": "not_required"
+    },
+    "1.1.2": {
+      "question_id": "2022_P1_Q1.1.2",
+      "official_question": "Solve 2x^2 - 6x + 1 = 0, correct to TWO decimal places.",
+      "skill_id": "algebra.quadratic.solve",
+      "expected": "x = 2.82 or x = 0.18",
+      "demonstration": "Here a = 2, b = -6, c = 1. Apply the quadratic formula: x = (6 +/- sqrt(36 - 8))/4 = (6 +/- sqrt(28))/4 = (3 +/- sqrt(7))/2. Numerically these are approximately 2.8229 and 0.1771, so to two decimal places x = 2.82 or x = 0.18.",
+      "official_memo_methods": ["Substitute into the quadratic formula and report both roots rounded to two decimal places."],
+      "memo_marks": ["1 mark for correct substitution into the formula", "1 mark for x = 2.82", "1 mark for x = 0.18"],
+      "marks": 3,
+      "hints": ["Identify the signed coefficients a, b and c.", "Substitute b = -6, so -b is positive 6.", "Keep the exact surd until the final two-decimal rounding."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1574,
+        "documented_error": "The question-level diagnostic mentions rounding/calculator difficulty and candidates taking b as 6 instead of -6.",
+        "use_boundary": "The row is question-level rather than specifically tagged 1.1.2. Use it as a probe target, not an assumption about an individual."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Use the signed coefficient b = -6, the correct discriminant, both roots, and final rounding to two decimal places.",
+        "incorrect_transformation": "A visible b = 6 substitution or an incorrect rounding operation can be reported as observed only when it appears in the learner's work.",
+        "missing_evidence": "A final answer without working does not reveal whether the coefficient sign or calculator caused an error.",
+        "alternative_method": "Equivalent exact simplification such as (3 +/- sqrt(7))/2 is valid; preserve both roots.",
+        "possible_foundation_probe": "Ask the learner to identify signed a, b and c in a fresh standard-form equation before attributing a coefficient-sign weakness."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q1_112_FORMULA_ROUNDING_V1"],
+      "diagram_status": "not_required"
+    },
+    "1.1.3": {
+      "question_id": "2022_P1_Q1.1.3",
+      "official_question": "Solve for x: x^2 - 90 > x.",
+      "skill_id": "algebra.quadratic.inequality",
+      "expected": "x < -9 or x > 10",
+      "demonstration": "Write x^2 - x - 90 > 0. Factor: (x + 9)(x - 10) > 0, with critical values -9 and 10. The upward-opening quadratic is positive outside its roots. Since the inequality is strict, exclude the endpoints: x < -9 or x > 10.",
+      "official_memo_methods": ["Factor, state the critical values, and identify the positive intervals."],
+      "memo_marks": ["1 mark for standard form", "1 mark for factorisation and critical values", "2 marks for x < -9 or x > 10"],
+      "marks": 4,
+      "hints": ["Bring every term to one side and compare with zero.", "Factor the quadratic and mark both critical values on a number line.", "Test one value in each interval; the strict inequality excludes the roots."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1575,
+        "documented_error": "The diagnostic reports candidates treating the inequality as an equation, difficulty selecting intervals from a sketch, and incorrect inequality notation.",
+        "use_boundary": "Use only the feature visible in this learner's answer; a missing interval alone does not establish which of these errors occurred."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Preserve > 0, find roots -9 and 10, and select the two outside intervals.",
+        "incorrect_transformation": "Writing only x = -9 or x = 10 as the solution is an observed equation/inequality confusion if that is the learner's complete response.",
+        "missing_evidence": "If factorisation is shown without a final set, interval selection is missing evidence, not a proven misconception.",
+        "alternative_method": "A correct sign chart, test-point argument, or parabola sketch is valid evidence.",
+        "possible_foundation_probe": "If interval signs are uncertain, probe a simpler factored inequality and ask for a test value in each interval."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q1_113_STRICT_INTERVALS_V1"],
+      "diagram_status": "number_line_optional"
+    },
+    "1.1.4": {
+      "question_id": "2022_P1_Q1.1.4",
+      "official_question": "Solve for x: x - 7sqrt(x) = -12.",
+      "skill_id": "algebra.surd.solve",
+      "expected": "x = 16 or x = 9",
+      "demonstration": "Rearrange to x + 12 = 7sqrt(x), isolating the radical. Square: (x + 12)^2 = 49x, so x^2 + 24x + 144 = 49x and x^2 - 25x + 144 = 0. Factor: (x - 16)(x - 9) = 0, giving x = 16 or x = 9. Check: 16 - 7(4) = -12 and 9 - 7(3) = -12.",
+      "official_memo_methods": ["Isolate the radical, square, solve the quadratic, and state both answers.", "Alternatively set t=sqrt(x), t>=0, so t^2-7t+12=0; t=3 or 4, giving x=9 or 16."],
+      "memo_marks": ["1 mark for isolating the root", "1 mark for squaring both sides", "1 mark for standard form", "1 mark for both answers"],
+      "marks": 4,
+      "hints": ["Move the non-radical term so the square root is alone.", "Square both sides only after isolation.", "Solve the resulting quadratic, then verify candidates in the original equation."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1576,
+        "documented_error": "The diagnostic says candidates often squared before isolating the surd and illustrates incorrect rearrangement.",
+        "use_boundary": "Do not infer this from a wrong root alone; inspect the learner's equation sequence."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Isolate 7sqrt(x) before squaring and keep equality signs equivalent.",
+        "incorrect_transformation": "Squaring before isolation or a visibly invalid expansion can be recorded as an observed transformation error.",
+        "missing_evidence": "Unshown isolation or checking cannot be inferred from a final root pair.",
+        "alternative_method": "The t=sqrt(x), t>=0 substitution is an official memo route; retain the nonnegative restriction and report x=t^2.",
+        "possible_foundation_probe": "If square expansion is wrong, probe binomial expansion separately."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q1_114_ISOLATE_SURD_V1"],
+      "diagram_status": "not_required"
+    },
+    "1.2": {
+      "question_id": "2022_P1_Q1.2",
+      "official_question": "Solve for x and y simultaneously: 2x - y = 2 and xy = 4.",
+      "skill_id": "algebra.simultaneous.solve",
+      "expected": "(x, y) = (2, 2) or (x, y) = (-1, -4)",
+      "demonstration": "Method A: From 2x - y = 2, y = 2x - 2. Substitute into xy = 4: x(2x - 2) = 4, so x^2 - x - 2 = 0 = (x - 2)(x + 1). Thus x = 2 or -1; substituting back gives y = 2 or -4 respectively. Method B: x = y/2 + 1, so y(y/2 + 1) = 4 and y^2 + 2y - 8 = 0. Hence y = 2 or -4; the corresponding x-values are 2 and -1. Method C: Since xy = 4, y is nonzero, so x = 4/y. Substitute into 2x - y = 2: 8/y - y = 2. Multiply by y to obtain y^2 + 2y - 8 = 0 = (y + 4)(y - 2). Thus y = -4 or 2; x = 4/y gives x = -1 or 2. Method D: Since xy = 4, x is nonzero, so y = 4/x. Substitute into 2x - y = 2: 2x - 4/x = 2. Multiply by x to obtain x^2 - x - 2 = 0 = (x - 2)(x + 1). Thus x = 2 or -1; y = 4/x gives y = 2 or -4. Each method yields the ordered pairs (2,2) and (-1,-4); the official memorandum allocates five marks to each route.",
+      "official_memo_methods": [
+        "Method A: isolate y from 2x - y = 2 and substitute into xy = 4.",
+        "Method B: isolate x from 2x - y = 2 and substitute into xy = 4.",
+        "Method C: use x = 4/y from xy = 4 in the linear equation.",
+        "Method D: use y = 4/x from xy = 4 in the linear equation."
+      ],
+      "method_mark_allocations": {
+        "A_solve_x": ["1 for y=2x-2", "1 for substitution x(2x-2)=4", "1 for x^2-x-2=0", "1 for x=2 or -1", "1 for corresponding y=2 or -4"],
+        "B_solve_y": ["1 for x=y/2+1", "1 for substitution y(y/2+1)=4", "1 for y^2+2y-8=0", "1 for y=2 or -4", "1 for corresponding x=2 or -1"],
+        "C_substitute_x_from_product": ["1 for x=4/y", "1 for substitution into 2x-y=2", "1 for the resulting quadratic in y", "1 for both y roots", "1 for both corresponding x values"],
+        "D_substitute_y_from_product": ["1 for y=4/x", "1 for substitution into 2x-y=2", "1 for the resulting quadratic in x", "1 for both x roots", "1 for both corresponding y values"]
+      },
+      "memo_marks": ["Each official route is marked out of 5: 1 for the isolated relation, 1 for substitution, 1 for the resulting standard-form quadratic, 1 for the roots of the variable solved first, and 1 for the corresponding values of the other variable."],
+      "marks": 5,
+      "hints": ["Start with the linear equation and isolate one variable.", "Substitute into xy = 4 and simplify carefully.", "Find both roots and pair each with its matching value of the other variable."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1577,
+        "documented_error": "The diagnostic reports errors expressing the linear equation in one variable, discarding a valid solution, and confusing simultaneous equations with surd equations.",
+        "use_boundary": "Classify only from visible work; two answer values without pairing are incomplete evidence, not proof of a particular cause."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Use equivalent equations and retain both simultaneous solution pairs.",
+        "incorrect_transformation": "A discarded valid root is observable only when the work shows the root or branch being rejected.",
+        "missing_evidence": "An unpaired list of x- and y-values does not establish which values correspond.",
+        "alternative_method": "All four substitution routes shown by the official memo are valid; preserve the method used and do not force a single route.",
+        "possible_foundation_probe": "If rearrangement is uncertain, probe isolating y in a linear equation before asking for a quadratic substitution."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q1_2_SIMULTANEOUS_PAIRS_V1"],
+      "diagram_status": "not_required",
+      "integration_note": "The shared step-mark CSV presently represents only method groups A and B, although the source memo gives four routes. Runtime formal marking remains blocked pending reconciliation."
+    },
+    "1.3": {
+      "question_id": "2022_P1_Q1.3",
+      "official_question": "Show that 2*5^n - 5^(n+1) + 5^(n+2) is even for every positive integer n.",
+      "skill_id": "algebra.exponential.proof",
+      "expected": "2*5^n - 5^(n+1) + 5^(n+2) = 22*5^n = 2*(11*5^n), which is even.",
+      "demonstration": "Use exponent laws: 5^(n+1) = 5^n*5 and 5^(n+2) = 5^n*25. Factor 5^n: 5^n(2 - 5 + 25) = 22*5^n = 2*(11*5^n). Since n is a positive integer, 11*5^n is an integer, so the expression is divisible by 2 and is even.",
+      "official_memo_methods": ["Factor the common 5^n and explain that the result is an even integer."],
+      "memo_marks": ["1 mark for applying the exponent laws", "1 mark for factoring out 5^n", "1 mark for the evenness explanation"],
+      "marks": 3,
+      "hints": ["Rewrite each exponent as a product with 5^n.", "Factor out the common power.", "Show the remaining expression is 2 times an integer."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1578,
+        "documented_error": "The diagnostic notes exponent-law rewriting, common-factor errors, and difficulty explaining why the resulting expression is even.",
+        "use_boundary": "These are cohort observations. Attribute a specific issue only if the learner's own algebra or explanation shows it."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Rewrite both higher powers using 5^n, factor, and justify integer parity.",
+        "incorrect_transformation": "A visible exponent-law or common-factor error can be coded at that step.",
+        "missing_evidence": "Writing only 'even' without justification is missing proof evidence; it does not identify which algebra step the learner understands.",
+        "alternative_method": "Any equivalent factorisation that establishes twice an integer is valid; refer unrecognised proof forms for review.",
+        "possible_foundation_probe": "Probe exponent addition and the definition of an even integer separately if needed."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q1_3_PARITY_PROOF_V1"],
+      "diagram_status": "not_required"
+    },
+    "1.4": {
+      "question_id": "2022_P1_Q1.4",
+      "official_question": "Determine x and y if 3^(y+1)/32 = sqrt(96^x).",
+      "skill_id": "algebra.exponential.solve",
+      "expected": "x = -2 and y = -2",
+      "demonstration": "Write 32 = 2^5 and 96 = 2^5*3. Then 2^(-5)*3^(y+1) = (2^5*3)^(x/2) = 2^(5x/2)*3^(x/2). Equate powers of 2: -5 = 5x/2, so x = -2. Equate powers of 3: y + 1 = x/2 = -1, so y = -2.",
+      "official_memo_methods": ["Express both sides using prime bases 2 and 3 and equate exponents.", "The printed memorandum gives an equivalent rearranged layout on the following page; it uses the same prime-base comparison."],
+      "additional_valid_method": "Multiply both sides by 32 to get 3^(y+1)=32*96^(x/2)=2^(5+5x/2)*3^(x/2). Equating powers gives 0=5+5x/2, so x=-2; then y+1=x/2=-1, so y=-2. This is mathematically equivalent; use the source memo mark route for official scoring.",
+      "memo_marks": ["1 mark for rewriting in common prime bases", "1 mark for the exponent comparison/equation", "1 mark for x = -2", "1 mark for y = -2"],
+      "marks": 4,
+      "hints": ["Factor 96 into powers of the primes 2 and 3.", "Rewrite 1/32 as 2^(-5).", "Match the exponents of the independent prime bases."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1579,
+        "documented_error": "The diagnostic says many candidates did not express both sides with the same bases.",
+        "use_boundary": "A wrong answer alone does not show whether the issue was factorisation or exponent comparison."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Represent 32 and 96 as powers/products of 2 and 3, then compare like-base exponents.",
+        "incorrect_transformation": "A visible mismatch of bases or invalid exponent equality is an observed transformation error.",
+        "missing_evidence": "If the learner reports x and y only, the method is unknown.",
+        "alternative_method": "Equivalent prime factorisation is valid; any different method requires mathematical review before formal scoring.",
+        "possible_foundation_probe": "Probe prime-factor decomposition of 32 and 96, then exponent laws, as separate questions."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q1_4_COMMON_BASES_V1"],
+      "diagram_status": "not_required"
+    }
+  }
+}

@@ -1,154 +1,6 @@
 {
-  "stem": "BKLC horizontal base, KBC = 104, BKC = 52.6. Rectangular backdrop ABCD area 648 cm^2. AB:BC = 1:2.",
+  "stem": "Portable puppet-show stage design. BKLC is a horizontal base with angle KBC=104 degrees and angle BKC=52.6 degrees. Rectangular backdrop ABCD is vertical to the base and has area 648 cm^2. AB:BC=1:2. The stage is partly enclosed with triangular sides ABK and DCL.",
   "diagram": "three_d_trig",
-  "diagram_spec": {
-    "points_2d": {
-      "A": [
-        -1.5,
-        3.5
-      ],
-      "B": [
-        -1.5,
-        1.5
-      ],
-      "D": [
-        2.5,
-        3.5
-      ],
-      "C": [
-        2.5,
-        1.5
-      ],
-      "K": [
-        -4.5,
-        0.0
-      ],
-      "L": [
-        5.5,
-        0.0
-      ]
-    },
-    "edges": [
-      [
-        "A",
-        "B"
-      ],
-      [
-        "B",
-        "C"
-      ],
-      [
-        "C",
-        "D"
-      ],
-      [
-        "D",
-        "A"
-      ],
-      [
-        "A",
-        "K"
-      ],
-      [
-        "B",
-        "K"
-      ],
-      [
-        "C",
-        "L"
-      ],
-      [
-        "D",
-        "L"
-      ],
-      [
-        "K",
-        "C"
-      ],
-      [
-        "K",
-        "L"
-      ],
-      [
-        "B",
-        "L"
-      ]
-    ],
-    "shaded_faces": [
-      [
-        "K",
-        "B",
-        "C",
-        "L"
-      ]
-    ],
-    "right_angles": [
-      [
-        "B",
-        "A",
-        "K"
-      ],
-      [
-        "B",
-        "C",
-        "K"
-      ],
-      [
-        "C",
-        "B",
-        "L"
-      ],
-      [
-        "C",
-        "D",
-        "L"
-      ]
-    ],
-    "angle_labels": [
-      {
-        "vertex": "K",
-        "p1": "B",
-        "p2": "C",
-        "label": "52,6°",
-        "r_arc": 0.6,
-        "label_xy": [
-          -3.5,
-          0.55
-        ]
-      },
-      {
-        "vertex": "B",
-        "p1": "K",
-        "p2": "C",
-        "label": "104°",
-        "r_arc": 0.6,
-        "label_xy": [
-          -2.1,
-          0.85
-        ]
-      }
-    ],
-    "edge_labels": {
-      "A-B": "18",
-      "B-C": "36",
-      "A-K": "18√2",
-      "K-C": "43,97"
-    },
-    "dashed_edges": [
-      [
-        "A",
-        "C"
-      ]
-    ],
-    "xlim": [
-      -5.5,
-      6.5
-    ],
-    "ylim": [
-      -1.0,
-      4.5
-    ]
-  },
   "subquestions": [
     {
       "n": "8.1",
@@ -159,12 +11,12 @@
       "expected_fn": "AB = 18",
       "steps": [
         {
-          "s": "648 = 2AB x AB",
+          "s": "BC = 2AB and 648 = AB x BC = 2AB^2",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "AB = 18",
+          "s": "AB^2 = 324; AB = 18 cm because length is positive",
           "r": null,
           "mark": "S"
         }
@@ -172,11 +24,11 @@
     },
     {
       "n": "8.2",
-      "prompt_template": "Calculate AC.",
+      "prompt_template": "Calculate the length of AC.",
       "ranges": {},
       "marks": 2,
       "skill_id": "trig.3d",
-      "expected_fn": "18 sqrt(5)",
+      "expected_fn": "AC = 18 sqrt(5) cm = 40.25 cm (to 2 d.p.)",
       "steps": [
         {
           "s": "AC^2 = 18^2 + 36^2",
@@ -184,7 +36,7 @@
           "mark": "S/R"
         },
         {
-          "s": "AC = 18 sqrt(5)",
+          "s": "AC = sqrt(18^2 + 36^2) = 18 sqrt(5) = 40.25 cm",
           "r": null,
           "mark": "S"
         }
@@ -198,11 +50,11 @@
     },
     {
       "n": "8.3",
-      "prompt_template": "Calculate KC.",
+      "prompt_template": "Calculate the length of diagonal KC.",
       "ranges": {},
       "marks": 2,
       "skill_id": "trig.3d",
-      "expected_fn": "43.97 cm",
+      "expected_fn": "KC = 36 sin(104 degrees) / sin(52.6 degrees) = 43.97 cm (to 2 d.p.)",
       "steps": [
         {
           "s": "KC/sin 104 = 36/sin 52.6",
@@ -225,29 +77,29 @@
     },
     {
       "n": "8.4",
-      "prompt_template": "If AB = BK, calculate KAC.",
+      "prompt_template": "If AB = BK, calculate the size of angle KAC.",
       "ranges": {},
       "marks": 4,
       "skill_id": "trig.3d",
-      "expected_fn": "80.60 deg",
+      "expected_fn": "angle KAC = 80.60 degrees (to 2 d.p.)",
       "steps": [
         {
-          "s": "AK = 18 sqrt(2)",
+          "s": "AK^2 = AB^2 + BK^2 = 18^2 + 18^2; AK = 18 sqrt(2) cm",
           "r": "Pythagoras",
           "mark": "S/R"
         },
         {
-          "s": "(43.97)^2 = (18 sqrt(2))^2 + (18 sqrt(5))^2 - 2(18 sqrt(2))(18 sqrt(5))cos KAC",
+          "s": "KC^2 = AK^2 + AC^2 - 2(AK)(AC)cos(angle KAC)",
           "r": "cosine rule",
           "mark": "S/R"
         },
         {
-          "s": "cos KAC = 0.16",
+          "s": "Substitution gives cos(angle KAC) approximately 0.16",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "KAC = 80.60 deg",
+          "s": "angle KAC = 80.60 degrees",
           "r": null,
           "mark": "S"
         }
@@ -267,7 +119,7 @@
     "paper": "P2",
     "qnum": "8"
   },
-  "diagram_page": "2025_P2_p09.png",
-  "diagram_image": "data/processed/diagrams/pages/2025_P2_p09.png",
+  "diagram_page": "2025 Mathematics P2 original exam, printed page 9; use the source diagram and its printed givens only",
+  "diagram_image": "data/processed/ocr/pages/2025_nov_p2_exam_maths/page_09.png",
   "diagram_crop": null
 }

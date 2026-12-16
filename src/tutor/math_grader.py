@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from enum import Enum
+from fractions import Fraction
 from typing import Optional
 
 try:
@@ -148,6 +150,26 @@ def _canonical(s: str) -> str:
     return s
 
 
+def _simple_assignment_label(value: str) -> str | None:
+    """Return an explicit one-letter answer label such as ``x`` or ``T_25``.
+
+    Labels are normally removable when a response gives an equivalent scalar
+    value, but two different explicit labels are not equivalent: ``x = 0`` is
+    not an answer to ``y = 0``.  Keep this guard deliberately narrow so prose
+    and function definitions continue through the normal matchers.
+    """
+    text = _normalise(value)
+    match = re.match(
+        r"^\s*(?:(?:final\s+)?answer\s*:?\s*)?"
+        r"([a-z](?:_\{?[a-z0-9]+\}?)?)\s*=",
+        text,
+        re.IGNORECASE,
+    )
+    if not match:
+        return None
+    return re.sub(r"[{}\s]", "", match.group(1)).lower()
+
+
 # ==================================================================
 # SEGMENTATION
 # ==================================================================
@@ -187,9 +209,18 @@ def m_exact(a: str, b: str):
     return False, 0.0, ""
 
 
+def _numeric_math_only(value: str) -> bool:
+    """Reject prose and free-variable claims before numeric comparison."""
+    text = _strip_subscripts(_strip_units(_strip_label(_normalise(value))).lower())
+    text = re.sub(r"\b(?:sqrt|sin|cos|tan|log|ln|pi|e|or|and|x|y)\b", "", text)
+    return not re.search(r"[a-z]", text)
+
+
 def m_numeric(a: str, b: str):
     """Single numeric value."""
     if not _HAS_SYMPY:
+        return False, 0.0, ""
+    if not _numeric_math_only(a) or not _numeric_math_only(b):
         return False, 0.0, ""
     try:
         av = sp.sympify(_strip_label(_strip_units(_normalise(a))))
@@ -204,6 +235,8 @@ def m_numeric(a: str, b: str):
 def m_numeric_multi_root(a: str, b: str):
     """Set of numbers — 'x = 2 or x = -5' vs '-5, 2'."""
     if not _HAS_SYMPY:
+        return False, 0.0, ""
+    if not _numeric_math_only(a) or not _numeric_math_only(b):
         return False, 0.0, ""
     # GUARD: if either side contains labelled pairs (x= and y=), this is a
     # coordinate pair — do NOT use set comparison.
@@ -264,6 +297,8 @@ def m_fraction_decimal(a: str, b: str):
         return False, 0.0, ""
     if not _HAS_SYMPY:
         return False, 0.0, ""
+    if not _numeric_math_only(a) or not _numeric_math_only(b):
+        return False, 0.0, ""
     ap = _parts(a)
     bp = _parts(b)
     if not ap or not bp:
@@ -292,6 +327,12 @@ def m_fraction_decimal(a: str, b: str):
                     remaining.remove(bv)
                     matched = True
                     break
+                # Two exact rational answers must agree exactly.  The
+                # rounding tolerance below is for a fraction compared with a
+                # rounded decimal, not for two distinct fractions such as
+                # 1/16 and 1/17.
+                if isinstance(av, sp.Rational) and isinstance(bv, sp.Rational):
+                    continue
                 try:
                     if abs(float(av) - float(bv)) <= 0.005:
                         remaining.remove(bv)
@@ -357,20 +398,50 @@ def m_currency(a: str, b: str):
 
 
 def m_coordinate_pair(a: str, b: str):
-    """S(15; 16) ↔ S(15, 16) ↔ (15; 16)
+    """Match ordered coordinate solutions in tuples or labelled x/y form.
 
-    Only fires when at least one side contains a bracketed pair.
-    Without brackets, two numbers could be two roots, not a coordinate.
+    Labels may be separated by a comma or whitespace, as in the source
+    answer ``x = 7/2 y = -4``. Unlabelled scalar roots are not coordinates.
     """
-    def _coords(s):
-        s = _normalise(s)
-        # must have brackets around the two numbers
-        if not re.search(r"\(\s*-?\d", s):
+    decimal_or_integer = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)"
+    rational = rf"(?:{decimal_or_integer}\s*/\s*[+-]?\d+|{decimal_or_integer}|[+-]?\\(?:d)?frac\{{[+-]?\d+\}}\{{[+-]?\d+\}})"
+    label_pair = rf"x=({rational}),?y=({rational})"
+    tuple_pair = rf"\(({rational})[,;]({rational})\)"
+
+    def _coordinate_number(value: str) -> Fraction:
+        """Parse a coordinate scalar, including rational and MathQuill fractions."""
+        token = value.strip()
+        latex_fraction = re.fullmatch(
+            r"([+-]?)\\(?:d)?frac\{([+-]?\d+)\}\{([+-]?\d+)\}",
+            token,
+        )
+        if latex_fraction:
+            numerator = int(latex_fraction.group(2))
+            if latex_fraction.group(1) == "-":
+                numerator = -numerator
+            return Fraction(numerator, int(latex_fraction.group(3)))
+        return Fraction(token)
+
+    def _coords(value):
+        # Do not use _normalise here: its decimal-comma rule would turn the
+        # coordinate separator in (2, 3) into a decimal point.
+        compact = re.sub(r"\s+", "", str(value).replace("−", "-").replace("–", "-")).lower()
+        separators = r"(?:or|and|;|\|)"
+        labelled_form = rf"{label_pair}(?:{separators}{label_pair})*"
+        tuple_form = rf"(?:\(x,y\)=)?{tuple_pair}(?:{separators}{tuple_pair})*"
+        if re.fullmatch(labelled_form, compact):
+            raw_pairs = [match.groups() for match in re.finditer(label_pair, compact)]
+        elif re.fullmatch(tuple_form, compact):
+            raw_pairs = [match.groups() for match in re.finditer(tuple_pair, compact)]
+        else:
             return None
-        nums = re.findall(r"-?\d+(?:\.\d+)?", s)
-        return tuple(nums) if len(nums) == 2 else None
+        try:
+            return tuple(sorted((_coordinate_number(x), _coordinate_number(y)) for x, y in raw_pairs))
+        except (ValueError, ZeroDivisionError):
+            return None
+
     ca, cb = _coords(a), _coords(b)
-    if ca and cb and ca == cb:
+    if ca is not None and cb is not None and ca == cb:
         return True, 0.92, "coordinate pair equal"
     return False, 0.0, ""
 
@@ -382,8 +453,121 @@ def m_interval(a: str, b: str):
         s = re.sub(r"\s+", " ", s).strip()
         s = s.replace(" or ", " | ").replace("union", "|").replace("∪", "|")
         return s
+
+    def _bounded_interval_signature(s):
+        """Canonicalize one bounded x interval or its chained inequality form."""
+        normalized = _normalise(s)
+        number = r"(-?(?:\d+(?:\.\d+)?|\.\d+))"
+        unit = r"(?:\s*deg)?"
+        interval = re.fullmatch(
+            rf"x\s+in\s+(\(|\[)\s*{number}{unit}\s*(?:;|,\s+)\s*"
+            rf"{number}{unit}\s*(\)|\]){unit}",
+            normalized,
+        )
+        if interval:
+            left, low, high, right = interval.groups()
+            lower_open, upper_open = left == "(", right == ")"
+        else:
+            inequality = re.fullmatch(
+                rf"{number}{unit}\s*(<=|<)\s*x\s*(<=|<)\s*{number}{unit}",
+                normalized,
+            )
+            if not inequality:
+                return None
+            low, left_op, right_op, high = inequality.groups()
+            lower_open, upper_open = left_op == "<", right_op == "<"
+
+        try:
+            lower, upper = Decimal(low), Decimal(high)
+        except InvalidOperation:
+            return None
+        if not lower < upper:
+            return None
+        return lower, upper, lower_open, upper_open
+
     if _int(a) == _int(b):
         return True, 0.91, "interval equal"
+
+    a_signature = _bounded_interval_signature(a)
+    b_signature = _bounded_interval_signature(b)
+    if a_signature is not None and a_signature == b_signature:
+        return True, 0.94, "bounded interval equivalent"
+
+    number = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)"
+    term = re.compile(rf"x(<=|>=|<|>)({number})")
+
+    def _interval(s):
+        compact = re.sub(r"\s+", "", _normalise(s)).replace("union", "or").replace("∪", "or")
+        matches = list(term.finditer(compact))
+        if not matches or len(matches) > 2:
+            return None
+        operators = []
+        endpoints = []
+        cursor = 0
+        connector = None
+        try:
+            for index, match in enumerate(matches):
+                gap = compact[cursor:match.start()]
+                if index == 0:
+                    if gap:
+                        return None
+                elif gap in ("or", "and", "|"):
+                    if connector is not None and connector != gap:
+                        return None
+                    connector = gap
+                else:
+                    return None
+                operators.append(match.group(1))
+                endpoints.append(Fraction(match.group(2)))
+                cursor = match.end()
+            if compact[cursor:]:
+                return None
+        except (ValueError, ZeroDivisionError):
+            return None
+        return connector, tuple(sorted(zip(operators, endpoints)))
+
+    interval_a, interval_b = _interval(a), _interval(b)
+    if interval_a is not None and interval_a == interval_b:
+        return True, 0.91, "interval relation equal"
+    return False, 0.0, ""
+
+
+def m_parity_claim(a: str, b: str):
+    """Match equivalent short even/odd claims without dropping the expression."""
+    def _claim(value):
+        text = _normalise(value)
+        match = re.search(r"\b(even|odd)\s*$", text)
+        if not match:
+            return None
+        expression = text[:match.start()].strip()
+        expression = re.sub(r"\bis\s*$", "", expression).strip()
+        # Restrict parsing to a mathematical expression, not arbitrary prose.
+        if not expression or not re.fullmatch(r"[a-z0-9\s()+\-*/^.]+", expression):
+            return None
+        return expression, match.group(1)
+
+    left, right = _claim(a), _claim(b)
+    if left is None or right is None or left[1] != right[1]:
+        return False, 0.0, ""
+    if re.sub(r"\s+", "", left[0]) == re.sub(r"\s+", "", right[0]):
+        return True, 0.92, "parity claim equal"
+    if not _HAS_SYMPY:
+        return False, 0.0, ""
+    try:
+        from sympy.parsing.sympy_parser import (
+            convert_xor, implicit_multiplication_application, parse_expr,
+            standard_transformations,
+        )
+        locals_map = {name: sp.Symbol(name) for name in "abcdefghijklmnopqrstuvwxyz"}
+        transformations = standard_transformations + (
+            convert_xor, implicit_multiplication_application,
+        )
+        left_expr = parse_expr(left[0], local_dict=locals_map, transformations=transformations)
+        right_expr = parse_expr(right[0], local_dict=locals_map, transformations=transformations)
+        if sp.simplify(left_expr - right_expr) == 0:
+            return True, 0.92, "equivalent parity expression"
+    except Exception:
+        pass
     return False, 0.0, ""
 
 
@@ -463,6 +647,7 @@ ALL_MATCHERS = [
     ("interval", m_interval),
     ("plain_english_symbolic", m_plain_english_symbolic),
     ("symbolic", m_symbolic),
+    ("parity_claim", m_parity_claim),
     ("proof_keywords", m_proof_keywords),  # last resort, prose only
 ]
 
@@ -498,6 +683,16 @@ def grade(learner_text: str, expected_text: str,
     else:
         candidates = [learner_text]
 
+    learner_label = _simple_assignment_label(candidates[-1])
+    expected_label = _simple_assignment_label(expected_text)
+    if learner_label and expected_label and learner_label != expected_label:
+        return GradeResult(
+            MatchKind.NO_MATCH,
+            0.0,
+            "answer_label_mismatch",
+            f"learner labelled the value {learner_label}, expected {expected_label}",
+        )
+
     best = (0.0, None)
     for cand in candidates:
         for name, fn in ALL_MATCHERS:
@@ -513,7 +708,8 @@ def grade(learner_text: str, expected_text: str,
         # downgrade to UNCERTAIN (so the tutor asks, doesn't fail).
         n_expected = _count_expected_parts(expected_text)
         n_learner = _count_learner_parts(learner_text)
-        if n_expected >= 2 and n_learner >= 1 and n_learner < n_expected:
+        if (best[1][0] not in {"exact", "interval", "coordinate_pair", "parity_claim"}
+                and n_expected >= 2 and n_learner >= 1 and n_learner < n_expected):
             # Confirm it's really a numeric multi-part situation
             if re.search(r"\d", expected_text) and re.search(r"\d", learner_text):
                 return GradeResult(

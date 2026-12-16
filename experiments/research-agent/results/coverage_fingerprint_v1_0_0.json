@@ -1,0 +1,206 @@
+﻿{
+    "study_id":  "SYNTH-FP-COVERAGE-001",
+    "version":  "1.0.0",
+    "state":  "PROTOTYPE; SYNTHETIC ONLY; no real-world inference",
+    "observation_grain":  "one synthetic question in one synthetic source-version snapshot",
+    "source":  {
+                   "fixture_file":  "coverage_fingerprint_v1_0_0.csv",
+                   "fixture_sha256":  "c1144ff67c0bc8b8ea938afd5d68a9e581cf6a41d86b9b9635792308ca0a3c78",
+                   "script_file":  "coverage_fingerprint_v1_0_0.ps1",
+                   "script_sha256":  "9fdf9107ad1f665b3a70fa0ca9920c7170368440c85e41a8ebaa6adb6cca0945",
+                   "input_rows":  8,
+                   "unique_question_ids":  4,
+                   "source_versions":  [
+                                           {
+                                               "source_version":  "synthetic_demo_v1",
+                                               "synthetic_source_version_hash":  "b429c6d5f4803aab1113745e134bf732e59946cc6c3a42148cfb946a13577945",
+                                               "expected_question_versions":  4,
+                                               "stages":  {
+                                                              "N03_segmentation":  {
+                                                                                       "present":  4,
+                                                                                       "denominator":  4,
+                                                                                       "missing":  0
+                                                                                   },
+                                                              "N04_topic_mapping":  {
+                                                                                        "present":  3,
+                                                                                        "denominator":  4,
+                                                                                        "missing":  1
+                                                                                    },
+                                                              "N05_exposure_record":  {
+                                                                                          "present":  3,
+                                                                                          "denominator":  4,
+                                                                                          "missing":  1
+                                                                                      },
+                                                              "N06_diagnostic_record":  {
+                                                                                            "present":  2,
+                                                                                            "denominator":  4,
+                                                                                            "missing":  2
+                                                                                        },
+                                                              "N07_priority_record":  {
+                                                                                          "present":  2,
+                                                                                          "denominator":  4,
+                                                                                          "missing":  2
+                                                                                      },
+                                                              "N08_intervention_link":  {
+                                                                                            "present":  2,
+                                                                                            "denominator":  4,
+                                                                                            "missing":  2
+                                                                                        }
+                                                          },
+                                               "synthetic_topic_label_agreement":  {
+                                                                                       "matched":  3,
+                                                                                       "denominator":  3,
+                                                                                       "note":  "Fixture-key agreement only; expected labels are stored with the fixture."
+                                                                                   }
+                                           },
+                                           {
+                                               "source_version":  "synthetic_demo_v2",
+                                               "synthetic_source_version_hash":  "0f9b9e88d8552b9f71f2d49a2e0e0e63c3589621393deb1254c2a758be863f0c",
+                                               "expected_question_versions":  4,
+                                               "stages":  {
+                                                              "N03_segmentation":  {
+                                                                                       "present":  3,
+                                                                                       "denominator":  4,
+                                                                                       "missing":  1
+                                                                                   },
+                                                              "N04_topic_mapping":  {
+                                                                                        "present":  3,
+                                                                                        "denominator":  4,
+                                                                                        "missing":  1
+                                                                                    },
+                                                              "N05_exposure_record":  {
+                                                                                          "present":  3,
+                                                                                          "denominator":  4,
+                                                                                          "missing":  1
+                                                                                      },
+                                                              "N06_diagnostic_record":  {
+                                                                                            "present":  2,
+                                                                                            "denominator":  4,
+                                                                                            "missing":  2
+                                                                                        },
+                                                              "N07_priority_record":  {
+                                                                                          "present":  2,
+                                                                                          "denominator":  4,
+                                                                                          "missing":  2
+                                                                                      },
+                                                              "N08_intervention_link":  {
+                                                                                            "present":  2,
+                                                                                            "denominator":  4,
+                                                                                            "missing":  2
+                                                                                        }
+                                                          },
+                                               "synthetic_topic_label_agreement":  {
+                                                                                       "matched":  2,
+                                                                                       "denominator":  3,
+                                                                                       "note":  "Fixture-key agreement only; expected labels are stored with the fixture."
+                                                                                   }
+                                           }
+                                       ]
+               },
+    "coverage":  [
+                     {
+                         "source_version":  "synthetic_demo_v1",
+                         "synthetic_source_version_hash":  "b429c6d5f4803aab1113745e134bf732e59946cc6c3a42148cfb946a13577945",
+                         "expected_question_versions":  4,
+                         "stages":  {
+                                        "N03_segmentation":  {
+                                                                 "present":  4,
+                                                                 "denominator":  4,
+                                                                 "missing":  0
+                                                             },
+                                        "N04_topic_mapping":  {
+                                                                  "present":  3,
+                                                                  "denominator":  4,
+                                                                  "missing":  1
+                                                              },
+                                        "N05_exposure_record":  {
+                                                                    "present":  3,
+                                                                    "denominator":  4,
+                                                                    "missing":  1
+                                                                },
+                                        "N06_diagnostic_record":  {
+                                                                      "present":  2,
+                                                                      "denominator":  4,
+                                                                      "missing":  2
+                                                                  },
+                                        "N07_priority_record":  {
+                                                                    "present":  2,
+                                                                    "denominator":  4,
+                                                                    "missing":  2
+                                                                },
+                                        "N08_intervention_link":  {
+                                                                      "present":  2,
+                                                                      "denominator":  4,
+                                                                      "missing":  2
+                                                                  }
+                                    },
+                         "synthetic_topic_label_agreement":  {
+                                                                 "matched":  3,
+                                                                 "denominator":  3,
+                                                                 "note":  "Fixture-key agreement only; expected labels are stored with the fixture."
+                                                             }
+                     },
+                     {
+                         "source_version":  "synthetic_demo_v2",
+                         "synthetic_source_version_hash":  "0f9b9e88d8552b9f71f2d49a2e0e0e63c3589621393deb1254c2a758be863f0c",
+                         "expected_question_versions":  4,
+                         "stages":  {
+                                        "N03_segmentation":  {
+                                                                 "present":  3,
+                                                                 "denominator":  4,
+                                                                 "missing":  1
+                                                             },
+                                        "N04_topic_mapping":  {
+                                                                  "present":  3,
+                                                                  "denominator":  4,
+                                                                  "missing":  1
+                                                              },
+                                        "N05_exposure_record":  {
+                                                                    "present":  3,
+                                                                    "denominator":  4,
+                                                                    "missing":  1
+                                                                },
+                                        "N06_diagnostic_record":  {
+                                                                      "present":  2,
+                                                                      "denominator":  4,
+                                                                      "missing":  2
+                                                                  },
+                                        "N07_priority_record":  {
+                                                                    "present":  2,
+                                                                    "denominator":  4,
+                                                                    "missing":  2
+                                                                },
+                                        "N08_intervention_link":  {
+                                                                      "present":  2,
+                                                                      "denominator":  4,
+                                                                      "missing":  2
+                                                                  }
+                                    },
+                         "synthetic_topic_label_agreement":  {
+                                                                 "matched":  2,
+                                                                 "denominator":  3,
+                                                                 "note":  "Fixture-key agreement only; expected labels are stored with the fixture."
+                                                             }
+                     }
+                 ],
+    "fingerprint_demo":  {
+                             "raw_identifier_prefixed_excerpt_count":  8,
+                             "leading_question_markers_before_cleaning":  8,
+                             "leading_question_markers_after_cleaning_negative_control":  0,
+                             "numeric_tokens_raw":  16,
+                             "numeric_tokens_after_leading_id_strip":  16,
+                             "fraction_tokens_raw":  6,
+                             "fraction_tokens_after_leading_id_strip":  6,
+                             "case_sensitive_Calculate_hits":  1,
+                             "case_insensitive_calculate_hits":  4,
+                             "exact_excerpt_hash_drift_question_ids":  2,
+                             "casefolded_excerpt_hash_drift_question_ids":  1,
+                             "interpretation":  "Counts are deterministic properties of this authored fixture, not estimates about examination papers."
+                         },
+    "inference_limits":  [
+                             "Synthetic rows, labels, stage values, and versions are hand-authored; no learner, school, DBE, or live account data were read.",
+                             "Rows sharing a question_id across versions are paired snapshots, not independent observations.",
+                             "No sampling uncertainty, causal effect, national prevalence, or tutor efficacy can be estimated.",
+                             "The stored expected topic label is not an independent gold-standard annotation."
+                         ]
+}

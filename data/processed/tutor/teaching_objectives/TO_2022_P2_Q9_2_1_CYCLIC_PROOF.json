@@ -1,0 +1,53 @@
+{
+  "objective_id": "TO_2022_P2_Q9_2_1_CYCLIC_PROOF_V1",
+  "question_id": "2022_P2_Q9.2.1",
+  "skill_id": "geometry.circle",
+  "source": {
+    "exam_page": 12,
+    "memo_page": 22,
+    "memo_additional_pages": [],
+    "exam_sha256": "2AB6C4C7D1C8F202B20041BFCF46A1D5D390B8CA22D53EE80D75701EB851F000",
+    "memo_sha256": "683ADC90ABBDAB1804B14FF1015819FA3A732B707663138FCFE6EDDEBCAB7549",
+    "diagnostic_report_sha256": "1236F2BE498F82CB0FD1D2DD8056191EAF343CA20CB8071C6684690C7940E296"
+  },
+  "trigger_misconception": null,
+  "authoring_provenance": "official_question_and_authentic_memo; independent_author_recalculation; diagnostic_evidence_bounded",
+  "authoring_note": "Draft formative support only. DBE observations describe candidate groups; no learner-specific trigger is activated. Independent QA is pending.",
+  "dbe_source": {
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_csv_line": 1745,
+    "diagnostic_report_file": "data/raw/diagnostic_reports/2022_maths_diagnostic_part1.pdf",
+    "diagnostic_report_sha256": "1236F2BE498F82CB0FD1D2DD8056191EAF343CA20CB8071C6684690C7940E296",
+    "year": 2022,
+    "paper": "P2",
+    "question_number": "9",
+    "subquestion_ref": "9.2.1",
+    "error_class": "procedural",
+    "documented_error_summary": "Candidates missed the radius-to-chord-midpoint relation or used angles in the same segment rather than the converse theorem.",
+    "page_reference_status": "The v9 CSV has no printed-page field.",
+    "use_boundary": "Cohort-level DBE evidence only; describe visible work and do not assign an individual label or scoring rule."
+  },
+  "diagnostic_policy": {
+    "population_evidence": "Use a cited DBE row only as cohort-level context.",
+    "learner_evidence": "Describe visible work; a wrong answer alone does not reveal its cause.",
+    "inference_rule": "Ask a neutral probe before attributing a foundational difficulty."
+  },
+  "lesson": {
+    "concept": "Establish both right angles independently, then use equal angles subtending chord OG to prove cyclicity.",
+    "why": "Use the radius-to-chord-midpoint theorem for OT perpendicular to TG, and the radius-tangent theorem for OB perpendicular to BG. Then use equal angles subtending chord OG (or the converse angles-in-the-same-segment theorem) to conclude cyclicity.",
+    "example": {
+      "problem": "Prove that OTBG is a cyclic quadrilateral.",
+      "work": [
+        "T is the midpoint of chord EF, so the radius OT is perpendicular to EF. Since G,E,T,F are collinear, angle OTG=90 degrees. OB is a radius to the tangent point B, so OB is perpendicular to GB and angle OBG=90 degrees. Thus angles OTG and OBG are equal and subtend the same chord OG; by the converse of angles in the same segment, O,T,B,G are concyclic."
+      ],
+      "status": "official examination item and author-recomputed method"
+    },
+    "probe": {
+      "problem": "Formative check, not an exam item: what is the relation between the radius and a chord at its midpoint?",
+      "hint": "Use the centre-to-midpoint theorem.",
+      "expected": "The line from the centre to the midpoint of a chord is perpendicular to the chord."
+    }
+  },
+  "diagnostic_boundary": "DBE observations describe candidate groups; ask about visible learner work before attributing an individual difficulty.",
+  "learner_message": "The two right angles subtend OG; use the converse cyclic-angle theorem."
+}

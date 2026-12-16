@@ -1,0 +1,3226 @@
+{
+  "schema_version": 1,
+  "pool_id": "2025_P1_Q7.3.2_S7",
+  "source": {
+    "year": 2025,
+    "paper": "P1",
+    "question_id": "2025_P1_Q7",
+    "subquestion": "7.3.2",
+    "exam_document": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+    "marking_source": "data/raw/memos/2025_nov_p1_memo_maths.pdf",
+    "pool_authoring_note": "Thirty exact-provenance finance variants independently checked for quarterly annuity timing, missed-payment amortization and final-month interest."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_finance_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_01",
+      "variant_set_id": "2025_P1_Q7_LOAN_01",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 5.8% p.a. compounded monthly with repayments of R10000, there are 87 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R2045.66",
+      "expected": "R2045.66",
+      "demonstration": "Use 87 prior regular payments (missed months are not payments).\nn=87.\nB=710199.14(1+0.0048333333333333333333333333333333333333333333333333)^87-10000[((1+0.0048333333333333333333333333333333333333333333333333)^87-1)/0.0048333333333333333333333333333333333333333333333333].\nB=R2035.82.\nFinal=2035.82(1+0.0048333333333333333333333333333333333333333333333333)=R2045.66.",
+      "alternative_working": [
+        "B=710199.14(1+0.0048333333333333333333333333333333333333333333333333)^87-10000[((1+0.0048333333333333333333333333333333333333333333333333)^87-1)/0.0048333333333333333333333333333333333333333333333333]",
+        "n=87",
+        "B=R2035.82",
+        "Final=2035.82(1+0.0048333333333333333333333333333333333333333333333333)=R2045.66"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=710199.14(1+0.0048333333333333333333333333333333333333333333333333)^87-10000[((1+0.0048333333333333333333333333333333333333333333333333)^87-1)/0.0048333333333333333333333333333333333333333333333333]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=87",
+            "87 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=2035.82",
+            "balance=R2035.82",
+            "B=R2035.82"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=2035.82(1+0.0048333333333333333333333333333333333333333333333333)=R2045.66",
+            "R2045.66"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=91 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=87 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R2035.82.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 700000,
+        "annual_rate_bps": 580,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0048333333333333333333333333333333333333333333333333",
+        "balance_after_missed_cents": 71019914,
+        "continuous_n": "87.204174332831649940072339673120604399271929936586",
+        "full_payments": 88,
+        "total_months": 91,
+        "full_payments_before_final": 87,
+        "final_balance_cents": 203582,
+        "final_payment_cents": 204566,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 203582,
+        "linked_set_id": "2025_P1_Q7_LOAN_01"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_02",
+      "variant_set_id": "2025_P1_Q7_LOAN_02",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.2% p.a. compounded monthly with repayments of R10000, there are 88 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R8280.12",
+      "expected": "R8280.12",
+      "demonstration": "Use 88 prior regular payments (missed months are not payments).\nn=88.\nB=710906.15(1+0.0051666666666666666666666666666666666666666666666667)^88-10000[((1+0.0051666666666666666666666666666666666666666666666667)^88-1)/0.0051666666666666666666666666666666666666666666666667].\nB=R8237.56.\nFinal=8237.56(1+0.0051666666666666666666666666666666666666666666666667)=R8280.12.",
+      "alternative_working": [
+        "B=710906.15(1+0.0051666666666666666666666666666666666666666666666667)^88-10000[((1+0.0051666666666666666666666666666666666666666666666667)^88-1)/0.0051666666666666666666666666666666666666666666666667]",
+        "n=88",
+        "B=R8237.56",
+        "Final=8237.56(1+0.0051666666666666666666666666666666666666666666666667)=R8280.12"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=710906.15(1+0.0051666666666666666666666666666666666666666666666667)^88-10000[((1+0.0051666666666666666666666666666666666666666666666667)^88-1)/0.0051666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=88",
+            "88 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=8237.56",
+            "balance=R8237.56",
+            "B=R8237.56"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=8237.56(1+0.0051666666666666666666666666666666666666666666666667)=R8280.12",
+            "R8280.12"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=92 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=88 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R8237.56.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 700000,
+        "annual_rate_bps": 620,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0051666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 71090615,
+        "continuous_n": "88.827643560499108106100762253557079179569518547037",
+        "full_payments": 89,
+        "total_months": 92,
+        "full_payments_before_final": 88,
+        "final_balance_cents": 823756,
+        "final_payment_cents": 828012,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 823756,
+        "linked_set_id": "2025_P1_Q7_LOAN_02"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_03",
+      "variant_set_id": "2025_P1_Q7_LOAN_03",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.5% p.a. compounded monthly with repayments of R10000, there are 90 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R995.84",
+      "expected": "R995.84",
+      "demonstration": "Use 90 prior regular payments (missed months are not payments).\nn=90.\nB=711436.73(1+0.0054166666666666666666666666666666666666666666666667)^90-10000[((1+0.0054166666666666666666666666666666666666666666666667)^90-1)/0.0054166666666666666666666666666666666666666666666667].\nB=R990.47.\nFinal=990.47(1+0.0054166666666666666666666666666666666666666666666667)=R995.84.",
+      "alternative_working": [
+        "B=711436.73(1+0.0054166666666666666666666666666666666666666666666667)^90-10000[((1+0.0054166666666666666666666666666666666666666666666667)^90-1)/0.0054166666666666666666666666666666666666666666666667]",
+        "n=90",
+        "B=R990.47",
+        "Final=990.47(1+0.0054166666666666666666666666666666666666666666666667)=R995.84"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=711436.73(1+0.0054166666666666666666666666666666666666666666666667)^90-10000[((1+0.0054166666666666666666666666666666666666666666666667)^90-1)/0.0054166666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=90",
+            "90 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=990.47",
+            "balance=R990.47",
+            "B=R990.47"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=990.47(1+0.0054166666666666666666666666666666666666666666666667)=R995.84",
+            "R995.84"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=94 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=90 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R990.47.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 700000,
+        "annual_rate_bps": 650,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0054166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 71143673,
+        "continuous_n": "90.099342647268556918819513291980142491012927061968",
+        "full_payments": 91,
+        "total_months": 94,
+        "full_payments_before_final": 90,
+        "final_balance_cents": 99047,
+        "final_payment_cents": 99584,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 99047,
+        "linked_set_id": "2025_P1_Q7_LOAN_03"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_04",
+      "variant_set_id": "2025_P1_Q7_LOAN_04",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.8% p.a. compounded monthly with repayments of R10000, there are 91 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R4215.65",
+      "expected": "R4215.65",
+      "demonstration": "Use 91 prior regular payments (missed months are not payments).\nn=91.\nB=711967.56(1+0.0056666666666666666666666666666666666666666666666667)^91-10000[((1+0.0056666666666666666666666666666666666666666666666667)^91-1)/0.0056666666666666666666666666666666666666666666666667].\nB=R4191.90.\nFinal=4191.90(1+0.0056666666666666666666666666666666666666666666666667)=R4215.65.",
+      "alternative_working": [
+        "B=711967.56(1+0.0056666666666666666666666666666666666666666666666667)^91-10000[((1+0.0056666666666666666666666666666666666666666666666667)^91-1)/0.0056666666666666666666666666666666666666666666666667]",
+        "n=91",
+        "B=R4191.90",
+        "Final=4191.90(1+0.0056666666666666666666666666666666666666666666666667)=R4215.65"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=711967.56(1+0.0056666666666666666666666666666666666666666666666667)^91-10000[((1+0.0056666666666666666666666666666666666666666666666667)^91-1)/0.0056666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=91",
+            "91 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=4191.90",
+            "balance=R4191.90",
+            "B=R4191.90"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=4191.90(1+0.0056666666666666666666666666666666666666666666666667)=R4215.65",
+            "R4215.65"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=95 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=91 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R4191.90.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 700000,
+        "annual_rate_bps": 680,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0056666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 71196756,
+        "continuous_n": "91.420876495571155780487642200033941094703074890776",
+        "full_payments": 92,
+        "total_months": 95,
+        "full_payments_before_final": 91,
+        "final_balance_cents": 419190,
+        "final_payment_cents": 421565,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 419190,
+        "linked_set_id": "2025_P1_Q7_LOAN_04"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_05",
+      "variant_set_id": "2025_P1_Q7_LOAN_05",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 7.1% p.a. compounded monthly with repayments of R10000, there are 92 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R7961.87",
+      "expected": "R7961.87",
+      "demonstration": "Use 92 prior regular payments (missed months are not payments).\nn=92.\nB=712498.66(1+0.0059166666666666666666666666666666666666666666666667)^92-10000[((1+0.0059166666666666666666666666666666666666666666666667)^92-1)/0.0059166666666666666666666666666666666666666666666667].\nB=R7915.04.\nFinal=7915.04(1+0.0059166666666666666666666666666666666666666666666667)=R7961.87.",
+      "alternative_working": [
+        "B=712498.66(1+0.0059166666666666666666666666666666666666666666666667)^92-10000[((1+0.0059166666666666666666666666666666666666666666666667)^92-1)/0.0059166666666666666666666666666666666666666666666667]",
+        "n=92",
+        "B=R7915.04",
+        "Final=7915.04(1+0.0059166666666666666666666666666666666666666666666667)=R7961.87"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=712498.66(1+0.0059166666666666666666666666666666666666666666666667)^92-10000[((1+0.0059166666666666666666666666666666666666666666666667)^92-1)/0.0059166666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=92",
+            "92 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=7915.04",
+            "balance=R7915.04",
+            "B=R7915.04"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=7915.04(1+0.0059166666666666666666666666666666666666666666666667)=R7961.87",
+            "R7961.87"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=96 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=92 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R7915.04.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 700000,
+        "annual_rate_bps": 710,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0059166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 71249866,
+        "continuous_n": "92.795708318069312440550548011376180077476969413741",
+        "full_payments": 93,
+        "total_months": 96,
+        "full_payments_before_final": 92,
+        "final_balance_cents": 791504,
+        "final_payment_cents": 796187,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 791504,
+        "linked_set_id": "2025_P1_Q7_LOAN_05"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_06",
+      "variant_set_id": "2025_P1_Q7_LOAN_06",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 7.4% p.a. compounded monthly with repayments of R10000, there are 94 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R2281.93",
+      "expected": "R2281.93",
+      "demonstration": "Use 94 prior regular payments (missed months are not payments).\nn=94.\nB=713030.02(1+0.0061666666666666666666666666666666666666666666666667)^94-10000[((1+0.0061666666666666666666666666666666666666666666666667)^94-1)/0.0061666666666666666666666666666666666666666666666667].\nB=R2267.95.\nFinal=2267.95(1+0.0061666666666666666666666666666666666666666666666667)=R2281.93.",
+      "alternative_working": [
+        "B=713030.02(1+0.0061666666666666666666666666666666666666666666666667)^94-10000[((1+0.0061666666666666666666666666666666666666666666666667)^94-1)/0.0061666666666666666666666666666666666666666666666667]",
+        "n=94",
+        "B=R2267.95",
+        "Final=2267.95(1+0.0061666666666666666666666666666666666666666666666667)=R2281.93"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=713030.02(1+0.0061666666666666666666666666666666666666666666666667)^94-10000[((1+0.0061666666666666666666666666666666666666666666666667)^94-1)/0.0061666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=94",
+            "94 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=2267.95",
+            "balance=R2267.95",
+            "B=R2267.95"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=2267.95(1+0.0061666666666666666666666666666666666666666666666667)=R2281.93",
+            "R2281.93"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=98 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=94 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R2267.95.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 700000,
+        "annual_rate_bps": 740,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0061666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 71303002,
+        "continuous_n": "94.227652035062399301598356258442486858518921437485",
+        "full_payments": 95,
+        "total_months": 98,
+        "full_payments_before_final": 94,
+        "final_balance_cents": 226795,
+        "final_payment_cents": 228193,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 226795,
+        "linked_set_id": "2025_P1_Q7_LOAN_06"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_07",
+      "variant_set_id": "2025_P1_Q7_LOAN_07",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 5.8% p.a. compounded monthly with repayments of R10000, there are 103 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R2992.85",
+      "expected": "R2992.85",
+      "demonstration": "Use 103 prior regular payments (missed months are not payments).\nn=103.\nB=811656.16(1+0.0048333333333333333333333333333333333333333333333333)^103-10000[((1+0.0048333333333333333333333333333333333333333333333333)^103-1)/0.0048333333333333333333333333333333333333333333333333].\nB=R2978.46.\nFinal=2978.46(1+0.0048333333333333333333333333333333333333333333333333)=R2992.85.",
+      "alternative_working": [
+        "B=811656.16(1+0.0048333333333333333333333333333333333333333333333333)^103-10000[((1+0.0048333333333333333333333333333333333333333333333333)^103-1)/0.0048333333333333333333333333333333333333333333333333]",
+        "n=103",
+        "B=R2978.46",
+        "Final=2978.46(1+0.0048333333333333333333333333333333333333333333333333)=R2992.85"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=811656.16(1+0.0048333333333333333333333333333333333333333333333333)^103-10000[((1+0.0048333333333333333333333333333333333333333333333333)^103-1)/0.0048333333333333333333333333333333333333333333333333]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=103",
+            "103 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=2978.46",
+            "balance=R2978.46",
+            "B=R2978.46"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=2978.46(1+0.0048333333333333333333333333333333333333333333333333)=R2992.85",
+            "R2992.85"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=107 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=103 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R2978.46.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 800000,
+        "annual_rate_bps": 580,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0048333333333333333333333333333333333333333333333333",
+        "balance_after_missed_cents": 81165616,
+        "continuous_n": "103.29878040147956523011992827357528814043439844484",
+        "full_payments": 104,
+        "total_months": 107,
+        "full_payments_before_final": 103,
+        "final_balance_cents": 297846,
+        "final_payment_cents": 299285,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 297846,
+        "linked_set_id": "2025_P1_Q7_LOAN_07"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_08",
+      "variant_set_id": "2025_P1_Q7_LOAN_08",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.2% p.a. compounded monthly with repayments of R10000, there are 105 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R6279.20",
+      "expected": "R6279.20",
+      "demonstration": "Use 105 prior regular payments (missed months are not payments).\nn=105.\nB=812464.18(1+0.0051666666666666666666666666666666666666666666666667)^105-10000[((1+0.0051666666666666666666666666666666666666666666666667)^105-1)/0.0051666666666666666666666666666666666666666666666667].\nB=R6246.92.\nFinal=6246.92(1+0.0051666666666666666666666666666666666666666666666667)=R6279.20.",
+      "alternative_working": [
+        "B=812464.18(1+0.0051666666666666666666666666666666666666666666666667)^105-10000[((1+0.0051666666666666666666666666666666666666666666666667)^105-1)/0.0051666666666666666666666666666666666666666666666667]",
+        "n=105",
+        "B=R6246.92",
+        "Final=6246.92(1+0.0051666666666666666666666666666666666666666666666667)=R6279.20"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=812464.18(1+0.0051666666666666666666666666666666666666666666666667)^105-10000[((1+0.0051666666666666666666666666666666666666666666666667)^105-1)/0.0051666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=105",
+            "105 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=6246.92",
+            "balance=R6246.92",
+            "B=R6246.92"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=6246.92(1+0.0051666666666666666666666666666666666666666666666667)=R6279.20",
+            "R6279.20"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=109 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=105 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R6246.92.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 800000,
+        "annual_rate_bps": 620,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0051666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 81246418,
+        "continuous_n": "105.62731777109235992392730649278934701933475498348",
+        "full_payments": 106,
+        "total_months": 109,
+        "full_payments_before_final": 105,
+        "final_balance_cents": 624692,
+        "final_payment_cents": 627920,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 624692,
+        "linked_set_id": "2025_P1_Q7_LOAN_08"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_09",
+      "variant_set_id": "2025_P1_Q7_LOAN_09",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.5% p.a. compounded monthly with repayments of R10000, there are 107 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R4703.78",
+      "expected": "R4703.78",
+      "demonstration": "Use 107 prior regular payments (missed months are not payments).\nn=107.\nB=813070.54(1+0.0054166666666666666666666666666666666666666666666667)^107-10000[((1+0.0054166666666666666666666666666666666666666666666667)^107-1)/0.0054166666666666666666666666666666666666666666666667].\nB=R4678.44.\nFinal=4678.44(1+0.0054166666666666666666666666666666666666666666666667)=R4703.78.",
+      "alternative_working": [
+        "B=813070.54(1+0.0054166666666666666666666666666666666666666666666667)^107-10000[((1+0.0054166666666666666666666666666666666666666666666667)^107-1)/0.0054166666666666666666666666666666666666666666666667]",
+        "n=107",
+        "B=R4678.44",
+        "Final=4678.44(1+0.0054166666666666666666666666666666666666666666666667)=R4703.78"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=813070.54(1+0.0054166666666666666666666666666666666666666666666667)^107-10000[((1+0.0054166666666666666666666666666666666666666666666667)^107-1)/0.0054166666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=107",
+            "107 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=4678.44",
+            "balance=R4678.44",
+            "B=R4678.44"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=4678.44(1+0.0054166666666666666666666666666666666666666666666667)=R4703.78",
+            "R4703.78"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=111 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=107 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R4678.44.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 800000,
+        "annual_rate_bps": 650,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0054166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 81307054,
+        "continuous_n": "107.46970456382651715394587361999002507234737813133",
+        "full_payments": 108,
+        "total_months": 111,
+        "full_payments_before_final": 107,
+        "final_balance_cents": 467844,
+        "final_payment_cents": 470378,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 467844,
+        "linked_set_id": "2025_P1_Q7_LOAN_09"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_10",
+      "variant_set_id": "2025_P1_Q7_LOAN_10",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.8% p.a. compounded monthly with repayments of R10000, there are 109 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R4027.40",
+      "expected": "R4027.40",
+      "demonstration": "Use 109 prior regular payments (missed months are not payments).\nn=109.\nB=813677.21(1+0.0056666666666666666666666666666666666666666666666667)^109-10000[((1+0.0056666666666666666666666666666666666666666666666667)^109-1)/0.0056666666666666666666666666666666666666666666666667].\nB=R4004.71.\nFinal=4004.71(1+0.0056666666666666666666666666666666666666666666666667)=R4027.40.",
+      "alternative_working": [
+        "B=813677.21(1+0.0056666666666666666666666666666666666666666666666667)^109-10000[((1+0.0056666666666666666666666666666666666666666666666667)^109-1)/0.0056666666666666666666666666666666666666666666666667]",
+        "n=109",
+        "B=R4004.71",
+        "Final=4004.71(1+0.0056666666666666666666666666666666666666666666666667)=R4027.40"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=813677.21(1+0.0056666666666666666666666666666666666666666666666667)^109-10000[((1+0.0056666666666666666666666666666666666666666666666667)^109-1)/0.0056666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=109",
+            "109 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=4004.71",
+            "balance=R4004.71",
+            "B=R4004.71"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=4004.71(1+0.0056666666666666666666666666666666666666666666666667)=R4027.40",
+            "R4027.40"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=113 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=109 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R4004.71.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 800000,
+        "annual_rate_bps": 680,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0056666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 81367721,
+        "continuous_n": "109.40206024102364608203682886038014881182256506658",
+        "full_payments": 110,
+        "total_months": 113,
+        "full_payments_before_final": 109,
+        "final_balance_cents": 400471,
+        "final_payment_cents": 402740,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 400471,
+        "linked_set_id": "2025_P1_Q7_LOAN_10"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_11",
+      "variant_set_id": "2025_P1_Q7_LOAN_11",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 7.1% p.a. compounded monthly with repayments of R10000, there are 111 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R4329.75",
+      "expected": "R4329.75",
+      "demonstration": "Use 111 prior regular payments (missed months are not payments).\nn=111.\nB=814284.18(1+0.0059166666666666666666666666666666666666666666666667)^111-10000[((1+0.0059166666666666666666666666666666666666666666666667)^111-1)/0.0059166666666666666666666666666666666666666666666667].\nB=R4304.28.\nFinal=4304.28(1+0.0059166666666666666666666666666666666666666666666667)=R4329.75.",
+      "alternative_working": [
+        "B=814284.18(1+0.0059166666666666666666666666666666666666666666666667)^111-10000[((1+0.0059166666666666666666666666666666666666666666666667)^111-1)/0.0059166666666666666666666666666666666666666666666667]",
+        "n=111",
+        "B=R4304.28",
+        "Final=4304.28(1+0.0059166666666666666666666666666666666666666666666667)=R4329.75"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=814284.18(1+0.0059166666666666666666666666666666666666666666666667)^111-10000[((1+0.0059166666666666666666666666666666666666666666666667)^111-1)/0.0059166666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=111",
+            "111 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=4304.28",
+            "balance=R4304.28",
+            "B=R4304.28"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=4304.28(1+0.0059166666666666666666666666666666666666666666666667)=R4329.75",
+            "R4329.75"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=115 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=111 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R4304.28.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 800000,
+        "annual_rate_bps": 710,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0059166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 81428418,
+        "continuous_n": "111.43225070877099009856668662283649776192337975256",
+        "full_payments": 112,
+        "total_months": 115,
+        "full_payments_before_final": 111,
+        "final_balance_cents": 430428,
+        "final_payment_cents": 432975,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 430428,
+        "linked_set_id": "2025_P1_Q7_LOAN_11"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_12",
+      "variant_set_id": "2025_P1_Q7_LOAN_12",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 7.4% p.a. compounded monthly with repayments of R10000, there are 113 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R5699.27",
+      "expected": "R5699.27",
+      "demonstration": "Use 113 prior regular payments (missed months are not payments).\nn=113.\nB=814891.45(1+0.0061666666666666666666666666666666666666666666666667)^113-10000[((1+0.0061666666666666666666666666666666666666666666666667)^113-1)/0.0061666666666666666666666666666666666666666666666667].\nB=R5664.34.\nFinal=5664.34(1+0.0061666666666666666666666666666666666666666666666667)=R5699.27.",
+      "alternative_working": [
+        "B=814891.45(1+0.0061666666666666666666666666666666666666666666666667)^113-10000[((1+0.0061666666666666666666666666666666666666666666666667)^113-1)/0.0061666666666666666666666666666666666666666666666667]",
+        "n=113",
+        "B=R5664.34",
+        "Final=5664.34(1+0.0061666666666666666666666666666666666666666666666667)=R5699.27"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=814891.45(1+0.0061666666666666666666666666666666666666666666666667)^113-10000[((1+0.0061666666666666666666666666666666666666666666666667)^113-1)/0.0061666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=113",
+            "113 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=5664.34",
+            "balance=R5664.34",
+            "B=R5664.34"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=5664.34(1+0.0061666666666666666666666666666666666666666666666667)=R5699.27",
+            "R5699.27"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=117 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=113 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R5664.34.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 800000,
+        "annual_rate_bps": 740,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0061666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 81489145,
+        "continuous_n": "113.56917259657795081186273581443367659175233012933",
+        "full_payments": 114,
+        "total_months": 117,
+        "full_payments_before_final": 113,
+        "final_balance_cents": 566434,
+        "final_payment_cents": 569927,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 566434,
+        "linked_set_id": "2025_P1_Q7_LOAN_12"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_13",
+      "variant_set_id": "2025_P1_Q7_LOAN_13",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 5.8% p.a. compounded monthly with repayments of R10000, there are 120 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R7487.12",
+      "expected": "R7487.12",
+      "demonstration": "Use 120 prior regular payments (missed months are not payments).\nn=120.\nB=913113.18(1+0.0048333333333333333333333333333333333333333333333333)^120-10000[((1+0.0048333333333333333333333333333333333333333333333333)^120-1)/0.0048333333333333333333333333333333333333333333333333].\nB=R7451.11.\nFinal=7451.11(1+0.0048333333333333333333333333333333333333333333333333)=R7487.12.",
+      "alternative_working": [
+        "B=913113.18(1+0.0048333333333333333333333333333333333333333333333333)^120-10000[((1+0.0048333333333333333333333333333333333333333333333333)^120-1)/0.0048333333333333333333333333333333333333333333333333]",
+        "n=120",
+        "B=R7451.11",
+        "Final=7451.11(1+0.0048333333333333333333333333333333333333333333333333)=R7487.12"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=913113.18(1+0.0048333333333333333333333333333333333333333333333333)^120-10000[((1+0.0048333333333333333333333333333333333333333333333333)^120-1)/0.0048333333333333333333333333333333333333333333333333]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=120",
+            "120 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=7451.11",
+            "balance=R7451.11",
+            "B=R7451.11"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=7451.11(1+0.0048333333333333333333333333333333333333333333333333)=R7487.12",
+            "R7487.12"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=124 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=120 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R7451.11.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 900000,
+        "annual_rate_bps": 580,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0048333333333333333333333333333333333333333333333333",
+        "balance_after_missed_cents": 91311318,
+        "continuous_n": "120.74825888437262363009452024523432806532417248980",
+        "full_payments": 121,
+        "total_months": 124,
+        "full_payments_before_final": 120,
+        "final_balance_cents": 745111,
+        "final_payment_cents": 748712,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 745111,
+        "linked_set_id": "2025_P1_Q7_LOAN_13"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_14",
+      "variant_set_id": "2025_P1_Q7_LOAN_14",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.2% p.a. compounded monthly with repayments of R10000, there are 124 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R205.15",
+      "expected": "R205.15",
+      "demonstration": "Use 124 prior regular payments (missed months are not payments).\nn=124.\nB=914022.20(1+0.0051666666666666666666666666666666666666666666666667)^124-10000[((1+0.0051666666666666666666666666666666666666666666666667)^124-1)/0.0051666666666666666666666666666666666666666666666667].\nB=R204.10.\nFinal=204.10(1+0.0051666666666666666666666666666666666666666666666667)=R205.15.",
+      "alternative_working": [
+        "B=914022.20(1+0.0051666666666666666666666666666666666666666666666667)^124-10000[((1+0.0051666666666666666666666666666666666666666666666667)^124-1)/0.0051666666666666666666666666666666666666666666666667]",
+        "n=124",
+        "B=R204.10",
+        "Final=204.10(1+0.0051666666666666666666666666666666666666666666666667)=R205.15"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=914022.20(1+0.0051666666666666666666666666666666666666666666666667)^124-10000[((1+0.0051666666666666666666666666666666666666666666666667)^124-1)/0.0051666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=124",
+            "124 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=204.10",
+            "balance=R204.10",
+            "B=R204.10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=204.10(1+0.0051666666666666666666666666666666666666666666666667)=R205.15",
+            "R205.15"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=128 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=124 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R204.10.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 900000,
+        "annual_rate_bps": 620,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0051666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 91402220,
+        "continuous_n": "124.02046344566500842878655134017493433642064526472",
+        "full_payments": 125,
+        "total_months": 128,
+        "full_payments_before_final": 124,
+        "final_balance_cents": 20410,
+        "final_payment_cents": 20515,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 20410,
+        "linked_set_id": "2025_P1_Q7_LOAN_14"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_15",
+      "variant_set_id": "2025_P1_Q7_LOAN_15",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.5% p.a. compounded monthly with repayments of R10000, there are 126 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R6410.42",
+      "expected": "R6410.42",
+      "demonstration": "Use 126 prior regular payments (missed months are not payments).\nn=126.\nB=914704.36(1+0.0054166666666666666666666666666666666666666666666667)^126-10000[((1+0.0054166666666666666666666666666666666666666666666667)^126-1)/0.0054166666666666666666666666666666666666666666666667].\nB=R6375.89.\nFinal=6375.89(1+0.0054166666666666666666666666666666666666666666666667)=R6410.42.",
+      "alternative_working": [
+        "B=914704.36(1+0.0054166666666666666666666666666666666666666666666667)^126-10000[((1+0.0054166666666666666666666666666666666666666666666667)^126-1)/0.0054166666666666666666666666666666666666666666666667]",
+        "n=126",
+        "B=R6375.89",
+        "Final=6375.89(1+0.0054166666666666666666666666666666666666666666666667)=R6410.42"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=914704.36(1+0.0054166666666666666666666666666666666666666666666667)^126-10000[((1+0.0054166666666666666666666666666666666666666666666667)^126-1)/0.0054166666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=126",
+            "126 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=6375.89",
+            "balance=R6375.89",
+            "B=R6375.89"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=6375.89(1+0.0054166666666666666666666666666666666666666666666667)=R6410.42",
+            "R6410.42"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=130 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=126 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R6375.89.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 900000,
+        "annual_rate_bps": 650,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0054166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 91470436,
+        "continuous_n": "126.64042018078537353557872814405555964495330738567",
+        "full_payments": 127,
+        "total_months": 130,
+        "full_payments_before_final": 126,
+        "final_balance_cents": 637589,
+        "final_payment_cents": 641042,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 637589,
+        "linked_set_id": "2025_P1_Q7_LOAN_15"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_16",
+      "variant_set_id": "2025_P1_Q7_LOAN_16",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.8% p.a. compounded monthly with repayments of R10000, there are 129 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R4197.21",
+      "expected": "R4197.21",
+      "demonstration": "Use 129 prior regular payments (missed months are not payments).\nn=129.\nB=915386.86(1+0.0056666666666666666666666666666666666666666666666667)^129-10000[((1+0.0056666666666666666666666666666666666666666666666667)^129-1)/0.0056666666666666666666666666666666666666666666666667].\nB=R4173.56.\nFinal=4173.56(1+0.0056666666666666666666666666666666666666666666666667)=R4197.21.",
+      "alternative_working": [
+        "B=915386.86(1+0.0056666666666666666666666666666666666666666666666667)^129-10000[((1+0.0056666666666666666666666666666666666666666666666667)^129-1)/0.0056666666666666666666666666666666666666666666666667]",
+        "n=129",
+        "B=R4173.56",
+        "Final=4173.56(1+0.0056666666666666666666666666666666666666666666666667)=R4197.21"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=915386.86(1+0.0056666666666666666666666666666666666666666666666667)^129-10000[((1+0.0056666666666666666666666666666666666666666666666667)^129-1)/0.0056666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=129",
+            "129 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=4173.56",
+            "balance=R4173.56",
+            "B=R4173.56"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=4173.56(1+0.0056666666666666666666666666666666666666666666666667)=R4197.21",
+            "R4197.21"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=133 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=129 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R4173.56.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 900000,
+        "annual_rate_bps": 680,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0056666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 91538686,
+        "continuous_n": "129.41903227400261521486739803090657312937829500686",
+        "full_payments": 130,
+        "total_months": 133,
+        "full_payments_before_final": 129,
+        "final_balance_cents": 417356,
+        "final_payment_cents": 419721,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 417356,
+        "linked_set_id": "2025_P1_Q7_LOAN_16"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_17",
+      "variant_set_id": "2025_P1_Q7_LOAN_17",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 7.1% p.a. compounded monthly with repayments of R10000, there are 132 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R3744.25",
+      "expected": "R3744.25",
+      "demonstration": "Use 132 prior regular payments (missed months are not payments).\nn=132.\nB=916069.71(1+0.0059166666666666666666666666666666666666666666666667)^132-10000[((1+0.0059166666666666666666666666666666666666666666666667)^132-1)/0.0059166666666666666666666666666666666666666666666667].\nB=R3722.23.\nFinal=3722.23(1+0.0059166666666666666666666666666666666666666666666667)=R3744.25.",
+      "alternative_working": [
+        "B=916069.71(1+0.0059166666666666666666666666666666666666666666666667)^132-10000[((1+0.0059166666666666666666666666666666666666666666666667)^132-1)/0.0059166666666666666666666666666666666666666666666667]",
+        "n=132",
+        "B=R3722.23",
+        "Final=3722.23(1+0.0059166666666666666666666666666666666666666666666667)=R3744.25"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=916069.71(1+0.0059166666666666666666666666666666666666666666666667)^132-10000[((1+0.0059166666666666666666666666666666666666666666666667)^132-1)/0.0059166666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=132",
+            "132 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=3722.23",
+            "balance=R3722.23",
+            "B=R3722.23"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=3722.23(1+0.0059166666666666666666666666666666666666666666666667)=R3744.25",
+            "R3744.25"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=136 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=132 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R3722.23.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 900000,
+        "annual_rate_bps": 710,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0059166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 91606971,
+        "continuous_n": "132.37373588894743335061024754754323667524924350157",
+        "full_payments": 133,
+        "total_months": 136,
+        "full_payments_before_final": 132,
+        "final_balance_cents": 372223,
+        "final_payment_cents": 374425,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 372223,
+        "linked_set_id": "2025_P1_Q7_LOAN_17"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_18",
+      "variant_set_id": "2025_P1_Q7_LOAN_18",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 7.4% p.a. compounded monthly with repayments of R10000, there are 135 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R5256.28",
+      "expected": "R5256.28",
+      "demonstration": "Use 135 prior regular payments (missed months are not payments).\nn=135.\nB=916752.89(1+0.0061666666666666666666666666666666666666666666666667)^135-10000[((1+0.0061666666666666666666666666666666666666666666666667)^135-1)/0.0061666666666666666666666666666666666666666666666667].\nB=R5224.06.\nFinal=5224.06(1+0.0061666666666666666666666666666666666666666666666667)=R5256.28.",
+      "alternative_working": [
+        "B=916752.89(1+0.0061666666666666666666666666666666666666666666666667)^135-10000[((1+0.0061666666666666666666666666666666666666666666666667)^135-1)/0.0061666666666666666666666666666666666666666666666667]",
+        "n=135",
+        "B=R5224.06",
+        "Final=5224.06(1+0.0061666666666666666666666666666666666666666666666667)=R5256.28"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=916752.89(1+0.0061666666666666666666666666666666666666666666666667)^135-10000[((1+0.0061666666666666666666666666666666666666666666666667)^135-1)/0.0061666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=135",
+            "135 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=5224.06",
+            "balance=R5224.06",
+            "B=R5224.06"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=5224.06(1+0.0061666666666666666666666666666666666666666666666667)=R5256.28",
+            "R5256.28"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=139 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=135 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R5224.06.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 900000,
+        "annual_rate_bps": 740,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0061666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 91675289,
+        "continuous_n": "135.52486200866270260649062916130765199864406036096",
+        "full_payments": 136,
+        "total_months": 139,
+        "full_payments_before_final": 135,
+        "final_balance_cents": 522406,
+        "final_payment_cents": 525628,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 522406,
+        "linked_set_id": "2025_P1_Q7_LOAN_18"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_19",
+      "variant_set_id": "2025_P1_Q7_LOAN_19",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 5.8% p.a. compounded monthly with repayments of R10000, there are 139 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R8022.46",
+      "expected": "R8022.46",
+      "demonstration": "Use 139 prior regular payments (missed months are not payments).\nn=139.\nB=1014570.20(1+0.0048333333333333333333333333333333333333333333333333)^139-10000[((1+0.0048333333333333333333333333333333333333333333333333)^139-1)/0.0048333333333333333333333333333333333333333333333333].\nB=R7983.87.\nFinal=7983.87(1+0.0048333333333333333333333333333333333333333333333333)=R8022.46.",
+      "alternative_working": [
+        "B=1014570.20(1+0.0048333333333333333333333333333333333333333333333333)^139-10000[((1+0.0048333333333333333333333333333333333333333333333333)^139-1)/0.0048333333333333333333333333333333333333333333333333]",
+        "n=139",
+        "B=R7983.87",
+        "Final=7983.87(1+0.0048333333333333333333333333333333333333333333333333)=R8022.46"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=1014570.20(1+0.0048333333333333333333333333333333333333333333333333)^139-10000[((1+0.0048333333333333333333333333333333333333333333333333)^139-1)/0.0048333333333333333333333333333333333333333333333333]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=139",
+            "139 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=7983.87",
+            "balance=R7983.87",
+            "B=R7983.87"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=7983.87(1+0.0048333333333333333333333333333333333333333333333333)=R8022.46",
+            "R8022.46"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=143 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=139 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R7983.87.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1000000,
+        "annual_rate_bps": 580,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0048333333333333333333333333333333333333333333333333",
+        "balance_after_missed_cents": 101457020,
+        "continuous_n": "139.80186399464814334540324906691696830473592854051",
+        "full_payments": 140,
+        "total_months": 143,
+        "full_payments_before_final": 139,
+        "final_balance_cents": 798387,
+        "final_payment_cents": 802246,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 798387,
+        "linked_set_id": "2025_P1_Q7_LOAN_19"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_20",
+      "variant_set_id": "2025_P1_Q7_LOAN_20",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.2% p.a. compounded monthly with repayments of R10000, there are 144 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R3419.30",
+      "expected": "R3419.30",
+      "demonstration": "Use 144 prior regular payments (missed months are not payments).\nn=144.\nB=1015580.22(1+0.0051666666666666666666666666666666666666666666666667)^144-10000[((1+0.0051666666666666666666666666666666666666666666666667)^144-1)/0.0051666666666666666666666666666666666666666666666667].\nB=R3401.73.\nFinal=3401.73(1+0.0051666666666666666666666666666666666666666666666667)=R3419.30.",
+      "alternative_working": [
+        "B=1015580.22(1+0.0051666666666666666666666666666666666666666666666667)^144-10000[((1+0.0051666666666666666666666666666666666666666666666667)^144-1)/0.0051666666666666666666666666666666666666666666666667]",
+        "n=144",
+        "B=R3401.73",
+        "Final=3401.73(1+0.0051666666666666666666666666666666666666666666666667)=R3419.30"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=1015580.22(1+0.0051666666666666666666666666666666666666666666666667)^144-10000[((1+0.0051666666666666666666666666666666666666666666666667)^144-1)/0.0051666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=144",
+            "144 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=3401.73",
+            "balance=R3401.73",
+            "B=R3401.73"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=3401.73(1+0.0051666666666666666666666666666666666666666666666667)=R3419.30",
+            "R3419.30"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=148 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=144 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R3401.73.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1000000,
+        "annual_rate_bps": 620,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0051666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 101558022,
+        "continuous_n": "144.34135067332175897041421726485815549698720249982",
+        "full_payments": 145,
+        "total_months": 148,
+        "full_payments_before_final": 144,
+        "final_balance_cents": 340173,
+        "final_payment_cents": 341930,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 340173,
+        "linked_set_id": "2025_P1_Q7_LOAN_20"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_21",
+      "variant_set_id": "2025_P1_Q7_LOAN_21",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.5% p.a. compounded monthly with repayments of R10000, there are 148 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R283.73",
+      "expected": "R283.73",
+      "demonstration": "Use 148 prior regular payments (missed months are not payments).\nn=148.\nB=1016338.18(1+0.0054166666666666666666666666666666666666666666666667)^148-10000[((1+0.0054166666666666666666666666666666666666666666666667)^148-1)/0.0054166666666666666666666666666666666666666666666667].\nB=R282.20.\nFinal=282.20(1+0.0054166666666666666666666666666666666666666666666667)=R283.73.",
+      "alternative_working": [
+        "B=1016338.18(1+0.0054166666666666666666666666666666666666666666666667)^148-10000[((1+0.0054166666666666666666666666666666666666666666666667)^148-1)/0.0054166666666666666666666666666666666666666666666667]",
+        "n=148",
+        "B=R282.20",
+        "Final=282.20(1+0.0054166666666666666666666666666666666666666666666667)=R283.73"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=1016338.18(1+0.0054166666666666666666666666666666666666666666666667)^148-10000[((1+0.0054166666666666666666666666666666666666666666666667)^148-1)/0.0054166666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=148",
+            "148 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=282.20",
+            "balance=R282.20",
+            "B=R282.20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=282.20(1+0.0054166666666666666666666666666666666666666666666667)=R283.73",
+            "R283.73"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=152 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=148 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R282.20.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1000000,
+        "annual_rate_bps": 650,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0054166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 101633818,
+        "continuous_n": "148.02829850954317097350999921030180251831016764089",
+        "full_payments": 149,
+        "total_months": 152,
+        "full_payments_before_final": 148,
+        "final_balance_cents": 28220,
+        "final_payment_cents": 28373,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 28220,
+        "linked_set_id": "2025_P1_Q7_LOAN_21"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_22",
+      "variant_set_id": "2025_P1_Q7_LOAN_22",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.8% p.a. compounded monthly with repayments of R10000, there are 151 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R9923.48",
+      "expected": "R9923.48",
+      "demonstration": "Use 151 prior regular payments (missed months are not payments).\nn=151.\nB=1017096.52(1+0.0056666666666666666666666666666666666666666666666667)^151-10000[((1+0.0056666666666666666666666666666666666666666666666667)^151-1)/0.0056666666666666666666666666666666666666666666666667].\nB=R9867.57.\nFinal=9867.57(1+0.0056666666666666666666666666666666666666666666666667)=R9923.48.",
+      "alternative_working": [
+        "B=1017096.52(1+0.0056666666666666666666666666666666666666666666666667)^151-10000[((1+0.0056666666666666666666666666666666666666666666666667)^151-1)/0.0056666666666666666666666666666666666666666666666667]",
+        "n=151",
+        "B=R9867.57",
+        "Final=9867.57(1+0.0056666666666666666666666666666666666666666666666667)=R9923.48"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=1017096.52(1+0.0056666666666666666666666666666666666666666666666667)^151-10000[((1+0.0056666666666666666666666666666666666666666666666667)^151-1)/0.0056666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=151",
+            "151 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=9867.57",
+            "balance=R9867.57",
+            "B=R9867.57"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=9867.57(1+0.0056666666666666666666666666666666666666666666666667)=R9923.48",
+            "R9923.48"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=155 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=151 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R9867.57.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1000000,
+        "annual_rate_bps": 680,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0056666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 101709652,
+        "continuous_n": "151.99232808593421972410413928918880436783789541753",
+        "full_payments": 152,
+        "total_months": 155,
+        "full_payments_before_final": 151,
+        "final_balance_cents": 986757,
+        "final_payment_cents": 992348,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 986757,
+        "linked_set_id": "2025_P1_Q7_LOAN_22"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_23",
+      "variant_set_id": "2025_P1_Q7_LOAN_23",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 7.1% p.a. compounded monthly with repayments of R10000, there are 156 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R2724.31",
+      "expected": "R2724.31",
+      "demonstration": "Use 156 prior regular payments (missed months are not payments).\nn=156.\nB=1017855.23(1+0.0059166666666666666666666666666666666666666666666667)^156-10000[((1+0.0059166666666666666666666666666666666666666666666667)^156-1)/0.0059166666666666666666666666666666666666666666666667].\nB=R2708.29.\nFinal=2708.29(1+0.0059166666666666666666666666666666666666666666666667)=R2724.31.",
+      "alternative_working": [
+        "B=1017855.23(1+0.0059166666666666666666666666666666666666666666666667)^156-10000[((1+0.0059166666666666666666666666666666666666666666666667)^156-1)/0.0059166666666666666666666666666666666666666666666667]",
+        "n=156",
+        "B=R2708.29",
+        "Final=2708.29(1+0.0059166666666666666666666666666666666666666666666667)=R2724.31"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=1017855.23(1+0.0059166666666666666666666666666666666666666666666667)^156-10000[((1+0.0059166666666666666666666666666666666666666666666667)^156-1)/0.0059166666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=156",
+            "156 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=2708.29",
+            "balance=R2708.29",
+            "B=R2708.29"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=2708.29(1+0.0059166666666666666666666666666666666666666666666667)=R2724.31",
+            "R2724.31"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=160 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=156 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R2708.29.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1000000,
+        "annual_rate_bps": 710,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0059166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 101785523,
+        "continuous_n": "156.27184739544161185180279500257199755847277795994",
+        "full_payments": 157,
+        "total_months": 160,
+        "full_payments_before_final": 156,
+        "final_balance_cents": 270829,
+        "final_payment_cents": 272431,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 270829,
+        "linked_set_id": "2025_P1_Q7_LOAN_23"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_24",
+      "variant_set_id": "2025_P1_Q7_LOAN_24",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 7.4% p.a. compounded monthly with repayments of R10000, there are 160 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R9137.06",
+      "expected": "R9137.06",
+      "demonstration": "Use 160 prior regular payments (missed months are not payments).\nn=160.\nB=1018614.32(1+0.0061666666666666666666666666666666666666666666666667)^160-10000[((1+0.0061666666666666666666666666666666666666666666666667)^160-1)/0.0061666666666666666666666666666666666666666666666667].\nB=R9081.06.\nFinal=9081.06(1+0.0061666666666666666666666666666666666666666666666667)=R9137.06.",
+      "alternative_working": [
+        "B=1018614.32(1+0.0061666666666666666666666666666666666666666666666667)^160-10000[((1+0.0061666666666666666666666666666666666666666666666667)^160-1)/0.0061666666666666666666666666666666666666666666666667]",
+        "n=160",
+        "B=R9081.06",
+        "Final=9081.06(1+0.0061666666666666666666666666666666666666666666666667)=R9137.06"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=1018614.32(1+0.0061666666666666666666666666666666666666666666666667)^160-10000[((1+0.0061666666666666666666666666666666666666666666666667)^160-1)/0.0061666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=160",
+            "160 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=9081.06",
+            "balance=R9081.06",
+            "B=R9081.06"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=9081.06(1+0.0061666666666666666666666666666666666666666666666667)=R9137.06",
+            "R9137.06"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=164 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=160 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R9081.06.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1000000,
+        "annual_rate_bps": 740,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0061666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 101861432,
+        "continuous_n": "160.91346379036418253900829831838427633870116512418",
+        "full_payments": 161,
+        "total_months": 164,
+        "full_payments_before_final": 160,
+        "final_balance_cents": 908106,
+        "final_payment_cents": 913706,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 908106,
+        "linked_set_id": "2025_P1_Q7_LOAN_24"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_25",
+      "variant_set_id": "2025_P1_Q7_LOAN_25",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 5.8% p.a. compounded monthly with repayments of R10000, there are 160 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R7850.71",
+      "expected": "R7850.71",
+      "demonstration": "Use 160 prior regular payments (missed months are not payments).\nn=160.\nB=1116027.22(1+0.0048333333333333333333333333333333333333333333333333)^160-10000[((1+0.0048333333333333333333333333333333333333333333333333)^160-1)/0.0048333333333333333333333333333333333333333333333333].\nB=R7812.95.\nFinal=7812.95(1+0.0048333333333333333333333333333333333333333333333333)=R7850.71.",
+      "alternative_working": [
+        "B=1116027.22(1+0.0048333333333333333333333333333333333333333333333333)^160-10000[((1+0.0048333333333333333333333333333333333333333333333333)^160-1)/0.0048333333333333333333333333333333333333333333333333]",
+        "n=160",
+        "B=R7812.95",
+        "Final=7812.95(1+0.0048333333333333333333333333333333333333333333333333)=R7850.71"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=1116027.22(1+0.0048333333333333333333333333333333333333333333333333)^160-10000[((1+0.0048333333333333333333333333333333333333333333333333)^160-1)/0.0048333333333333333333333333333333333333333333333333]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=160",
+            "160 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=7812.95",
+            "balance=R7812.95",
+            "B=R7812.95"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=7812.95(1+0.0048333333333333333333333333333333333333333333333333)=R7850.71",
+            "R7850.71"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=164 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=160 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R7812.95.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1100000,
+        "annual_rate_bps": 580,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0048333333333333333333333333333333333333333333333333",
+        "balance_after_missed_cents": 111602722,
+        "continuous_n": "160.78466483290820284425989396381320378649198129881",
+        "full_payments": 161,
+        "total_months": 164,
+        "full_payments_before_final": 160,
+        "final_balance_cents": 781295,
+        "final_payment_cents": 785071,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 781295,
+        "linked_set_id": "2025_P1_Q7_LOAN_25"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_26",
+      "variant_set_id": "2025_P1_Q7_LOAN_26",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.2% p.a. compounded monthly with repayments of R10000, there are 167 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R419.92",
+      "expected": "R419.92",
+      "demonstration": "Use 167 prior regular payments (missed months are not payments).\nn=167.\nB=1117138.24(1+0.0051666666666666666666666666666666666666666666666667)^167-10000[((1+0.0051666666666666666666666666666666666666666666666667)^167-1)/0.0051666666666666666666666666666666666666666666666667].\nB=R417.76.\nFinal=417.76(1+0.0051666666666666666666666666666666666666666666666667)=R419.92.",
+      "alternative_working": [
+        "B=1117138.24(1+0.0051666666666666666666666666666666666666666666666667)^167-10000[((1+0.0051666666666666666666666666666666666666666666666667)^167-1)/0.0051666666666666666666666666666666666666666666666667]",
+        "n=167",
+        "B=R417.76",
+        "Final=417.76(1+0.0051666666666666666666666666666666666666666666666667)=R419.92"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=1117138.24(1+0.0051666666666666666666666666666666666666666666666667)^167-10000[((1+0.0051666666666666666666666666666666666666666666666667)^167-1)/0.0051666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=167",
+            "167 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=417.76",
+            "balance=R417.76",
+            "B=R417.76"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=417.76(1+0.0051666666666666666666666666666666666666666666666667)=R419.92",
+            "R419.92"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=171 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=167 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R417.76.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1100000,
+        "annual_rate_bps": 620,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0051666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 111713824,
+        "continuous_n": "167.04188765777967528256054038933641717446114945428",
+        "full_payments": 168,
+        "total_months": 171,
+        "full_payments_before_final": 167,
+        "final_balance_cents": 41776,
+        "final_payment_cents": 41992,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 41776,
+        "linked_set_id": "2025_P1_Q7_LOAN_26"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_27",
+      "variant_set_id": "2025_P1_Q7_LOAN_27",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.5% p.a. compounded monthly with repayments of R10000, there are 172 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R2145.34",
+      "expected": "R2145.34",
+      "demonstration": "Use 172 prior regular payments (missed months are not payments).\nn=172.\nB=1117972.00(1+0.0054166666666666666666666666666666666666666666666667)^172-10000[((1+0.0054166666666666666666666666666666666666666666666667)^172-1)/0.0054166666666666666666666666666666666666666666666667].\nB=R2133.78.\nFinal=2133.78(1+0.0054166666666666666666666666666666666666666666666667)=R2145.34.",
+      "alternative_working": [
+        "B=1117972.00(1+0.0054166666666666666666666666666666666666666666666667)^172-10000[((1+0.0054166666666666666666666666666666666666666666666667)^172-1)/0.0054166666666666666666666666666666666666666666666667]",
+        "n=172",
+        "B=R2133.78",
+        "Final=2133.78(1+0.0054166666666666666666666666666666666666666666666667)=R2145.34"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=1117972.00(1+0.0054166666666666666666666666666666666666666666666667)^172-10000[((1+0.0054166666666666666666666666666666666666666666666667)^172-1)/0.0054166666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=172",
+            "172 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=2133.78",
+            "balance=R2133.78",
+            "B=R2133.78"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=2133.78(1+0.0054166666666666666666666666666666666666666666666667)=R2145.34",
+            "R2145.34"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=176 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=172 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R2133.78.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1100000,
+        "annual_rate_bps": 650,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0054166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 111797200,
+        "continuous_n": "172.21407958758365069262940053109588710262989651732",
+        "full_payments": 173,
+        "total_months": 176,
+        "full_payments_before_final": 172,
+        "final_balance_cents": 213378,
+        "final_payment_cents": 214534,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 213378,
+        "linked_set_id": "2025_P1_Q7_LOAN_27"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_28",
+      "variant_set_id": "2025_P1_Q7_LOAN_28",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 6.8% p.a. compounded monthly with repayments of R10000, there are 177 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R8721.07",
+      "expected": "R8721.07",
+      "demonstration": "Use 177 prior regular payments (missed months are not payments).\nn=177.\nB=1118806.17(1+0.0056666666666666666666666666666666666666666666666667)^177-10000[((1+0.0056666666666666666666666666666666666666666666666667)^177-1)/0.0056666666666666666666666666666666666666666666666667].\nB=R8671.93.\nFinal=8671.93(1+0.0056666666666666666666666666666666666666666666666667)=R8721.07.",
+      "alternative_working": [
+        "B=1118806.17(1+0.0056666666666666666666666666666666666666666666666667)^177-10000[((1+0.0056666666666666666666666666666666666666666666666667)^177-1)/0.0056666666666666666666666666666666666666666666666667]",
+        "n=177",
+        "B=R8671.93",
+        "Final=8671.93(1+0.0056666666666666666666666666666666666666666666666667)=R8721.07"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=1118806.17(1+0.0056666666666666666666666666666666666666666666666667)^177-10000[((1+0.0056666666666666666666666666666666666666666666666667)^177-1)/0.0056666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=177",
+            "177 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=8671.93",
+            "balance=R8671.93",
+            "B=R8671.93"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=8671.93(1+0.0056666666666666666666666666666666666666666666666667)=R8721.07",
+            "R8721.07"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=181 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=177 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R8671.93.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1100000,
+        "annual_rate_bps": 680,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0056666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 111880617,
+        "continuous_n": "177.87179228609338960979166604074879977573033569827",
+        "full_payments": 178,
+        "total_months": 181,
+        "full_payments_before_final": 177,
+        "final_balance_cents": 867193,
+        "final_payment_cents": 872107,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 867193,
+        "linked_set_id": "2025_P1_Q7_LOAN_28"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_29",
+      "variant_set_id": "2025_P1_Q7_LOAN_29",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 7.1% p.a. compounded monthly with repayments of R10000, there are 184 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R1011.51",
+      "expected": "R1011.51",
+      "demonstration": "Use 184 prior regular payments (missed months are not payments).\nn=184.\nB=1119640.75(1+0.0059166666666666666666666666666666666666666666666667)^184-10000[((1+0.0059166666666666666666666666666666666666666666666667)^184-1)/0.0059166666666666666666666666666666666666666666666667].\nB=R1005.56.\nFinal=1005.56(1+0.0059166666666666666666666666666666666666666666666667)=R1011.51.",
+      "alternative_working": [
+        "B=1119640.75(1+0.0059166666666666666666666666666666666666666666666667)^184-10000[((1+0.0059166666666666666666666666666666666666666666666667)^184-1)/0.0059166666666666666666666666666666666666666666666667]",
+        "n=184",
+        "B=R1005.56",
+        "Final=1005.56(1+0.0059166666666666666666666666666666666666666666666667)=R1011.51"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=1119640.75(1+0.0059166666666666666666666666666666666666666666666667)^184-10000[((1+0.0059166666666666666666666666666666666666666666666667)^184-1)/0.0059166666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=184",
+            "184 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=1005.56",
+            "balance=R1005.56",
+            "B=R1005.56"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=1005.56(1+0.0059166666666666666666666666666666666666666666666667)=R1011.51",
+            "R1011.51"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=188 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=184 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R1005.56.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1100000,
+        "annual_rate_bps": 710,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0059166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 111964075,
+        "continuous_n": "184.10088321353858752749145669396620678324458988880",
+        "full_payments": 185,
+        "total_months": 188,
+        "full_payments_before_final": 184,
+        "final_balance_cents": 100556,
+        "final_payment_cents": 101151,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 100556,
+        "linked_set_id": "2025_P1_Q7_LOAN_29"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.2_SET_30",
+      "variant_set_id": "2025_P1_Q7_LOAN_30",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.2",
+      "skill_id": "finance.loan.final",
+      "variant_question": "For the same loan at 7.4% p.a. compounded monthly with repayments of R10000, there are 191 regular payments before the final payment. Calculate the final payment one month after those payments.",
+      "expected_answer": "R111.22",
+      "expected": "R111.22",
+      "demonstration": "Use 191 prior regular payments (missed months are not payments).\nn=191.\nB=1120475.75(1+0.0061666666666666666666666666666666666666666666666667)^191-10000[((1+0.0061666666666666666666666666666666666666666666666667)^191-1)/0.0061666666666666666666666666666666666666666666666667].\nB=R110.54.\nFinal=110.54(1+0.0061666666666666666666666666666666666666666666666667)=R111.22.",
+      "alternative_working": [
+        "B=1120475.75(1+0.0061666666666666666666666666666666666666666666666667)^191-10000[((1+0.0061666666666666666666666666666666666666666666666667)^191-1)/0.0061666666666666666666666666666666666666666666666667]",
+        "n=191",
+        "B=R110.54",
+        "Final=110.54(1+0.0061666666666666666666666666666666666666666666666667)=R111.22"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute the correct prior-payment count into the balance formula",
+          "marks": 1,
+          "forms": [
+            "B=1120475.75(1+0.0061666666666666666666666666666666666666666666666667)^191-10000[((1+0.0061666666666666666666666666666666666666666666666667)^191-1)/0.0061666666666666666666666666666666666666666666666667]",
+            "outstanding-balance formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the number of regular payments, excluding missed months",
+          "marks": 1,
+          "forms": [
+            "n=191",
+            "191 regular payments"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Find the outstanding balance",
+          "marks": 1,
+          "forms": [
+            "B=110.54",
+            "balance=R110.54",
+            "B=R110.54"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Add one month of interest for the final payment",
+          "marks": 1,
+          "forms": [
+            "Final=110.54(1+0.0061666666666666666666666666666666666666666666666667)=R111.22",
+            "R111.22"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Use n=195 months in the outstanding balance formula.",
+            "This includes missed months as if they were payments; final n=191 regular payments is different."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "Outstanding balance before final payment is R110.54.",
+            "Final payment equals the balance; no extra month interest is applied."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1100000,
+        "annual_rate_bps": 740,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0061666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 112047575,
+        "continuous_n": "191.01108815052857506445532425588224494244271246028",
+        "full_payments": 192,
+        "total_months": 195,
+        "full_payments_before_final": 191,
+        "final_balance_cents": 11054,
+        "final_payment_cents": 11122,
+        "question_kind": "loan_final_payment_after_extra_month",
+        "balance_before_final_cents": 11054,
+        "linked_set_id": "2025_P1_Q7_LOAN_30"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    }
+  ]
+}

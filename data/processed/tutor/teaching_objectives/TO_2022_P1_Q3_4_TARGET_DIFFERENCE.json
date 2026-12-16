@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2022_P1_Q3_4_TARGET_DIFFERENCE_V1",
+  "skill_id": "sequences.quadratic.difference",
+  "question_id": "2022_P1_Q3.4",
+  "trigger_misconception": "M_2022_P1_Q3_4_USE_DIFFERENCE_TERM_NOT_GENERAL_TERM",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The DBE diagnostic specifically reports candidates setting the quadratic general term equal to 157. This should be coded only if that equation appears in the learner's work.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1597, "year": 2022, "paper": "P1", "question_number": "3", "subquestion_ref": "3.3;3.4", "error_class": "procedural", "documented_error_summary": "Some candidates used the quadratic term formula rather than the first-difference formula when targeting a difference of 157."},
+  "lesson": {
+    "concept": "A requested first difference of 157 must be matched to D_p=2p+5, not to T_p.",
+    "why": "The question asks which pair of consecutive terms has that difference; p indexes the difference between T_p and T_(p+1).",
+    "example": {"problem": "Find the consecutive terms whose first difference is 157. Official anchor demonstration.", "work": ["2p+5=157.", "2p=152, so p=76.", "The difference is T_77-T_76, so it lies between T_76 and T_77."]},
+    "probe": {"problem": "If D_p is the difference between T_p and T_(p+1), what does D_76 connect?", "hint": "Use the subscript on the difference.", "expected": "T_76 and T_77."}
+  },
+  "diagnostic_boundary": "If T_n=157 is written, record that observed equation. If no equation is shown, probe whether the learner used the term sequence or its first differences before classifying.",
+  "learner_message": "Use the first-difference rule, then map its index to the two neighbouring terms."
+}

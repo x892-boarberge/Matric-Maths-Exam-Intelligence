@@ -461,6 +461,33 @@ def render_log_solo_fixed(base_num, base_den, x_pt, sig):
     return str(path)
 
 
+def render_log_inverse_exponential(base_denominator, other_x=-1, sig="2025_P1_Q4_5_inverse"):
+    """Render f-inverse for f(x)=log_(1/base_denominator)(x)."""
+    denominator = int(base_denominator)
+    if denominator <= 1:
+        raise ValueError("base_denominator must be greater than 1")
+    base = 1.0 / denominator
+    lim = 8
+    fig, ax = _setup_plane(lim)
+    xs = np.linspace(-lim, lim, 800)
+    ys = base ** xs
+    mask = (ys > 0) & (ys <= lim)
+    ax.plot(xs[mask], ys[mask], color="black", lw=1.5, zorder=3)
+    ax.plot([-lim, lim], [0, 0], color="black", linestyle=(0, (1, 3)), lw=0.9, zorder=1)
+    _dot(ax, 0, 1)
+    ax.text(0.35, 1.25, "(0; 1)", fontsize=10, ha="left", va="bottom")
+    other_y = denominator ** (-int(other_x))
+    _dot(ax, int(other_x), other_y)
+    ax.text(int(other_x)+0.3, other_y+0.2, f"({int(other_x)}; {other_y})", fontsize=10, ha="left", va="bottom")
+    ax.text(-lim*0.55, lim*0.65, r"$f^{-1}$", fontsize=14, ha="center", va="center")
+    ax.text(lim*0.55, 0.25, "y = 0", fontsize=9, ha="center", va="bottom")
+    path = OUT / f"{sig}.png"
+    fig.tight_layout(pad=0.2)
+    fig.savefig(path, dpi=110, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    return str(path)
+
+
 def render_exponential_two_points(base, q, sig):
     """f(x) = base^x + q. Labels A (y-intercept) and B (x-intercept)."""
     lim = 8

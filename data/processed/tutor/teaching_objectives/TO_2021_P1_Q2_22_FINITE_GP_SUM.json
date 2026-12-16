@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2021_P1_Q2_22_FINITE_GP_SUM_V1",
+  "skill_id": "sequences.gp",
+  "question_id": "2021_P1_Q2.2",
+  "trigger_misconception": "M_2021_P1_Q2_22_WRONG_SEQUENCE_SUM_FORMULA",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The report identifies arithmetic-sum and nth-term formula confusion at cohort level. Apply only when the written formula or substitution shows it.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1384, "year": 2021, "paper": "P1", "question_number": "2", "subquestion_ref": "2.2", "error_class": "conceptual", "documented_error_summary": "Some candidates used the nth-term formula or arithmetic-series sum instead of the finite geometric-series sum formula."},
+  "lesson": {
+    "concept": "The finite GP sum formula combines first term, common ratio and number of terms.",
+    "why": "Using a = 100 and r = 0.9 gives S_n = 100(1 - 0.9^n)/0.1 = 1,000(1 - 0.9^n).",
+    "example": {"problem": "Write the sum of the first n terms of 12 + 6 + 3 + ... . Illustrative probe, not an official examination item.", "work": ["Identify a = 12 and r = 1/2.", "Use S_n = a(1-r^n)/(1-r).", "Substitute to get S_n = 24(1-(1/2)^n)."]},
+    "probe": {"problem": "Does T_n give one term or a sum of terms? Which is needed when asked for the sum of the first n terms?", "hint": "Look at the words 'sum of the first n terms'.", "expected": "T_n gives one term; use S_n for a sum."}
+  },
+  "diagnostic_boundary": "A wrong final coefficient does not by itself show formula confusion. Inspect which formula and substitution the learner wrote.",
+  "learner_message": "The question asks for a sum, so use the finite geometric-series formula and substitute the first term and ratio."
+}

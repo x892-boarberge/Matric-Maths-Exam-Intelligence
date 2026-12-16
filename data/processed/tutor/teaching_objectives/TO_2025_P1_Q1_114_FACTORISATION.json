@@ -1,0 +1,38 @@
+{
+  "objective_id": "TO_2025_P1_Q1_114_FACTORISATION_V1",
+  "skill_id": "algebra.exponential.solve",
+  "question_id": "2025_P1_Q1.1.4",
+  "trigger_misconception": "M_2025_P1_Q1_114_FACTORISATION",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The 2025 DBE diagnostic row for Q1.1.4 documents difficulty factorising the hidden quadratic.",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2025,
+    "paper": "P1",
+    "question_number": "1",
+    "subquestion_ref": "1.1.4",
+    "source_section": "errors",
+    "error_class": "procedural",
+    "page_reference_status": "not_recorded_in_v9_row",
+    "documented_error_summary": "The source reports errors factorising the quadratic after substituting k=2^x."
+  },
+  "lesson": {
+    "concept": "With k=2^x, 2(2^(2x))-9(2^x)+4 becomes 2k^2-9k+4=(2k-1)(k-4).",
+    "why": "The leading coefficient 2 must be preserved in the factors; expanding them should recover 2k^2-9k+4.",
+    "example": {
+      "problem": "Factor 3u^2-10u+3.",
+      "work": [
+        "Find factors of 3*3=9 that sum to -10: -9 and -1.",
+        "3u^2-9u-u+3.",
+        "(3u-1)(u-3)."
+      ]
+    },
+    "probe": {
+      "problem": "Factor 2k^2-7k+3.",
+      "hint": "The factors must multiply to 6 and add to -7 after splitting the middle term.",
+      "expected": "(2k-1)(k-3)"
+    }
+  },
+  "learner_message": "Check the factors by expanding them back to the exact quadratic."
+}

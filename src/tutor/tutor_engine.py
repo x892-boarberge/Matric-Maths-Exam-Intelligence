@@ -59,10 +59,12 @@ class TutorEngine:
     ) -> TutorAction:
         event_id = f"evt_{uuid.uuid4().hex[:12]}"
         now = datetime.now(timezone.utc).isoformat()
+        diagnostic_lines = None
 
         # -------- Phase 2: accept WorkingSubmission or str --------
         if isinstance(learner_response, WorkingSubmission):
             submission = learner_response
+            diagnostic_lines = submission.step_texts()
             learner_state.session_events.append({
                 "kind": "working_submitted",
                 "step_count": len(submission.steps),
@@ -82,7 +84,7 @@ class TutorEngine:
             self.logger.emit(
                 EventType.LEARNER_ATTEMPTED,
                 {
-                    "response": learner_response,
+                    "response_length": len(str(learner_response)),
                     "attempt_number": learner_state.attempts_total + 1,
                     "skill_id": problem.skill_id,
                     "problem_id": problem.problem_id,
@@ -91,8 +93,14 @@ class TutorEngine:
                 },
             )
 
-        diag = diagnose(problem.skill_id, learner_response,
-                    problem.expected_answer, prompt=problem.prompt)
+        diag = diagnose(
+            problem.skill_id, learner_response, problem.expected_answer,
+            prompt=problem.prompt, question_id=problem.problem_id,
+            learner_lines=(
+                diagnostic_lines
+                if diagnostic_lines is not None else [str(learner_response)]
+            ),
+        )
 
         # Near-miss detection: if the response is close to expected but not
         # exact, ask for clarification instead of saying "unknown".
@@ -353,7 +361,6 @@ class TutorEngine:
                     EventType.ESCALATION_TRIGGERED,
                     {
                         "reason": engine_rule,
-                        "phrase": diseng.matched_phrase,
                     },
                 )
             self.logger.emit(
@@ -366,7 +373,7 @@ class TutorEngine:
             )
             self.logger.emit(
                 EventType.TUTOR_MESSAGE,
-                {"message": message},
+                {"message_length": len(message)},
             )
             self.logger.emit(
                 EventType.MASTERY_UPDATED,
@@ -374,9 +381,10 @@ class TutorEngine:
             )
             self.logger.end_attempt()
         # Persist this attempt and update mastery
+        attempt_id = None
         if self.learner_store and self.session_id:
             try:
-                self.learner_store.save_attempt(
+                attempt_id = self.learner_store.save_attempt(
                     session_id=self.session_id,
                     learner_id=learner_state.learner_id,
                     skill_id=problem.skill_id,
@@ -385,6 +393,8 @@ class TutorEngine:
                     misconception_id=diag.misconception_id,
                     hint_level=(hint_level.value if hint_level else None),
                     error_type=diag.error_type.value,
+                    question_id=problem.problem_id,
+                    provenance="unknown",
                 )
                 new_mastery = self.learner_store.recompute_mastery(
                     learner_state.learner_id, problem.skill_id
@@ -406,6 +416,49 @@ class TutorEngine:
             next_state=learner_state,
             rule_id=engine_rule,
             session_event_id=event_id,
+            attempt_id=attempt_id,
+        )
+
+    def record_delivered_action(self, action: TutorAction):
+        """Persist instructional delivery after a caller displays the action.
+
+        ``step`` records selection and the original attempt only. UI callers
+        must call this after successful output; selecting an action alone is
+        not evidence that it was delivered.
+        """
+        if not self.learner_store or not action.attempt_id:
+            return None
+        action_types = {
+            ActionType.ASK_GUIDING_QUESTION: "hint",
+            ActionType.GIVE_HINT: "hint",
+            ActionType.OFFER_WORKED_STEP: "worked_example",
+            ActionType.OFFER_WORKED_ANALOGUE: "worked_example",
+        }
+        stored_type = action_types.get(action.action)
+        if stored_type is None:
+            return None
+        selection = action.intervention
+        return self.learner_store.interventions.record_delivered_intervention(
+            attempt_id=action.attempt_id,
+            delivery_key="tutor-action",
+            action_type=stored_type,
+            action_desc=f"Tutor action delivered: {action.action.value}",
+            version=self.learner_store.interventions.content_version({
+                "action": action.action.value,
+                "message": action.tutor_message,
+                "rule_id": action.rule_id,
+                "n08_intervention_id": selection.n08_intervention_id,
+            }),
+            assistance={
+                "action": action.action.value,
+                "hint_level": action.hint_level.value if action.hint_level else None,
+            },
+            details={
+                "selection_pattern": selection.intervention_pattern,
+                "selection_rule_id": selection.rule_id,
+                "selection_provenance": selection.provenance.value,
+                "n08_intervention_id": selection.n08_intervention_id,
+            },
         )
 
     def _evaluate_mastery(self, state: LearnerState) -> MasteryState:
@@ -422,10 +475,10 @@ class TutorEngine:
 
         # Near-miss clarification
         if getattr(d, "rule_id", None) == "D_NEAR_MISS":
-            learner = ctx.get("learner_response", "")
-            expected = ctx["problem"].expected_answer
-            return ("I read your answer as '" + str(learner) + "'. "
-                    "That looks close to the target. Did you mean " + str(expected) + "?")
+            return (
+                "Your answer is close to the target, but the final line alone does not show "
+                "which step changed. Could you share the working you used?"
+            )
 
         if a == ActionType.ACKNOWLEDGE_CORRECT:
             return "Good — that step is correct. Let's keep going."

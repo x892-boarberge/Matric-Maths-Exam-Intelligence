@@ -1,0 +1,44 @@
+{
+  "objective_id": "TO_2022_P1_Q9_1_MINIMUM_DISTANCE_TO_PARABOLA",
+  "question_id": "2022_P1_Q9.1",
+  "skill_id": "calculus.optimisation",
+  "source": {
+    "exam_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "exam_page": 9,
+    "memo_page": 20,
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A",
+    "diagnostic_source": "data/raw/diagnostic_reports/2022_maths_diagnostic_part1.pdf",
+    "diagnostic_sha256": "1236F2BE498F82CB0FD1D2DD8056191EAF343CA20CB8071C6684690C7940E296",
+    "diagnostic_reference": "Processed diagnostic row data/processed/diagnostics/diagnostic_errors_2014_2022.csv, year=2022, question_number=9.0."
+  },
+  "trigger_misconception": null,
+  "diagnostic_policy": {
+    "population_evidence": "The DBE report recommends that learners interrogate the objective function in optimization problems; it does not identify a specific Q9 error pattern.",
+    "observations": [
+      "Record a missing coordinate difference or an unsupported minimum claim only when the written work shows it."
+    ],
+    "inference_rule": "These are observable work descriptions, not inferred learner traits. The report is population context only; answer-only or missing work is unclassified.",
+    "missing_work": "unclassified"
+  },
+  "authoring_provenance": "official_exam_and_authentic_memo; answers independently recomputed; diagnostic evidence is bounded population context",
+  "lesson": {
+    "concept": "Represent a point on the curve with one variable, form squared distance to the fixed point, and solve its stationary equation.",
+    "why": "The square root is increasing for nonnegative distances, so minimizing d is equivalent to minimizing d^2 and avoids differentiating a radical.",
+    "example": {
+      "problem": "Find the minimum distance from B=(3,0) to y=x^2.",
+      "work": [
+        "Let A=(x,x^2); d^2=(x-3)^2+x^4.",
+        "Differentiate: 4x^3+2x-6=0=(x-1)(4x^2+4x+6).",
+        "The quadratic discriminant is -80, so x=1 is the only real stationary point; d=sqrt(5)."
+      ]
+    },
+    "probe": {
+      "problem": "For A=(x,x^2) and B=(3,0), write d^2 before differentiating.",
+      "hint": "Square the horizontal and vertical coordinate differences and add them.",
+      "expected": "d^2=(x-3)^2+x^4"
+    }
+  },
+  "learner_message": "Build d^2 from both coordinate differences, then check all real stationary candidates before stating the minimum."
+}

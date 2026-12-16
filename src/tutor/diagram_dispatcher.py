@@ -57,6 +57,7 @@ RENDERER_ALIASES = {
     "exponential_solo":         ("p1", "render_exponential_solo"),
     "exponential_two_points":   ("p1", "render_exponential_two_points"),
     "log_solo":                 ("p1", "render_log_solo"),
+    "log_inverse_exponential":  ("p1", "render_log_inverse_exponential"),
     "cylinder":                 ("p1", "render_cylinder"),
     "venn":                     ("p1", "render_venn"),
     "poster":                   ("p1", "render_poster"),

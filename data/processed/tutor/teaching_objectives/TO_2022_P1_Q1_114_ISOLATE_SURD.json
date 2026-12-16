@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2022_P1_Q1_114_ISOLATE_SURD_V1",
+  "skill_id": "algebra.surd.solve",
+  "question_id": "2022_P1_Q1.1.4",
+  "trigger_misconception": "M_2022_P1_Q1_114_SQUARE_BEFORE_ISOLATION",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The DBE diagnostic explicitly discusses Q1.1.4 isolation errors. It remains cohort-level evidence and does not establish this learner's reasoning without corresponding working.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1576, "year": 2022, "paper": "P1", "question_number": "1", "subquestion_ref": "1.1.4", "error_class": "general", "documented_error_summary": "Candidates often squared before isolating the surd and made rearrangement errors."},
+  "lesson": {
+    "concept": "Isolate the radical before squaring and test roots in the original equation.",
+    "why": "Equivalence is easiest to preserve when the radical is alone; squaring can admit candidates that must be checked.",
+    "example": {"problem": "Solve x-7sqrt(x)=-12. Illustrative worked example using the official anchor.", "work": ["x+12=7sqrt(x).", "Square: x^2+24x+144=49x.", "(x-16)(x-9)=0, so x=16 or x=9.", "Both satisfy the original equation."]},
+    "probe": {"problem": "What must be isolated before squaring x-7sqrt(x)=-12?", "hint": "Move x to the other side first.", "expected": "7sqrt(x), giving x+12=7sqrt(x)."}
+  },
+  "diagnostic_boundary": "Only code this error if the learner's shown sequence squares before isolation. A missing sequence is missing evidence; a foundational algebra weakness needs a separate probe.",
+  "learner_message": "Make the square root the subject first, then square and check the solutions."
+}

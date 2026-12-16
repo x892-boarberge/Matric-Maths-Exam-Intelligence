@@ -1,0 +1,39 @@
+{
+  "objective_id": "TO_2024_P1_Q7_1_COMPOUND_FREQUENCY_V1",
+  "skill_id": "finance.compound",
+  "question_id": "2024_P1_Q7.1",
+  "trigger_misconception": "M_FIN_COMPOUND_FREQUENCY",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2024,
+    "paper": "P1",
+    "question_number": "7",
+    "subquestion_ref": "7.1",
+    "source_section": "errors",
+    "error_class": "procedural",
+    "source_page_number": null,
+    "page_reference_status": "not_recorded_in_v9_row",
+    "documented_error_summary": "The row describes omitting quarterly compounding or using 16 periods instead of the 64 quarters in 16 years."
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The explanation and examples are educator-authored. The DBE row supports the two observed calculation patterns; it does not establish an individual learner's underlying cause.",
+  "lesson": {
+    "concept": "For quarterly compounding, convert both parts of the rate-period pair: i = 6.8% / 4 = 1.7% per quarter, and n = 16 × 4 = 64 quarters.",
+    "why": "The exponent counts compounding periods, not calendar years. Using 16 as the exponent would apply only 16 quarters of growth.",
+    "example": {
+      "problem": "Mary's grandparents deposited R5 000 at her birth. The account pays 6.8% p.a., compounded quarterly. Find the amount on her 16th birthday.",
+      "work": [
+        "i = 6.8 / 400 = 0.017 per quarter; n = 16 × 4 = 64.",
+        "A = 5 000(1 + 0.017)^64.",
+        "A = R14 706.56 (rounded to cents)."
+      ]
+    },
+    "probe": {
+      "problem": "An account pays 8% p.a., compounded quarterly, for 3 years. State the periodic rate and number of periods.",
+      "hint": "There are four quarters in each year.",
+      "expected": "i = 2% per quarter; n = 12 quarters."
+    }
+  },
+  "learner_message": "Your written setup uses the annual time count where the formula needs the number of quarters. Divide the annual rate by 4 and multiply the years by 4 before substituting."
+}

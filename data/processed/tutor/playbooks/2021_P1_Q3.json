@@ -1,0 +1,127 @@
+{
+  "question_id": "2021_P1_Q3",
+  "question_version": "2021-11-P1-Q3-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "assessment_eligibility": "formative_only",
+  "formal_mastery_eligible": false,
+  "mathematical_verification": "Author independently recomputed the first terms, general term, first-difference equation and maximum, and checked all mark totals and both displayed memo routes against the authentic DBE memorandum. Independent mathematical QA and runtime marking are pending.",
+  "source": {
+    "exam_file": "data/raw/exams/2021_nov_p1_exam_maths.pdf",
+    "exam_printed_pages": [4],
+    "memo_file": "data/raw/memos/2021_nov_p1_memo_maths.pdf",
+    "memo_printed_pages": [5],
+    "exam_sha256": "C8ED5E69B594C2FA82A2F2377BA449BDAB55FDB5CC2401BB02C35A7632B330E5",
+    "memo_sha256": "F7200245C6DC0EA0B22489EAC95F2AE7977E55D4877D9788291DA5FF6ECF4610",
+    "official_exam_url": "https://www.education.gov.za/Portals/0/CD/2021NovemberExamPapers/Non-Languages%20Nov%202021%20PDF/Mathematics/Mathematics%20P1%20Nov%202021%20Eng.pdf?ver=2022-01-19-064250-000",
+    "official_memo_url": "https://www.education.gov.za/LinkClick.aspx?fileticket=LJo4MZ4DRZM%3D&forcedownload=true&mid=10135&portalid=0&tabid=2922"
+  },
+  "foundation_text": "The first three terms reveal a constant second difference. Use that pattern for the next term, write a quadratic general term, distinguish terms from first differences, and connect the maximum of a concave-down quadratic to the vertical shift needed.",
+  "acronym_strip": "For a quadratic number pattern, constant second difference equals 2a when T_n = an^2 + bn + c. The first-difference sequence is linear. For a concave-down quadratic, its maximum occurs at the vertex n = -b/(2a), when that position is in the sequence domain.",
+  "question_marks_source_total": 11,
+  "subquestions": {
+    "3.1": {
+      "question_id": "2021_P1_Q3.1",
+      "official_question": "Consider the quadratic number pattern -145; -122; -101; ... Write down the value of T_4.",
+      "skill_id": "sequences.quadratic",
+      "expected": "T_4 = -82",
+      "demonstration": "The first differences are 23 and 21, so the constant second difference is -2. The next first difference is 21 + (-2) = 19. Therefore T_4 = -101 + 19 = -82.",
+      "official_memo_methods": ["Extend the first-difference pattern by the constant second difference."],
+      "memo_marks": ["1 mark for T_4 = -82"],
+      "marks": 1,
+      "valid_alternative_methods": ["Substituting n = 4 into the correct general term from 3.2 also gives -82, but the question asks only for the value and the memo awards one answer mark."],
+      "hints": ["Find the first differences between the given terms.", "Find the change between those first differences.", "Use the next first difference to extend from T_3."],
+      "dbe_diagnostic": null,
+      "diagnosis_contract": {
+        "correct_transformation": "Find first differences 23 and 21, continue with 19, and add 19 to -101.",
+        "incorrect_transformation": "A visible constant-difference assumption or arithmetic slip can be recorded at that step.",
+        "missing_evidence": "An incorrect T_4 without working does not reveal whether the learner misread differences or made an arithmetic error.",
+        "alternative_method": "A correct quadratic formula for T_n followed by n = 4 is mathematically valid.",
+        "possible_foundation_probe": "Ask the learner to calculate first and second differences in a short three-term quadratic pattern. No Q3.1-specific DBE misconception was found in the indexed diagnostic rows."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q3_31_NEXT_QUADRATIC_TERM_V1"],
+      "diagram_status": "not_required"
+    },
+    "3.2": {
+      "question_id": "2021_P1_Q3.2",
+      "official_question": "Show that the general term of this number pattern is T_n = -n^2 + 26n - 170.",
+      "skill_id": "sequences.quadratic",
+      "expected": "T_n = -n^2 + 26n - 170",
+      "demonstration": "The first differences are 23 and 21, so the second difference is -2. For T_n = an^2 + bn + c, the second difference is 2a; hence 2a = -2 and a = -1. The first difference from T_1 to T_2 is 3a + b = 23, so -3 + b = 23 and b = 26. Since T_1 = a + b + c = -145, -1 + 26 + c = -145 and c = -170. Thus T_n = -n^2 + 26n - 170.",
+      "official_memo_methods": ["Use 2a = -2, then 3a + b = 23, then a + b + c = -145.", "Alternatively use 2a = -2, find c from the first term and first difference, then substitute T_1 to solve for b."],
+      "memo_marks": ["1 mark for a = -1 from the second difference", "1 mark for b = 26", "1 mark for c = -170 and the stated general term"],
+      "marks": 3,
+      "valid_alternative_methods": ["Fit an = an^2 + bn + c to the three given terms and solve the resulting linear system; the coefficients must simplify to a = -1, b = 26 and c = -170."],
+      "hints": ["Start with T_n = an^2 + bn + c.", "Use the second difference to identify a.", "Use the first difference and then T_1 to find b and c."],
+      "dbe_diagnostic": null,
+      "diagnosis_contract": {
+        "correct_transformation": "Use the first and second differences consistently to determine all three coefficients, then state the rule.",
+        "incorrect_transformation": "A visible wrong sign in a coefficient equation or arithmetic error can be recorded at that step.",
+        "missing_evidence": "A correct formula without working does not expose how its coefficients were obtained.",
+        "alternative_method": "Solving the three equations from T_1, T_2 and T_3 is mathematically valid; no Q3.2-specific common error is asserted from the indexed diagnostic data.",
+        "possible_foundation_probe": "Ask for the second difference of a simple quadratic pattern and its relationship to the coefficient of n^2."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q3_32_GENERAL_QUADRATIC_TERM_V1"],
+      "diagram_status": "not_required"
+    },
+    "3.3": {
+      "question_id": "2021_P1_Q3.3",
+      "official_question": "Between which TWO terms of the quadratic number pattern will there be a difference of -121?",
+      "skill_id": "sequences.quadratic",
+      "expected": "Between T_73 and T_74",
+      "demonstration": "From T_n = -n^2 + 26n - 170, the difference between consecutive terms is T_(n+1) - T_n = -2n + 25. Set this first difference equal to -121: -2n + 25 = -121, so -2n = -146 and n = 73. This is the difference T_74 - T_73, so the terms are T_73 and T_74. Equivalently, the first-difference sequence starts at 23 and has common difference -2; its 74th term is -121, which is the difference between T_74 and T_73.",
+      "official_memo_methods": ["Write the first-difference rule as 23 + (n - 1)(-2) = 25 - 2n, solve 25 - 2n = -121, and identify the adjacent terms.", "Subtract T_n from T_(n+1), set the result to -121, and solve."],
+      "memo_marks": ["1 mark for the first-difference rule -2n + 25", "1 mark for setting it equal to -121", "1 mark for n = 73", "1 mark for identifying T_73 and T_74"],
+      "marks": 4,
+      "valid_alternative_methods": ["Directly expand T_(n+1) - T_n using the general term, or treat the first differences as a linear sequence. In either route, label correctly that a difference of -121 occurs from T_73 to T_74."],
+      "hints": ["The requested value is a difference between consecutive terms, not a term of the original quadratic pattern.", "Find a rule for T_(n+1) - T_n.", "After solving for the difference index, translate it to the two original term numbers."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1392,
+        "documented_error": "The DBE diagnostic reports that many candidates treated -121 as a term of the quadratic sequence rather than as a first difference, then tried to solve T_n = -121.",
+        "use_boundary": "This is cohort-level evidence. Attribute the confusion only if the learner's work equates the quadratic term itself to -121; a wrong index by itself may have other causes."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Differentiate consecutive terms by subtraction or form the first-difference sequence, equate that difference to -121, and map the index to adjacent terms.",
+        "incorrect_transformation": "A visible equation T_n = -121 instead of T_(n+1) - T_n = -121 is the documented term-versus-difference error.",
+        "missing_evidence": "An answer naming terms without work may be correct, but the index interpretation remains unobserved.",
+        "alternative_method": "Both direct subtraction and the first-difference sequence are supported by the official memorandum.",
+        "possible_foundation_probe": "Give a short list of terms and ask for the first differences, then ask which adjacent terms have a specified difference."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q3_33_CONSECUTIVE_DIFFERENCE_V1"],
+      "diagram_status": "not_required"
+    },
+    "3.4": {
+      "question_id": "2021_P1_Q3.4",
+      "official_question": "What value must be added to each term in the number pattern so that the maximum term in the new pattern formed will be 1?",
+      "skill_id": "sequences.quadratic",
+      "expected": "Add 2 to each term",
+      "demonstration": "The rule is T_n = -n^2 + 26n - 170, a concave-down quadratic. Its vertex occurs at n = -b/(2a) = -26/(2(-1)) = 13. The maximum term is T_13 = -169 + 338 - 170 = -1. Adding 2 shifts every term up by 2, so the maximum becomes -1 + 2 = 1.",
+      "official_memo_methods": ["Find the vertex position n = 13, calculate T_13 = -1, and add 2.", "Equivalently set the first difference -2n + 26 equal to zero to find the maximum at n = 13, then calculate the maximum and shift it to 1."],
+      "memo_marks": ["1 mark for locating the maximum at n = 13", "1 mark for maximum term T_13 = -1", "1 mark for adding 2"],
+      "marks": 3,
+      "valid_alternative_methods": ["Use the first-difference sign change around n = 13 rather than the vertex formula, then compute the same maximum and vertical shift."],
+      "hints": ["A quadratic with a negative leading coefficient has a maximum.", "Find the index of the vertex, or find where the first difference changes from positive to negative.", "Compare the current maximum with the required new maximum of 1."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1393,
+        "documented_error": "The DBE diagnostic identifies difficulty linking a quadratic number pattern with a quadratic function and comparing the old maximum with the required new maximum.",
+        "use_boundary": "This is cohort-level evidence. A missing shift is not proof of a function-vertex misconception; inspect the learner's maximum calculation and ask a probe if needed."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Find the maximizing index, compute the current maximum value, then calculate the additive vertical shift to reach 1.",
+        "incorrect_transformation": "A visible incorrect vertex or addition of the vertex index instead of the required vertical change is an observed local error.",
+        "missing_evidence": "An answer of 2 without working does not reveal whether the maximum was found correctly.",
+        "alternative_method": "The official memo accepts either vertex analysis or first-difference analysis.",
+        "possible_foundation_probe": "Ask the learner to identify the maximum of a simple concave-down quadratic sequence and compare it with a target value."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q3_34_MAXIMUM_SHIFT_V1"],
+      "diagram_status": "not_required"
+    }
+  },
+  "integration_blocker": {
+    "status": "blocked_pending_template_encoding_and_independent_review",
+    "affected_ids": ["2021_P1_Q3.1", "2021_P1_Q3.2", "2021_P1_Q3.3", "2021_P1_Q3.4"],
+    "note": "The pre-existing tracked template contains visibly corrupted superscript/math glyphs in stored strings. It was preserved byte-for-byte per ownership instruction. Playbook content is source-grounded draft material; template rendering, objective joins and runtime scoring require separate review before activation."
+  },
+  "runtime_marking_status": "not_verified_draft_only"
+}

@@ -1,9 +1,9 @@
 {
-  "stem": "Solve for x:",
+  "stem": "Question 1:",
   "subquestions": [
     {
       "n": "1.1.1",
-      "prompt_template": "(x + {a})(x - {b}) = 0",
+      "prompt_template": "Solve for x: (x + {a})(x - {b}) = 0",
       "ranges": {
         "a": [
           2,
@@ -15,7 +15,7 @@
         ]
       },
       "marks": 2,
-      "skill_id": "algebra.quadratic",
+      "skill_id": "algebra.quadratic.solve",
       "expected_fn": "x = -{a} or x = {b}",
       "steps": [
         "(x + {a})(x - {b}) = 0",
@@ -25,90 +25,86 @@
     },
     {
       "n": "1.1.2",
-      "prompt_template": "{c}x^2 + {b2} = {b1}x (correct to TWO decimal places)",
-      "ranges": {
-        "c": [
-          2,
-          3
-        ],
-        "b1": [
-          -9,
-          -7
-        ],
-        "b2": [
-          2,
-          3
-        ]
-      },
+      "prompt_template": "Solve for x: 5x^2 + 2 = -9x (correct to TWO decimal places)",
+      "ranges": {},
       "marks": 4,
-      "skill_id": "algebra.quadratic",
-      "expected_fn": "x = {x1} or x = {x2}",
+      "skill_id": "algebra.quadratic.solve",
+      "expected_fn": "x = -0.26 or x = -1.54",
       "steps": [
-        "Standard form: {c}x^2 - {b1_abs_signed}x + {b2} = 0",
-        "x = [-b +/- sqrt(b^2 - 4ac)] / (2a)",
-        "a = {c}, b = {b1_neg}, c = {b2}",
-        "Substitute and simplify.",
-        "x = {x1} or x = {x2}"
+        "Standard form: 5x^2 + 9x + 2 = 0.",
+        "Substitute into the formula: x = (-9 +/- sqrt(9^2 - 4*5*2))/(2*5) = (-9 +/- sqrt(41))/10.",
+        "First root: x = -0.26.",
+        "Second root: x = -1.54."
       ],
-      "given_from": [
-        "1.1.1"
-      ],
-      "requires_skills": [
-        "algebra.quadratic"
-      ]
+      "variant_pool_file": "data/processed/tutor/variant_pools/2025_P1_Q1.1.2_pool.json",
+      "variant_pool_id": "2025_P1_Q1.1.2_S7"
     },
     {
       "n": "1.1.3",
-      "prompt_template": "{k}x^2 > {m}x",
-      "ranges": {
-        "k": [
-          4,
-          6
-        ],
-        "m": [
-          1,
-          2
-        ]
-      },
-      "marks": 3,
-      "skill_id": "algebra.quadratic",
-      "expected_fn": "x < 0 or x > {bound}",
+      "prompt_template": "Solve for x: 8x^2 > 2x",
+      "ranges": {},
+      "marks": 4,
+      "skill_id": "algebra.quadratic.inequality",
+      "expected_fn": "x < 0 or x > 1/4",
       "steps": [
-        "{k}x^2 - {m}x > 0",
-        "x({k}x - {m}) > 0",
-        "Critical values: x = 0 or x = {bound}",
-        "x < 0 or x > {bound}"
+        "Standard form: 8x^2 - 2x > 0.",
+        "Factorise: 2x(4x - 1) > 0.",
+        "Critical values: x = 0 and x = 1/4.",
+        "The product is positive outside the roots: x < 0 or x > 1/4."
       ],
-      "given_from": [
-        "1.1.1",
-        "1.1.2"
+      "variant_pool_file": "data/processed/tutor/variant_pools/2025_P1_Q1.1.3_pool.json",
+      "variant_pool_id": "2025_P1_Q1.1.3_S7"
+    },
+    {
+      "n": "1.1.4",
+      "prompt_template": "Solve for x: 2(2^(2x)) - 9(2^x) + 4 = 0",
+      "ranges": {},
+      "marks": 4,
+      "skill_id": "algebra.exponential.solve",
+      "expected_fn": "x = -1 or x = 2",
+      "steps": [
+        "Let k = 2^x: 2k^2 - 9k + 4 = 0.",
+        "Factorise: (2k - 1)(k - 4) = 0.",
+        "2^x = 1/2 gives x = -1.",
+        "2^x = 4 gives x = 2."
       ],
-      "requires_skills": [
-        "algebra.quadratic"
-      ]
+      "variant_pool_file": "data/processed/tutor/variant_pools/2025_P1_Q1.1.4_pool.json",
+      "variant_pool_id": "2025_P1_Q1.1.4_S7"
+    },
+    {
+      "n": "1.1.5",
+      "prompt_template": "Solve for x: sqrt(1/sqrt(x) + 2) = 1/sqrt(x)",
+      "ranges": {},
+      "marks": 5,
+      "skill_id": "algebra.surd.solve",
+      "expected_fn": "x = 1/4",
+      "steps": [
+        "Let k = 1/sqrt(x) > 0, giving sqrt(k + 2) = k.",
+        "Square both sides: k + 2 = k^2.",
+        "Write the quadratic in standard form: k^2 - k - 2 = 0.",
+        "Factor and reject k = -1; substitute k = 2 into 1/sqrt(x) = k.",
+        "x = 1/4."
+      ],
+      "variant_pool_file": "data/processed/tutor/variant_pools/2025_P1_Q1.1.5_pool.json",
+      "variant_pool_id": "2025_P1_Q1.1.5_S7"
     },
     {
       "n": "1.2",
-      "prompt_template": "x is the sum of 2 and y. Five times the product of x and y is 6 more than the square of x.",
+      "prompt_template": "Calculate the values of x and y if: x is the sum of 2 and y; five times the product of x and y is 6 more than the square of x.",
       "ranges": {},
-      "marks": 5,
-      "skill_id": "algebra.simultaneous",
-      "expected_fn": "x = {x_ans} and y = {y_ans}",
+      "marks": 6,
+      "skill_id": "algebra.simultaneous.solve",
+      "expected_fn": "x = -1/2, y = -5/2 or x = 3, y = 1",
       "steps": [
-        "x = 2 + y",
-        "5xy = 6 + x^2",
-        "Substitute: 5(2+y)y = 6 + (2+y)^2",
-        "Simplify and solve for y.",
-        "Then find x."
+        "x = y + 2.",
+        "5xy = x^2 + 6.",
+        "Substitute x = y + 2: 5(y + 2)y = (y + 2)^2 + 6.",
+        "Simplify to 2y^2 + 3y - 5 = 0 and factor: (2y + 5)(y - 1) = 0.",
+        "y = -5/2 or y = 1.",
+        "The corresponding values are x = -1/2 or x = 3."
       ],
-      "given_from": [
-        "1.1.1",
-        "1.1.2",
-        "1.1.3"
-      ],
-      "requires_skills": [
-        "algebra.quadratic"
-      ]
+      "variant_pool_file": "data/processed/tutor/variant_pools/2025_P1_Q1.2_pool.json",
+      "variant_pool_id": "2025_P1_Q1.2_S7"
     }
   ],
   "source": {

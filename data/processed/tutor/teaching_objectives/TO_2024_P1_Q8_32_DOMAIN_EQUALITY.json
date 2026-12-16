@@ -1,0 +1,40 @@
+{
+  "objective_id": "TO_2024_P1_Q8_32_DOMAIN_EQUALITY_V1",
+  "skill_id": "calculus.derivative.domain",
+  "question_id": "2024_P1_Q8.3.2",
+  "trigger_misconception": "M_2024_P1_Q8_INVERSE_DOMAIN_BOTH_BRANCHES",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_csv_line": 2015,
+    "year": 2024,
+    "paper": "P1",
+    "question_number": "8",
+    "subquestion_ref": "8.3.2",
+    "source_section": "errors",
+    "error_class": "general",
+    "source_page_number": null,
+    "page_reference_status": "not_recorded_in_v9_row",
+    "documented_error_summary": "The report says candidates who gave a restriction wrote x<0 or x>0 and omitted equality; other candidates gave the inverse equation instead of the requested restriction."
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The explanation is educator-authored. The DBE row records candidate response patterns and does not establish an individual learner's reasoning. A single strict half-line is one-to-one and must not be diagnosed as a failure. Diagnose only when visible work explicitly includes both strict branches as one domain set, which is not one-to-one.",
+  "lesson": {
+    "concept": "For f(x)=-6x^2, a domain containing both sides of the y-axis is not one-to-one. Keep only one branch; the full branches listed in the memorandum are x>=0 and x<=0.",
+    "why": "If both x<0 and x>0 are included together, opposite inputs give the same output, so the inverse is not a function. A single strict half-line is one-to-one; do not diagnose it as an error solely because it omits the vertex.",
+    "example": {
+      "problem": "A learner proposes the union (-infinity,0) union (0,infinity) for f(x)=-6x^2. Does this make the function one-to-one?",
+      "work": [
+        "Both x=-2 and x=2 are in the proposed domain.",
+        "f(-2)=f(2)=-24, so the domain includes two inputs with the same output.",
+        "Keep one branch only; the full closed choices are x>=0 or x<=0."
+      ]
+    },
+    "probe": {
+      "problem": "Does the union x<0 or x>0 keep the inverse single-valued?",
+      "hint": "Check whether both -2 and 2 belong and compare their outputs.",
+      "expected": "No. Both are in the union and f(-2)=f(2); choose one branch, such as x>=0 or x<=0."
+    }
+  },
+  "learner_message": "Your written set includes both sides of the parabola, so opposite inputs can have the same output. Choose one branch only; the full closed choices are x>=0 or x<=0. A single strict half-line is also one-to-one."
+}

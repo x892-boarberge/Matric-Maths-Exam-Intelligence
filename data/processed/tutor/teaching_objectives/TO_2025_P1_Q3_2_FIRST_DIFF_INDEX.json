@@ -1,0 +1,16 @@
+{
+  "objective_id": "TO_2025_P1_Q3_2_FIRST_DIFF_INDEX_V1",
+  "skill_id": "sequences.quadratic.general",
+  "question_id": "2025_P1_Q3.2",
+  "trigger_misconception": "M_2025_P1_Q3_2_WRONG_FIRST_DIFFERENCE_INDEX",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The DBE 2025 diagnostic specifically reports using 2a+b instead of 3a+b for the first difference in Q3.2.",
+  "dbe_source": {"source_label":"DBE diagnostic","source_dataset":"data/processed/diagnostics/diagnostic_errors_v9.csv","year":2025,"paper":"P1","question_number":"3","subquestion_ref":"3.2","source_section":"errors","error_class":"procedural","page_reference_status":"not_recorded_in_v9_row","documented_error_summary":"Some candidates used 2a+b=35 instead of 3a+b=35."},
+  "lesson": {
+    "concept": "For T_n=an^2+bn+c, the first difference T2-T1 is 3a+b, because 2^2-1^2=3.",
+    "why": "The first difference's index comes from subtracting consecutive terms; using 2a+b misses part of the quadratic change.",
+    "example": {"problem":"If T_n=an^2+bn+c and T2-T1=11, write the equation involving a and b.","work":["T2=4a+2b+c.","T1=a+b+c.","T2-T1=3a+b=11."]},
+    "probe": {"problem":"For T_n=an^2+bn+c, what is T2-T1?", "hint":"Subtract a+b+c from 4a+2b+c.","expected":"3a+b"}
+  },
+  "learner_message":"Use T2-T1=3a+b; the constant c cancels and the squared terms contribute 4a-a=3a."
+}

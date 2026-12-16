@@ -66,10 +66,11 @@
       },
       "marks": 2,
       "skill_id": "functions.inequality",
-      "expected_fn": "see memo",
+      "expected_fn": "3 < x <= 5",
       "steps": [
-        "Read intersection points off the diagram.",
-        "g is below f outside the intersection x-values."
+        "The vertical asymptote of g is x = 3, so the branch is defined only for x > 3.",
+        "From the diagram, g(x) <= f(x) on the branch up to and including their intersection at x = 5.",
+        "State 3 < x <= 5; x = 3 is excluded and x = 5 is included."
       ],
       "given_from": [
         "5.1",
@@ -92,9 +93,10 @@
       },
       "marks": 2,
       "skill_id": "functions.inequality",
-      "expected_fn": "see memo",
+      "expected_fn": "x < 1 or x > 5",
       "steps": [
-        "f(x) < 6 means the parabola lies below y = 6."
+        "The parabola meets y = 6 at x = 1 and x = 5.",
+        "Since it opens downward, f(x) < 6 outside these roots: x < 1 or x > 5."
       ],
       "given_from": [
         "5.1",
@@ -150,33 +152,16 @@
     {
       "n": "5.5",
       "prompt_template": "Calculate the length of MT.",
-      "ranges": {
-        "shift": [
-          -6,
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10
-        ]
-      },
       "marks": 6,
-      "skill_id": "analytical.distance",
-      "expected_fn": "MT = {length}",
+      "skill_id": "functions.parabola.intercepts",
+      "expected_fn": "M(-1;0); T(7/2;0); MT = 9/2",
       "steps": [
-        "Find x-intercepts M and T of f and g.",
-        "M at x = -1, T at x = 7.",
-        "MT = 8 units."
+        "Solve f(x)=0: x^2 - 6x - 7 = 0.",
+        "State x = 7 or x = -1.",
+        "Identify M = (-1;0).",
+        "Solve g(x)=0 to get x_T = 7/2.",
+        "Identify T = (7/2;0).",
+        "Calculate MT = 9/2 units."
       ],
       "given_from": [
         "5.1",

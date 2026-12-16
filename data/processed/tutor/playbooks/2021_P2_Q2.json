@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "question_id": "2021_P2_Q2",
+  "question_version": "2021-11-P2-Q2-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "independent_review_status": "pending",
+  "operational_grading_status": "not_assessed; Q2.3 marking/rounding conflict unresolved",
+  "mathematical_verification": "Author independently recalculated the least-squares coefficients, prediction and correlation from the ten source pairs. Independent QA has not been performed.",
+  "source": {
+    "exam_file": "data/raw/exams/2021_nov_p2_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2021_nov_p2_memo_maths.pdf",
+    "exam_printed_pages": [
+      4
+    ],
+    "memo_printed_pages": [
+      4
+    ],
+    "exam_sha256": "1054BD93001C333EBE55775F6E8D7F3F19FE2C989E84EA91EA301230C4795ACA",
+    "memo_sha256": "3B91FE0382A7388787AAA361E06384ED8C6C4C9AD6AC2C75DA30C4DDC20DE69C",
+    "content_status": "draft_formative_only"
+  },
+  "question_source_summary": "Paper page 4 lists ten paired values of milk price x and containers sold y; learners plot, fit the least-squares line, predict at R38 and interpret correlation for accuracy.",
+  "question_marks_source_total": 10,
+  "source_visuals": [
+    "data/processed/diagrams/pages/2021_P2_p04.png"
+  ],
+  "source_data": {
+    "x_role": "Price in rand per 5-litre container",
+    "y_role": "Number of 5-litre containers sold",
+    "pairs": [
+      [
+        26,
+        48
+      ],
+      [
+        32,
+        30
+      ],
+      [
+        36,
+        26
+      ],
+      [
+        28,
+        44
+      ],
+      [
+        40,
+        23
+      ],
+      [
+        33,
+        32
+      ],
+      [
+        29,
+        39
+      ],
+      [
+        34,
+        29
+      ],
+      [
+        27,
+        42
+      ],
+      [
+        30,
+        33
+      ]
+    ]
+  },
+  "source_interpretation_notes": [
+    "The answer-book plotting grid is not present on the exam paper page; do not invent its range or tick spacing.",
+    "For Q2.1 the memo scores by number of correctly plotted points and explicitly says a line is not required in the DBE report.",
+    "The source memo Q2.3 shows both 23.07 with full precision and 23.22 after rounded-coefficient substitution. The DBE report says the count should be rounded because 23.22 containers cannot be sold. Resolve this before marking; no alternative source rule is invented here.",
+    "The paper and memo allocate 2 marks to Q2.3; the shared step-mark CSV has one row/one mark. Shared marking file remains untouched."
+  ],
+  "subquestions": {
+    "2.1": {
+      "question_id": "2021_P2_Q2.1",
+      "official_question": "Draw a scatter plot for the ten data pairs on the answer-book grid.",
+      "skill_id": "stats.scatter",
+      "expected": "Ten correctly plotted points: (26,48), (32,30), (36,26), (28,44), (40,23), (33,32), (29,39), (34,29), (27,42), (30,33).",
+      "demonstration": "Use x=price in rands per 5-litre container and y=number of 5-litre containers sold. Plot each listed coordinate once. Do not join points or draw a regression line.",
+      "official_memo_methods": [
+        "Plot the ordered pairs with x and y as labelled in the source table."
+      ],
+      "memo_marks": [
+        "1 mark: 3 to 5 points correctly plotted",
+        "2 marks: 6 to 9 points correctly plotted",
+        "3 marks: all 10 points correctly plotted"
+      ],
+      "marks": 3,
+      "exam_printed_page": 4,
+      "memo_printed_page": 4,
+      "answer_only_full_marks": false,
+      "hint_ladder": [
+        "Read x and y labels before plotting.",
+        "Treat each column pair as one ordered pair.",
+        "Count each point once; leave points unjoined."
+      ],
+      "common_observable_errors": [
+        "A few candidates plotted some points incorrectly; some joined the points or added a regression line although neither was requested."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+        "source_csv_line": 702,
+        "year": 2021,
+        "paper": "P2",
+        "question_number": "2",
+        "subquestion_ref": "2.1",
+        "error_class": "general",
+        "documented_error_summary": "A few candidates plotted some points incorrectly; some joined the points or added a regression line although neither was requested.",
+        "printed_page": null,
+        "page_reference_status": "Processed diagnostic row does not retain its printed report page.",
+        "mapping_note": "Cohort-level evidence; inspect the plotted response before diagnosing.",
+        "use_boundary": "Cohort-level evidence only; use visible learner work and neutral questions before attributing a difficulty."
+      },
+      "teaching_objective_ids": [
+        "TO_2021_P2_Q2_2_1_SCATTER_PLOT_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2021_P2_p04.png"
+      ],
+      "visual_contract": {
+        "x_axis": "Price in rands per 5-litre container",
+        "y_axis": "Number of 5-litre containers sold",
+        "required_points": [
+          [
+            26,
+            48
+          ],
+          [
+            32,
+            30
+          ],
+          [
+            36,
+            26
+          ],
+          [
+            28,
+            44
+          ],
+          [
+            40,
+            23
+          ],
+          [
+            33,
+            32
+          ],
+          [
+            29,
+            39
+          ],
+          [
+            34,
+            29
+          ],
+          [
+            27,
+            42
+          ],
+          [
+            30,
+            33
+          ]
+        ],
+        "source_grid": "Answer-book grid is not included in the examination paper image; scale must come from supplied answer-book grid.",
+        "do_not": "Do not connect points or draw a regression line for Q2.1."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Plot all ten given (price, containers-sold) coordinate pairs accurately.",
+        "incorrect_transformation": "A few candidates plotted some points incorrectly; some joined the points or added a regression line although neither was requested.",
+        "missing_evidence": "A final number or graph without working may not show which variable, point, or interpretation was used.",
+        "alternative_method": "Use the source's exact data and accepted correlation interpretation.",
+        "possible_foundation_probe": "Plot (2,3), (4,1), (6,5).",
+        "diagnostic_boundary": "Use DBE evidence only as cohort context; do not treat it as an individual diagnosis."
+      }
+    },
+    "2.2": {
+      "question_id": "2021_P2_Q2.2",
+      "official_question": "Determine the equation of the least-squares regression line for the data.",
+      "skill_id": "stats.regression",
+      "expected": "yhat=90.48-1.77x.",
+      "demonstration": "From the ten pairs, xbar=31.5, ybar=34.6, Sxx=172.5, Sxy=-306. Slope b=Sxy/Sxx=-1.773913... and intercept a=ybar-b*xbar=90.478260.... To two decimals, yhat=90.48-1.77x.",
+      "official_memo_methods": [
+        "The memo gives a=90.478... approximately 90.48, b=-1.773... approximately -1.77, then states yhat=90.48-1.77x.",
+        "Answer-only full marks is explicitly noted for Q2.2."
+      ],
+      "memo_marks": [
+        "1 mark: intercept a",
+        "1 mark: slope b",
+        "1 mark: complete equation"
+      ],
+      "marks": 3,
+      "exam_printed_page": 4,
+      "memo_printed_page": 4,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "Keep price x and number sold y in their given roles.",
+        "Use regression calculator output or b=Sxy/Sxx and a=ybar-b*xbar.",
+        "Write yhat=a+bx with a as intercept and b as slope."
+      ],
+      "common_observable_errors": [
+        "Some candidates entered data incorrectly, rounded coefficients incorrectly, swapped a and b, omitted x, or failed to start with y-hat."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+        "source_csv_line": 703,
+        "year": 2021,
+        "paper": "P2",
+        "question_number": "2",
+        "subquestion_ref": "2.2",
+        "error_class": "procedural",
+        "documented_error_summary": "Some candidates entered data incorrectly, rounded coefficients incorrectly, swapped a and b, omitted x, or failed to start with y-hat.",
+        "printed_page": null,
+        "page_reference_status": "Processed diagnostic row does not retain its printed report page.",
+        "mapping_note": "Cohort-level evidence; use visible calculator entries or equation form before diagnosing.",
+        "use_boundary": "Cohort-level evidence only; use visible learner work and neutral questions before attributing a difficulty."
+      },
+      "teaching_objective_ids": [
+        "TO_2021_P2_Q2_2_2_LEAST_SQUARES_LINE_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2021_P2_p04.png"
+      ],
+      "diagnosis_contract": {
+        "correct_transformation": "Calculate a and b and state the complete least-squares equation.",
+        "incorrect_transformation": "Some candidates entered data incorrectly, rounded coefficients incorrectly, swapped a and b, omitted x, or failed to start with y-hat.",
+        "missing_evidence": "A final number or graph without working may not show which variable, point, or interpretation was used.",
+        "alternative_method": "Calculator regression or direct least-squares formulas are equivalent.",
+        "possible_foundation_probe": "Given a=4.2 and b=-0.5, write yhat=a+bx.",
+        "diagnostic_boundary": "Use DBE evidence only as cohort context; do not treat it as an individual diagnosis."
+      }
+    },
+    "2.3": {
+      "question_id": "2021_P2_Q2.3",
+      "official_question": "At price R38 per 5-litre container, predict the number of containers sold.",
+      "skill_id": "stats.regression",
+      "expected": "Source conflict: the authentic memo gives 23.07 containers using full-precision calculator regression, and 23.22 via rounded coefficients. The DBE report says a fractional container should be rounded to a whole count; 23 is the natural whole-container interpretation, but its marking status is unresolved.",
+      "demonstration": "Full precision: yhat=90.478260...-1.773913...(38)=23.069565... approximately 23.07. Memo rounded-coefficient route: 90.48-1.77(38)=23.22. The DBE report flags fractional container counts. Do not activate a scoring contract until the conflict is reviewed.",
+      "official_memo_methods": [
+        "Calculator route prints 23.069... approximately 23.07 units and shows two answer ticks.",
+        "Rounded-coefficient route substitutes x=38 into 90.48-1.77x and prints 23.22 units with substitution and answer ticks."
+      ],
+      "memo_marks": [
+        "2 marks on the calculator-output route; 2 marks on the substitution-and-answer route as displayed in the memo. The separate shared step-mark CSV records 1 mark and is inconsistent with the paper/memo."
+      ],
+      "marks": 2,
+      "exam_printed_page": 4,
+      "memo_printed_page": 4,
+      "answer_only_full_marks": null,
+      "hint_ladder": [
+        "Use price x=38; the x-value is the price, not the 5-litre volume.",
+        "Substitute into the regression line, retaining full precision if available.",
+        "Interpret a fractional prediction carefully; the official sources have a rounding conflict."
+      ],
+      "common_observable_errors": [
+        "The DBE text says some used the wrong x value and some did not round; it notes a fractional 23.22 containers cannot be sold."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+        "source_csv_line": 704,
+        "year": 2021,
+        "paper": "P2",
+        "question_number": "2",
+        "subquestion_ref": "1.3",
+        "error_class": "procedural",
+        "documented_error_summary": "The DBE text says some used the wrong x value and some did not round; it notes a fractional 23.22 containers cannot be sold.",
+        "printed_page": null,
+        "page_reference_status": "Processed diagnostic row does not retain its printed report page.",
+        "mapping_note": "This row has question_number=2 but its subquestion_ref field says 1.3; the content identifies price 38 and 23.22, so it is mapped to Q2.3 by wording, not by the malformed reference.",
+        "use_boundary": "Cohort-level evidence only; use visible learner work and neutral questions before attributing a difficulty."
+      },
+      "teaching_objective_ids": [
+        "TO_2021_P2_Q2_2_3_REGRESSION_PREDICTION_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2021_P2_p04.png"
+      ],
+      "marking_status": "unresolved_source_interpretation; draft formative only",
+      "diagnosis_contract": {
+        "correct_transformation": "Use the given price x=38 to predict the number of containers sold.",
+        "incorrect_transformation": "The DBE text says some used the wrong x value and some did not round; it notes a fractional 23.22 containers cannot be sold.",
+        "missing_evidence": "A final number or graph without working may not show which variable, point, or interpretation was used.",
+        "alternative_method": "Memo has two numerical routes; whole-container rounding remains unresolved.",
+        "possible_foundation_probe": "Use yhat=10-0.5x to predict at x=8.",
+        "diagnostic_boundary": "Use DBE evidence only as cohort context; do not treat it as an individual diagnosis."
+      }
+    },
+    "2.4": {
+      "question_id": "2021_P2_Q2.4",
+      "official_question": "Use the correlation to comment on the accuracy of the prediction in Q2.3.",
+      "skill_id": "stats.correlation",
+      "expected": "r is approximately -0.94, showing a strong relationship; there is a good chance the prediction is accurate.",
+      "demonstration": "Recomputed r=Sxy/sqrt(Sxx*Syy)=-306/sqrt(172.5*612.4) approximately -0.94. The memo accepts a value for r and a statement that strong relationship implies good chance of accurate prediction.",
+      "official_memo_methods": [
+        "State r=-0.94, then connect the strong relationship to a good chance that the Q2.3 prediction is accurate."
+      ],
+      "memo_marks": [
+        "1 mark: r=-0.94 OR stated value",
+        "1 mark: strong relationship supports accuracy"
+      ],
+      "marks": 2,
+      "exam_printed_page": 4,
+      "memo_printed_page": 4,
+      "answer_only_full_marks": false,
+      "hint_ladder": [
+        "Use r for these paired data.",
+        "Its magnitude is close to 1, so the relationship is strong.",
+        "Explain what that implies for prediction accuracy."
+      ],
+      "common_observable_errors": [
+        "Some candidates stated only correlation strength or trend; the expected comment links correlation to accuracy of the prediction."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+        "source_csv_line": 705,
+        "year": 2021,
+        "paper": "P2",
+        "question_number": "2",
+        "subquestion_ref": null,
+        "error_class": "procedural",
+        "documented_error_summary": "Some candidates stated only correlation strength or trend; the expected comment links correlation to accuracy of the prediction.",
+        "printed_page": null,
+        "page_reference_status": "Processed diagnostic row does not retain its printed report page.",
+        "mapping_note": "Question-level DBE row has no subquestion_ref; the text specifically addresses prediction accuracy and is mapped to Q2.4 by wording.",
+        "use_boundary": "Cohort-level evidence only; use visible learner work and neutral questions before attributing a difficulty."
+      },
+      "teaching_objective_ids": [
+        "TO_2021_P2_Q2_2_4_CORRELATION_ACCURACY_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2021_P2_p04.png"
+      ],
+      "diagnosis_contract": {
+        "correct_transformation": "Use correlation strength to comment on accuracy of the specific prediction.",
+        "incorrect_transformation": "Some candidates stated only correlation strength or trend; the expected comment links correlation to accuracy of the prediction.",
+        "missing_evidence": "A final number or graph without working may not show which variable, point, or interpretation was used.",
+        "alternative_method": "Use the source's exact data and accepted correlation interpretation.",
+        "possible_foundation_probe": "If a prediction uses a data set with r=-0.95, comment on likely accuracy.",
+        "diagnostic_boundary": "Use DBE evidence only as cohort context; do not treat it as an individual diagnosis."
+      }
+    }
+  }
+}

@@ -1,4 +1,6 @@
 {
+  "content_state": "draft_formative_only",
+  "assessment_status": "blocked_shared_marking_identity_mismatch",
   "stem": "The graphs of g(x) = 2x + 6 and g^(-1) are shown.",
   "subquestions": [
     {
@@ -25,11 +27,13 @@
         ]
       },
       "marks": 1,
-      "skill_id": "functions.line",
+      "skill_id": "functions.line.intercept",
       "expected_fn": "y = 6",
       "steps": [
-        "g(0) = 6."
-      ]
+        "B is the y-intercept, so x = 0.",
+        "g(0) = 2(0) + 6 = 6; the y-coordinate is 6."
+      ],
+      "teaching_objective_ids": ["TO_2022_P1_Q5_1_Y_INTERCEPT"]
     },
     {
       "n": "5.2",
@@ -45,9 +49,10 @@
       "skill_id": "functions.inverse",
       "expected_fn": "y = x/2 - 3",
       "steps": [
-        "g: y = 2x + 6. Swap x and y: x = 2y + 6.",
-        "y = (x - 6)/2 = x/2 - 3."
+        "Write y = 2x + 6 and interchange x and y: x = 2y + 6.",
+        "Solve for y: y = (x - 6)/2 = x/2 - 3, so g^(-1)(x) = x/2 - 3."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q5_2_INVERSE"],
       "given_from": [
         "5.1"
       ],
@@ -69,11 +74,12 @@
       "skill_id": "functions.inverse",
       "expected_fn": "A(-6; -6)",
       "steps": [
-        "Set g(x) = g^(-1)(x): 2x + 6 = x/2 - 3",
-        "4x + 12 = x - 6",
-        "3x = -18, x = -6.",
-        "y = 2(-6) + 6 = -6."
+        "Equate g and g^(-1): 2x + 6 = x/2 - 3.",
+        "Multiply by 2: 4x + 12 = x - 6, hence x = -6.",
+        "Substitute: y = 2(-6) + 6 = -6, so A = (-6; -6).",
+        "Alternative: at an intersection of a function and its inverse, x = y; solve x = 2x + 6 to obtain x = y = -6."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q5_3_INTERSECTION"],
       "given_from": [
         "5.1",
         "5.2"
@@ -107,12 +113,13 @@
         ]
       },
       "marks": 2,
-      "skill_id": "analytical.distance",
+      "skill_id": "analytical_geom.distance",
       "expected_fn": "AB = sqrt(180) = 6 sqrt(5)",
       "steps": [
-        "A(-6; -6), B(0; 6).",
-        "AB = sqrt((0+6)^2 + (6+6)^2) = sqrt(36 + 144) = sqrt(180)."
+        "A = (-6; -6) and B = (0; 6).",
+        "AB = sqrt((0 - (-6))^2 + (6 - (-6))^2) = sqrt(36 + 144) = sqrt(180) = 6sqrt(5) ≈ 13.42."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q5_4_DISTANCE"],
       "given_from": [
         "5.1",
         "5.2",
@@ -150,10 +157,11 @@
       "skill_id": "analytical.area",
       "expected_fn": "Area = 54",
       "steps": [
-        "C is the x-intercept of g^(-1): 0 = x/2 - 3, x = 6. C(6; 0).",
-        "Use area formula = 1/2 |x1(y2 - y3) + ...|",
-        "Area = 54."
+        "C is the x-intercept of g^(-1): 0 = x/2 - 3, so C = (6; 0).",
+        "Use A = (-6; -6), B = (0; 6), C = (6; 0). Shoelace/determinant area = 1/2 |(-6)(6 - 0) + 0(0 - (-6)) + 6((-6) - 6)|.",
+        "Area = 1/2 | -36 - 72 | = 54 square units. The official memo also gives base-height and trigonometric decompositions."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q5_5_TRIANGLE_AREA"],
       "given_from": [
         "5.1",
         "5.2",
@@ -170,7 +178,11 @@
   "source": {
     "year": 2022,
     "paper": "P1",
-    "qnum": "5"
+    "qnum": "5",
+    "exam_page": 6,
+    "memo_pages": [12, 13],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A"
   },
   "diagram_page": "2022_P1_p06.png",
   "diagram_image": "data/processed/diagrams/pages/2022_P1_p06.png",

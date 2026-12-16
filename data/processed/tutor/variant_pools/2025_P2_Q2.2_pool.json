@@ -1,0 +1,1720 @@
+{
+    "schema_version":  "1.0",
+    "pool_id":  "2025_P2_Q2.2_S7",
+    "family_id":  "2025_P2_Q2.2",
+    "source":  {
+                   "year":  2025,
+                   "paper":  "P2",
+                   "question_id":  "2025_P2_Q2",
+                   "subquestion":  "2.2",
+                   "exam_document":  "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+                   "exam_sha256":  "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+                   "exam_printed_page":  4,
+                   "official_memo_document":  "https://www.education.gov.za/LinkClick.aspx?fileticket=0Hh6qly8lfU%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742",
+                   "official_memo_sha256":  "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+                   "official_dbe_listing":  "https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/2025NovemberExamPapers.aspx",
+                   "memo_printed_page":  5,
+                   "local_memo_candidate":  "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+                   "local_memo_candidate_sha256":  "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+                   "local_memo_candidate_status":  "misidentified_as_2025_P1_preserved_and_not_used"
+               },
+    "skill_id":  "stats.mean.parameter",
+    "variant_authoring_provenance":  "source_faithful_parameter_variation",
+    "selection_policy":  "Exactly ten non-anchor score lists selected for independent review; inactive for formal assessment pending QA.",
+    "official_anchor_excluded":  true,
+    "selected_variant_count":  10,
+    "variant_count":  10,
+    "independent_qa_status":  "awaiting_independent_math_QA",
+    "formal_assessment_status":  "inactive_pending_QA",
+    "examiner_fingerprint":  {
+                                 "fingerprint_id":  "2025_P2_Q2_2_MEAN_COMPLETION_POPULATION_SD_OUTSIDE_COUNT",
+                                 "official_source_question":  "2025_P2_Q2",
+                                 "features":  [
+                                                  "Nine-player population",
+                                                  "Eight given scores; recover the ninth from the mean",
+                                                  "Population SD from all nine values",
+                                                  "One-standard-deviation interval",
+                                                  "Count values outside the interval"
+                                              ],
+                                 "source_page":  4,
+                                 "memo_pages":  [
+                                                    5
+                                                ],
+                                 "verification_status":  "author checked against official question and memo; independent QA pending"
+                             },
+    "variant_count_note":  "Official anchor eight-score list 11,14,19,20,8,10,2,14 is excluded.",
+    "variants":  [
+                     {
+                         "variant_id":  "2025_P2_Q2.2_SET_01",
+                         "variant_set_id":  "2025_P2_Q2.2_SET_01",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.2",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  5,
+                         "skill_id":  "stats.mean.parameter",
+                         "variant_question":  "There are 9 players in a basketball team. Their mean score is 12 points. The eight recorded scores are: 10, 12, 15, 17, 8, 9, 11 and 16. How many players\u0027 scores were outside ONE standard deviation of the mean?",
+                         "expected_answer":  "3 players",
+                         "expected":  "3 players",
+                         "demonstration":  "(10 + 12 + 15 + 17 + 8 + 9 + 11 + 16 + x)/9 = 12; x = 108 − 98 = 10. Using all nine scores, σ=√(((10 − 12)² + (12 − 12)² + (15 − 12)² + (17 − 12)² + (8 − 12)² + (9 − 12)² + (11 − 12)² + (16 − 12)² + (10 − 12)²)/9)=3.06. The interval is (8.94; 15.06). Scores outside it: 17, 8, 16; count=3.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Set up the mean equation for all nine players",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(10 + 12 + 15 + 17 + 8 + 9 + 11 + 16 + x)/9 = 12",
+                                                               "x + 98 = 108"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Find the ninth player’s score",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "x = 10",
+                                                               "10 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  3,
+                                                 "desc":  "Calculate population standard deviation using all nine scores",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "σ = 3.06",
+                                                               "σ = 3.06 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  4,
+                                                 "desc":  "Form mean minus and plus one population standard deviation",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(8.94; 15.06)",
+                                                               "8.94 \u003c score \u003c 15.06"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  5,
+                                                 "desc":  "Count scores strictly outside the interval",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "3",
+                                                               "3 players"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  5,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.2.mean_equation",
+                                                                    "criterion":  "Set mean equation using eight given scores, missing x and total nine players",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: equating using mean."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.missing_score",
+                                                                    "criterion":  "Solve for ninth player score",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer x."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.population_sd",
+                                                                    "criterion":  "Calculate population σ from all nine values, dividing squared deviations by 9",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: standard deviation."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.interval",
+                                                                    "criterion":  "Give mean−σ and mean+σ interval limits",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: interval."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.outside_count",
+                                                                    "criterion":  "Count values strictly below or above the interval",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer 3 players."
+                                                                }
+                                                            ],
+                                                   "alternatives":  [
+                                                                        "Equivalent x=108−sum(known) method.",
+                                                                        "Population SD calculator mode only when all nine values and divisor 9 are used; calculator-only mark treatment awaits independent QA.",
+                                                                        "Using unrounded or displayed 2 d.p. σ yields the same listed 2 d.p. interval."
+                                                                    ],
+                                                   "safeguards":  [
+                                                                      "Do not calculate σ from only eight listed values.",
+                                                                      "Do not use sample SD with divisor 8.",
+                                                                      "Do not count values inside the interval.",
+                                                                      "A score exactly at an endpoint is not outside."
+                                                                  ]
+                                               },
+                         "parameters":  {
+                                            "player_count":  9,
+                                            "mean":  12,
+                                            "known_scores":  [
+                                                                 10,
+                                                                 12,
+                                                                 15,
+                                                                 17,
+                                                                 8,
+                                                                 9,
+                                                                 11,
+                                                                 16
+                                                             ],
+                                            "known_score_sum":  98,
+                                            "missing_score":  10,
+                                            "all_scores":  [
+                                                               10,
+                                                               12,
+                                                               15,
+                                                               17,
+                                                               8,
+                                                               9,
+                                                               11,
+                                                               16,
+                                                               10
+                                                           ],
+                                            "sum_squared_deviations":  84,
+                                            "population_divisor":  9,
+                                            "standard_deviation_exact":  3.05505,
+                                            "standard_deviation_rounded":  3.06,
+                                            "interval":  [
+                                                             8.94,
+                                                             15.06
+                                                         ],
+                                            "outside_score_values":  [
+                                                                         17,
+                                                                         8,
+                                                                         16
+                                                                     ],
+                                            "outside_player_positions":  [
+                                                                             4,
+                                                                             5,
+                                                                             8
+                                                                         ],
+                                            "outside_count":  3
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_2_MISSING_SCORE_POPULATION_SD_V1",
+                         "playbook_question_id":  "2025_P2_Q2.2",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_2_MEAN_COMPLETION_POPULATION_SD_OUTSIDE_COUNT",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.2_SET_02",
+                         "variant_set_id":  "2025_P2_Q2.2_SET_02",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.2",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  5,
+                         "skill_id":  "stats.mean.parameter",
+                         "variant_question":  "There are 9 players in a basketball team. Their mean score is 12 points. The eight recorded scores are: 7, 9, 12, 13, 14, 15, 16 and 18. How many players\u0027 scores were outside ONE standard deviation of the mean?",
+                         "expected_answer":  "3 players",
+                         "expected":  "3 players",
+                         "demonstration":  "(7 + 9 + 12 + 13 + 14 + 15 + 16 + 18 + x)/9 = 12; x = 108 − 104 = 4. Using all nine scores, σ=√(((7 − 12)² + (9 − 12)² + (12 − 12)² + (13 − 12)² + (14 − 12)² + (15 − 12)² + (16 − 12)² + (18 − 12)² + (4 − 12)²)/9)=4.27. The interval is (7.73; 16.27). Scores outside it: 7, 18, 4; count=3.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Set up the mean equation for all nine players",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(7 + 9 + 12 + 13 + 14 + 15 + 16 + 18 + x)/9 = 12",
+                                                               "x + 104 = 108"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Find the ninth player’s score",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "x = 4",
+                                                               "4 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  3,
+                                                 "desc":  "Calculate population standard deviation using all nine scores",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "σ = 4.27",
+                                                               "σ = 4.27 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  4,
+                                                 "desc":  "Form mean minus and plus one population standard deviation",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(7.73; 16.27)",
+                                                               "7.73 \u003c score \u003c 16.27"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  5,
+                                                 "desc":  "Count scores strictly outside the interval",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "3",
+                                                               "3 players"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  5,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.2.mean_equation",
+                                                                    "criterion":  "Set mean equation using eight given scores, missing x and total nine players",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: equating using mean."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.missing_score",
+                                                                    "criterion":  "Solve for ninth player score",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer x."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.population_sd",
+                                                                    "criterion":  "Calculate population σ from all nine values, dividing squared deviations by 9",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: standard deviation."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.interval",
+                                                                    "criterion":  "Give mean−σ and mean+σ interval limits",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: interval."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.outside_count",
+                                                                    "criterion":  "Count values strictly below or above the interval",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer 3 players."
+                                                                }
+                                                            ],
+                                                   "alternatives":  [
+                                                                        "Equivalent x=108−sum(known) method.",
+                                                                        "Population SD calculator mode only when all nine values and divisor 9 are used; calculator-only mark treatment awaits independent QA.",
+                                                                        "Using unrounded or displayed 2 d.p. σ yields the same listed 2 d.p. interval."
+                                                                    ],
+                                                   "safeguards":  [
+                                                                      "Do not calculate σ from only eight listed values.",
+                                                                      "Do not use sample SD with divisor 8.",
+                                                                      "Do not count values inside the interval.",
+                                                                      "A score exactly at an endpoint is not outside."
+                                                                  ]
+                                               },
+                         "parameters":  {
+                                            "player_count":  9,
+                                            "mean":  12,
+                                            "known_scores":  [
+                                                                 7,
+                                                                 9,
+                                                                 12,
+                                                                 13,
+                                                                 14,
+                                                                 15,
+                                                                 16,
+                                                                 18
+                                                             ],
+                                            "known_score_sum":  104,
+                                            "missing_score":  4,
+                                            "all_scores":  [
+                                                               7,
+                                                               9,
+                                                               12,
+                                                               13,
+                                                               14,
+                                                               15,
+                                                               16,
+                                                               18,
+                                                               4
+                                                           ],
+                                            "sum_squared_deviations":  164,
+                                            "population_divisor":  9,
+                                            "standard_deviation_exact":  4.26875,
+                                            "standard_deviation_rounded":  4.27,
+                                            "interval":  [
+                                                             7.73,
+                                                             16.27
+                                                         ],
+                                            "outside_score_values":  [
+                                                                         7,
+                                                                         18,
+                                                                         4
+                                                                     ],
+                                            "outside_player_positions":  [
+                                                                             1,
+                                                                             8,
+                                                                             9
+                                                                         ],
+                                            "outside_count":  3
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_2_MISSING_SCORE_POPULATION_SD_V1",
+                         "playbook_question_id":  "2025_P2_Q2.2",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_2_MEAN_COMPLETION_POPULATION_SD_OUTSIDE_COUNT",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.2_SET_03",
+                         "variant_set_id":  "2025_P2_Q2.2_SET_03",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.2",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  5,
+                         "skill_id":  "stats.mean.parameter",
+                         "variant_question":  "There are 9 players in a basketball team. Their mean score is 12 points. The eight recorded scores are: 10, 10, 11, 12, 13, 14, 16 and 17. How many players\u0027 scores were outside ONE standard deviation of the mean?",
+                         "expected_answer":  "3 players",
+                         "expected":  "3 players",
+                         "demonstration":  "(10 + 10 + 11 + 12 + 13 + 14 + 16 + 17 + x)/9 = 12; x = 108 − 103 = 5. Using all nine scores, σ=√(((10 − 12)² + (10 − 12)² + (11 − 12)² + (12 − 12)² + (13 − 12)² + (14 − 12)² + (16 − 12)² + (17 − 12)² + (5 − 12)²)/9)=3.4. The interval is (8.60; 15.40). Scores outside it: 16, 17, 5; count=3.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Set up the mean equation for all nine players",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(10 + 10 + 11 + 12 + 13 + 14 + 16 + 17 + x)/9 = 12",
+                                                               "x + 103 = 108"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Find the ninth player’s score",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "x = 5",
+                                                               "5 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  3,
+                                                 "desc":  "Calculate population standard deviation using all nine scores",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "σ = 3.4",
+                                                               "σ = 3.40 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  4,
+                                                 "desc":  "Form mean minus and plus one population standard deviation",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(8.60; 15.40)",
+                                                               "8.60 \u003c score \u003c 15.40"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  5,
+                                                 "desc":  "Count scores strictly outside the interval",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "3",
+                                                               "3 players"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  5,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.2.mean_equation",
+                                                                    "criterion":  "Set mean equation using eight given scores, missing x and total nine players",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: equating using mean."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.missing_score",
+                                                                    "criterion":  "Solve for ninth player score",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer x."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.population_sd",
+                                                                    "criterion":  "Calculate population σ from all nine values, dividing squared deviations by 9",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: standard deviation."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.interval",
+                                                                    "criterion":  "Give mean−σ and mean+σ interval limits",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: interval."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.outside_count",
+                                                                    "criterion":  "Count values strictly below or above the interval",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer 3 players."
+                                                                }
+                                                            ],
+                                                   "alternatives":  [
+                                                                        "Equivalent x=108−sum(known) method.",
+                                                                        "Population SD calculator mode only when all nine values and divisor 9 are used; calculator-only mark treatment awaits independent QA.",
+                                                                        "Using unrounded or displayed 2 d.p. σ yields the same listed 2 d.p. interval."
+                                                                    ],
+                                                   "safeguards":  [
+                                                                      "Do not calculate σ from only eight listed values.",
+                                                                      "Do not use sample SD with divisor 8.",
+                                                                      "Do not count values inside the interval.",
+                                                                      "A score exactly at an endpoint is not outside."
+                                                                  ]
+                                               },
+                         "parameters":  {
+                                            "player_count":  9,
+                                            "mean":  12,
+                                            "known_scores":  [
+                                                                 10,
+                                                                 10,
+                                                                 11,
+                                                                 12,
+                                                                 13,
+                                                                 14,
+                                                                 16,
+                                                                 17
+                                                             ],
+                                            "known_score_sum":  103,
+                                            "missing_score":  5,
+                                            "all_scores":  [
+                                                               10,
+                                                               10,
+                                                               11,
+                                                               12,
+                                                               13,
+                                                               14,
+                                                               16,
+                                                               17,
+                                                               5
+                                                           ],
+                                            "sum_squared_deviations":  104,
+                                            "population_divisor":  9,
+                                            "standard_deviation_exact":  3.39935,
+                                            "standard_deviation_rounded":  3.4,
+                                            "interval":  [
+                                                             8.6,
+                                                             15.4
+                                                         ],
+                                            "outside_score_values":  [
+                                                                         16,
+                                                                         17,
+                                                                         5
+                                                                     ],
+                                            "outside_player_positions":  [
+                                                                             7,
+                                                                             8,
+                                                                             9
+                                                                         ],
+                                            "outside_count":  3
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_2_MISSING_SCORE_POPULATION_SD_V1",
+                         "playbook_question_id":  "2025_P2_Q2.2",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_2_MEAN_COMPLETION_POPULATION_SD_OUTSIDE_COUNT",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.2_SET_04",
+                         "variant_set_id":  "2025_P2_Q2.2_SET_04",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.2",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  5,
+                         "skill_id":  "stats.mean.parameter",
+                         "variant_question":  "There are 9 players in a basketball team. Their mean score is 12 points. The eight recorded scores are: 8, 9, 10, 11, 12, 13, 14 and 15. How many players\u0027 scores were outside ONE standard deviation of the mean?",
+                         "expected_answer":  "4 players",
+                         "expected":  "4 players",
+                         "demonstration":  "(8 + 9 + 10 + 11 + 12 + 13 + 14 + 15 + x)/9 = 12; x = 108 − 92 = 16. Using all nine scores, σ=√(((8 − 12)² + (9 − 12)² + (10 − 12)² + (11 − 12)² + (12 − 12)² + (13 − 12)² + (14 − 12)² + (15 − 12)² + (16 − 12)²)/9)=2.58. The interval is (9.42; 14.58). Scores outside it: 8, 9, 15, 16; count=4.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Set up the mean equation for all nine players",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(8 + 9 + 10 + 11 + 12 + 13 + 14 + 15 + x)/9 = 12",
+                                                               "x + 92 = 108"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Find the ninth player’s score",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "x = 16",
+                                                               "16 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  3,
+                                                 "desc":  "Calculate population standard deviation using all nine scores",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "σ = 2.58",
+                                                               "σ = 2.58 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  4,
+                                                 "desc":  "Form mean minus and plus one population standard deviation",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(9.42; 14.58)",
+                                                               "9.42 \u003c score \u003c 14.58"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  5,
+                                                 "desc":  "Count scores strictly outside the interval",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "4",
+                                                               "4 players"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  5,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.2.mean_equation",
+                                                                    "criterion":  "Set mean equation using eight given scores, missing x and total nine players",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: equating using mean."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.missing_score",
+                                                                    "criterion":  "Solve for ninth player score",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer x."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.population_sd",
+                                                                    "criterion":  "Calculate population σ from all nine values, dividing squared deviations by 9",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: standard deviation."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.interval",
+                                                                    "criterion":  "Give mean−σ and mean+σ interval limits",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: interval."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.outside_count",
+                                                                    "criterion":  "Count values strictly below or above the interval",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer 3 players."
+                                                                }
+                                                            ],
+                                                   "alternatives":  [
+                                                                        "Equivalent x=108−sum(known) method.",
+                                                                        "Population SD calculator mode only when all nine values and divisor 9 are used; calculator-only mark treatment awaits independent QA.",
+                                                                        "Using unrounded or displayed 2 d.p. σ yields the same listed 2 d.p. interval."
+                                                                    ],
+                                                   "safeguards":  [
+                                                                      "Do not calculate σ from only eight listed values.",
+                                                                      "Do not use sample SD with divisor 8.",
+                                                                      "Do not count values inside the interval.",
+                                                                      "A score exactly at an endpoint is not outside."
+                                                                  ]
+                                               },
+                         "parameters":  {
+                                            "player_count":  9,
+                                            "mean":  12,
+                                            "known_scores":  [
+                                                                 8,
+                                                                 9,
+                                                                 10,
+                                                                 11,
+                                                                 12,
+                                                                 13,
+                                                                 14,
+                                                                 15
+                                                             ],
+                                            "known_score_sum":  92,
+                                            "missing_score":  16,
+                                            "all_scores":  [
+                                                               8,
+                                                               9,
+                                                               10,
+                                                               11,
+                                                               12,
+                                                               13,
+                                                               14,
+                                                               15,
+                                                               16
+                                                           ],
+                                            "sum_squared_deviations":  60,
+                                            "population_divisor":  9,
+                                            "standard_deviation_exact":  2.58199,
+                                            "standard_deviation_rounded":  2.58,
+                                            "interval":  [
+                                                             9.42,
+                                                             14.58
+                                                         ],
+                                            "outside_score_values":  [
+                                                                         8,
+                                                                         9,
+                                                                         15,
+                                                                         16
+                                                                     ],
+                                            "outside_player_positions":  [
+                                                                             1,
+                                                                             2,
+                                                                             8,
+                                                                             9
+                                                                         ],
+                                            "outside_count":  4
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_2_MISSING_SCORE_POPULATION_SD_V1",
+                         "playbook_question_id":  "2025_P2_Q2.2",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_2_MEAN_COMPLETION_POPULATION_SD_OUTSIDE_COUNT",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.2_SET_05",
+                         "variant_set_id":  "2025_P2_Q2.2_SET_05",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.2",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  5,
+                         "skill_id":  "stats.mean.parameter",
+                         "variant_question":  "There are 9 players in a basketball team. Their mean score is 12 points. The eight recorded scores are: 2, 5, 7, 12, 13, 14, 17 and 20. How many players\u0027 scores were outside ONE standard deviation of the mean?",
+                         "expected_answer":  "4 players",
+                         "expected":  "4 players",
+                         "demonstration":  "(2 + 5 + 7 + 12 + 13 + 14 + 17 + 20 + x)/9 = 12; x = 108 − 90 = 18. Using all nine scores, σ=√(((2 − 12)² + (5 − 12)² + (7 − 12)² + (12 − 12)² + (13 − 12)² + (14 − 12)² + (17 − 12)² + (20 − 12)² + (18 − 12)²)/9)=5.81. The interval is (6.19; 17.81). Scores outside it: 2, 5, 20, 18; count=4.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Set up the mean equation for all nine players",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(2 + 5 + 7 + 12 + 13 + 14 + 17 + 20 + x)/9 = 12",
+                                                               "x + 90 = 108"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Find the ninth player’s score",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "x = 18",
+                                                               "18 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  3,
+                                                 "desc":  "Calculate population standard deviation using all nine scores",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "σ = 5.81",
+                                                               "σ = 5.81 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  4,
+                                                 "desc":  "Form mean minus and plus one population standard deviation",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(6.19; 17.81)",
+                                                               "6.19 \u003c score \u003c 17.81"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  5,
+                                                 "desc":  "Count scores strictly outside the interval",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "4",
+                                                               "4 players"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  5,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.2.mean_equation",
+                                                                    "criterion":  "Set mean equation using eight given scores, missing x and total nine players",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: equating using mean."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.missing_score",
+                                                                    "criterion":  "Solve for ninth player score",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer x."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.population_sd",
+                                                                    "criterion":  "Calculate population σ from all nine values, dividing squared deviations by 9",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: standard deviation."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.interval",
+                                                                    "criterion":  "Give mean−σ and mean+σ interval limits",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: interval."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.outside_count",
+                                                                    "criterion":  "Count values strictly below or above the interval",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer 3 players."
+                                                                }
+                                                            ],
+                                                   "alternatives":  [
+                                                                        "Equivalent x=108−sum(known) method.",
+                                                                        "Population SD calculator mode only when all nine values and divisor 9 are used; calculator-only mark treatment awaits independent QA.",
+                                                                        "Using unrounded or displayed 2 d.p. σ yields the same listed 2 d.p. interval."
+                                                                    ],
+                                                   "safeguards":  [
+                                                                      "Do not calculate σ from only eight listed values.",
+                                                                      "Do not use sample SD with divisor 8.",
+                                                                      "Do not count values inside the interval.",
+                                                                      "A score exactly at an endpoint is not outside."
+                                                                  ]
+                                               },
+                         "parameters":  {
+                                            "player_count":  9,
+                                            "mean":  12,
+                                            "known_scores":  [
+                                                                 2,
+                                                                 5,
+                                                                 7,
+                                                                 12,
+                                                                 13,
+                                                                 14,
+                                                                 17,
+                                                                 20
+                                                             ],
+                                            "known_score_sum":  90,
+                                            "missing_score":  18,
+                                            "all_scores":  [
+                                                               2,
+                                                               5,
+                                                               7,
+                                                               12,
+                                                               13,
+                                                               14,
+                                                               17,
+                                                               20,
+                                                               18
+                                                           ],
+                                            "sum_squared_deviations":  304,
+                                            "population_divisor":  9,
+                                            "standard_deviation_exact":  5.81187,
+                                            "standard_deviation_rounded":  5.81,
+                                            "interval":  [
+                                                             6.19,
+                                                             17.81
+                                                         ],
+                                            "outside_score_values":  [
+                                                                         2,
+                                                                         5,
+                                                                         20,
+                                                                         18
+                                                                     ],
+                                            "outside_player_positions":  [
+                                                                             1,
+                                                                             2,
+                                                                             8,
+                                                                             9
+                                                                         ],
+                                            "outside_count":  4
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_2_MISSING_SCORE_POPULATION_SD_V1",
+                         "playbook_question_id":  "2025_P2_Q2.2",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_2_MEAN_COMPLETION_POPULATION_SD_OUTSIDE_COUNT",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.2_SET_06",
+                         "variant_set_id":  "2025_P2_Q2.2_SET_06",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.2",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  5,
+                         "skill_id":  "stats.mean.parameter",
+                         "variant_question":  "There are 9 players in a basketball team. Their mean score is 12 points. The eight recorded scores are: 11, 11, 12, 12, 12, 13, 13 and 14. How many players\u0027 scores were outside ONE standard deviation of the mean?",
+                         "expected_answer":  "2 players",
+                         "expected":  "2 players",
+                         "demonstration":  "(11 + 11 + 12 + 12 + 12 + 13 + 13 + 14 + x)/9 = 12; x = 108 − 98 = 10. Using all nine scores, σ=√(((11 − 12)² + (11 − 12)² + (12 − 12)² + (12 − 12)² + (12 − 12)² + (13 − 12)² + (13 − 12)² + (14 − 12)² + (10 − 12)²)/9)=1.15. The interval is (10.85; 13.15). Scores outside it: 14, 10; count=2.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Set up the mean equation for all nine players",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(11 + 11 + 12 + 12 + 12 + 13 + 13 + 14 + x)/9 = 12",
+                                                               "x + 98 = 108"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Find the ninth player’s score",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "x = 10",
+                                                               "10 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  3,
+                                                 "desc":  "Calculate population standard deviation using all nine scores",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "σ = 1.15",
+                                                               "σ = 1.15 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  4,
+                                                 "desc":  "Form mean minus and plus one population standard deviation",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(10.85; 13.15)",
+                                                               "10.85 \u003c score \u003c 13.15"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  5,
+                                                 "desc":  "Count scores strictly outside the interval",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "2",
+                                                               "2 players"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  5,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.2.mean_equation",
+                                                                    "criterion":  "Set mean equation using eight given scores, missing x and total nine players",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: equating using mean."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.missing_score",
+                                                                    "criterion":  "Solve for ninth player score",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer x."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.population_sd",
+                                                                    "criterion":  "Calculate population σ from all nine values, dividing squared deviations by 9",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: standard deviation."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.interval",
+                                                                    "criterion":  "Give mean−σ and mean+σ interval limits",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: interval."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.outside_count",
+                                                                    "criterion":  "Count values strictly below or above the interval",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer 3 players."
+                                                                }
+                                                            ],
+                                                   "alternatives":  [
+                                                                        "Equivalent x=108−sum(known) method.",
+                                                                        "Population SD calculator mode only when all nine values and divisor 9 are used; calculator-only mark treatment awaits independent QA.",
+                                                                        "Using unrounded or displayed 2 d.p. σ yields the same listed 2 d.p. interval."
+                                                                    ],
+                                                   "safeguards":  [
+                                                                      "Do not calculate σ from only eight listed values.",
+                                                                      "Do not use sample SD with divisor 8.",
+                                                                      "Do not count values inside the interval.",
+                                                                      "A score exactly at an endpoint is not outside."
+                                                                  ]
+                                               },
+                         "parameters":  {
+                                            "player_count":  9,
+                                            "mean":  12,
+                                            "known_scores":  [
+                                                                 11,
+                                                                 11,
+                                                                 12,
+                                                                 12,
+                                                                 12,
+                                                                 13,
+                                                                 13,
+                                                                 14
+                                                             ],
+                                            "known_score_sum":  98,
+                                            "missing_score":  10,
+                                            "all_scores":  [
+                                                               11,
+                                                               11,
+                                                               12,
+                                                               12,
+                                                               12,
+                                                               13,
+                                                               13,
+                                                               14,
+                                                               10
+                                                           ],
+                                            "sum_squared_deviations":  12,
+                                            "population_divisor":  9,
+                                            "standard_deviation_exact":  1.1547,
+                                            "standard_deviation_rounded":  1.15,
+                                            "interval":  [
+                                                             10.85,
+                                                             13.15
+                                                         ],
+                                            "outside_score_values":  [
+                                                                         14,
+                                                                         10
+                                                                     ],
+                                            "outside_player_positions":  [
+                                                                             8,
+                                                                             9
+                                                                         ],
+                                            "outside_count":  2
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_2_MISSING_SCORE_POPULATION_SD_V1",
+                         "playbook_question_id":  "2025_P2_Q2.2",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_2_MEAN_COMPLETION_POPULATION_SD_OUTSIDE_COUNT",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.2_SET_07",
+                         "variant_set_id":  "2025_P2_Q2.2_SET_07",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.2",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  5,
+                         "skill_id":  "stats.mean.parameter",
+                         "variant_question":  "There are 9 players in a basketball team. Their mean score is 12 points. The eight recorded scores are: 5, 8, 10, 11, 13, 14, 15 and 18. How many players\u0027 scores were outside ONE standard deviation of the mean?",
+                         "expected_answer":  "3 players",
+                         "expected":  "3 players",
+                         "demonstration":  "(5 + 8 + 10 + 11 + 13 + 14 + 15 + 18 + x)/9 = 12; x = 108 − 94 = 14. Using all nine scores, σ=√(((5 − 12)² + (8 − 12)² + (10 − 12)² + (11 − 12)² + (13 − 12)² + (14 − 12)² + (15 − 12)² + (18 − 12)² + (14 − 12)²)/9)=3.71. The interval is (8.29; 15.71). Scores outside it: 5, 8, 18; count=3.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Set up the mean equation for all nine players",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(5 + 8 + 10 + 11 + 13 + 14 + 15 + 18 + x)/9 = 12",
+                                                               "x + 94 = 108"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Find the ninth player’s score",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "x = 14",
+                                                               "14 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  3,
+                                                 "desc":  "Calculate population standard deviation using all nine scores",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "σ = 3.71",
+                                                               "σ = 3.71 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  4,
+                                                 "desc":  "Form mean minus and plus one population standard deviation",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(8.29; 15.71)",
+                                                               "8.29 \u003c score \u003c 15.71"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  5,
+                                                 "desc":  "Count scores strictly outside the interval",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "3",
+                                                               "3 players"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  5,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.2.mean_equation",
+                                                                    "criterion":  "Set mean equation using eight given scores, missing x and total nine players",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: equating using mean."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.missing_score",
+                                                                    "criterion":  "Solve for ninth player score",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer x."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.population_sd",
+                                                                    "criterion":  "Calculate population σ from all nine values, dividing squared deviations by 9",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: standard deviation."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.interval",
+                                                                    "criterion":  "Give mean−σ and mean+σ interval limits",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: interval."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.outside_count",
+                                                                    "criterion":  "Count values strictly below or above the interval",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer 3 players."
+                                                                }
+                                                            ],
+                                                   "alternatives":  [
+                                                                        "Equivalent x=108−sum(known) method.",
+                                                                        "Population SD calculator mode only when all nine values and divisor 9 are used; calculator-only mark treatment awaits independent QA.",
+                                                                        "Using unrounded or displayed 2 d.p. σ yields the same listed 2 d.p. interval."
+                                                                    ],
+                                                   "safeguards":  [
+                                                                      "Do not calculate σ from only eight listed values.",
+                                                                      "Do not use sample SD with divisor 8.",
+                                                                      "Do not count values inside the interval.",
+                                                                      "A score exactly at an endpoint is not outside."
+                                                                  ]
+                                               },
+                         "parameters":  {
+                                            "player_count":  9,
+                                            "mean":  12,
+                                            "known_scores":  [
+                                                                 5,
+                                                                 8,
+                                                                 10,
+                                                                 11,
+                                                                 13,
+                                                                 14,
+                                                                 15,
+                                                                 18
+                                                             ],
+                                            "known_score_sum":  94,
+                                            "missing_score":  14,
+                                            "all_scores":  [
+                                                               5,
+                                                               8,
+                                                               10,
+                                                               11,
+                                                               13,
+                                                               14,
+                                                               15,
+                                                               18,
+                                                               14
+                                                           ],
+                                            "sum_squared_deviations":  124,
+                                            "population_divisor":  9,
+                                            "standard_deviation_exact":  3.71184,
+                                            "standard_deviation_rounded":  3.71,
+                                            "interval":  [
+                                                             8.29,
+                                                             15.71
+                                                         ],
+                                            "outside_score_values":  [
+                                                                         5,
+                                                                         8,
+                                                                         18
+                                                                     ],
+                                            "outside_player_positions":  [
+                                                                             1,
+                                                                             2,
+                                                                             8
+                                                                         ],
+                                            "outside_count":  3
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_2_MISSING_SCORE_POPULATION_SD_V1",
+                         "playbook_question_id":  "2025_P2_Q2.2",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_2_MEAN_COMPLETION_POPULATION_SD_OUTSIDE_COUNT",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.2_SET_08",
+                         "variant_set_id":  "2025_P2_Q2.2_SET_08",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.2",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  5,
+                         "skill_id":  "stats.mean.parameter",
+                         "variant_question":  "There are 9 players in a basketball team. Their mean score is 12 points. The eight recorded scores are: 6, 9, 10, 11, 12, 14, 17 and 19. How many players\u0027 scores were outside ONE standard deviation of the mean?",
+                         "expected_answer":  "3 players",
+                         "expected":  "3 players",
+                         "demonstration":  "(6 + 9 + 10 + 11 + 12 + 14 + 17 + 19 + x)/9 = 12; x = 108 − 98 = 10. Using all nine scores, σ=√(((6 − 12)² + (9 − 12)² + (10 − 12)² + (11 − 12)² + (12 − 12)² + (14 − 12)² + (17 − 12)² + (19 − 12)² + (10 − 12)²)/9)=3.83. The interval is (8.17; 15.83). Scores outside it: 6, 17, 19; count=3.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Set up the mean equation for all nine players",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(6 + 9 + 10 + 11 + 12 + 14 + 17 + 19 + x)/9 = 12",
+                                                               "x + 98 = 108"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Find the ninth player’s score",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "x = 10",
+                                                               "10 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  3,
+                                                 "desc":  "Calculate population standard deviation using all nine scores",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "σ = 3.83",
+                                                               "σ = 3.83 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  4,
+                                                 "desc":  "Form mean minus and plus one population standard deviation",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(8.17; 15.83)",
+                                                               "8.17 \u003c score \u003c 15.83"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  5,
+                                                 "desc":  "Count scores strictly outside the interval",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "3",
+                                                               "3 players"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  5,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.2.mean_equation",
+                                                                    "criterion":  "Set mean equation using eight given scores, missing x and total nine players",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: equating using mean."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.missing_score",
+                                                                    "criterion":  "Solve for ninth player score",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer x."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.population_sd",
+                                                                    "criterion":  "Calculate population σ from all nine values, dividing squared deviations by 9",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: standard deviation."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.interval",
+                                                                    "criterion":  "Give mean−σ and mean+σ interval limits",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: interval."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.outside_count",
+                                                                    "criterion":  "Count values strictly below or above the interval",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer 3 players."
+                                                                }
+                                                            ],
+                                                   "alternatives":  [
+                                                                        "Equivalent x=108−sum(known) method.",
+                                                                        "Population SD calculator mode only when all nine values and divisor 9 are used; calculator-only mark treatment awaits independent QA.",
+                                                                        "Using unrounded or displayed 2 d.p. σ yields the same listed 2 d.p. interval."
+                                                                    ],
+                                                   "safeguards":  [
+                                                                      "Do not calculate σ from only eight listed values.",
+                                                                      "Do not use sample SD with divisor 8.",
+                                                                      "Do not count values inside the interval.",
+                                                                      "A score exactly at an endpoint is not outside."
+                                                                  ]
+                                               },
+                         "parameters":  {
+                                            "player_count":  9,
+                                            "mean":  12,
+                                            "known_scores":  [
+                                                                 6,
+                                                                 9,
+                                                                 10,
+                                                                 11,
+                                                                 12,
+                                                                 14,
+                                                                 17,
+                                                                 19
+                                                             ],
+                                            "known_score_sum":  98,
+                                            "missing_score":  10,
+                                            "all_scores":  [
+                                                               6,
+                                                               9,
+                                                               10,
+                                                               11,
+                                                               12,
+                                                               14,
+                                                               17,
+                                                               19,
+                                                               10
+                                                           ],
+                                            "sum_squared_deviations":  132,
+                                            "population_divisor":  9,
+                                            "standard_deviation_exact":  3.82971,
+                                            "standard_deviation_rounded":  3.83,
+                                            "interval":  [
+                                                             8.17,
+                                                             15.83
+                                                         ],
+                                            "outside_score_values":  [
+                                                                         6,
+                                                                         17,
+                                                                         19
+                                                                     ],
+                                            "outside_player_positions":  [
+                                                                             1,
+                                                                             7,
+                                                                             8
+                                                                         ],
+                                            "outside_count":  3
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_2_MISSING_SCORE_POPULATION_SD_V1",
+                         "playbook_question_id":  "2025_P2_Q2.2",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_2_MEAN_COMPLETION_POPULATION_SD_OUTSIDE_COUNT",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.2_SET_09",
+                         "variant_set_id":  "2025_P2_Q2.2_SET_09",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.2",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  5,
+                         "skill_id":  "stats.mean.parameter",
+                         "variant_question":  "There are 9 players in a basketball team. Their mean score is 12 points. The eight recorded scores are: 3, 8, 9, 10, 15, 16, 17 and 20. How many players\u0027 scores were outside ONE standard deviation of the mean?",
+                         "expected_answer":  "2 players",
+                         "expected":  "2 players",
+                         "demonstration":  "(3 + 8 + 9 + 10 + 15 + 16 + 17 + 20 + x)/9 = 12; x = 108 − 98 = 10. Using all nine scores, σ=√(((3 − 12)² + (8 − 12)² + (9 − 12)² + (10 − 12)² + (15 − 12)² + (16 − 12)² + (17 − 12)² + (20 − 12)² + (10 − 12)²)/9)=5.03. The interval is (6.97; 17.03). Scores outside it: 3, 20; count=2.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Set up the mean equation for all nine players",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(3 + 8 + 9 + 10 + 15 + 16 + 17 + 20 + x)/9 = 12",
+                                                               "x + 98 = 108"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Find the ninth player’s score",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "x = 10",
+                                                               "10 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  3,
+                                                 "desc":  "Calculate population standard deviation using all nine scores",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "σ = 5.03",
+                                                               "σ = 5.03 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  4,
+                                                 "desc":  "Form mean minus and plus one population standard deviation",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(6.97; 17.03)",
+                                                               "6.97 \u003c score \u003c 17.03"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  5,
+                                                 "desc":  "Count scores strictly outside the interval",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "2",
+                                                               "2 players"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  5,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.2.mean_equation",
+                                                                    "criterion":  "Set mean equation using eight given scores, missing x and total nine players",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: equating using mean."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.missing_score",
+                                                                    "criterion":  "Solve for ninth player score",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer x."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.population_sd",
+                                                                    "criterion":  "Calculate population σ from all nine values, dividing squared deviations by 9",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: standard deviation."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.interval",
+                                                                    "criterion":  "Give mean−σ and mean+σ interval limits",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: interval."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.outside_count",
+                                                                    "criterion":  "Count values strictly below or above the interval",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer 3 players."
+                                                                }
+                                                            ],
+                                                   "alternatives":  [
+                                                                        "Equivalent x=108−sum(known) method.",
+                                                                        "Population SD calculator mode only when all nine values and divisor 9 are used; calculator-only mark treatment awaits independent QA.",
+                                                                        "Using unrounded or displayed 2 d.p. σ yields the same listed 2 d.p. interval."
+                                                                    ],
+                                                   "safeguards":  [
+                                                                      "Do not calculate σ from only eight listed values.",
+                                                                      "Do not use sample SD with divisor 8.",
+                                                                      "Do not count values inside the interval.",
+                                                                      "A score exactly at an endpoint is not outside."
+                                                                  ]
+                                               },
+                         "parameters":  {
+                                            "player_count":  9,
+                                            "mean":  12,
+                                            "known_scores":  [
+                                                                 3,
+                                                                 8,
+                                                                 9,
+                                                                 10,
+                                                                 15,
+                                                                 16,
+                                                                 17,
+                                                                 20
+                                                             ],
+                                            "known_score_sum":  98,
+                                            "missing_score":  10,
+                                            "all_scores":  [
+                                                               3,
+                                                               8,
+                                                               9,
+                                                               10,
+                                                               15,
+                                                               16,
+                                                               17,
+                                                               20,
+                                                               10
+                                                           ],
+                                            "sum_squared_deviations":  228,
+                                            "population_divisor":  9,
+                                            "standard_deviation_exact":  5.03322,
+                                            "standard_deviation_rounded":  5.03,
+                                            "interval":  [
+                                                             6.97,
+                                                             17.03
+                                                         ],
+                                            "outside_score_values":  [
+                                                                         3,
+                                                                         20
+                                                                     ],
+                                            "outside_player_positions":  [
+                                                                             1,
+                                                                             8
+                                                                         ],
+                                            "outside_count":  2
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_2_MISSING_SCORE_POPULATION_SD_V1",
+                         "playbook_question_id":  "2025_P2_Q2.2",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_2_MEAN_COMPLETION_POPULATION_SD_OUTSIDE_COUNT",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.2_SET_10",
+                         "variant_set_id":  "2025_P2_Q2.2_SET_10",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.2",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  5,
+                         "skill_id":  "stats.mean.parameter",
+                         "variant_question":  "There are 9 players in a basketball team. Their mean score is 12 points. The eight recorded scores are: 4, 7, 9, 11, 12, 15, 18 and 20. How many players\u0027 scores were outside ONE standard deviation of the mean?",
+                         "expected_answer":  "4 players",
+                         "expected":  "4 players",
+                         "demonstration":  "(4 + 7 + 9 + 11 + 12 + 15 + 18 + 20 + x)/9 = 12; x = 108 − 96 = 12. Using all nine scores, σ=√(((4 − 12)² + (7 − 12)² + (9 − 12)² + (11 − 12)² + (12 − 12)² + (15 − 12)² + (18 − 12)² + (20 − 12)² + (12 − 12)²)/9)=4.81. The interval is (7.19; 16.81). Scores outside it: 4, 7, 18, 20; count=4.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Set up the mean equation for all nine players",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(4 + 7 + 9 + 11 + 12 + 15 + 18 + 20 + x)/9 = 12",
+                                                               "x + 96 = 108"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Find the ninth player’s score",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "x = 12",
+                                                               "12 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  3,
+                                                 "desc":  "Calculate population standard deviation using all nine scores",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "σ = 4.81",
+                                                               "σ = 4.81 points"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  4,
+                                                 "desc":  "Form mean minus and plus one population standard deviation",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "(7.19; 16.81)",
+                                                               "7.19 \u003c score \u003c 16.81"
+                                                           ],
+                                                 "is_final":  false
+                                             },
+                                             {
+                                                 "index":  5,
+                                                 "desc":  "Count scores strictly outside the interval",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "4",
+                                                               "4 players"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  5,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.2.mean_equation",
+                                                                    "criterion":  "Set mean equation using eight given scores, missing x and total nine players",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: equating using mean."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.missing_score",
+                                                                    "criterion":  "Solve for ninth player score",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer x."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.population_sd",
+                                                                    "criterion":  "Calculate population σ from all nine values, dividing squared deviations by 9",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: standard deviation."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.interval",
+                                                                    "criterion":  "Give mean−σ and mean+σ interval limits",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: interval."
+                                                                },
+                                                                {
+                                                                    "mark_id":  "2.2.outside_count",
+                                                                    "criterion":  "Count values strictly below or above the interval",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "Authentic DBE memo p.5: answer 3 players."
+                                                                }
+                                                            ],
+                                                   "alternatives":  [
+                                                                        "Equivalent x=108−sum(known) method.",
+                                                                        "Population SD calculator mode only when all nine values and divisor 9 are used; calculator-only mark treatment awaits independent QA.",
+                                                                        "Using unrounded or displayed 2 d.p. σ yields the same listed 2 d.p. interval."
+                                                                    ],
+                                                   "safeguards":  [
+                                                                      "Do not calculate σ from only eight listed values.",
+                                                                      "Do not use sample SD with divisor 8.",
+                                                                      "Do not count values inside the interval.",
+                                                                      "A score exactly at an endpoint is not outside."
+                                                                  ]
+                                               },
+                         "parameters":  {
+                                            "player_count":  9,
+                                            "mean":  12,
+                                            "known_scores":  [
+                                                                 4,
+                                                                 7,
+                                                                 9,
+                                                                 11,
+                                                                 12,
+                                                                 15,
+                                                                 18,
+                                                                 20
+                                                             ],
+                                            "known_score_sum":  96,
+                                            "missing_score":  12,
+                                            "all_scores":  [
+                                                               4,
+                                                               7,
+                                                               9,
+                                                               11,
+                                                               12,
+                                                               15,
+                                                               18,
+                                                               20,
+                                                               12
+                                                           ],
+                                            "sum_squared_deviations":  208,
+                                            "population_divisor":  9,
+                                            "standard_deviation_exact":  4.8074,
+                                            "standard_deviation_rounded":  4.81,
+                                            "interval":  [
+                                                             7.19,
+                                                             16.81
+                                                         ],
+                                            "outside_score_values":  [
+                                                                         4,
+                                                                         7,
+                                                                         18,
+                                                                         20
+                                                                     ],
+                                            "outside_player_positions":  [
+                                                                             1,
+                                                                             2,
+                                                                             7,
+                                                                             8
+                                                                         ],
+                                            "outside_count":  4
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_2_MISSING_SCORE_POPULATION_SD_V1",
+                         "playbook_question_id":  "2025_P2_Q2.2",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_2_MEAN_COMPLETION_POPULATION_SD_OUTSIDE_COUNT",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     }
+                 ]
+}

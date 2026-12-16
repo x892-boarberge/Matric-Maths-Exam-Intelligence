@@ -1,84 +1,55 @@
 {
-  "stem": "The first term of a geometric series is {a}, and the 6th term is {T6}.",
+  "stem": "The first term of a geometric series is 14, and its sixth term is 448.",
   "subquestions": [
     {
       "n": "2.1.1",
       "prompt_template": "Calculate r.",
-      "ranges": {
-        "a": [
-          12,
-          13,
-          14,
-          16,
-          18
-        ],
-        "T6": [
-          445,
-          446,
-          447,
-          448
-        ]
-      },
+      "ranges": {},
       "marks": 2,
-      "skill_id": "sequences.gp",
-      "expected_fn": "r = {r}",
+      "skill_id": "sequences.gp.ratio",
+      "expected_fn": "r = 2",
       "steps": [
         "T_n = a r^(n-1)",
-        "T_6 = {a} r^5 = {T6}",
-        "r^5 = {T6}/{a}",
-        "r = {r}"
+        "T_6 = 14 r^5 = 448",
+        "r^5 = 32",
+        "r = 2"
       ]
     },
     {
       "n": "2.1.2",
-      "prompt_template": "Number of consecutive terms to add to first 6 for sum {S}.",
-      "ranges": {
-        "S": [
-          114674,
-          120000,
-          130000
-        ]
-      },
+      "prompt_template": "Determine how many consecutive terms must be added to the first 6 terms to obtain a total sum of 114674.",
+      "ranges": {},
       "marks": 4,
-      "skill_id": "sequences.gp",
-      "expected_fn": "n = {n_ans}",
+      "skill_id": "sequences.gp.term",
+      "expected_fn": "7 additional terms (13 terms in total)",
       "steps": [
-        "S_n = a(r^n - 1)/(r - 1)",
-        "Set S_n = {S} and solve for n."
+        "S_6 = 14(2^6 - 1)/(2 - 1) = 882.",
+        "The additional sum is 114674 - 882 = 113792.",
+        "The next m terms sum to 896(2^m - 1); 113792 = 896(2^m - 1).",
+        "Thus 2^m = 128, so m = 7 additional terms."
       ],
       "given_from": [
         "2.1.1"
       ],
       "requires_skills": [
-        "sequences.gp"
+        "sequences.gp.ratio"
       ]
     },
     {
       "n": "2.1.3",
-      "prompt_template": "If first term is {T6} and 6th term is {a}, calculate sum to infinity.",
-      "ranges": {
-        "shift": [
-          -1,
-          1,
-          2,
-          3,
-          4,
-          5
-        ]
-      },
+      "prompt_template": "A new geometric series has first term 448 and sixth term 14. Calculate its sum to infinity.",
+      "ranges": {},
       "marks": 3,
-      "skill_id": "sequences.gp",
-      "expected_fn": "S_inf = {S}",
+      "skill_id": "sequences.gp.sum_infinity",
+      "expected_fn": "S_inf = 896",
       "steps": [
-        "Find r.",
-        "S_inf = a/(1 - r)."
+        "14 = 448 r^5, so r^5 = 1/32 and r = 1/2.",
+        "Because |r| < 1, the series converges.",
+        "S_inf = 448/(1 - 1/2) = 896."
       ],
-      "given_from": [
-        "2.1.1",
-        "2.1.2"
-      ],
+      "given_from": [],
       "requires_skills": [
-        "sequences.gp"
+        "sequences.gp.ratio"
       ]
     },
     {
@@ -86,26 +57,29 @@
       "prompt_template": "Solve sum_{p=0}^k (1/3 p + 1/6) = 20 1/6 for k.",
       "ranges": {},
       "marks": 5,
-      "skill_id": "sequences.ap",
+      "skill_id": "sequences.ap.sum",
       "expected_fn": "k = 10",
       "steps": [
-        "T_1 = 1/6, d = 1/3, n = k + 1.",
-        "S_n = n/2 [2a + (n-1)d]",
-        "Set = 121/6 and solve for k."
+        "For p = 0 the first term is 1/6; the common difference is 1/3.",
+        "There are n = k + 1 terms and S_n = n/2[2(1/6) + (n-1)(1/3)].",
+        "Simplifying gives S_n = n^2/6. Set n^2/6 = 121/6: n = 11, hence k = 10."
       ],
-      "given_from": [
-        "2.1.1",
-        "2.1.2",
-        "2.1.3"
-      ],
+      "given_from": [],
       "requires_skills": [
-        "sequences.gp"
+        "sequences.ap.sum"
       ]
     }
   ],
   "source": {
     "year": 2022,
     "paper": "P1",
-    "qnum": "2"
+    "qnum": "2",
+    "exam_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "exam_pages": [3],
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "memo_pages": [7, 8],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A",
+    "content_status": "draft_formative_only"
   }
 }

@@ -1,0 +1,4006 @@
+{
+  "schema_version": 1,
+  "pool_id": "2024_P1_Q10.2_S7",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "question_id": "2024_P1_Q10",
+    "subquestion": "10.2",
+    "exam_document": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "marking_source": "data/processed/memo_step_marks/memo_step_marks_2024_P1.csv",
+    "pool_authoring_note": "Thirty linked quadratic-speed variants; generated method alternatives are explicitly mathematical and not labelled as official memo quotations."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2024_P1_Q10.2_SET_01",
+      "variant_set_id": "2024_P1_Q10_LINKED_01",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-3t^2+12t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "32",
+      "expected": "32",
+      "demonstration": "Factor speed: -3t(t-4)=0.\nt=0 or t=4; use the later time.\nIntegrate: s(t)=-1t^3+6t^2+C.\nThe coefficients are -1 and 6.\ns(4)=-64+96.\ns(0)=0 gives C=0.\ns(4)=32 km.",
+      "alternative_working": [
+        "vmax=12; duration=4",
+        "distance=(2/3)*4*12",
+        "distance=32"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-3t(t-4)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-1; b=6",
+            "s(t)=-1t^3+6t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(4)=-64+96"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(4)=32",
+            "s(4)=32"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=12; duration=4",
+            "maximum speed=12"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*4*12",
+            "distance=2/3*4*12"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=32",
+            "s(4)=32"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=12 km/h",
+            "distance=maximum speed*4=48"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 3,
+        "linear_speed_coefficient": 12,
+        "duration_hours": 4,
+        "maximum_speed_time": 2,
+        "maximum_speed": 12,
+        "distance": 32,
+        "variant_set_id": "2024_P1_Q10_LINKED_01"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_02",
+      "variant_set_id": "2024_P1_Q10_LINKED_02",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-3t^2+18t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "108",
+      "expected": "108",
+      "demonstration": "Factor speed: -3t(t-6)=0.\nt=0 or t=6; use the later time.\nIntegrate: s(t)=-1t^3+9t^2+C.\nThe coefficients are -1 and 9.\ns(6)=-216+324.\ns(0)=0 gives C=0.\ns(6)=108 km.",
+      "alternative_working": [
+        "vmax=27; duration=6",
+        "distance=(2/3)*6*27",
+        "distance=108"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-3t(t-6)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=6"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-1; b=9",
+            "s(t)=-1t^3+9t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(6)=-216+324"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(6)=108",
+            "s(6)=108"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=27; duration=6",
+            "maximum speed=27"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*6*27",
+            "distance=2/3*6*27"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=108",
+            "s(6)=108"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=27 km/h",
+            "distance=maximum speed*6=162"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 3,
+        "linear_speed_coefficient": 18,
+        "duration_hours": 6,
+        "maximum_speed_time": 3,
+        "maximum_speed": 27,
+        "distance": 108,
+        "variant_set_id": "2024_P1_Q10_LINKED_02"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_03",
+      "variant_set_id": "2024_P1_Q10_LINKED_03",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-3t^2+24t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "256",
+      "expected": "256",
+      "demonstration": "Factor speed: -3t(t-8)=0.\nt=0 or t=8; use the later time.\nIntegrate: s(t)=-1t^3+12t^2+C.\nThe coefficients are -1 and 12.\ns(8)=-512+768.\ns(0)=0 gives C=0.\ns(8)=256 km.",
+      "alternative_working": [
+        "vmax=48; duration=8",
+        "distance=(2/3)*8*48",
+        "distance=256"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-3t(t-8)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-1; b=12",
+            "s(t)=-1t^3+12t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(8)=-512+768"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(8)=256",
+            "s(8)=256"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=48; duration=8",
+            "maximum speed=48"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*8*48",
+            "distance=2/3*8*48"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=256",
+            "s(8)=256"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=48 km/h",
+            "distance=maximum speed*8=384"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 3,
+        "linear_speed_coefficient": 24,
+        "duration_hours": 8,
+        "maximum_speed_time": 4,
+        "maximum_speed": 48,
+        "distance": 256,
+        "variant_set_id": "2024_P1_Q10_LINKED_03"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_04",
+      "variant_set_id": "2024_P1_Q10_LINKED_04",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-3t^2+30t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "500",
+      "expected": "500",
+      "demonstration": "Factor speed: -3t(t-10)=0.\nt=0 or t=10; use the later time.\nIntegrate: s(t)=-1t^3+15t^2+C.\nThe coefficients are -1 and 15.\ns(10)=-1000+1500.\ns(0)=0 gives C=0.\ns(10)=500 km.",
+      "alternative_working": [
+        "vmax=75; duration=10",
+        "distance=(2/3)*10*75",
+        "distance=500"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-3t(t-10)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-1; b=15",
+            "s(t)=-1t^3+15t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(10)=-1000+1500"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(10)=500",
+            "s(10)=500"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=75; duration=10",
+            "maximum speed=75"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*10*75",
+            "distance=2/3*10*75"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=500",
+            "s(10)=500"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=75 km/h",
+            "distance=maximum speed*10=750"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 3,
+        "linear_speed_coefficient": 30,
+        "duration_hours": 10,
+        "maximum_speed_time": 5,
+        "maximum_speed": 75,
+        "distance": 500,
+        "variant_set_id": "2024_P1_Q10_LINKED_04"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_05",
+      "variant_set_id": "2024_P1_Q10_LINKED_05",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-3t^2+36t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "864",
+      "expected": "864",
+      "demonstration": "Factor speed: -3t(t-12)=0.\nt=0 or t=12; use the later time.\nIntegrate: s(t)=-1t^3+18t^2+C.\nThe coefficients are -1 and 18.\ns(12)=-1728+2592.\ns(0)=0 gives C=0.\ns(12)=864 km.",
+      "alternative_working": [
+        "vmax=108; duration=12",
+        "distance=(2/3)*12*108",
+        "distance=864"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-3t(t-12)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=12"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-1; b=18",
+            "s(t)=-1t^3+18t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(12)=-1728+2592"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(12)=864",
+            "s(12)=864"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=108; duration=12",
+            "maximum speed=108"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*12*108",
+            "distance=2/3*12*108"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=864",
+            "s(12)=864"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=108 km/h",
+            "distance=maximum speed*12=1296"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 3,
+        "linear_speed_coefficient": 36,
+        "duration_hours": 12,
+        "maximum_speed_time": 6,
+        "maximum_speed": 108,
+        "distance": 864,
+        "variant_set_id": "2024_P1_Q10_LINKED_05"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_06",
+      "variant_set_id": "2024_P1_Q10_LINKED_06",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-3t^2+42t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "1372",
+      "expected": "1372",
+      "demonstration": "Factor speed: -3t(t-14)=0.\nt=0 or t=14; use the later time.\nIntegrate: s(t)=-1t^3+21t^2+C.\nThe coefficients are -1 and 21.\ns(14)=-2744+4116.\ns(0)=0 gives C=0.\ns(14)=1372 km.",
+      "alternative_working": [
+        "vmax=147; duration=14",
+        "distance=(2/3)*14*147",
+        "distance=1372"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-3t(t-14)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=14"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-1; b=21",
+            "s(t)=-1t^3+21t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(14)=-2744+4116"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(14)=1372",
+            "s(14)=1372"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=147; duration=14",
+            "maximum speed=147"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*14*147",
+            "distance=2/3*14*147"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=1372",
+            "s(14)=1372"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=147 km/h",
+            "distance=maximum speed*14=2058"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 3,
+        "linear_speed_coefficient": 42,
+        "duration_hours": 14,
+        "maximum_speed_time": 7,
+        "maximum_speed": 147,
+        "distance": 1372,
+        "variant_set_id": "2024_P1_Q10_LINKED_06"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_07",
+      "variant_set_id": "2024_P1_Q10_LINKED_07",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-6t^2+24t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "64",
+      "expected": "64",
+      "demonstration": "Factor speed: -6t(t-4)=0.\nt=0 or t=4; use the later time.\nIntegrate: s(t)=-2t^3+12t^2+C.\nThe coefficients are -2 and 12.\ns(4)=-128+192.\ns(0)=0 gives C=0.\ns(4)=64 km.",
+      "alternative_working": [
+        "vmax=24; duration=4",
+        "distance=(2/3)*4*24",
+        "distance=64"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-6t(t-4)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-2; b=12",
+            "s(t)=-2t^3+12t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(4)=-128+192"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(4)=64",
+            "s(4)=64"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=24; duration=4",
+            "maximum speed=24"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*4*24",
+            "distance=2/3*4*24"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=64",
+            "s(4)=64"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=24 km/h",
+            "distance=maximum speed*4=96"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 6,
+        "linear_speed_coefficient": 24,
+        "duration_hours": 4,
+        "maximum_speed_time": 2,
+        "maximum_speed": 24,
+        "distance": 64,
+        "variant_set_id": "2024_P1_Q10_LINKED_07"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_08",
+      "variant_set_id": "2024_P1_Q10_LINKED_08",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-6t^2+36t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "216",
+      "expected": "216",
+      "demonstration": "Factor speed: -6t(t-6)=0.\nt=0 or t=6; use the later time.\nIntegrate: s(t)=-2t^3+18t^2+C.\nThe coefficients are -2 and 18.\ns(6)=-432+648.\ns(0)=0 gives C=0.\ns(6)=216 km.",
+      "alternative_working": [
+        "vmax=54; duration=6",
+        "distance=(2/3)*6*54",
+        "distance=216"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-6t(t-6)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=6"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-2; b=18",
+            "s(t)=-2t^3+18t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(6)=-432+648"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(6)=216",
+            "s(6)=216"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=54; duration=6",
+            "maximum speed=54"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*6*54",
+            "distance=2/3*6*54"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=216",
+            "s(6)=216"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=54 km/h",
+            "distance=maximum speed*6=324"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 6,
+        "linear_speed_coefficient": 36,
+        "duration_hours": 6,
+        "maximum_speed_time": 3,
+        "maximum_speed": 54,
+        "distance": 216,
+        "variant_set_id": "2024_P1_Q10_LINKED_08"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_09",
+      "variant_set_id": "2024_P1_Q10_LINKED_09",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-6t^2+48t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "512",
+      "expected": "512",
+      "demonstration": "Factor speed: -6t(t-8)=0.\nt=0 or t=8; use the later time.\nIntegrate: s(t)=-2t^3+24t^2+C.\nThe coefficients are -2 and 24.\ns(8)=-1024+1536.\ns(0)=0 gives C=0.\ns(8)=512 km.",
+      "alternative_working": [
+        "vmax=96; duration=8",
+        "distance=(2/3)*8*96",
+        "distance=512"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-6t(t-8)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-2; b=24",
+            "s(t)=-2t^3+24t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(8)=-1024+1536"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(8)=512",
+            "s(8)=512"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=96; duration=8",
+            "maximum speed=96"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*8*96",
+            "distance=2/3*8*96"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=512",
+            "s(8)=512"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=96 km/h",
+            "distance=maximum speed*8=768"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 6,
+        "linear_speed_coefficient": 48,
+        "duration_hours": 8,
+        "maximum_speed_time": 4,
+        "maximum_speed": 96,
+        "distance": 512,
+        "variant_set_id": "2024_P1_Q10_LINKED_09"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_10",
+      "variant_set_id": "2024_P1_Q10_LINKED_10",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-6t^2+60t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "1000",
+      "expected": "1000",
+      "demonstration": "Factor speed: -6t(t-10)=0.\nt=0 or t=10; use the later time.\nIntegrate: s(t)=-2t^3+30t^2+C.\nThe coefficients are -2 and 30.\ns(10)=-2000+3000.\ns(0)=0 gives C=0.\ns(10)=1000 km.",
+      "alternative_working": [
+        "vmax=150; duration=10",
+        "distance=(2/3)*10*150",
+        "distance=1000"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-6t(t-10)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-2; b=30",
+            "s(t)=-2t^3+30t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(10)=-2000+3000"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(10)=1000",
+            "s(10)=1000"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=150; duration=10",
+            "maximum speed=150"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*10*150",
+            "distance=2/3*10*150"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=1000",
+            "s(10)=1000"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=150 km/h",
+            "distance=maximum speed*10=1500"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 6,
+        "linear_speed_coefficient": 60,
+        "duration_hours": 10,
+        "maximum_speed_time": 5,
+        "maximum_speed": 150,
+        "distance": 1000,
+        "variant_set_id": "2024_P1_Q10_LINKED_10"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_11",
+      "variant_set_id": "2024_P1_Q10_LINKED_11",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-6t^2+72t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "1728",
+      "expected": "1728",
+      "demonstration": "Factor speed: -6t(t-12)=0.\nt=0 or t=12; use the later time.\nIntegrate: s(t)=-2t^3+36t^2+C.\nThe coefficients are -2 and 36.\ns(12)=-3456+5184.\ns(0)=0 gives C=0.\ns(12)=1728 km.",
+      "alternative_working": [
+        "vmax=216; duration=12",
+        "distance=(2/3)*12*216",
+        "distance=1728"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-6t(t-12)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=12"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-2; b=36",
+            "s(t)=-2t^3+36t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(12)=-3456+5184"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(12)=1728",
+            "s(12)=1728"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=216; duration=12",
+            "maximum speed=216"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*12*216",
+            "distance=2/3*12*216"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=1728",
+            "s(12)=1728"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=216 km/h",
+            "distance=maximum speed*12=2592"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 6,
+        "linear_speed_coefficient": 72,
+        "duration_hours": 12,
+        "maximum_speed_time": 6,
+        "maximum_speed": 216,
+        "distance": 1728,
+        "variant_set_id": "2024_P1_Q10_LINKED_11"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_12",
+      "variant_set_id": "2024_P1_Q10_LINKED_12",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-6t^2+84t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "2744",
+      "expected": "2744",
+      "demonstration": "Factor speed: -6t(t-14)=0.\nt=0 or t=14; use the later time.\nIntegrate: s(t)=-2t^3+42t^2+C.\nThe coefficients are -2 and 42.\ns(14)=-5488+8232.\ns(0)=0 gives C=0.\ns(14)=2744 km.",
+      "alternative_working": [
+        "vmax=294; duration=14",
+        "distance=(2/3)*14*294",
+        "distance=2744"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-6t(t-14)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=14"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-2; b=42",
+            "s(t)=-2t^3+42t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(14)=-5488+8232"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(14)=2744",
+            "s(14)=2744"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=294; duration=14",
+            "maximum speed=294"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*14*294",
+            "distance=2/3*14*294"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=2744",
+            "s(14)=2744"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=294 km/h",
+            "distance=maximum speed*14=4116"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 6,
+        "linear_speed_coefficient": 84,
+        "duration_hours": 14,
+        "maximum_speed_time": 7,
+        "maximum_speed": 294,
+        "distance": 2744,
+        "variant_set_id": "2024_P1_Q10_LINKED_12"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_13",
+      "variant_set_id": "2024_P1_Q10_LINKED_13",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-9t^2+36t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "96",
+      "expected": "96",
+      "demonstration": "Factor speed: -9t(t-4)=0.\nt=0 or t=4; use the later time.\nIntegrate: s(t)=-3t^3+18t^2+C.\nThe coefficients are -3 and 18.\ns(4)=-192+288.\ns(0)=0 gives C=0.\ns(4)=96 km.",
+      "alternative_working": [
+        "vmax=36; duration=4",
+        "distance=(2/3)*4*36",
+        "distance=96"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-9t(t-4)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-3; b=18",
+            "s(t)=-3t^3+18t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(4)=-192+288"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(4)=96",
+            "s(4)=96"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=36; duration=4",
+            "maximum speed=36"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*4*36",
+            "distance=2/3*4*36"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=96",
+            "s(4)=96"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=36 km/h",
+            "distance=maximum speed*4=144"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 9,
+        "linear_speed_coefficient": 36,
+        "duration_hours": 4,
+        "maximum_speed_time": 2,
+        "maximum_speed": 36,
+        "distance": 96,
+        "variant_set_id": "2024_P1_Q10_LINKED_13"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_14",
+      "variant_set_id": "2024_P1_Q10_LINKED_14",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-9t^2+54t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "324",
+      "expected": "324",
+      "demonstration": "Factor speed: -9t(t-6)=0.\nt=0 or t=6; use the later time.\nIntegrate: s(t)=-3t^3+27t^2+C.\nThe coefficients are -3 and 27.\ns(6)=-648+972.\ns(0)=0 gives C=0.\ns(6)=324 km.",
+      "alternative_working": [
+        "vmax=81; duration=6",
+        "distance=(2/3)*6*81",
+        "distance=324"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-9t(t-6)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=6"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-3; b=27",
+            "s(t)=-3t^3+27t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(6)=-648+972"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(6)=324",
+            "s(6)=324"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=81; duration=6",
+            "maximum speed=81"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*6*81",
+            "distance=2/3*6*81"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=324",
+            "s(6)=324"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=81 km/h",
+            "distance=maximum speed*6=486"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 9,
+        "linear_speed_coefficient": 54,
+        "duration_hours": 6,
+        "maximum_speed_time": 3,
+        "maximum_speed": 81,
+        "distance": 324,
+        "variant_set_id": "2024_P1_Q10_LINKED_14"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_15",
+      "variant_set_id": "2024_P1_Q10_LINKED_15",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-9t^2+72t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "768",
+      "expected": "768",
+      "demonstration": "Factor speed: -9t(t-8)=0.\nt=0 or t=8; use the later time.\nIntegrate: s(t)=-3t^3+36t^2+C.\nThe coefficients are -3 and 36.\ns(8)=-1536+2304.\ns(0)=0 gives C=0.\ns(8)=768 km.",
+      "alternative_working": [
+        "vmax=144; duration=8",
+        "distance=(2/3)*8*144",
+        "distance=768"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-9t(t-8)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-3; b=36",
+            "s(t)=-3t^3+36t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(8)=-1536+2304"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(8)=768",
+            "s(8)=768"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=144; duration=8",
+            "maximum speed=144"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*8*144",
+            "distance=2/3*8*144"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=768",
+            "s(8)=768"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=144 km/h",
+            "distance=maximum speed*8=1152"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 9,
+        "linear_speed_coefficient": 72,
+        "duration_hours": 8,
+        "maximum_speed_time": 4,
+        "maximum_speed": 144,
+        "distance": 768,
+        "variant_set_id": "2024_P1_Q10_LINKED_15"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_16",
+      "variant_set_id": "2024_P1_Q10_LINKED_16",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-9t^2+90t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "1500",
+      "expected": "1500",
+      "demonstration": "Factor speed: -9t(t-10)=0.\nt=0 or t=10; use the later time.\nIntegrate: s(t)=-3t^3+45t^2+C.\nThe coefficients are -3 and 45.\ns(10)=-3000+4500.\ns(0)=0 gives C=0.\ns(10)=1500 km.",
+      "alternative_working": [
+        "vmax=225; duration=10",
+        "distance=(2/3)*10*225",
+        "distance=1500"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-9t(t-10)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-3; b=45",
+            "s(t)=-3t^3+45t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(10)=-3000+4500"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(10)=1500",
+            "s(10)=1500"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=225; duration=10",
+            "maximum speed=225"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*10*225",
+            "distance=2/3*10*225"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=1500",
+            "s(10)=1500"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=225 km/h",
+            "distance=maximum speed*10=2250"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 9,
+        "linear_speed_coefficient": 90,
+        "duration_hours": 10,
+        "maximum_speed_time": 5,
+        "maximum_speed": 225,
+        "distance": 1500,
+        "variant_set_id": "2024_P1_Q10_LINKED_16"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_17",
+      "variant_set_id": "2024_P1_Q10_LINKED_17",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-9t^2+108t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "2592",
+      "expected": "2592",
+      "demonstration": "Factor speed: -9t(t-12)=0.\nt=0 or t=12; use the later time.\nIntegrate: s(t)=-3t^3+54t^2+C.\nThe coefficients are -3 and 54.\ns(12)=-5184+7776.\ns(0)=0 gives C=0.\ns(12)=2592 km.",
+      "alternative_working": [
+        "vmax=324; duration=12",
+        "distance=(2/3)*12*324",
+        "distance=2592"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-9t(t-12)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=12"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-3; b=54",
+            "s(t)=-3t^3+54t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(12)=-5184+7776"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(12)=2592",
+            "s(12)=2592"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=324; duration=12",
+            "maximum speed=324"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*12*324",
+            "distance=2/3*12*324"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=2592",
+            "s(12)=2592"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=324 km/h",
+            "distance=maximum speed*12=3888"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 9,
+        "linear_speed_coefficient": 108,
+        "duration_hours": 12,
+        "maximum_speed_time": 6,
+        "maximum_speed": 324,
+        "distance": 2592,
+        "variant_set_id": "2024_P1_Q10_LINKED_17"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_18",
+      "variant_set_id": "2024_P1_Q10_LINKED_18",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-9t^2+126t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "4116",
+      "expected": "4116",
+      "demonstration": "Factor speed: -9t(t-14)=0.\nt=0 or t=14; use the later time.\nIntegrate: s(t)=-3t^3+63t^2+C.\nThe coefficients are -3 and 63.\ns(14)=-8232+12348.\ns(0)=0 gives C=0.\ns(14)=4116 km.",
+      "alternative_working": [
+        "vmax=441; duration=14",
+        "distance=(2/3)*14*441",
+        "distance=4116"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-9t(t-14)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=14"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-3; b=63",
+            "s(t)=-3t^3+63t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(14)=-8232+12348"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(14)=4116",
+            "s(14)=4116"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=441; duration=14",
+            "maximum speed=441"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*14*441",
+            "distance=2/3*14*441"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=4116",
+            "s(14)=4116"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=441 km/h",
+            "distance=maximum speed*14=6174"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 9,
+        "linear_speed_coefficient": 126,
+        "duration_hours": 14,
+        "maximum_speed_time": 7,
+        "maximum_speed": 441,
+        "distance": 4116,
+        "variant_set_id": "2024_P1_Q10_LINKED_18"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_19",
+      "variant_set_id": "2024_P1_Q10_LINKED_19",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-12t^2+48t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "128",
+      "expected": "128",
+      "demonstration": "Factor speed: -12t(t-4)=0.\nt=0 or t=4; use the later time.\nIntegrate: s(t)=-4t^3+24t^2+C.\nThe coefficients are -4 and 24.\ns(4)=-256+384.\ns(0)=0 gives C=0.\ns(4)=128 km.",
+      "alternative_working": [
+        "vmax=48; duration=4",
+        "distance=(2/3)*4*48",
+        "distance=128"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-12t(t-4)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-4; b=24",
+            "s(t)=-4t^3+24t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(4)=-256+384"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(4)=128",
+            "s(4)=128"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=48; duration=4",
+            "maximum speed=48"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*4*48",
+            "distance=2/3*4*48"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=128",
+            "s(4)=128"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=48 km/h",
+            "distance=maximum speed*4=192"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 12,
+        "linear_speed_coefficient": 48,
+        "duration_hours": 4,
+        "maximum_speed_time": 2,
+        "maximum_speed": 48,
+        "distance": 128,
+        "variant_set_id": "2024_P1_Q10_LINKED_19"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_20",
+      "variant_set_id": "2024_P1_Q10_LINKED_20",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-12t^2+72t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "432",
+      "expected": "432",
+      "demonstration": "Factor speed: -12t(t-6)=0.\nt=0 or t=6; use the later time.\nIntegrate: s(t)=-4t^3+36t^2+C.\nThe coefficients are -4 and 36.\ns(6)=-864+1296.\ns(0)=0 gives C=0.\ns(6)=432 km.",
+      "alternative_working": [
+        "vmax=108; duration=6",
+        "distance=(2/3)*6*108",
+        "distance=432"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-12t(t-6)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=6"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-4; b=36",
+            "s(t)=-4t^3+36t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(6)=-864+1296"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(6)=432",
+            "s(6)=432"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=108; duration=6",
+            "maximum speed=108"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*6*108",
+            "distance=2/3*6*108"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=432",
+            "s(6)=432"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=108 km/h",
+            "distance=maximum speed*6=648"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 12,
+        "linear_speed_coefficient": 72,
+        "duration_hours": 6,
+        "maximum_speed_time": 3,
+        "maximum_speed": 108,
+        "distance": 432,
+        "variant_set_id": "2024_P1_Q10_LINKED_20"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_21",
+      "variant_set_id": "2024_P1_Q10_LINKED_21",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-12t^2+96t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "1024",
+      "expected": "1024",
+      "demonstration": "Factor speed: -12t(t-8)=0.\nt=0 or t=8; use the later time.\nIntegrate: s(t)=-4t^3+48t^2+C.\nThe coefficients are -4 and 48.\ns(8)=-2048+3072.\ns(0)=0 gives C=0.\ns(8)=1024 km.",
+      "alternative_working": [
+        "vmax=192; duration=8",
+        "distance=(2/3)*8*192",
+        "distance=1024"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-12t(t-8)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-4; b=48",
+            "s(t)=-4t^3+48t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(8)=-2048+3072"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(8)=1024",
+            "s(8)=1024"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=192; duration=8",
+            "maximum speed=192"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*8*192",
+            "distance=2/3*8*192"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=1024",
+            "s(8)=1024"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=192 km/h",
+            "distance=maximum speed*8=1536"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 12,
+        "linear_speed_coefficient": 96,
+        "duration_hours": 8,
+        "maximum_speed_time": 4,
+        "maximum_speed": 192,
+        "distance": 1024,
+        "variant_set_id": "2024_P1_Q10_LINKED_21"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_22",
+      "variant_set_id": "2024_P1_Q10_LINKED_22",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-12t^2+120t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "2000",
+      "expected": "2000",
+      "demonstration": "Factor speed: -12t(t-10)=0.\nt=0 or t=10; use the later time.\nIntegrate: s(t)=-4t^3+60t^2+C.\nThe coefficients are -4 and 60.\ns(10)=-4000+6000.\ns(0)=0 gives C=0.\ns(10)=2000 km.",
+      "alternative_working": [
+        "vmax=300; duration=10",
+        "distance=(2/3)*10*300",
+        "distance=2000"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-12t(t-10)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-4; b=60",
+            "s(t)=-4t^3+60t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(10)=-4000+6000"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(10)=2000",
+            "s(10)=2000"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=300; duration=10",
+            "maximum speed=300"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*10*300",
+            "distance=2/3*10*300"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=2000",
+            "s(10)=2000"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=300 km/h",
+            "distance=maximum speed*10=3000"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 12,
+        "linear_speed_coefficient": 120,
+        "duration_hours": 10,
+        "maximum_speed_time": 5,
+        "maximum_speed": 300,
+        "distance": 2000,
+        "variant_set_id": "2024_P1_Q10_LINKED_22"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_23",
+      "variant_set_id": "2024_P1_Q10_LINKED_23",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-12t^2+144t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "3456",
+      "expected": "3456",
+      "demonstration": "Factor speed: -12t(t-12)=0.\nt=0 or t=12; use the later time.\nIntegrate: s(t)=-4t^3+72t^2+C.\nThe coefficients are -4 and 72.\ns(12)=-6912+10368.\ns(0)=0 gives C=0.\ns(12)=3456 km.",
+      "alternative_working": [
+        "vmax=432; duration=12",
+        "distance=(2/3)*12*432",
+        "distance=3456"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-12t(t-12)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=12"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-4; b=72",
+            "s(t)=-4t^3+72t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(12)=-6912+10368"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(12)=3456",
+            "s(12)=3456"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=432; duration=12",
+            "maximum speed=432"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*12*432",
+            "distance=2/3*12*432"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=3456",
+            "s(12)=3456"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=432 km/h",
+            "distance=maximum speed*12=5184"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 12,
+        "linear_speed_coefficient": 144,
+        "duration_hours": 12,
+        "maximum_speed_time": 6,
+        "maximum_speed": 432,
+        "distance": 3456,
+        "variant_set_id": "2024_P1_Q10_LINKED_23"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_24",
+      "variant_set_id": "2024_P1_Q10_LINKED_24",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-12t^2+168t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "5488",
+      "expected": "5488",
+      "demonstration": "Factor speed: -12t(t-14)=0.\nt=0 or t=14; use the later time.\nIntegrate: s(t)=-4t^3+84t^2+C.\nThe coefficients are -4 and 84.\ns(14)=-10976+16464.\ns(0)=0 gives C=0.\ns(14)=5488 km.",
+      "alternative_working": [
+        "vmax=588; duration=14",
+        "distance=(2/3)*14*588",
+        "distance=5488"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-12t(t-14)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=14"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-4; b=84",
+            "s(t)=-4t^3+84t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(14)=-10976+16464"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(14)=5488",
+            "s(14)=5488"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=588; duration=14",
+            "maximum speed=588"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*14*588",
+            "distance=2/3*14*588"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=5488",
+            "s(14)=5488"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=588 km/h",
+            "distance=maximum speed*14=8232"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 12,
+        "linear_speed_coefficient": 168,
+        "duration_hours": 14,
+        "maximum_speed_time": 7,
+        "maximum_speed": 588,
+        "distance": 5488,
+        "variant_set_id": "2024_P1_Q10_LINKED_24"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_25",
+      "variant_set_id": "2024_P1_Q10_LINKED_25",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-15t^2+60t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "160",
+      "expected": "160",
+      "demonstration": "Factor speed: -15t(t-4)=0.\nt=0 or t=4; use the later time.\nIntegrate: s(t)=-5t^3+30t^2+C.\nThe coefficients are -5 and 30.\ns(4)=-320+480.\ns(0)=0 gives C=0.\ns(4)=160 km.",
+      "alternative_working": [
+        "vmax=60; duration=4",
+        "distance=(2/3)*4*60",
+        "distance=160"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-15t(t-4)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-5; b=30",
+            "s(t)=-5t^3+30t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(4)=-320+480"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(4)=160",
+            "s(4)=160"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=60; duration=4",
+            "maximum speed=60"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*4*60",
+            "distance=2/3*4*60"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=160",
+            "s(4)=160"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=60 km/h",
+            "distance=maximum speed*4=240"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 15,
+        "linear_speed_coefficient": 60,
+        "duration_hours": 4,
+        "maximum_speed_time": 2,
+        "maximum_speed": 60,
+        "distance": 160,
+        "variant_set_id": "2024_P1_Q10_LINKED_25"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_26",
+      "variant_set_id": "2024_P1_Q10_LINKED_26",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-15t^2+90t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "540",
+      "expected": "540",
+      "demonstration": "Factor speed: -15t(t-6)=0.\nt=0 or t=6; use the later time.\nIntegrate: s(t)=-5t^3+45t^2+C.\nThe coefficients are -5 and 45.\ns(6)=-1080+1620.\ns(0)=0 gives C=0.\ns(6)=540 km.",
+      "alternative_working": [
+        "vmax=135; duration=6",
+        "distance=(2/3)*6*135",
+        "distance=540"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-15t(t-6)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=6"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-5; b=45",
+            "s(t)=-5t^3+45t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(6)=-1080+1620"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(6)=540",
+            "s(6)=540"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=135; duration=6",
+            "maximum speed=135"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*6*135",
+            "distance=2/3*6*135"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=540",
+            "s(6)=540"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=135 km/h",
+            "distance=maximum speed*6=810"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 15,
+        "linear_speed_coefficient": 90,
+        "duration_hours": 6,
+        "maximum_speed_time": 3,
+        "maximum_speed": 135,
+        "distance": 540,
+        "variant_set_id": "2024_P1_Q10_LINKED_26"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_27",
+      "variant_set_id": "2024_P1_Q10_LINKED_27",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-15t^2+120t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "1280",
+      "expected": "1280",
+      "demonstration": "Factor speed: -15t(t-8)=0.\nt=0 or t=8; use the later time.\nIntegrate: s(t)=-5t^3+60t^2+C.\nThe coefficients are -5 and 60.\ns(8)=-2560+3840.\ns(0)=0 gives C=0.\ns(8)=1280 km.",
+      "alternative_working": [
+        "vmax=240; duration=8",
+        "distance=(2/3)*8*240",
+        "distance=1280"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-15t(t-8)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-5; b=60",
+            "s(t)=-5t^3+60t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(8)=-2560+3840"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(8)=1280",
+            "s(8)=1280"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=240; duration=8",
+            "maximum speed=240"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*8*240",
+            "distance=2/3*8*240"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=1280",
+            "s(8)=1280"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=240 km/h",
+            "distance=maximum speed*8=1920"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 15,
+        "linear_speed_coefficient": 120,
+        "duration_hours": 8,
+        "maximum_speed_time": 4,
+        "maximum_speed": 240,
+        "distance": 1280,
+        "variant_set_id": "2024_P1_Q10_LINKED_27"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_28",
+      "variant_set_id": "2024_P1_Q10_LINKED_28",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-15t^2+150t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "2500",
+      "expected": "2500",
+      "demonstration": "Factor speed: -15t(t-10)=0.\nt=0 or t=10; use the later time.\nIntegrate: s(t)=-5t^3+75t^2+C.\nThe coefficients are -5 and 75.\ns(10)=-5000+7500.\ns(0)=0 gives C=0.\ns(10)=2500 km.",
+      "alternative_working": [
+        "vmax=375; duration=10",
+        "distance=(2/3)*10*375",
+        "distance=2500"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-15t(t-10)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-5; b=75",
+            "s(t)=-5t^3+75t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(10)=-5000+7500"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(10)=2500",
+            "s(10)=2500"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=375; duration=10",
+            "maximum speed=375"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*10*375",
+            "distance=2/3*10*375"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=2500",
+            "s(10)=2500"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=375 km/h",
+            "distance=maximum speed*10=3750"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 15,
+        "linear_speed_coefficient": 150,
+        "duration_hours": 10,
+        "maximum_speed_time": 5,
+        "maximum_speed": 375,
+        "distance": 2500,
+        "variant_set_id": "2024_P1_Q10_LINKED_28"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_29",
+      "variant_set_id": "2024_P1_Q10_LINKED_29",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-15t^2+180t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "4320",
+      "expected": "4320",
+      "demonstration": "Factor speed: -15t(t-12)=0.\nt=0 or t=12; use the later time.\nIntegrate: s(t)=-5t^3+90t^2+C.\nThe coefficients are -5 and 90.\ns(12)=-8640+12960.\ns(0)=0 gives C=0.\ns(12)=4320 km.",
+      "alternative_working": [
+        "vmax=540; duration=12",
+        "distance=(2/3)*12*540",
+        "distance=4320"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-15t(t-12)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=12"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-5; b=90",
+            "s(t)=-5t^3+90t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(12)=-8640+12960"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(12)=4320",
+            "s(12)=4320"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=540; duration=12",
+            "maximum speed=540"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*12*540",
+            "distance=2/3*12*540"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=4320",
+            "s(12)=4320"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=540 km/h",
+            "distance=maximum speed*12=6480"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 15,
+        "linear_speed_coefficient": 180,
+        "duration_hours": 12,
+        "maximum_speed_time": 6,
+        "maximum_speed": 540,
+        "distance": 4320,
+        "variant_set_id": "2024_P1_Q10_LINKED_29"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q10.2_SET_30",
+      "variant_set_id": "2024_P1_Q10_LINKED_30",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.model",
+      "variant_question": "A cyclist's speed is s'(t)=-15t^2+210t km/h. The ride begins at t=0 with s(0)=0 and ends at the later zero of the speed function. Find the distance travelled.",
+      "expected_answer": "6860",
+      "expected": "6860",
+      "demonstration": "Factor speed: -15t(t-14)=0.\nt=0 or t=14; use the later time.\nIntegrate: s(t)=-5t^3+105t^2+C.\nThe coefficients are -5 and 105.\ns(14)=-13720+20580.\ns(0)=0 gives C=0.\ns(14)=6860 km.",
+      "alternative_working": [
+        "vmax=735; duration=14",
+        "distance=(2/3)*14*735",
+        "distance=6860"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Factor speed to find departure and stop times",
+          "marks": 1,
+          "forms": [
+            "-15t(t-14)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Select the later time",
+          "marks": 1,
+          "forms": [
+            "t=0 or t=14"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Integrate speed and identify coefficients",
+          "marks": 1,
+          "forms": [
+            "a=-5; b=105",
+            "s(t)=-5t^3+105t^2+C"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Substitute the stopping time",
+          "marks": 1,
+          "forms": [
+            "s(14)=-13720+20580"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Use the initial distance and evaluate",
+          "marks": 1,
+          "forms": [
+            "s(0)=0 gives C=0; s(14)=6860",
+            "s(14)=6860"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Recognize the quadratic area relation",
+          "marks": 1,
+          "forms": [
+            "vmax=735; duration=14",
+            "maximum speed=735"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use the exact area ratio",
+          "marks": 1,
+          "forms": [
+            "distance=(2/3)*14*735",
+            "distance=2/3*14*735"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Evaluate the distance",
+          "marks": 3,
+          "forms": [
+            "distance=6860",
+            "s(14)=6860"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "maximum speed=735 km/h",
+            "distance=maximum speed*14=10290"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "quadratic_speed_coefficient": 15,
+        "linear_speed_coefficient": 210,
+        "duration_hours": 14,
+        "maximum_speed_time": 7,
+        "maximum_speed": 735,
+        "distance": 6860,
+        "variant_set_id": "2024_P1_Q10_LINKED_30"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "objective_id": "TO_2022_P1_Q7_3_GRADIENT_AND_CONCAVITY",
+  "question_id": "2022_P1_Q7.3",
+  "skill_id": "calculus.cubic",
+  "source": {
+    "exam_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "exam_page": 7,
+    "memo_page": 15,
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A",
+    "diagnostic_source": "data/raw/diagnostic_reports/2022_maths_diagnostic_part1.pdf",
+    "diagnostic_sha256": "1236F2BE498F82CB0FD1D2DD8056191EAF343CA20CB8071C6684690C7940E296",
+    "diagnostic_reference": "Printed p. 205; processed diagnostic row year=2022, question_number=7.0."
+  },
+  "trigger_misconception": null,
+  "diagnostic_policy": {
+    "population_evidence": "The DBE report says many candidates substituted incorrectly into the second derivative and confused the condition for a minimum gradient with the point ordinate -7.",
+    "observations": [
+      "The work sets g''(-1)=-7 rather than g''(-1)=0.",
+      "The work uses the given ordinate -7 as the second-derivative value."
+    ],
+    "inference_rule": "This is population evidence. Apply a label only from matching work; answer-only and missing work remain unclassified.",
+    "missing_work": "unclassified"
+  },
+  "authoring_provenance": "official_exam_and_authentic_memo; answers independently recomputed; diagnostic evidence is bounded population context",
+  "lesson": {
+    "concept": "The gradient function is g'; a minimum of g' occurs where g''=0. The sign of g'' determines concavity of g.",
+    "why": "Separate the condition for a stationary gradient from the condition for concavity on an interval.",
+    "example": {
+      "problem": "For p'(x)=3x^2+6x+c, where is p concave up?",
+      "work": [
+        "p''(x)=6x+6.",
+        "p'' is zero at x=-1, the minimum point of the upward-opening p'.",
+        "p''(x)>0 when x>-1."
+      ]
+    },
+    "probe": {
+      "problem": "For g'(x)=3x^2+6x+4, where is g concave up?",
+      "hint": "Differentiate g' and solve g''(x)>0.",
+      "expected": "x>-1"
+    }
+  },
+  "learner_message": "Differentiate g' and solve g''(x)>0."
+}

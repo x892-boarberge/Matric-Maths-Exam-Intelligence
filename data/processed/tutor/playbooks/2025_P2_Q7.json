@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "playbook_id": "2025_P2_Q7_S7_V1",
+  "question_id": "2025_P2_Q7",
+  "question_version": "2025-11-P2-Q7-v1",
+  "authoring_status": "draft_awaiting_independent_mathematical_QA",
+  "activation_status": "draft_only_formative_practice_not_mastery_eligible",
+  "formal_mastery_eligible": false,
+  "source": {
+    "exam_document": "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+    "exam_printed_page": 8,
+    "exam_sha256": "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+    "official_memo_document": "data/raw/memos/2025_nov_p2_memo_maths_official_dbe.pdf",
+    "memo_printed_pages": [17],
+    "memo_sha256": "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+    "excluded_misidentified_memo": "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+    "excluded_misidentified_memo_sha256": "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+    "source_review": "Original examination printed page 8 and authentic bilingual DBE Mathematics P2 marking-guideline printed page 17 visually inspected. The original exam diagram shows f(x)=cos 2x only; the requested g graph is a learner construction and must not be pre-rendered as an answer."
+  },
+  "source_question_text": "7.1 Write down the period of f(x)=cos 2x. (1) 7.2 Draw g(x)=tan 2x - 1 for x in [-135 degrees,135 degrees]. (3) 7.3 Translate f 45 degrees left to form h; determine h. (1) 7.4 Write the range of h. (1) 7.5 Solve (1-tan 2x)(cos 2x) >= 0 for x in [0 degrees,135 degrees]. (4)",
+  "examiner_fingerprint": {
+    "shared_with_official": "Period and phase of trigonometric graphs; construct a tangent graph from asymptotes, monotonic shape and intercepts; translate a cosine graph; identify a bounded range; solve a trigonometric inequality while respecting tangent's undefined points.",
+    "status": "Author-inferred structural fingerprint, not a DBE label.",
+    "diagram": "Use the original exam page 8 source image, containing only the given cosine graph. Do not show a completed graph of g during independent practice."
+  },
+  "teaching_policy": {
+    "missing_working": "missing evidence, not misconception",
+    "diagnosis": "Record graph features and interval reasoning that are actually present. An unrecognized but mathematically valid drawing or interval notation remains uncertain pending review.",
+    "learner_misconceptions": "No Question 7 learner misconception data is claimed.",
+    "alternatives": "Use mathematical graph properties and the official source axes; do not infer exact diagram coordinates or measurements from scale."
+  },
+  "subquestions": [
+    {
+      "n": "7.1",
+      "question_id": "2025_P2_Q7.1",
+      "skill_id": "trig.graph",
+      "marks": 1,
+      "official_prompt": "Write down the period of f(x)=cos 2x.",
+      "expected": "180 degrees.",
+      "worked_solution": [
+        "The period of cos(bx), with x measured in degrees, is 360 degrees divided by |b|.",
+        "For f(x)=cos 2x, the period is 360 degrees / 2 = 180 degrees."
+      ],
+      "official_memo_ticks": ["1 mark: 180 degrees."],
+      "teaching_objective_id": "TO_2025_P2_Q7_7_1_PERIOD_V1",
+      "hints": [
+        "For cos(bx), compare the input angle change with a full 360-degree cycle.",
+        "Set 2(x+T)=2x+360 degrees and solve for T."
+      ],
+      "diagnosis": "A wrong period is an observed coefficient-period relation issue only if the learner shows that calculation; a bare answer provides no diagnostic reason.",
+      "valid_alternative_methods": ["Read the repeated peak-to-peak distance from the original f graph: it is 180 degrees."] ,
+      "diagram_status": "The original f graph is supplied on printed page 8; no derived g graph is required for this item.",
+      "source_memo_printed_pages": [17],
+      "marking_status": "draft_source_answer_checked_independent_QA_pending"
+    },
+    {
+      "n": "7.2",
+      "question_id": "2025_P2_Q7.2",
+      "skill_id": "trig.graph",
+      "marks": 3,
+      "official_prompt": "On the axes provided in the ANSWER BOOK, draw g(x)=tan 2x - 1 for x in [-135 degrees,135 degrees].",
+      "expected": "For g(x)=tan 2x-1, vertical asymptotes satisfy cos 2x=0: x=-135,-45,45,135 degrees within the stated closed interval, where the function is undefined. The three increasing branches have x-intercepts (-67.5,0), (22.5,0), (112.5,0) and y-intercept (0,-1).",
+      "worked_solution": [
+        "The period of tan 2x is 180 degrees / 2 = 90 degrees.",
+        "Vertical asymptotes occur when 2x=90 degrees+180 degrees k, so x=45 degrees+90 degrees k. Within [-135,135], these are -135,-45,45,135 degrees; no function value is plotted at an asymptote.",
+        "Set g(x)=0: tan 2x=1, so 2x=45 degrees+180 degrees k and x=22.5 degrees+90 degrees k. In the interval the x-intercepts are -67.5, 22.5 and 112.5 degrees.",
+        "At x=0, g(0)=-1, so the y-intercept is (0,-1). Tangent is increasing on each interval between consecutive asymptotes; sketch each branch with the correct asymptotic behavior."
+      ],
+      "official_memo_ticks": [
+        "1 mark: asymptotes shown in the memo graph.",
+        "1 mark: correct increasing tangent-branch shape.",
+        "1 mark: intercepts with the axes as shown in the memo graph."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q7_7_2_TAN_GRAPH_V1",
+      "hints": [
+        "A tangent graph is undefined where its cosine denominator is zero. Solve cos 2x=0 within the stated interval.",
+        "For x-intercepts set tan 2x-1=0; for the y-intercept substitute x=0.",
+        "Mark the asymptotes and intercepts first, then draw increasing branches between the asymptotes. Keep the original f graph separate from the new g construction."
+      ],
+      "diagnosis": "Track asymptote positions, intercepts, vertical shift, and branch direction separately. A curve that is not recognized by the existing graph parser must be marked unrecognized/uncertain, not treated as a specific misconception. Do not award formal marks for unparsed strokes.",
+      "valid_alternative_methods": [
+        "Use the period and phase-shift properties of the basic tangent graph, then verify each intercept by substitution."
+      ],
+      "diagram_status": "The displayed asset is the source examination page 8 and contains only f. The target g graph is answer-bearing and must not be rendered for independent assessment.",
+      "source_memo_printed_pages": [17],
+      "marking_status": "draft_official_three_feature_categories_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "7.3",
+      "question_id": "2025_P2_Q7.3",
+      "skill_id": "trig.graph",
+      "marks": 1,
+      "official_prompt": "Graph f is translated 45 degrees to the left to form h. Determine the equation of h in simplest form.",
+      "expected": "h(x)=cos(2(x+45 degrees))=cos(2x+90 degrees)=-sin 2x.",
+      "worked_solution": [
+        "A translation of 45 degrees to the left replaces x with x+45 degrees.",
+        "h(x)=f(x+45 degrees)=cos(2(x+45 degrees))=cos(2x+90 degrees)=-sin 2x."
+      ],
+      "official_memo_ticks": ["1 mark: h(x)=-sin 2x."],
+      "teaching_objective_id": "TO_2025_P2_Q7_7_3_LEFT_TRANSLATION_V1",
+      "hints": ["A horizontal shift left uses x+45 degrees inside the function.", "Substitute x+45 into cos 2x, then use cos(theta+90 degrees)=-sin(theta)."],
+      "diagnosis": "A sign or shift-direction error is observed only when the substitution is shown; a final expression alone does not establish which step was misunderstood.",
+      "valid_alternative_methods": ["Read the shifted graph's zeros and turning points from the original cosine graph and match them to -sin 2x."],
+      "diagram_status": "The original f graph is supplied on printed page 8; no generated answer graph is shown.",
+      "source_memo_printed_pages": [17],
+      "marking_status": "draft_source_answer_checked_independent_QA_pending"
+    },
+    {
+      "n": "7.4",
+      "question_id": "2025_P2_Q7.4",
+      "skill_id": "trig.graph",
+      "marks": 1,
+      "official_prompt": "Write down the range of h.",
+      "expected": "-1 <= h(x) <= 1, equivalently h(x) in [-1,1].",
+      "worked_solution": ["h(x)=-sin 2x; sine values lie from -1 to 1 inclusive, so the range is [-1,1]."],
+      "official_memo_ticks": ["1 mark: y in [-1,1] or -1 <= y <= 1."],
+      "teaching_objective_id": "TO_2025_P2_Q7_7_4_RANGE_V1",
+      "hints": ["A horizontal shift does not change the range of cosine.", "The sine function has minimum -1 and maximum 1, both attained."],
+      "diagnosis": "A missing endpoint is an observed interval-notation issue only if the learner wrote an open range; an omitted explanation in a one-mark write-down item is not evidence of misconception.",
+      "valid_alternative_methods": ["The given cosine graph has extrema -1 and 1, and a horizontal translation preserves them."],
+      "diagram_status": "No additional diagram is required.",
+      "source_memo_printed_pages": [17],
+      "marking_status": "draft_source_answer_checked_independent_QA_pending"
+    },
+    {
+      "n": "7.5",
+      "question_id": "2025_P2_Q7.5",
+      "skill_id": "trig.inequality",
+      "marks": 4,
+      "official_prompt": "Determine x for which (1-tan 2x)(cos 2x) >= 0 for x in [0 degrees,135 degrees].",
+      "expected": "x in [0 degrees,22.5 degrees] union [112.5 degrees,135 degrees). The expression is undefined at x=45 and x=135 degrees; 135 is excluded, and x=45 is outside the solution intervals.",
+      "worked_solution": [
+        "Solve 1-tan 2x=0: tan 2x=1, giving x=22.5 degrees in the stated interval (and the next solution 112.5 degrees).",
+        "The expression is undefined when cos 2x=0, at x=45 and 135 degrees; neither can be included.",
+        "A sign chart on [0,135) gives nonnegative product on [0,22.5] and [112.5,135). At each tan 2x=1 zero, the product is zero and the endpoint is included.",
+        "Therefore x in [0 degrees,22.5 degrees] union [112.5 degrees,135 degrees)."
+      ],
+      "official_memo_ticks": [
+        "1 mark: x=22.5 degrees (the tangent-equals-one boundary used in the official solution).",
+        "1 mark: rewrite the inequality as (tan 2x-1)(cos 2x) <= 0 or an equivalent sign analysis.",
+        "1 mark: first interval [0 degrees,22.5 degrees].",
+        "1 mark: second interval [112.5 degrees,135 degrees)."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q7_7_5_TRIG_INEQUALITY_V1",
+      "hints": [
+        "List where the first factor is zero and where the tangent is undefined.",
+        "Build a sign chart using both factors; do not multiply through by cos 2x without tracking its sign.",
+        "Include zeros of the product and exclude points where tan 2x is undefined."
+      ],
+      "diagnosis": "Distinguish an observed sign-chart error from an omitted domain check. Missing working is missing evidence. A valid interval expressed in an equivalent notation is not a misconception; retain uncertainty if it cannot be parsed reliably.",
+      "valid_alternative_methods": ["Solve by a sign chart for the product after identifying tan's undefined points; the memo's rearrangement (tan 2x-1)(cos 2x) <= 0 is equivalent on the defined domain."],
+      "source_memo_printed_pages": [17],
+      "marking_status": "draft_source_interval_checked_independent_QA_pending"
+    }
+  ],
+  "variant_pool_status": "No non-anchor variants authored in this batch; exact-year anchor content remains draft and mastery-ineligible pending independent QA."
+}

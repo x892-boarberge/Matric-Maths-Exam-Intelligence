@@ -1,0 +1,3826 @@
+{
+  "schema_version": 1,
+  "pool_id": "2024_P1_Q3.3_S7",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "question_id": "2024_P1_Q3",
+    "subquestion": "3.3",
+    "exam_document": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "marking_source": "data/processed/memo_step_marks/memo_step_marks_2024_P1.csv",
+    "pool_authoring_note": "Thirty coordinated deterministic radius-pattern variations; values are linked by variant_set_id."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2024_P1_Q3.3_SET_01",
+      "variant_set_id": "2024_P1_Q3_LINKED_01",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 5 cm and each later radius is half the previous one. Which circle has diameter 5/8 cm?",
+      "expected_answer": "n = 5",
+      "expected": "n = 5",
+      "demonstration": "r_n = 5(1/2)^(n-1)\nr_target = 5/8/2 = 5/16 cm\n(1/2)^(n-1) = 1/1\nn-1=4, so n=5",
+      "alternative_working": [
+        "D_n=2r_n=2(5)(1/2)^(n-1)",
+        "D_n=5/2^(n-2)",
+        "5/8=5/2^(n-2)",
+        "n=5"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=5(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=5/8/2=5/16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=5"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(5)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=5/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "5/8=5/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=5"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=5(1/2)^(n-1)",
+            "r_n=5/8"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 5,
+        "target_diameter_numerator": 5,
+        "target_diameter_denominator": 8,
+        "target_circle_index": 5,
+        "variant_set_id": "2024_P1_Q3_LINKED_01"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_02",
+      "variant_set_id": "2024_P1_Q3_LINKED_02",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 6 cm and each later radius is half the previous one. Which circle has diameter 3/8 cm?",
+      "expected_answer": "n = 6",
+      "expected": "n = 6",
+      "demonstration": "r_n = 6(1/2)^(n-1)\nr_target = 3/8/2 = 3/16 cm\n(1/2)^(n-1) = 1/1\nn-1=5, so n=6",
+      "alternative_working": [
+        "D_n=2r_n=2(6)(1/2)^(n-1)",
+        "D_n=6/2^(n-2)",
+        "3/8=6/2^(n-2)",
+        "n=6"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=6(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=3/8/2=3/16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=6"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(6)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=6/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "3/8=6/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=6"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=6(1/2)^(n-1)",
+            "r_n=3/8"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 6,
+        "target_diameter_numerator": 3,
+        "target_diameter_denominator": 8,
+        "target_circle_index": 6,
+        "variant_set_id": "2024_P1_Q3_LINKED_02"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_03",
+      "variant_set_id": "2024_P1_Q3_LINKED_03",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 7 cm and each later radius is half the previous one. Which circle has diameter 7/32 cm?",
+      "expected_answer": "n = 7",
+      "expected": "n = 7",
+      "demonstration": "r_n = 7(1/2)^(n-1)\nr_target = 7/32/2 = 7/64 cm\n(1/2)^(n-1) = 1/1\nn-1=6, so n=7",
+      "alternative_working": [
+        "D_n=2r_n=2(7)(1/2)^(n-1)",
+        "D_n=7/2^(n-2)",
+        "7/32=7/2^(n-2)",
+        "n=7"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=7(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=7/32/2=7/64"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=7"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(7)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=7/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "7/32=7/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=7"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=7(1/2)^(n-1)",
+            "r_n=7/32"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 7,
+        "target_diameter_numerator": 7,
+        "target_diameter_denominator": 32,
+        "target_circle_index": 7,
+        "variant_set_id": "2024_P1_Q3_LINKED_03"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_04",
+      "variant_set_id": "2024_P1_Q3_LINKED_04",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 8 cm and each later radius is half the previous one. Which circle has diameter 1/8 cm?",
+      "expected_answer": "n = 8",
+      "expected": "n = 8",
+      "demonstration": "r_n = 8(1/2)^(n-1)\nr_target = 1/8/2 = 1/16 cm\n(1/2)^(n-1) = 1/1\nn-1=7, so n=8",
+      "alternative_working": [
+        "D_n=2r_n=2(8)(1/2)^(n-1)",
+        "D_n=8/2^(n-2)",
+        "1/8=8/2^(n-2)",
+        "n=8"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=8(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=1/8/2=1/16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=8"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(8)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=8/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "1/8=8/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=8"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=8(1/2)^(n-1)",
+            "r_n=1/8"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 8,
+        "target_diameter_numerator": 1,
+        "target_diameter_denominator": 8,
+        "target_circle_index": 8,
+        "variant_set_id": "2024_P1_Q3_LINKED_04"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_05",
+      "variant_set_id": "2024_P1_Q3_LINKED_05",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 9 cm and each later radius is half the previous one. Which circle has diameter 9/128 cm?",
+      "expected_answer": "n = 9",
+      "expected": "n = 9",
+      "demonstration": "r_n = 9(1/2)^(n-1)\nr_target = 9/128/2 = 9/256 cm\n(1/2)^(n-1) = 1/1\nn-1=8, so n=9",
+      "alternative_working": [
+        "D_n=2r_n=2(9)(1/2)^(n-1)",
+        "D_n=9/2^(n-2)",
+        "9/128=9/2^(n-2)",
+        "n=9"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=9(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=9/128/2=9/256"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=9"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(9)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=9/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "9/128=9/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=9"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=9(1/2)^(n-1)",
+            "r_n=9/128"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 9,
+        "target_diameter_numerator": 9,
+        "target_diameter_denominator": 128,
+        "target_circle_index": 9,
+        "variant_set_id": "2024_P1_Q3_LINKED_05"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_06",
+      "variant_set_id": "2024_P1_Q3_LINKED_06",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 10 cm and each later radius is half the previous one. Which circle has diameter 5/128 cm?",
+      "expected_answer": "n = 10",
+      "expected": "n = 10",
+      "demonstration": "r_n = 10(1/2)^(n-1)\nr_target = 5/128/2 = 5/256 cm\n(1/2)^(n-1) = 1/1\nn-1=9, so n=10",
+      "alternative_working": [
+        "D_n=2r_n=2(10)(1/2)^(n-1)",
+        "D_n=10/2^(n-2)",
+        "5/128=10/2^(n-2)",
+        "n=10"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=10(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=5/128/2=5/256"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=10"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(10)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=10/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "5/128=10/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=10"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=10(1/2)^(n-1)",
+            "r_n=5/128"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 10,
+        "target_diameter_numerator": 5,
+        "target_diameter_denominator": 128,
+        "target_circle_index": 10,
+        "variant_set_id": "2024_P1_Q3_LINKED_06"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_07",
+      "variant_set_id": "2024_P1_Q3_LINKED_07",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 11 cm and each later radius is half the previous one. Which circle has diameter 11/512 cm?",
+      "expected_answer": "n = 11",
+      "expected": "n = 11",
+      "demonstration": "r_n = 11(1/2)^(n-1)\nr_target = 11/512/2 = 11/1024 cm\n(1/2)^(n-1) = 1/1\nn-1=10, so n=11",
+      "alternative_working": [
+        "D_n=2r_n=2(11)(1/2)^(n-1)",
+        "D_n=11/2^(n-2)",
+        "11/512=11/2^(n-2)",
+        "n=11"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=11(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=11/512/2=11/1024"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=11"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(11)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=11/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "11/512=11/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=11"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=11(1/2)^(n-1)",
+            "r_n=11/512"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 11,
+        "target_diameter_numerator": 11,
+        "target_diameter_denominator": 512,
+        "target_circle_index": 11,
+        "variant_set_id": "2024_P1_Q3_LINKED_07"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_08",
+      "variant_set_id": "2024_P1_Q3_LINKED_08",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 12 cm and each later radius is half the previous one. Which circle has diameter 3/256 cm?",
+      "expected_answer": "n = 12",
+      "expected": "n = 12",
+      "demonstration": "r_n = 12(1/2)^(n-1)\nr_target = 3/256/2 = 3/512 cm\n(1/2)^(n-1) = 1/1\nn-1=11, so n=12",
+      "alternative_working": [
+        "D_n=2r_n=2(12)(1/2)^(n-1)",
+        "D_n=12/2^(n-2)",
+        "3/256=12/2^(n-2)",
+        "n=12"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=12(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=3/256/2=3/512"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=12"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(12)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=12/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "3/256=12/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=12"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=12(1/2)^(n-1)",
+            "r_n=3/256"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 12,
+        "target_diameter_numerator": 3,
+        "target_diameter_denominator": 256,
+        "target_circle_index": 12,
+        "variant_set_id": "2024_P1_Q3_LINKED_08"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_09",
+      "variant_set_id": "2024_P1_Q3_LINKED_09",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 13 cm and each later radius is half the previous one. Which circle has diameter 13/2048 cm?",
+      "expected_answer": "n = 13",
+      "expected": "n = 13",
+      "demonstration": "r_n = 13(1/2)^(n-1)\nr_target = 13/2048/2 = 13/4096 cm\n(1/2)^(n-1) = 1/1\nn-1=12, so n=13",
+      "alternative_working": [
+        "D_n=2r_n=2(13)(1/2)^(n-1)",
+        "D_n=13/2^(n-2)",
+        "13/2048=13/2^(n-2)",
+        "n=13"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=13(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=13/2048/2=13/4096"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=13"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(13)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=13/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "13/2048=13/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=13"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=13(1/2)^(n-1)",
+            "r_n=13/2048"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 13,
+        "target_diameter_numerator": 13,
+        "target_diameter_denominator": 2048,
+        "target_circle_index": 13,
+        "variant_set_id": "2024_P1_Q3_LINKED_09"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_10",
+      "variant_set_id": "2024_P1_Q3_LINKED_10",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 14 cm and each later radius is half the previous one. Which circle has diameter 7/2048 cm?",
+      "expected_answer": "n = 14",
+      "expected": "n = 14",
+      "demonstration": "r_n = 14(1/2)^(n-1)\nr_target = 7/2048/2 = 7/4096 cm\n(1/2)^(n-1) = 1/1\nn-1=13, so n=14",
+      "alternative_working": [
+        "D_n=2r_n=2(14)(1/2)^(n-1)",
+        "D_n=14/2^(n-2)",
+        "7/2048=14/2^(n-2)",
+        "n=14"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=14(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=7/2048/2=7/4096"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=14"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(14)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=14/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "7/2048=14/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=14"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=14(1/2)^(n-1)",
+            "r_n=7/2048"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 14,
+        "target_diameter_numerator": 7,
+        "target_diameter_denominator": 2048,
+        "target_circle_index": 14,
+        "variant_set_id": "2024_P1_Q3_LINKED_10"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_11",
+      "variant_set_id": "2024_P1_Q3_LINKED_11",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 15 cm and each later radius is half the previous one. Which circle has diameter 15/8192 cm?",
+      "expected_answer": "n = 15",
+      "expected": "n = 15",
+      "demonstration": "r_n = 15(1/2)^(n-1)\nr_target = 15/8192/2 = 15/16384 cm\n(1/2)^(n-1) = 1/1\nn-1=14, so n=15",
+      "alternative_working": [
+        "D_n=2r_n=2(15)(1/2)^(n-1)",
+        "D_n=15/2^(n-2)",
+        "15/8192=15/2^(n-2)",
+        "n=15"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=15(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=15/8192/2=15/16384"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=15"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(15)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=15/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "15/8192=15/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=15"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=15(1/2)^(n-1)",
+            "r_n=15/8192"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 15,
+        "target_diameter_numerator": 15,
+        "target_diameter_denominator": 8192,
+        "target_circle_index": 15,
+        "variant_set_id": "2024_P1_Q3_LINKED_11"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_12",
+      "variant_set_id": "2024_P1_Q3_LINKED_12",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 16 cm and each later radius is half the previous one. Which circle has diameter 1/1024 cm?",
+      "expected_answer": "n = 16",
+      "expected": "n = 16",
+      "demonstration": "r_n = 16(1/2)^(n-1)\nr_target = 1/1024/2 = 1/2048 cm\n(1/2)^(n-1) = 1/1\nn-1=15, so n=16",
+      "alternative_working": [
+        "D_n=2r_n=2(16)(1/2)^(n-1)",
+        "D_n=16/2^(n-2)",
+        "1/1024=16/2^(n-2)",
+        "n=16"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=16(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=1/1024/2=1/2048"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=16"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(16)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=16/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "1/1024=16/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=16"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=16(1/2)^(n-1)",
+            "r_n=1/1024"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 16,
+        "target_diameter_numerator": 1,
+        "target_diameter_denominator": 1024,
+        "target_circle_index": 16,
+        "variant_set_id": "2024_P1_Q3_LINKED_12"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_13",
+      "variant_set_id": "2024_P1_Q3_LINKED_13",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 17 cm and each later radius is half the previous one. Which circle has diameter 17/32768 cm?",
+      "expected_answer": "n = 17",
+      "expected": "n = 17",
+      "demonstration": "r_n = 17(1/2)^(n-1)\nr_target = 17/32768/2 = 17/65536 cm\n(1/2)^(n-1) = 1/1\nn-1=16, so n=17",
+      "alternative_working": [
+        "D_n=2r_n=2(17)(1/2)^(n-1)",
+        "D_n=17/2^(n-2)",
+        "17/32768=17/2^(n-2)",
+        "n=17"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=17(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=17/32768/2=17/65536"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=17"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(17)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=17/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "17/32768=17/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=17"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=17(1/2)^(n-1)",
+            "r_n=17/32768"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 17,
+        "target_diameter_numerator": 17,
+        "target_diameter_denominator": 32768,
+        "target_circle_index": 17,
+        "variant_set_id": "2024_P1_Q3_LINKED_13"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_14",
+      "variant_set_id": "2024_P1_Q3_LINKED_14",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 18 cm and each later radius is half the previous one. Which circle has diameter 9/32768 cm?",
+      "expected_answer": "n = 18",
+      "expected": "n = 18",
+      "demonstration": "r_n = 18(1/2)^(n-1)\nr_target = 9/32768/2 = 9/65536 cm\n(1/2)^(n-1) = 1/1\nn-1=17, so n=18",
+      "alternative_working": [
+        "D_n=2r_n=2(18)(1/2)^(n-1)",
+        "D_n=18/2^(n-2)",
+        "9/32768=18/2^(n-2)",
+        "n=18"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=18(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=9/32768/2=9/65536"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=18"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(18)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=18/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "9/32768=18/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=18"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=18(1/2)^(n-1)",
+            "r_n=9/32768"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 18,
+        "target_diameter_numerator": 9,
+        "target_diameter_denominator": 32768,
+        "target_circle_index": 18,
+        "variant_set_id": "2024_P1_Q3_LINKED_14"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_15",
+      "variant_set_id": "2024_P1_Q3_LINKED_15",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 19 cm and each later radius is half the previous one. Which circle has diameter 19/131072 cm?",
+      "expected_answer": "n = 19",
+      "expected": "n = 19",
+      "demonstration": "r_n = 19(1/2)^(n-1)\nr_target = 19/131072/2 = 19/262144 cm\n(1/2)^(n-1) = 1/1\nn-1=18, so n=19",
+      "alternative_working": [
+        "D_n=2r_n=2(19)(1/2)^(n-1)",
+        "D_n=19/2^(n-2)",
+        "19/131072=19/2^(n-2)",
+        "n=19"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=19(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=19/131072/2=19/262144"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=19"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(19)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=19/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "19/131072=19/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=19"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=19(1/2)^(n-1)",
+            "r_n=19/131072"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 19,
+        "target_diameter_numerator": 19,
+        "target_diameter_denominator": 131072,
+        "target_circle_index": 19,
+        "variant_set_id": "2024_P1_Q3_LINKED_15"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_16",
+      "variant_set_id": "2024_P1_Q3_LINKED_16",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 20 cm and each later radius is half the previous one. Which circle has diameter 5/65536 cm?",
+      "expected_answer": "n = 20",
+      "expected": "n = 20",
+      "demonstration": "r_n = 20(1/2)^(n-1)\nr_target = 5/65536/2 = 5/131072 cm\n(1/2)^(n-1) = 1/1\nn-1=19, so n=20",
+      "alternative_working": [
+        "D_n=2r_n=2(20)(1/2)^(n-1)",
+        "D_n=20/2^(n-2)",
+        "5/65536=20/2^(n-2)",
+        "n=20"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=20(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=5/65536/2=5/131072"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=20"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(20)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=20/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "5/65536=20/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=20"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=20(1/2)^(n-1)",
+            "r_n=5/65536"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 20,
+        "target_diameter_numerator": 5,
+        "target_diameter_denominator": 65536,
+        "target_circle_index": 20,
+        "variant_set_id": "2024_P1_Q3_LINKED_16"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_17",
+      "variant_set_id": "2024_P1_Q3_LINKED_17",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 21 cm and each later radius is half the previous one. Which circle has diameter 21/524288 cm?",
+      "expected_answer": "n = 21",
+      "expected": "n = 21",
+      "demonstration": "r_n = 21(1/2)^(n-1)\nr_target = 21/524288/2 = 21/1048576 cm\n(1/2)^(n-1) = 1/1\nn-1=20, so n=21",
+      "alternative_working": [
+        "D_n=2r_n=2(21)(1/2)^(n-1)",
+        "D_n=21/2^(n-2)",
+        "21/524288=21/2^(n-2)",
+        "n=21"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=21(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=21/524288/2=21/1048576"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=21"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(21)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=21/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "21/524288=21/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=21"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=21(1/2)^(n-1)",
+            "r_n=21/524288"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 21,
+        "target_diameter_numerator": 21,
+        "target_diameter_denominator": 524288,
+        "target_circle_index": 21,
+        "variant_set_id": "2024_P1_Q3_LINKED_17"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_18",
+      "variant_set_id": "2024_P1_Q3_LINKED_18",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 22 cm and each later radius is half the previous one. Which circle has diameter 11/524288 cm?",
+      "expected_answer": "n = 22",
+      "expected": "n = 22",
+      "demonstration": "r_n = 22(1/2)^(n-1)\nr_target = 11/524288/2 = 11/1048576 cm\n(1/2)^(n-1) = 1/1\nn-1=21, so n=22",
+      "alternative_working": [
+        "D_n=2r_n=2(22)(1/2)^(n-1)",
+        "D_n=22/2^(n-2)",
+        "11/524288=22/2^(n-2)",
+        "n=22"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=22(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=11/524288/2=11/1048576"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=22"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(22)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=22/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "11/524288=22/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=22"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=22(1/2)^(n-1)",
+            "r_n=11/524288"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 22,
+        "target_diameter_numerator": 11,
+        "target_diameter_denominator": 524288,
+        "target_circle_index": 22,
+        "variant_set_id": "2024_P1_Q3_LINKED_18"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_19",
+      "variant_set_id": "2024_P1_Q3_LINKED_19",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 23 cm and each later radius is half the previous one. Which circle has diameter 23/2097152 cm?",
+      "expected_answer": "n = 23",
+      "expected": "n = 23",
+      "demonstration": "r_n = 23(1/2)^(n-1)\nr_target = 23/2097152/2 = 23/4194304 cm\n(1/2)^(n-1) = 1/1\nn-1=22, so n=23",
+      "alternative_working": [
+        "D_n=2r_n=2(23)(1/2)^(n-1)",
+        "D_n=23/2^(n-2)",
+        "23/2097152=23/2^(n-2)",
+        "n=23"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=23(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=23/2097152/2=23/4194304"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=23"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(23)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=23/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "23/2097152=23/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=23"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=23(1/2)^(n-1)",
+            "r_n=23/2097152"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 23,
+        "target_diameter_numerator": 23,
+        "target_diameter_denominator": 2097152,
+        "target_circle_index": 23,
+        "variant_set_id": "2024_P1_Q3_LINKED_19"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_20",
+      "variant_set_id": "2024_P1_Q3_LINKED_20",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 24 cm and each later radius is half the previous one. Which circle has diameter 3/524288 cm?",
+      "expected_answer": "n = 24",
+      "expected": "n = 24",
+      "demonstration": "r_n = 24(1/2)^(n-1)\nr_target = 3/524288/2 = 3/1048576 cm\n(1/2)^(n-1) = 1/1\nn-1=23, so n=24",
+      "alternative_working": [
+        "D_n=2r_n=2(24)(1/2)^(n-1)",
+        "D_n=24/2^(n-2)",
+        "3/524288=24/2^(n-2)",
+        "n=24"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=24(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=3/524288/2=3/1048576"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=24"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(24)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=24/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "3/524288=24/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=24"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=24(1/2)^(n-1)",
+            "r_n=3/524288"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 24,
+        "target_diameter_numerator": 3,
+        "target_diameter_denominator": 524288,
+        "target_circle_index": 24,
+        "variant_set_id": "2024_P1_Q3_LINKED_20"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_21",
+      "variant_set_id": "2024_P1_Q3_LINKED_21",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 25 cm and each later radius is half the previous one. Which circle has diameter 25/8388608 cm?",
+      "expected_answer": "n = 25",
+      "expected": "n = 25",
+      "demonstration": "r_n = 25(1/2)^(n-1)\nr_target = 25/8388608/2 = 25/16777216 cm\n(1/2)^(n-1) = 1/1\nn-1=24, so n=25",
+      "alternative_working": [
+        "D_n=2r_n=2(25)(1/2)^(n-1)",
+        "D_n=25/2^(n-2)",
+        "25/8388608=25/2^(n-2)",
+        "n=25"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=25(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=25/8388608/2=25/16777216"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=25"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(25)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=25/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "25/8388608=25/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=25"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=25(1/2)^(n-1)",
+            "r_n=25/8388608"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 25,
+        "target_diameter_numerator": 25,
+        "target_diameter_denominator": 8388608,
+        "target_circle_index": 25,
+        "variant_set_id": "2024_P1_Q3_LINKED_21"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_22",
+      "variant_set_id": "2024_P1_Q3_LINKED_22",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 26 cm and each later radius is half the previous one. Which circle has diameter 13/8388608 cm?",
+      "expected_answer": "n = 26",
+      "expected": "n = 26",
+      "demonstration": "r_n = 26(1/2)^(n-1)\nr_target = 13/8388608/2 = 13/16777216 cm\n(1/2)^(n-1) = 1/1\nn-1=25, so n=26",
+      "alternative_working": [
+        "D_n=2r_n=2(26)(1/2)^(n-1)",
+        "D_n=26/2^(n-2)",
+        "13/8388608=26/2^(n-2)",
+        "n=26"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=26(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=13/8388608/2=13/16777216"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=26"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(26)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=26/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "13/8388608=26/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=26"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=26(1/2)^(n-1)",
+            "r_n=13/8388608"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 26,
+        "target_diameter_numerator": 13,
+        "target_diameter_denominator": 8388608,
+        "target_circle_index": 26,
+        "variant_set_id": "2024_P1_Q3_LINKED_22"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_23",
+      "variant_set_id": "2024_P1_Q3_LINKED_23",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 27 cm and each later radius is half the previous one. Which circle has diameter 27/33554432 cm?",
+      "expected_answer": "n = 27",
+      "expected": "n = 27",
+      "demonstration": "r_n = 27(1/2)^(n-1)\nr_target = 27/33554432/2 = 27/67108864 cm\n(1/2)^(n-1) = 1/1\nn-1=26, so n=27",
+      "alternative_working": [
+        "D_n=2r_n=2(27)(1/2)^(n-1)",
+        "D_n=27/2^(n-2)",
+        "27/33554432=27/2^(n-2)",
+        "n=27"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=27(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=27/33554432/2=27/67108864"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=27"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(27)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=27/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "27/33554432=27/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=27"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=27(1/2)^(n-1)",
+            "r_n=27/33554432"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 27,
+        "target_diameter_numerator": 27,
+        "target_diameter_denominator": 33554432,
+        "target_circle_index": 27,
+        "variant_set_id": "2024_P1_Q3_LINKED_23"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_24",
+      "variant_set_id": "2024_P1_Q3_LINKED_24",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 28 cm and each later radius is half the previous one. Which circle has diameter 7/16777216 cm?",
+      "expected_answer": "n = 28",
+      "expected": "n = 28",
+      "demonstration": "r_n = 28(1/2)^(n-1)\nr_target = 7/16777216/2 = 7/33554432 cm\n(1/2)^(n-1) = 1/1\nn-1=27, so n=28",
+      "alternative_working": [
+        "D_n=2r_n=2(28)(1/2)^(n-1)",
+        "D_n=28/2^(n-2)",
+        "7/16777216=28/2^(n-2)",
+        "n=28"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=28(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=7/16777216/2=7/33554432"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=28"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(28)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=28/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "7/16777216=28/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=28"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=28(1/2)^(n-1)",
+            "r_n=7/16777216"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 28,
+        "target_diameter_numerator": 7,
+        "target_diameter_denominator": 16777216,
+        "target_circle_index": 28,
+        "variant_set_id": "2024_P1_Q3_LINKED_24"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_25",
+      "variant_set_id": "2024_P1_Q3_LINKED_25",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 29 cm and each later radius is half the previous one. Which circle has diameter 29/134217728 cm?",
+      "expected_answer": "n = 29",
+      "expected": "n = 29",
+      "demonstration": "r_n = 29(1/2)^(n-1)\nr_target = 29/134217728/2 = 29/268435456 cm\n(1/2)^(n-1) = 1/1\nn-1=28, so n=29",
+      "alternative_working": [
+        "D_n=2r_n=2(29)(1/2)^(n-1)",
+        "D_n=29/2^(n-2)",
+        "29/134217728=29/2^(n-2)",
+        "n=29"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=29(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=29/134217728/2=29/268435456"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=29"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(29)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=29/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "29/134217728=29/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=29"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=29(1/2)^(n-1)",
+            "r_n=29/134217728"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 29,
+        "target_diameter_numerator": 29,
+        "target_diameter_denominator": 134217728,
+        "target_circle_index": 29,
+        "variant_set_id": "2024_P1_Q3_LINKED_25"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_26",
+      "variant_set_id": "2024_P1_Q3_LINKED_26",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 30 cm and each later radius is half the previous one. Which circle has diameter 15/134217728 cm?",
+      "expected_answer": "n = 30",
+      "expected": "n = 30",
+      "demonstration": "r_n = 30(1/2)^(n-1)\nr_target = 15/134217728/2 = 15/268435456 cm\n(1/2)^(n-1) = 1/1\nn-1=29, so n=30",
+      "alternative_working": [
+        "D_n=2r_n=2(30)(1/2)^(n-1)",
+        "D_n=30/2^(n-2)",
+        "15/134217728=30/2^(n-2)",
+        "n=30"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=30(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=15/134217728/2=15/268435456"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=30"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(30)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=30/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "15/134217728=30/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=30"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=30(1/2)^(n-1)",
+            "r_n=15/134217728"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 30,
+        "target_diameter_numerator": 15,
+        "target_diameter_denominator": 134217728,
+        "target_circle_index": 30,
+        "variant_set_id": "2024_P1_Q3_LINKED_26"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_27",
+      "variant_set_id": "2024_P1_Q3_LINKED_27",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 31 cm and each later radius is half the previous one. Which circle has diameter 31/536870912 cm?",
+      "expected_answer": "n = 31",
+      "expected": "n = 31",
+      "demonstration": "r_n = 31(1/2)^(n-1)\nr_target = 31/536870912/2 = 31/1073741824 cm\n(1/2)^(n-1) = 1/1\nn-1=30, so n=31",
+      "alternative_working": [
+        "D_n=2r_n=2(31)(1/2)^(n-1)",
+        "D_n=31/2^(n-2)",
+        "31/536870912=31/2^(n-2)",
+        "n=31"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=31(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=31/536870912/2=31/1073741824"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=31"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(31)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=31/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "31/536870912=31/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=31"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=31(1/2)^(n-1)",
+            "r_n=31/536870912"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 31,
+        "target_diameter_numerator": 31,
+        "target_diameter_denominator": 536870912,
+        "target_circle_index": 31,
+        "variant_set_id": "2024_P1_Q3_LINKED_27"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_28",
+      "variant_set_id": "2024_P1_Q3_LINKED_28",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 32 cm and each later radius is half the previous one. Which circle has diameter 1/33554432 cm?",
+      "expected_answer": "n = 32",
+      "expected": "n = 32",
+      "demonstration": "r_n = 32(1/2)^(n-1)\nr_target = 1/33554432/2 = 1/67108864 cm\n(1/2)^(n-1) = 1/1\nn-1=31, so n=32",
+      "alternative_working": [
+        "D_n=2r_n=2(32)(1/2)^(n-1)",
+        "D_n=32/2^(n-2)",
+        "1/33554432=32/2^(n-2)",
+        "n=32"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=32(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=1/33554432/2=1/67108864"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=32"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(32)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=32/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "1/33554432=32/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=32"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=32(1/2)^(n-1)",
+            "r_n=1/33554432"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 32,
+        "target_diameter_numerator": 1,
+        "target_diameter_denominator": 33554432,
+        "target_circle_index": 32,
+        "variant_set_id": "2024_P1_Q3_LINKED_28"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_29",
+      "variant_set_id": "2024_P1_Q3_LINKED_29",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 33 cm and each later radius is half the previous one. Which circle has diameter 33/2147483648 cm?",
+      "expected_answer": "n = 33",
+      "expected": "n = 33",
+      "demonstration": "r_n = 33(1/2)^(n-1)\nr_target = 33/2147483648/2 = 33/4294967296 cm\n(1/2)^(n-1) = 1/1\nn-1=32, so n=33",
+      "alternative_working": [
+        "D_n=2r_n=2(33)(1/2)^(n-1)",
+        "D_n=33/2^(n-2)",
+        "33/2147483648=33/2^(n-2)",
+        "n=33"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=33(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=33/2147483648/2=33/4294967296"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=33"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(33)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=33/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "33/2147483648=33/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=33"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=33(1/2)^(n-1)",
+            "r_n=33/2147483648"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 33,
+        "target_diameter_numerator": 33,
+        "target_diameter_denominator": 2147483648,
+        "target_circle_index": 33,
+        "variant_set_id": "2024_P1_Q3_LINKED_29"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q3.3_SET_30",
+      "variant_set_id": "2024_P1_Q3_LINKED_30",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q3",
+      "source_subquestion": "3.3",
+      "skill_id": "sequences.gp.term",
+      "variant_question": "A nested-circle pattern starts with radius 34 cm and each later radius is half the previous one. Which circle has diameter 17/2147483648 cm?",
+      "expected_answer": "n = 34",
+      "expected": "n = 34",
+      "demonstration": "r_n = 34(1/2)^(n-1)\nr_target = 17/2147483648/2 = 17/4294967296 cm\n(1/2)^(n-1) = 1/1\nn-1=33, so n=34",
+      "alternative_working": [
+        "D_n=2r_n=2(34)(1/2)^(n-1)",
+        "D_n=34/2^(n-2)",
+        "17/2147483648=34/2^(n-2)",
+        "n=34"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Write the radius term",
+          "marks": 1,
+          "forms": [
+            "r_n=34(1/2)^(n-1)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Convert the target diameter to a radius",
+          "marks": 1,
+          "forms": [
+            "r_target=17/2147483648/2=17/4294967296"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve the exponent equation",
+          "marks": 1,
+          "forms": [
+            "(1/2)^(n-1)=1/1"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=34"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Relate diameter and radius",
+          "marks": 1,
+          "forms": [
+            "D_n=2r_n=2(34)(1/2)^(n-1)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify the diameter term",
+          "marks": 1,
+          "forms": [
+            "D_n=34/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Equate the given diameter",
+          "marks": 1,
+          "forms": [
+            "17/2147483648=34/2^(n-2)"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "State the circle number",
+          "marks": 1,
+          "forms": [
+            "n=34"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r_n=34(1/2)^(n-1)",
+            "r_n=17/2147483648"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q3_DIAMETER_RADIUS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q3"
+        }
+      ],
+      "parameters": {
+        "initial_radius": 34,
+        "target_diameter_numerator": 17,
+        "target_diameter_denominator": 2147483648,
+        "target_circle_index": 34,
+        "variant_set_id": "2024_P1_Q3_LINKED_30"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    }
+  ]
+}

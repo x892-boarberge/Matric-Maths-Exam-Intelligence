@@ -1,0 +1,967 @@
+{
+    "schema_version":  2,
+    "pool_id":  "2025_P2_Q5.2.1_S7_V1",
+    "source":  {
+                   "year":  2025,
+                   "paper":  "P2",
+                   "question_id":  "2025_P2_Q5",
+                   "subquestion":  "5.2.1",
+                   "exam_document":  "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+                   "exam_printed_page":  7,
+                   "exam_sha256":  "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+                   "official_memo_url":  "https://www.education.gov.za/LinkClick.aspx?fileticket=0Hh6qly8lfU%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742",
+                   "memo_printed_pages":  [
+                                              14
+                                          ],
+                   "memo_sha256":  "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+                   "official_marks":  4,
+                   "official_repository_copy":  "../Matric-Maths-Exam-Intelligence/data/raw/memos/2025_nov_p2_memo_maths_official_dbe.pdf (protected read-only source)",
+                   "excluded_local_memo_path":  "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+                   "excluded_local_memo_sha256":  "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+                   "official_exam_url":  "https://www.education.gov.za/LinkClick.aspx?fileticket=8t-92qfBEV0%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742"
+               },
+    "variant_authoring_provenance":  "Ten non-anchor shifts with u=x-a, where a is the displayed shift; preserve the original denominator domain as a teaching note.",
+    "examiner_fingerprint":  {
+                                 "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                 "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                 "diagram":  "No official diagram is required."
+                             },
+    "activation_status":  "draft_only_pending_independent_math_QA",
+    "formal_mastery_eligible":  false,
+    "selection":  {
+                      "selected_count":  10,
+                      "selection_status":  "Ten non-anchor variants for independent QA; inactive and not formal mastery-eligible."
+                  },
+    "variants":  [
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.2.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           14
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_SHIFT_15",
+                         "variant_id":  "2025_P2_Q5.2.1_SHIFT_15",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_2_1_REDUCTION_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "shift_deg":  15,
+                                            "reduced_variable":  "u=x-15 degrees",
+                                            "interval_degrees":  "[0,360]",
+                                            "denominator_exclusion":  "x-shift is not a multiple of 180 degrees"
+                                        },
+                         "variant_question":  "Given [sin(540 degrees + (x - 15 degrees)) cos(90 degrees + (x - 15 degrees))]/sin(-(x - 15 degrees)), simplify fully to one trigonometric ratio. (4 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-sin(x-15 degrees)",
+                                                      "route":  "Final-expression mark follows the authentic memo; preserve the original domain separately as a teaching note.",
+                                                      "domain_note":  "Original expression undefined when sin(x-15 degrees) = 0."
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "For this variant a=15 degrees. Set u=x-a=x-15 degrees; since 540=3 times 180, sin(540+u)=-sin(u).",
+                                                 "cos(90+u)=-sin(u) and sin(-u)=-sin(u).",
+                                                 "The quotient is (-sin(u))(-sin(u))/(-sin(u))=-sin(u), with sin(u) nonzero."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  4,
+                                                   "source_mark_pattern":  "4 official ticks: three angle reductions and the final ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Reduce sin(540+u) using the 180-degree shift.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(540+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use the cosine co-ratio reduction.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "cos(90+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Use the odd-function identity in the denominator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(-u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Simplify to the final ratio -sin(u=x-15 degrees).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.2.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           14
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_SHIFT_25",
+                         "variant_id":  "2025_P2_Q5.2.1_SHIFT_25",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_2_1_REDUCTION_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "shift_deg":  25,
+                                            "reduced_variable":  "u=x-25 degrees",
+                                            "interval_degrees":  "[0,360]",
+                                            "denominator_exclusion":  "x-shift is not a multiple of 180 degrees"
+                                        },
+                         "variant_question":  "Given [sin(540 degrees + (x - 25 degrees)) cos(90 degrees + (x - 25 degrees))]/sin(-(x - 25 degrees)), simplify fully to one trigonometric ratio. (4 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-sin(x-25 degrees)",
+                                                      "route":  "Final-expression mark follows the authentic memo; preserve the original domain separately as a teaching note.",
+                                                      "domain_note":  "Original expression undefined when sin(x-25 degrees) = 0."
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "For this variant a=25 degrees. Set u=x-a=x-25 degrees; since 540=3 times 180, sin(540+u)=-sin(u).",
+                                                 "cos(90+u)=-sin(u) and sin(-u)=-sin(u).",
+                                                 "The quotient is (-sin(u))(-sin(u))/(-sin(u))=-sin(u), with sin(u) nonzero."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  4,
+                                                   "source_mark_pattern":  "4 official ticks: three angle reductions and the final ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Reduce sin(540+u) using the 180-degree shift.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(540+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use the cosine co-ratio reduction.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "cos(90+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Use the odd-function identity in the denominator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(-u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Simplify to the final ratio -sin(u=x-25 degrees).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.2.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           14
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_SHIFT_35",
+                         "variant_id":  "2025_P2_Q5.2.1_SHIFT_35",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_2_1_REDUCTION_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "shift_deg":  35,
+                                            "reduced_variable":  "u=x-35 degrees",
+                                            "interval_degrees":  "[0,360]",
+                                            "denominator_exclusion":  "x-shift is not a multiple of 180 degrees"
+                                        },
+                         "variant_question":  "Given [sin(540 degrees + (x - 35 degrees)) cos(90 degrees + (x - 35 degrees))]/sin(-(x - 35 degrees)), simplify fully to one trigonometric ratio. (4 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-sin(x-35 degrees)",
+                                                      "route":  "Final-expression mark follows the authentic memo; preserve the original domain separately as a teaching note.",
+                                                      "domain_note":  "Original expression undefined when sin(x-35 degrees) = 0."
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "For this variant a=35 degrees. Set u=x-a=x-35 degrees; since 540=3 times 180, sin(540+u)=-sin(u).",
+                                                 "cos(90+u)=-sin(u) and sin(-u)=-sin(u).",
+                                                 "The quotient is (-sin(u))(-sin(u))/(-sin(u))=-sin(u), with sin(u) nonzero."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  4,
+                                                   "source_mark_pattern":  "4 official ticks: three angle reductions and the final ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Reduce sin(540+u) using the 180-degree shift.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(540+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use the cosine co-ratio reduction.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "cos(90+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Use the odd-function identity in the denominator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(-u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Simplify to the final ratio -sin(u=x-35 degrees).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.2.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           14
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_SHIFT_45",
+                         "variant_id":  "2025_P2_Q5.2.1_SHIFT_45",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_2_1_REDUCTION_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "shift_deg":  45,
+                                            "reduced_variable":  "u=x-45 degrees",
+                                            "interval_degrees":  "[0,360]",
+                                            "denominator_exclusion":  "x-shift is not a multiple of 180 degrees"
+                                        },
+                         "variant_question":  "Given [sin(540 degrees + (x - 45 degrees)) cos(90 degrees + (x - 45 degrees))]/sin(-(x - 45 degrees)), simplify fully to one trigonometric ratio. (4 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-sin(x-45 degrees)",
+                                                      "route":  "Final-expression mark follows the authentic memo; preserve the original domain separately as a teaching note.",
+                                                      "domain_note":  "Original expression undefined when sin(x-45 degrees) = 0."
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "For this variant a=45 degrees. Set u=x-a=x-45 degrees; since 540=3 times 180, sin(540+u)=-sin(u).",
+                                                 "cos(90+u)=-sin(u) and sin(-u)=-sin(u).",
+                                                 "The quotient is (-sin(u))(-sin(u))/(-sin(u))=-sin(u), with sin(u) nonzero."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  4,
+                                                   "source_mark_pattern":  "4 official ticks: three angle reductions and the final ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Reduce sin(540+u) using the 180-degree shift.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(540+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use the cosine co-ratio reduction.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "cos(90+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Use the odd-function identity in the denominator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(-u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Simplify to the final ratio -sin(u=x-45 degrees).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.2.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           14
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_SHIFT_55",
+                         "variant_id":  "2025_P2_Q5.2.1_SHIFT_55",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_2_1_REDUCTION_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "shift_deg":  55,
+                                            "reduced_variable":  "u=x-55 degrees",
+                                            "interval_degrees":  "[0,360]",
+                                            "denominator_exclusion":  "x-shift is not a multiple of 180 degrees"
+                                        },
+                         "variant_question":  "Given [sin(540 degrees + (x - 55 degrees)) cos(90 degrees + (x - 55 degrees))]/sin(-(x - 55 degrees)), simplify fully to one trigonometric ratio. (4 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-sin(x-55 degrees)",
+                                                      "route":  "Final-expression mark follows the authentic memo; preserve the original domain separately as a teaching note.",
+                                                      "domain_note":  "Original expression undefined when sin(x-55 degrees) = 0."
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "For this variant a=55 degrees. Set u=x-a=x-55 degrees; since 540=3 times 180, sin(540+u)=-sin(u).",
+                                                 "cos(90+u)=-sin(u) and sin(-u)=-sin(u).",
+                                                 "The quotient is (-sin(u))(-sin(u))/(-sin(u))=-sin(u), with sin(u) nonzero."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  4,
+                                                   "source_mark_pattern":  "4 official ticks: three angle reductions and the final ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Reduce sin(540+u) using the 180-degree shift.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(540+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use the cosine co-ratio reduction.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "cos(90+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Use the odd-function identity in the denominator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(-u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Simplify to the final ratio -sin(u=x-55 degrees).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.2.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           14
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_SHIFT_65",
+                         "variant_id":  "2025_P2_Q5.2.1_SHIFT_65",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_2_1_REDUCTION_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "shift_deg":  65,
+                                            "reduced_variable":  "u=x-65 degrees",
+                                            "interval_degrees":  "[0,360]",
+                                            "denominator_exclusion":  "x-shift is not a multiple of 180 degrees"
+                                        },
+                         "variant_question":  "Given [sin(540 degrees + (x - 65 degrees)) cos(90 degrees + (x - 65 degrees))]/sin(-(x - 65 degrees)), simplify fully to one trigonometric ratio. (4 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-sin(x-65 degrees)",
+                                                      "route":  "Final-expression mark follows the authentic memo; preserve the original domain separately as a teaching note.",
+                                                      "domain_note":  "Original expression undefined when sin(x-65 degrees) = 0."
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "For this variant a=65 degrees. Set u=x-a=x-65 degrees; since 540=3 times 180, sin(540+u)=-sin(u).",
+                                                 "cos(90+u)=-sin(u) and sin(-u)=-sin(u).",
+                                                 "The quotient is (-sin(u))(-sin(u))/(-sin(u))=-sin(u), with sin(u) nonzero."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  4,
+                                                   "source_mark_pattern":  "4 official ticks: three angle reductions and the final ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Reduce sin(540+u) using the 180-degree shift.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(540+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use the cosine co-ratio reduction.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "cos(90+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Use the odd-function identity in the denominator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(-u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Simplify to the final ratio -sin(u=x-65 degrees).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.2.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           14
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_SHIFT_75",
+                         "variant_id":  "2025_P2_Q5.2.1_SHIFT_75",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_2_1_REDUCTION_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "shift_deg":  75,
+                                            "reduced_variable":  "u=x-75 degrees",
+                                            "interval_degrees":  "[0,360]",
+                                            "denominator_exclusion":  "x-shift is not a multiple of 180 degrees"
+                                        },
+                         "variant_question":  "Given [sin(540 degrees + (x - 75 degrees)) cos(90 degrees + (x - 75 degrees))]/sin(-(x - 75 degrees)), simplify fully to one trigonometric ratio. (4 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-sin(x-75 degrees)",
+                                                      "route":  "Final-expression mark follows the authentic memo; preserve the original domain separately as a teaching note.",
+                                                      "domain_note":  "Original expression undefined when sin(x-75 degrees) = 0."
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "For this variant a=75 degrees. Set u=x-a=x-75 degrees; since 540=3 times 180, sin(540+u)=-sin(u).",
+                                                 "cos(90+u)=-sin(u) and sin(-u)=-sin(u).",
+                                                 "The quotient is (-sin(u))(-sin(u))/(-sin(u))=-sin(u), with sin(u) nonzero."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  4,
+                                                   "source_mark_pattern":  "4 official ticks: three angle reductions and the final ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Reduce sin(540+u) using the 180-degree shift.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(540+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use the cosine co-ratio reduction.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "cos(90+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Use the odd-function identity in the denominator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(-u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Simplify to the final ratio -sin(u=x-75 degrees).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.2.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           14
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_SHIFT_85",
+                         "variant_id":  "2025_P2_Q5.2.1_SHIFT_85",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_2_1_REDUCTION_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "shift_deg":  85,
+                                            "reduced_variable":  "u=x-85 degrees",
+                                            "interval_degrees":  "[0,360]",
+                                            "denominator_exclusion":  "x-shift is not a multiple of 180 degrees"
+                                        },
+                         "variant_question":  "Given [sin(540 degrees + (x - 85 degrees)) cos(90 degrees + (x - 85 degrees))]/sin(-(x - 85 degrees)), simplify fully to one trigonometric ratio. (4 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-sin(x-85 degrees)",
+                                                      "route":  "Final-expression mark follows the authentic memo; preserve the original domain separately as a teaching note.",
+                                                      "domain_note":  "Original expression undefined when sin(x-85 degrees) = 0."
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "For this variant a=85 degrees. Set u=x-a=x-85 degrees; since 540=3 times 180, sin(540+u)=-sin(u).",
+                                                 "cos(90+u)=-sin(u) and sin(-u)=-sin(u).",
+                                                 "The quotient is (-sin(u))(-sin(u))/(-sin(u))=-sin(u), with sin(u) nonzero."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  4,
+                                                   "source_mark_pattern":  "4 official ticks: three angle reductions and the final ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Reduce sin(540+u) using the 180-degree shift.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(540+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use the cosine co-ratio reduction.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "cos(90+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Use the odd-function identity in the denominator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(-u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Simplify to the final ratio -sin(u=x-85 degrees).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.2.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           14
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_SHIFT_95",
+                         "variant_id":  "2025_P2_Q5.2.1_SHIFT_95",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_2_1_REDUCTION_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "shift_deg":  95,
+                                            "reduced_variable":  "u=x-95 degrees",
+                                            "interval_degrees":  "[0,360]",
+                                            "denominator_exclusion":  "x-shift is not a multiple of 180 degrees"
+                                        },
+                         "variant_question":  "Given [sin(540 degrees + (x - 95 degrees)) cos(90 degrees + (x - 95 degrees))]/sin(-(x - 95 degrees)), simplify fully to one trigonometric ratio. (4 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-sin(x-95 degrees)",
+                                                      "route":  "Final-expression mark follows the authentic memo; preserve the original domain separately as a teaching note.",
+                                                      "domain_note":  "Original expression undefined when sin(x-95 degrees) = 0."
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "For this variant a=95 degrees. Set u=x-a=x-95 degrees; since 540=3 times 180, sin(540+u)=-sin(u).",
+                                                 "cos(90+u)=-sin(u) and sin(-u)=-sin(u).",
+                                                 "The quotient is (-sin(u))(-sin(u))/(-sin(u))=-sin(u), with sin(u) nonzero."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  4,
+                                                   "source_mark_pattern":  "4 official ticks: three angle reductions and the final ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Reduce sin(540+u) using the 180-degree shift.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(540+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use the cosine co-ratio reduction.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "cos(90+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Use the odd-function identity in the denominator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(-u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Simplify to the final ratio -sin(u=x-95 degrees).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.2.1",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           14
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_SHIFT_105",
+                         "variant_id":  "2025_P2_Q5.2.1_SHIFT_105",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_2_1_REDUCTION_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "shift_deg":  105,
+                                            "reduced_variable":  "u=x-105 degrees",
+                                            "interval_degrees":  "[0,360]",
+                                            "denominator_exclusion":  "x-shift is not a multiple of 180 degrees"
+                                        },
+                         "variant_question":  "Given [sin(540 degrees + (x - 105 degrees)) cos(90 degrees + (x - 105 degrees))]/sin(-(x - 105 degrees)), simplify fully to one trigonometric ratio. (4 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-sin(x-105 degrees)",
+                                                      "route":  "Final-expression mark follows the authentic memo; preserve the original domain separately as a teaching note.",
+                                                      "domain_note":  "Original expression undefined when sin(x-105 degrees) = 0."
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "For this variant a=105 degrees. Set u=x-a=x-105 degrees; since 540=3 times 180, sin(540+u)=-sin(u).",
+                                                 "cos(90+u)=-sin(u) and sin(-u)=-sin(u).",
+                                                 "The quotient is (-sin(u))(-sin(u))/(-sin(u))=-sin(u), with sin(u) nonzero."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  4,
+                                                   "source_mark_pattern":  "4 official ticks: three angle reductions and the final ratio.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Reduce sin(540+u) using the 180-degree shift.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(540+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Use the cosine co-ratio reduction.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "cos(90+u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Use the odd-function identity in the denominator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(-u)=-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "trig_identity"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Simplify to the final ratio -sin(u=x-105 degrees).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-sin(u)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     }
+                 ]
+}

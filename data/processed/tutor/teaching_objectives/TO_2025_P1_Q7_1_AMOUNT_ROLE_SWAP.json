@@ -1,0 +1,39 @@
+{
+  "objective_id": "TO_2025_P1_Q7_1_AMOUNT_ROLE_SWAP_V1",
+  "skill_id": "finance.compound",
+  "question_id": "2025_P1_Q7.1",
+  "trigger_misconception": "M_FIN_AMOUNT_ROLE_SWAP",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2025,
+    "paper": "P1",
+    "question_number": "7",
+    "subquestion_ref": "7.1",
+    "source_section": "errors",
+    "error_class": "procedural",
+    "source_page_number": null,
+    "page_reference_status": "not_recorded_in_v9_row",
+    "documented_error_summary": "The row separately describes swapping the accumulated amount A and present amount P in the compound formula."
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The DBE row supports the observed A/P swap. This lesson is educator-authored and does not claim a root cause for any individual learner.",
+  "lesson": {
+    "concept": "P is the present amount at the start. A is the accumulated amount at the future date. The growth equation is A = P(1 + r)^n.",
+    "why": "Reversing A and P changes a forward-growth calculation into a different equation and gives the amounts the wrong roles.",
+    "example": {
+      "problem": "A holiday costs R40 000 now and grows by 7.8% per year for 5 years.",
+      "work": [
+        "The amount today is P = R40 000.",
+        "The amount after 5 years is A = P(1 + 0.078)^5 = R58 230.94.",
+        "Check: A is greater than P because the rate is positive."
+      ]
+    },
+    "probe": {
+      "problem": "An amount of R2 000 grows for one year at 5%. Which symbol is the amount today, and which is the accumulated amount?",
+      "hint": "Read the equation from the starting date to the future date.",
+      "expected": "P = R2 000 today; A = R2 100 after one year."
+    }
+  },
+  "learner_message": "Your working assigns the starting and future amounts to the opposite variables. In A = P(1 + r)^n, P is today's amount and A is the accumulated amount."
+}

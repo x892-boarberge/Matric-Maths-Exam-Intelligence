@@ -1,0 +1,46 @@
+{
+  "objective_id": "TO_2024_P2_Q8_8_2_COMPOSITE_3D_DISTANCE_V1",
+  "skill_id": "trig.3d.length",
+  "question_id": "2024_P2_Q8.2",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "8",
+    "subquestion_ref": "8.2",
+    "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "diagnostic_row_lookup": {
+      "year": "2024",
+      "paper": "P2",
+      "question_number": "8",
+      "subquestion_ref": "8.2",
+      "source_section": "errors",
+      "source": "DBE diagnostic"
+    },
+    "documented_error_summary": "The diagnostic report describes assuming AC=BC, cosine-rule substitution errors, and inconsistent distances in a multi-step solution."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "DBE evidence is qualitative group reporting. Examples are hypothetical educator-authored practice, not observed individual responses or prevalence estimates. No active misconception trigger is asserted.",
+  "lesson": {
+    "concept": "Move systematically between a non-right ground triangle and a right triangle involving the vertical building.",
+    "why": "The correct rule depends on which triangle contains the known measurements. The cosine or sine rule finds BC in triangle ABC; tangent finds EC in right triangle EBC; subtraction gives DE.",
+    "example": {
+      "problem": "On level ground, AB=13 m, AC=10 m and angle ACB=120°. A vertical pole has base C; a marker E on it gives angle BEC=60°. Find EC if BC is known from triangle ABC.",
+      "work": [
+        "First calculate BC using the cosine rule in triangle ABC: 13²=BC²+10²−2(BC)(10)cos(120°).",
+        "In right triangle EBC, tan(60°)=BC/EC, so EC=BC/tan(60°)."
+      ],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "In right triangle EBC, BC=7 m and angle BEC=45°. Find EC.",
+      "hint": "Relative to angle E, BC is opposite and EC is adjacent.",
+      "expected": "tan(45°)=7/EC, so EC=7 m."
+    }
+  },
+  "learner_message": "Name the triangle before choosing a rule. Use cosine or sine rule only within triangle ABC, and use tan(58°)=BC/EC in right triangle EBC."
+}

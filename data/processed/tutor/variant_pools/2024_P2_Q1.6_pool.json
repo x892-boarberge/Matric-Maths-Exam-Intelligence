@@ -1,0 +1,2062 @@
+{
+    "schema_version":  1,
+    "pool_id":  "2024_P2_Q1.6_S7",
+    "source":  {
+                   "year":  2024,
+                   "paper":  "P2",
+                   "question_id":  "2024_P2_Q1",
+                   "subquestion":  "1.6",
+                   "exam_document":  "data/raw/exams/2024_nov_p2_exam_maths.pdf",
+                   "exam_printed_page":  3,
+                   "marking_source":  "data/raw/memos/2024_nov_p2_memo_maths.pdf",
+                   "memo_printed_pages":  [
+                                              3
+                                          ],
+                   "official_marks":  2,
+                   "pool_authoring_note":  "Thirty exact least-squares point sets. The listed residual patterns sum to zero and are orthogonal to x, so the stated fitted line is the actual least-squares line; each has one uniquely largest shortfall."
+               },
+    "variant_authoring_provenance":  "synthetic_exact_skill_variants_independently_checked_against_declared_parameters",
+    "activation_status":  "draft_only_pending_P2_completion_ledger_approval",
+    "variants":  [
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_01",
+                         "variant_id":  "2024_P2_Q1.6_SET_01",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               28,
+                                                               29,
+                                                               24,
+                                                               33,
+                                                               36
+                                                           ],
+                                            "target_y":  [
+                                                             26,
+                                                             28,
+                                                             30,
+                                                             32,
+                                                             34
+                                                         ],
+                                            "least_squares_intercept":  24,
+                                            "least_squares_slope":  0.2,
+                                            "largest_shortfall":  6,
+                                            "target_x":  30,
+                                            "current_y":  24,
+                                            "target_y_at_max":  30
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=24.00 + 0.20 x for the points x=10, 20, 30, 40, 50, y=28, 29, 24, 33, 36. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=6",
+                         "demonstration":  "Largest shortfall is at (30,24); target y=30.\r\nincrease=30-24=6",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (30,24); target y=30.",
+                                                               "target y=30"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=6",
+                                                               "6"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_02",
+                         "variant_id":  "2024_P2_Q1.6_SET_02",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               28,
+                                                               24,
+                                                               32,
+                                                               32,
+                                                               34
+                                                           ],
+                                            "target_y":  [
+                                                             26,
+                                                             28,
+                                                             30,
+                                                             32,
+                                                             34
+                                                         ],
+                                            "least_squares_intercept":  24,
+                                            "least_squares_slope":  0.2,
+                                            "largest_shortfall":  4,
+                                            "target_x":  20,
+                                            "current_y":  24,
+                                            "target_y_at_max":  28
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=24.00 + 0.20 x for the points x=10, 20, 30, 40, 50, y=28, 24, 32, 32, 34. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=4",
+                         "demonstration":  "Largest shortfall is at (20,24); target y=28.\r\nincrease=28-24=4",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (20,24); target y=28.",
+                                                               "target y=28"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=4",
+                                                               "4"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_03",
+                         "variant_id":  "2024_P2_Q1.6_SET_03",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               26,
+                                                               28,
+                                                               32,
+                                                               28,
+                                                               36
+                                                           ],
+                                            "target_y":  [
+                                                             26,
+                                                             28,
+                                                             30,
+                                                             32,
+                                                             34
+                                                         ],
+                                            "least_squares_intercept":  24,
+                                            "least_squares_slope":  0.2,
+                                            "largest_shortfall":  4,
+                                            "target_x":  40,
+                                            "current_y":  28,
+                                            "target_y_at_max":  32
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=24.00 + 0.20 x for the points x=10, 20, 30, 40, 50, y=26, 28, 32, 28, 36. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=4",
+                         "demonstration":  "Largest shortfall is at (40,28); target y=32.\r\nincrease=32-28=4",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (40,28); target y=32.",
+                                                               "target y=32"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=4",
+                                                               "4"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_04",
+                         "variant_id":  "2024_P2_Q1.6_SET_04",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               32,
+                                                               33,
+                                                               22,
+                                                               39,
+                                                               44
+                                                           ],
+                                            "target_y":  [
+                                                             28,
+                                                             31,
+                                                             34,
+                                                             37,
+                                                             40
+                                                         ],
+                                            "least_squares_intercept":  25,
+                                            "least_squares_slope":  0.3,
+                                            "largest_shortfall":  12,
+                                            "target_x":  30,
+                                            "current_y":  22,
+                                            "target_y_at_max":  34
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=25.00 + 0.30 x for the points x=10, 20, 30, 40, 50, y=32, 33, 22, 39, 44. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=12",
+                         "demonstration":  "Largest shortfall is at (30,22); target y=34.\r\nincrease=34-22=12",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (30,22); target y=34.",
+                                                               "target y=34"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=12",
+                                                               "12"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_05",
+                         "variant_id":  "2024_P2_Q1.6_SET_05",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               32,
+                                                               23,
+                                                               38,
+                                                               37,
+                                                               40
+                                                           ],
+                                            "target_y":  [
+                                                             28,
+                                                             31,
+                                                             34,
+                                                             37,
+                                                             40
+                                                         ],
+                                            "least_squares_intercept":  25,
+                                            "least_squares_slope":  0.3,
+                                            "largest_shortfall":  8,
+                                            "target_x":  20,
+                                            "current_y":  23,
+                                            "target_y_at_max":  31
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=25.00 + 0.30 x for the points x=10, 20, 30, 40, 50, y=32, 23, 38, 37, 40. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=8",
+                         "demonstration":  "Largest shortfall is at (20,23); target y=31.\r\nincrease=31-23=8",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (20,23); target y=31.",
+                                                               "target y=31"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=8",
+                                                               "8"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_06",
+                         "variant_id":  "2024_P2_Q1.6_SET_06",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               28,
+                                                               31,
+                                                               38,
+                                                               29,
+                                                               44
+                                                           ],
+                                            "target_y":  [
+                                                             28,
+                                                             31,
+                                                             34,
+                                                             37,
+                                                             40
+                                                         ],
+                                            "least_squares_intercept":  25,
+                                            "least_squares_slope":  0.3,
+                                            "largest_shortfall":  8,
+                                            "target_x":  40,
+                                            "current_y":  29,
+                                            "target_y_at_max":  37
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=25.00 + 0.30 x for the points x=10, 20, 30, 40, 50, y=28, 31, 38, 29, 44. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=8",
+                         "demonstration":  "Largest shortfall is at (40,29); target y=37.\r\nincrease=37-29=8",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (40,29); target y=37.",
+                                                               "target y=37"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=8",
+                                                               "8"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_07",
+                         "variant_id":  "2024_P2_Q1.6_SET_07",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               36,
+                                                               37,
+                                                               20,
+                                                               45,
+                                                               52
+                                                           ],
+                                            "target_y":  [
+                                                             30,
+                                                             34,
+                                                             38,
+                                                             42,
+                                                             46
+                                                         ],
+                                            "least_squares_intercept":  26,
+                                            "least_squares_slope":  0.4,
+                                            "largest_shortfall":  18,
+                                            "target_x":  30,
+                                            "current_y":  20,
+                                            "target_y_at_max":  38
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=26.00 + 0.40 x for the points x=10, 20, 30, 40, 50, y=36, 37, 20, 45, 52. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=18",
+                         "demonstration":  "Largest shortfall is at (30,20); target y=38.\r\nincrease=38-20=18",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (30,20); target y=38.",
+                                                               "target y=38"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=18",
+                                                               "18"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_08",
+                         "variant_id":  "2024_P2_Q1.6_SET_08",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               36,
+                                                               22,
+                                                               44,
+                                                               42,
+                                                               46
+                                                           ],
+                                            "target_y":  [
+                                                             30,
+                                                             34,
+                                                             38,
+                                                             42,
+                                                             46
+                                                         ],
+                                            "least_squares_intercept":  26,
+                                            "least_squares_slope":  0.4,
+                                            "largest_shortfall":  12,
+                                            "target_x":  20,
+                                            "current_y":  22,
+                                            "target_y_at_max":  34
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=26.00 + 0.40 x for the points x=10, 20, 30, 40, 50, y=36, 22, 44, 42, 46. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=12",
+                         "demonstration":  "Largest shortfall is at (20,22); target y=34.\r\nincrease=34-22=12",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (20,22); target y=34.",
+                                                               "target y=34"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=12",
+                                                               "12"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_09",
+                         "variant_id":  "2024_P2_Q1.6_SET_09",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               30,
+                                                               34,
+                                                               44,
+                                                               30,
+                                                               52
+                                                           ],
+                                            "target_y":  [
+                                                             30,
+                                                             34,
+                                                             38,
+                                                             42,
+                                                             46
+                                                         ],
+                                            "least_squares_intercept":  26,
+                                            "least_squares_slope":  0.4,
+                                            "largest_shortfall":  12,
+                                            "target_x":  40,
+                                            "current_y":  30,
+                                            "target_y_at_max":  42
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=26.00 + 0.40 x for the points x=10, 20, 30, 40, 50, y=30, 34, 44, 30, 52. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=12",
+                         "demonstration":  "Largest shortfall is at (40,30); target y=42.\r\nincrease=42-30=12",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (40,30); target y=42.",
+                                                               "target y=42"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=12",
+                                                               "12"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_10",
+                         "variant_id":  "2024_P2_Q1.6_SET_10",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               31,
+                                                               32,
+                                                               27,
+                                                               36,
+                                                               39
+                                                           ],
+                                            "target_y":  [
+                                                             29,
+                                                             31,
+                                                             33,
+                                                             35,
+                                                             37
+                                                         ],
+                                            "least_squares_intercept":  27,
+                                            "least_squares_slope":  0.2,
+                                            "largest_shortfall":  6,
+                                            "target_x":  30,
+                                            "current_y":  27,
+                                            "target_y_at_max":  33
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=27.00 + 0.20 x for the points x=10, 20, 30, 40, 50, y=31, 32, 27, 36, 39. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=6",
+                         "demonstration":  "Largest shortfall is at (30,27); target y=33.\r\nincrease=33-27=6",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (30,27); target y=33.",
+                                                               "target y=33"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=6",
+                                                               "6"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_11",
+                         "variant_id":  "2024_P2_Q1.6_SET_11",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               31,
+                                                               27,
+                                                               35,
+                                                               35,
+                                                               37
+                                                           ],
+                                            "target_y":  [
+                                                             29,
+                                                             31,
+                                                             33,
+                                                             35,
+                                                             37
+                                                         ],
+                                            "least_squares_intercept":  27,
+                                            "least_squares_slope":  0.2,
+                                            "largest_shortfall":  4,
+                                            "target_x":  20,
+                                            "current_y":  27,
+                                            "target_y_at_max":  31
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=27.00 + 0.20 x for the points x=10, 20, 30, 40, 50, y=31, 27, 35, 35, 37. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=4",
+                         "demonstration":  "Largest shortfall is at (20,27); target y=31.\r\nincrease=31-27=4",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (20,27); target y=31.",
+                                                               "target y=31"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=4",
+                                                               "4"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_12",
+                         "variant_id":  "2024_P2_Q1.6_SET_12",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               29,
+                                                               31,
+                                                               35,
+                                                               31,
+                                                               39
+                                                           ],
+                                            "target_y":  [
+                                                             29,
+                                                             31,
+                                                             33,
+                                                             35,
+                                                             37
+                                                         ],
+                                            "least_squares_intercept":  27,
+                                            "least_squares_slope":  0.2,
+                                            "largest_shortfall":  4,
+                                            "target_x":  40,
+                                            "current_y":  31,
+                                            "target_y_at_max":  35
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=27.00 + 0.20 x for the points x=10, 20, 30, 40, 50, y=29, 31, 35, 31, 39. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=4",
+                         "demonstration":  "Largest shortfall is at (40,31); target y=35.\r\nincrease=35-31=4",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (40,31); target y=35.",
+                                                               "target y=35"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=4",
+                                                               "4"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_13",
+                         "variant_id":  "2024_P2_Q1.6_SET_13",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               35,
+                                                               36,
+                                                               25,
+                                                               42,
+                                                               47
+                                                           ],
+                                            "target_y":  [
+                                                             31,
+                                                             34,
+                                                             37,
+                                                             40,
+                                                             43
+                                                         ],
+                                            "least_squares_intercept":  28,
+                                            "least_squares_slope":  0.3,
+                                            "largest_shortfall":  12,
+                                            "target_x":  30,
+                                            "current_y":  25,
+                                            "target_y_at_max":  37
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=28.00 + 0.30 x for the points x=10, 20, 30, 40, 50, y=35, 36, 25, 42, 47. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=12",
+                         "demonstration":  "Largest shortfall is at (30,25); target y=37.\r\nincrease=37-25=12",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (30,25); target y=37.",
+                                                               "target y=37"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=12",
+                                                               "12"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_14",
+                         "variant_id":  "2024_P2_Q1.6_SET_14",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               35,
+                                                               26,
+                                                               41,
+                                                               40,
+                                                               43
+                                                           ],
+                                            "target_y":  [
+                                                             31,
+                                                             34,
+                                                             37,
+                                                             40,
+                                                             43
+                                                         ],
+                                            "least_squares_intercept":  28,
+                                            "least_squares_slope":  0.3,
+                                            "largest_shortfall":  8,
+                                            "target_x":  20,
+                                            "current_y":  26,
+                                            "target_y_at_max":  34
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=28.00 + 0.30 x for the points x=10, 20, 30, 40, 50, y=35, 26, 41, 40, 43. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=8",
+                         "demonstration":  "Largest shortfall is at (20,26); target y=34.\r\nincrease=34-26=8",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (20,26); target y=34.",
+                                                               "target y=34"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=8",
+                                                               "8"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_15",
+                         "variant_id":  "2024_P2_Q1.6_SET_15",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               31,
+                                                               34,
+                                                               41,
+                                                               32,
+                                                               47
+                                                           ],
+                                            "target_y":  [
+                                                             31,
+                                                             34,
+                                                             37,
+                                                             40,
+                                                             43
+                                                         ],
+                                            "least_squares_intercept":  28,
+                                            "least_squares_slope":  0.3,
+                                            "largest_shortfall":  8,
+                                            "target_x":  40,
+                                            "current_y":  32,
+                                            "target_y_at_max":  40
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=28.00 + 0.30 x for the points x=10, 20, 30, 40, 50, y=31, 34, 41, 32, 47. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=8",
+                         "demonstration":  "Largest shortfall is at (40,32); target y=40.\r\nincrease=40-32=8",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (40,32); target y=40.",
+                                                               "target y=40"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=8",
+                                                               "8"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_16",
+                         "variant_id":  "2024_P2_Q1.6_SET_16",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               39,
+                                                               40,
+                                                               23,
+                                                               48,
+                                                               55
+                                                           ],
+                                            "target_y":  [
+                                                             33,
+                                                             37,
+                                                             41,
+                                                             45,
+                                                             49
+                                                         ],
+                                            "least_squares_intercept":  29,
+                                            "least_squares_slope":  0.4,
+                                            "largest_shortfall":  18,
+                                            "target_x":  30,
+                                            "current_y":  23,
+                                            "target_y_at_max":  41
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=29.00 + 0.40 x for the points x=10, 20, 30, 40, 50, y=39, 40, 23, 48, 55. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=18",
+                         "demonstration":  "Largest shortfall is at (30,23); target y=41.\r\nincrease=41-23=18",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (30,23); target y=41.",
+                                                               "target y=41"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=18",
+                                                               "18"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_17",
+                         "variant_id":  "2024_P2_Q1.6_SET_17",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               39,
+                                                               25,
+                                                               47,
+                                                               45,
+                                                               49
+                                                           ],
+                                            "target_y":  [
+                                                             33,
+                                                             37,
+                                                             41,
+                                                             45,
+                                                             49
+                                                         ],
+                                            "least_squares_intercept":  29,
+                                            "least_squares_slope":  0.4,
+                                            "largest_shortfall":  12,
+                                            "target_x":  20,
+                                            "current_y":  25,
+                                            "target_y_at_max":  37
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=29.00 + 0.40 x for the points x=10, 20, 30, 40, 50, y=39, 25, 47, 45, 49. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=12",
+                         "demonstration":  "Largest shortfall is at (20,25); target y=37.\r\nincrease=37-25=12",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (20,25); target y=37.",
+                                                               "target y=37"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=12",
+                                                               "12"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_18",
+                         "variant_id":  "2024_P2_Q1.6_SET_18",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               33,
+                                                               37,
+                                                               47,
+                                                               33,
+                                                               55
+                                                           ],
+                                            "target_y":  [
+                                                             33,
+                                                             37,
+                                                             41,
+                                                             45,
+                                                             49
+                                                         ],
+                                            "least_squares_intercept":  29,
+                                            "least_squares_slope":  0.4,
+                                            "largest_shortfall":  12,
+                                            "target_x":  40,
+                                            "current_y":  33,
+                                            "target_y_at_max":  45
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=29.00 + 0.40 x for the points x=10, 20, 30, 40, 50, y=33, 37, 47, 33, 55. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=12",
+                         "demonstration":  "Largest shortfall is at (40,33); target y=45.\r\nincrease=45-33=12",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (40,33); target y=45.",
+                                                               "target y=45"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=12",
+                                                               "12"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_19",
+                         "variant_id":  "2024_P2_Q1.6_SET_19",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               34,
+                                                               35,
+                                                               30,
+                                                               39,
+                                                               42
+                                                           ],
+                                            "target_y":  [
+                                                             32,
+                                                             34,
+                                                             36,
+                                                             38,
+                                                             40
+                                                         ],
+                                            "least_squares_intercept":  30,
+                                            "least_squares_slope":  0.2,
+                                            "largest_shortfall":  6,
+                                            "target_x":  30,
+                                            "current_y":  30,
+                                            "target_y_at_max":  36
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=30.00 + 0.20 x for the points x=10, 20, 30, 40, 50, y=34, 35, 30, 39, 42. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=6",
+                         "demonstration":  "Largest shortfall is at (30,30); target y=36.\r\nincrease=36-30=6",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (30,30); target y=36.",
+                                                               "target y=36"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=6",
+                                                               "6"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_20",
+                         "variant_id":  "2024_P2_Q1.6_SET_20",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               34,
+                                                               30,
+                                                               38,
+                                                               38,
+                                                               40
+                                                           ],
+                                            "target_y":  [
+                                                             32,
+                                                             34,
+                                                             36,
+                                                             38,
+                                                             40
+                                                         ],
+                                            "least_squares_intercept":  30,
+                                            "least_squares_slope":  0.2,
+                                            "largest_shortfall":  4,
+                                            "target_x":  20,
+                                            "current_y":  30,
+                                            "target_y_at_max":  34
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=30.00 + 0.20 x for the points x=10, 20, 30, 40, 50, y=34, 30, 38, 38, 40. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=4",
+                         "demonstration":  "Largest shortfall is at (20,30); target y=34.\r\nincrease=34-30=4",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (20,30); target y=34.",
+                                                               "target y=34"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=4",
+                                                               "4"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_21",
+                         "variant_id":  "2024_P2_Q1.6_SET_21",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               32,
+                                                               34,
+                                                               38,
+                                                               34,
+                                                               42
+                                                           ],
+                                            "target_y":  [
+                                                             32,
+                                                             34,
+                                                             36,
+                                                             38,
+                                                             40
+                                                         ],
+                                            "least_squares_intercept":  30,
+                                            "least_squares_slope":  0.2,
+                                            "largest_shortfall":  4,
+                                            "target_x":  40,
+                                            "current_y":  34,
+                                            "target_y_at_max":  38
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=30.00 + 0.20 x for the points x=10, 20, 30, 40, 50, y=32, 34, 38, 34, 42. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=4",
+                         "demonstration":  "Largest shortfall is at (40,34); target y=38.\r\nincrease=38-34=4",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (40,34); target y=38.",
+                                                               "target y=38"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=4",
+                                                               "4"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_22",
+                         "variant_id":  "2024_P2_Q1.6_SET_22",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               38,
+                                                               39,
+                                                               28,
+                                                               45,
+                                                               50
+                                                           ],
+                                            "target_y":  [
+                                                             34,
+                                                             37,
+                                                             40,
+                                                             43,
+                                                             46
+                                                         ],
+                                            "least_squares_intercept":  31,
+                                            "least_squares_slope":  0.3,
+                                            "largest_shortfall":  12,
+                                            "target_x":  30,
+                                            "current_y":  28,
+                                            "target_y_at_max":  40
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=31.00 + 0.30 x for the points x=10, 20, 30, 40, 50, y=38, 39, 28, 45, 50. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=12",
+                         "demonstration":  "Largest shortfall is at (30,28); target y=40.\r\nincrease=40-28=12",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (30,28); target y=40.",
+                                                               "target y=40"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=12",
+                                                               "12"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_23",
+                         "variant_id":  "2024_P2_Q1.6_SET_23",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               38,
+                                                               29,
+                                                               44,
+                                                               43,
+                                                               46
+                                                           ],
+                                            "target_y":  [
+                                                             34,
+                                                             37,
+                                                             40,
+                                                             43,
+                                                             46
+                                                         ],
+                                            "least_squares_intercept":  31,
+                                            "least_squares_slope":  0.3,
+                                            "largest_shortfall":  8,
+                                            "target_x":  20,
+                                            "current_y":  29,
+                                            "target_y_at_max":  37
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=31.00 + 0.30 x for the points x=10, 20, 30, 40, 50, y=38, 29, 44, 43, 46. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=8",
+                         "demonstration":  "Largest shortfall is at (20,29); target y=37.\r\nincrease=37-29=8",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (20,29); target y=37.",
+                                                               "target y=37"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=8",
+                                                               "8"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_24",
+                         "variant_id":  "2024_P2_Q1.6_SET_24",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               34,
+                                                               37,
+                                                               44,
+                                                               35,
+                                                               50
+                                                           ],
+                                            "target_y":  [
+                                                             34,
+                                                             37,
+                                                             40,
+                                                             43,
+                                                             46
+                                                         ],
+                                            "least_squares_intercept":  31,
+                                            "least_squares_slope":  0.3,
+                                            "largest_shortfall":  8,
+                                            "target_x":  40,
+                                            "current_y":  35,
+                                            "target_y_at_max":  43
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=31.00 + 0.30 x for the points x=10, 20, 30, 40, 50, y=34, 37, 44, 35, 50. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=8",
+                         "demonstration":  "Largest shortfall is at (40,35); target y=43.\r\nincrease=43-35=8",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (40,35); target y=43.",
+                                                               "target y=43"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=8",
+                                                               "8"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_25",
+                         "variant_id":  "2024_P2_Q1.6_SET_25",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               42,
+                                                               43,
+                                                               26,
+                                                               51,
+                                                               58
+                                                           ],
+                                            "target_y":  [
+                                                             36,
+                                                             40,
+                                                             44,
+                                                             48,
+                                                             52
+                                                         ],
+                                            "least_squares_intercept":  32,
+                                            "least_squares_slope":  0.4,
+                                            "largest_shortfall":  18,
+                                            "target_x":  30,
+                                            "current_y":  26,
+                                            "target_y_at_max":  44
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=32.00 + 0.40 x for the points x=10, 20, 30, 40, 50, y=42, 43, 26, 51, 58. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=18",
+                         "demonstration":  "Largest shortfall is at (30,26); target y=44.\r\nincrease=44-26=18",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (30,26); target y=44.",
+                                                               "target y=44"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=18",
+                                                               "18"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_26",
+                         "variant_id":  "2024_P2_Q1.6_SET_26",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               42,
+                                                               28,
+                                                               50,
+                                                               48,
+                                                               52
+                                                           ],
+                                            "target_y":  [
+                                                             36,
+                                                             40,
+                                                             44,
+                                                             48,
+                                                             52
+                                                         ],
+                                            "least_squares_intercept":  32,
+                                            "least_squares_slope":  0.4,
+                                            "largest_shortfall":  12,
+                                            "target_x":  20,
+                                            "current_y":  28,
+                                            "target_y_at_max":  40
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=32.00 + 0.40 x for the points x=10, 20, 30, 40, 50, y=42, 28, 50, 48, 52. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=12",
+                         "demonstration":  "Largest shortfall is at (20,28); target y=40.\r\nincrease=40-28=12",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (20,28); target y=40.",
+                                                               "target y=40"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=12",
+                                                               "12"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_27",
+                         "variant_id":  "2024_P2_Q1.6_SET_27",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               36,
+                                                               40,
+                                                               50,
+                                                               36,
+                                                               58
+                                                           ],
+                                            "target_y":  [
+                                                             36,
+                                                             40,
+                                                             44,
+                                                             48,
+                                                             52
+                                                         ],
+                                            "least_squares_intercept":  32,
+                                            "least_squares_slope":  0.4,
+                                            "largest_shortfall":  12,
+                                            "target_x":  40,
+                                            "current_y":  36,
+                                            "target_y_at_max":  48
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=32.00 + 0.40 x for the points x=10, 20, 30, 40, 50, y=36, 40, 50, 36, 58. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=12",
+                         "demonstration":  "Largest shortfall is at (40,36); target y=48.\r\nincrease=48-36=12",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (40,36); target y=48.",
+                                                               "target y=48"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=12",
+                                                               "12"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_28",
+                         "variant_id":  "2024_P2_Q1.6_SET_28",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               37,
+                                                               38,
+                                                               33,
+                                                               42,
+                                                               45
+                                                           ],
+                                            "target_y":  [
+                                                             35,
+                                                             37,
+                                                             39,
+                                                             41,
+                                                             43
+                                                         ],
+                                            "least_squares_intercept":  33,
+                                            "least_squares_slope":  0.2,
+                                            "largest_shortfall":  6,
+                                            "target_x":  30,
+                                            "current_y":  33,
+                                            "target_y_at_max":  39
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=33.00 + 0.20 x for the points x=10, 20, 30, 40, 50, y=37, 38, 33, 42, 45. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=6",
+                         "demonstration":  "Largest shortfall is at (30,33); target y=39.\r\nincrease=39-33=6",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (30,33); target y=39.",
+                                                               "target y=39"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=6",
+                                                               "6"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_29",
+                         "variant_id":  "2024_P2_Q1.6_SET_29",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               37,
+                                                               33,
+                                                               41,
+                                                               41,
+                                                               43
+                                                           ],
+                                            "target_y":  [
+                                                             35,
+                                                             37,
+                                                             39,
+                                                             41,
+                                                             43
+                                                         ],
+                                            "least_squares_intercept":  33,
+                                            "least_squares_slope":  0.2,
+                                            "largest_shortfall":  4,
+                                            "target_x":  20,
+                                            "current_y":  33,
+                                            "target_y_at_max":  37
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=33.00 + 0.20 x for the points x=10, 20, 30, 40, 50, y=37, 33, 41, 41, 43. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=4",
+                         "demonstration":  "Largest shortfall is at (20,33); target y=37.\r\nincrease=37-33=4",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (20,33); target y=37.",
+                                                               "target y=37"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=4",
+                                                               "4"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     },
+                     {
+                         "source_year":  2024,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2024_P2_Q1",
+                         "source_subquestion":  "1.6",
+                         "variant_set_id":  "2024_P2_Q1_GAP_30",
+                         "variant_id":  "2024_P2_Q1.6_SET_30",
+                         "skill_id":  "stats.regression.outlier",
+                         "parameters":  {
+                                            "x_values":  [
+                                                             10,
+                                                             20,
+                                                             30,
+                                                             40,
+                                                             50
+                                                         ],
+                                            "observed_y":  [
+                                                               35,
+                                                               37,
+                                                               41,
+                                                               37,
+                                                               45
+                                                           ],
+                                            "target_y":  [
+                                                             35,
+                                                             37,
+                                                             39,
+                                                             41,
+                                                             43
+                                                         ],
+                                            "least_squares_intercept":  33,
+                                            "least_squares_slope":  0.2,
+                                            "largest_shortfall":  4,
+                                            "target_x":  40,
+                                            "current_y":  37,
+                                            "target_y_at_max":  41
+                                        },
+                         "variant_question":  "A least-squares line is y_hat=33.00 + 0.20 x for the points x=10, 20, 30, 40, 50, y=35, 37, 41, 37, 45. It is the minimum target. Find the greatest increase needed for any point below the line.",
+                         "expected_answer":  "increase=4",
+                         "demonstration":  "Largest shortfall is at (40,37); target y=41.\r\nincrease=41-37=4",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Identify the observed point furthest below the fitted line",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "Largest shortfall is at (40,37); target y=41.",
+                                                               "target y=41"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  false,
+                                                 "match_mode":  "keyword"
+                                             },
+                                             {
+                                                 "index":  2,
+                                                 "desc":  "Subtract its current count from the target",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "increase=4",
+                                                               "4"
+                                                           ],
+                                                 "method_group":  "A",
+                                                 "is_final":  true,
+                                                 "match_mode":  "keyword"
+                                             }
+                                         ],
+                         "diagram_status":  "No diagram needed; the table and fitted line are stated and checked numerically."
+                     }
+                 ]
+}

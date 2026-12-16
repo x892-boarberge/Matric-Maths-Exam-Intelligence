@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2022_P1_Q2_2_SIGMA_INDEX_V1",
+  "skill_id": "sequences.ap.sum",
+  "question_id": "2022_P1_Q2.2",
+  "trigger_misconception": "M_2022_P1_Q2_2_SIGMA_INDEX_AND_SEQUENCE_TYPE",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The DBE diagnostic reports sigma-notation, sequence-type, and n=k+1 issues. These are possible cohort-level patterns; use the learner's actual expansion to select a probe.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1588, "year": 2022, "paper": "P1", "question_number": "2", "subquestion_ref": "2.2", "error_class": "notation", "documented_error_summary": "Candidates misread the sigma notation, mistook the arithmetic term for a geometric series, failed to find terms/difference, or missed n=k+1."},
+  "lesson": {
+    "concept": "Expand the sigma index p=0,...,k; this creates k+1 terms of an arithmetic sequence.",
+    "why": "The first indexed term is at p=0, so the number of terms is not k but k+1.",
+    "example": {"problem": "Evaluate sum from p=0 to k of (p/3+1/6)=20 1/6. Official anchor demonstration.", "work": ["T1=1/6 and the next term is 1/2, so d=1/3.", "There are n=k+1 terms; S_n=n/2[2(1/6)+(n-1)(1/3)]=n^2/6.", "n^2/6=121/6 gives n=11, hence k=10."]},
+    "probe": {"problem": "How many integer values are in p=0,1,...,k?", "hint": "Count both endpoints.", "expected": "k+1 values."}
+  },
+  "diagnostic_boundary": "If the learner reports a wrong term count, ask them to list the index values. Keep sequence identification, arithmetic calculation, and indexing as distinct observations.",
+  "learner_message": "List the index values first: p=0 through p=k gives k+1 terms."
+}

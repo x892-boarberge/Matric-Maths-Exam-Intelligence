@@ -1,0 +1,1067 @@
+{
+    "schema_version":  2,
+    "pool_id":  "2025_P2_Q5.1.2_S7_V1",
+    "source":  {
+                   "year":  2025,
+                   "paper":  "P2",
+                   "question_id":  "2025_P2_Q5",
+                   "subquestion":  "5.1.2",
+                   "exam_document":  "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+                   "exam_printed_page":  7,
+                   "exam_sha256":  "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+                   "official_memo_url":  "https://www.education.gov.za/LinkClick.aspx?fileticket=0Hh6qly8lfU%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742",
+                   "memo_printed_pages":  [
+                                              13
+                                          ],
+                   "memo_sha256":  "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+                   "official_marks":  5,
+                   "official_repository_copy":  "../Matric-Maths-Exam-Intelligence/data/raw/memos/2025_nov_p2_memo_maths_official_dbe.pdf (protected read-only source)",
+                   "excluded_local_memo_path":  "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+                   "excluded_local_memo_sha256":  "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+                   "official_exam_url":  "https://www.education.gov.za/LinkClick.aspx?fileticket=8t-92qfBEV0%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742"
+               },
+    "variant_authoring_provenance":  "Ten non-anchor acute-angle substitutions preserving the official half-angle double-angle quotient; k is symbolic.",
+    "examiner_fingerprint":  {
+                                 "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                 "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                 "diagram":  "No official diagram is required."
+                             },
+    "activation_status":  "draft_only_pending_independent_math_QA",
+    "formal_mastery_eligible":  false,
+    "selection":  {
+                      "selected_count":  10,
+                      "selection_status":  "Ten non-anchor variants for independent QA; inactive and not formal mastery-eligible."
+                  },
+    "variants":  [
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.2",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_46",
+                         "variant_id":  "2025_P2_Q5.1.2_THETA_46",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_2_DOUBLE_ANGLE_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  46,
+                                            "complement_deg":  44,
+                                            "half_angle_deg":  23,
+                                            "target_angle_deg":  2,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(46 degrees)=k, simplify [2sin(23 degrees)cos(23 degrees)]/[-2+4sin^2(23 degrees)] in terms of k. (5 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-k/2",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "2sin(23 degrees)cos(23 degrees)=sin(46 degrees).",
+                                                 "-2+4sin^2(23 degrees)=-2(1-2sin^2(23 degrees))=-2cos(46 degrees).",
+                                                 "The quotient is sin(46 degrees)/(-2cos(46 degrees))=-(1/2)tan(46 degrees)=-k/2."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  5,
+                                                   "source_mark_pattern":  "5 official marks: numerator sin(theta), denominator rewrite, double-angle cosine, substitution or quotient identity, answer.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Apply the sine double-angle identity to the numerator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(46 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Rewrite denominator as -2(1-2sin^2(theta/2)).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2(1-2sin^2(23 degrees))"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Apply 1-2sin^2(theta/2)=cos(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2cos(46 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Reduce quotient using the tangent identity.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-(1/2)tan(theta)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  5,
+                                                                                               "criterion":  "Substitute k=tan(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-k/2"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.2",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_48",
+                         "variant_id":  "2025_P2_Q5.1.2_THETA_48",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_2_DOUBLE_ANGLE_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  48,
+                                            "complement_deg":  42,
+                                            "half_angle_deg":  24,
+                                            "target_angle_deg":  6,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(48 degrees)=k, simplify [2sin(24 degrees)cos(24 degrees)]/[-2+4sin^2(24 degrees)] in terms of k. (5 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-k/2",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "2sin(24 degrees)cos(24 degrees)=sin(48 degrees).",
+                                                 "-2+4sin^2(24 degrees)=-2(1-2sin^2(24 degrees))=-2cos(48 degrees).",
+                                                 "The quotient is sin(48 degrees)/(-2cos(48 degrees))=-(1/2)tan(48 degrees)=-k/2."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  5,
+                                                   "source_mark_pattern":  "5 official marks: numerator sin(theta), denominator rewrite, double-angle cosine, substitution or quotient identity, answer.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Apply the sine double-angle identity to the numerator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(48 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Rewrite denominator as -2(1-2sin^2(theta/2)).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2(1-2sin^2(24 degrees))"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Apply 1-2sin^2(theta/2)=cos(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2cos(48 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Reduce quotient using the tangent identity.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-(1/2)tan(theta)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  5,
+                                                                                               "criterion":  "Substitute k=tan(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-k/2"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.2",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_52",
+                         "variant_id":  "2025_P2_Q5.1.2_THETA_52",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_2_DOUBLE_ANGLE_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  52,
+                                            "complement_deg":  38,
+                                            "half_angle_deg":  26,
+                                            "target_angle_deg":  14,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(52 degrees)=k, simplify [2sin(26 degrees)cos(26 degrees)]/[-2+4sin^2(26 degrees)] in terms of k. (5 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-k/2",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "2sin(26 degrees)cos(26 degrees)=sin(52 degrees).",
+                                                 "-2+4sin^2(26 degrees)=-2(1-2sin^2(26 degrees))=-2cos(52 degrees).",
+                                                 "The quotient is sin(52 degrees)/(-2cos(52 degrees))=-(1/2)tan(52 degrees)=-k/2."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  5,
+                                                   "source_mark_pattern":  "5 official marks: numerator sin(theta), denominator rewrite, double-angle cosine, substitution or quotient identity, answer.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Apply the sine double-angle identity to the numerator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(52 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Rewrite denominator as -2(1-2sin^2(theta/2)).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2(1-2sin^2(26 degrees))"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Apply 1-2sin^2(theta/2)=cos(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2cos(52 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Reduce quotient using the tangent identity.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-(1/2)tan(theta)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  5,
+                                                                                               "criterion":  "Substitute k=tan(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-k/2"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.2",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_54",
+                         "variant_id":  "2025_P2_Q5.1.2_THETA_54",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_2_DOUBLE_ANGLE_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  54,
+                                            "complement_deg":  36,
+                                            "half_angle_deg":  27,
+                                            "target_angle_deg":  18,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(54 degrees)=k, simplify [2sin(27 degrees)cos(27 degrees)]/[-2+4sin^2(27 degrees)] in terms of k. (5 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-k/2",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "2sin(27 degrees)cos(27 degrees)=sin(54 degrees).",
+                                                 "-2+4sin^2(27 degrees)=-2(1-2sin^2(27 degrees))=-2cos(54 degrees).",
+                                                 "The quotient is sin(54 degrees)/(-2cos(54 degrees))=-(1/2)tan(54 degrees)=-k/2."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  5,
+                                                   "source_mark_pattern":  "5 official marks: numerator sin(theta), denominator rewrite, double-angle cosine, substitution or quotient identity, answer.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Apply the sine double-angle identity to the numerator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(54 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Rewrite denominator as -2(1-2sin^2(theta/2)).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2(1-2sin^2(27 degrees))"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Apply 1-2sin^2(theta/2)=cos(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2cos(54 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Reduce quotient using the tangent identity.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-(1/2)tan(theta)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  5,
+                                                                                               "criterion":  "Substitute k=tan(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-k/2"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.2",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_56",
+                         "variant_id":  "2025_P2_Q5.1.2_THETA_56",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_2_DOUBLE_ANGLE_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  56,
+                                            "complement_deg":  34,
+                                            "half_angle_deg":  28,
+                                            "target_angle_deg":  22,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(56 degrees)=k, simplify [2sin(28 degrees)cos(28 degrees)]/[-2+4sin^2(28 degrees)] in terms of k. (5 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-k/2",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "2sin(28 degrees)cos(28 degrees)=sin(56 degrees).",
+                                                 "-2+4sin^2(28 degrees)=-2(1-2sin^2(28 degrees))=-2cos(56 degrees).",
+                                                 "The quotient is sin(56 degrees)/(-2cos(56 degrees))=-(1/2)tan(56 degrees)=-k/2."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  5,
+                                                   "source_mark_pattern":  "5 official marks: numerator sin(theta), denominator rewrite, double-angle cosine, substitution or quotient identity, answer.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Apply the sine double-angle identity to the numerator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(56 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Rewrite denominator as -2(1-2sin^2(theta/2)).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2(1-2sin^2(28 degrees))"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Apply 1-2sin^2(theta/2)=cos(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2cos(56 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Reduce quotient using the tangent identity.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-(1/2)tan(theta)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  5,
+                                                                                               "criterion":  "Substitute k=tan(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-k/2"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.2",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_58",
+                         "variant_id":  "2025_P2_Q5.1.2_THETA_58",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_2_DOUBLE_ANGLE_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  58,
+                                            "complement_deg":  32,
+                                            "half_angle_deg":  29,
+                                            "target_angle_deg":  26,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(58 degrees)=k, simplify [2sin(29 degrees)cos(29 degrees)]/[-2+4sin^2(29 degrees)] in terms of k. (5 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-k/2",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "2sin(29 degrees)cos(29 degrees)=sin(58 degrees).",
+                                                 "-2+4sin^2(29 degrees)=-2(1-2sin^2(29 degrees))=-2cos(58 degrees).",
+                                                 "The quotient is sin(58 degrees)/(-2cos(58 degrees))=-(1/2)tan(58 degrees)=-k/2."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  5,
+                                                   "source_mark_pattern":  "5 official marks: numerator sin(theta), denominator rewrite, double-angle cosine, substitution or quotient identity, answer.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Apply the sine double-angle identity to the numerator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(58 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Rewrite denominator as -2(1-2sin^2(theta/2)).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2(1-2sin^2(29 degrees))"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Apply 1-2sin^2(theta/2)=cos(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2cos(58 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Reduce quotient using the tangent identity.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-(1/2)tan(theta)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  5,
+                                                                                               "criterion":  "Substitute k=tan(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-k/2"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.2",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_60",
+                         "variant_id":  "2025_P2_Q5.1.2_THETA_60",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_2_DOUBLE_ANGLE_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  60,
+                                            "complement_deg":  30,
+                                            "half_angle_deg":  30,
+                                            "target_angle_deg":  30,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(60 degrees)=k, simplify [2sin(30 degrees)cos(30 degrees)]/[-2+4sin^2(30 degrees)] in terms of k. (5 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-k/2",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "2sin(30 degrees)cos(30 degrees)=sin(60 degrees).",
+                                                 "-2+4sin^2(30 degrees)=-2(1-2sin^2(30 degrees))=-2cos(60 degrees).",
+                                                 "The quotient is sin(60 degrees)/(-2cos(60 degrees))=-(1/2)tan(60 degrees)=-k/2."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  5,
+                                                   "source_mark_pattern":  "5 official marks: numerator sin(theta), denominator rewrite, double-angle cosine, substitution or quotient identity, answer.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Apply the sine double-angle identity to the numerator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(60 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Rewrite denominator as -2(1-2sin^2(theta/2)).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2(1-2sin^2(30 degrees))"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Apply 1-2sin^2(theta/2)=cos(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2cos(60 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Reduce quotient using the tangent identity.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-(1/2)tan(theta)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  5,
+                                                                                               "criterion":  "Substitute k=tan(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-k/2"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.2",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_62",
+                         "variant_id":  "2025_P2_Q5.1.2_THETA_62",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_2_DOUBLE_ANGLE_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  62,
+                                            "complement_deg":  28,
+                                            "half_angle_deg":  31,
+                                            "target_angle_deg":  34,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(62 degrees)=k, simplify [2sin(31 degrees)cos(31 degrees)]/[-2+4sin^2(31 degrees)] in terms of k. (5 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-k/2",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "2sin(31 degrees)cos(31 degrees)=sin(62 degrees).",
+                                                 "-2+4sin^2(31 degrees)=-2(1-2sin^2(31 degrees))=-2cos(62 degrees).",
+                                                 "The quotient is sin(62 degrees)/(-2cos(62 degrees))=-(1/2)tan(62 degrees)=-k/2."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  5,
+                                                   "source_mark_pattern":  "5 official marks: numerator sin(theta), denominator rewrite, double-angle cosine, substitution or quotient identity, answer.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Apply the sine double-angle identity to the numerator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(62 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Rewrite denominator as -2(1-2sin^2(theta/2)).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2(1-2sin^2(31 degrees))"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Apply 1-2sin^2(theta/2)=cos(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2cos(62 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Reduce quotient using the tangent identity.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-(1/2)tan(theta)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  5,
+                                                                                               "criterion":  "Substitute k=tan(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-k/2"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.2",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_64",
+                         "variant_id":  "2025_P2_Q5.1.2_THETA_64",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_2_DOUBLE_ANGLE_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  64,
+                                            "complement_deg":  26,
+                                            "half_angle_deg":  32,
+                                            "target_angle_deg":  38,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(64 degrees)=k, simplify [2sin(32 degrees)cos(32 degrees)]/[-2+4sin^2(32 degrees)] in terms of k. (5 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-k/2",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "2sin(32 degrees)cos(32 degrees)=sin(64 degrees).",
+                                                 "-2+4sin^2(32 degrees)=-2(1-2sin^2(32 degrees))=-2cos(64 degrees).",
+                                                 "The quotient is sin(64 degrees)/(-2cos(64 degrees))=-(1/2)tan(64 degrees)=-k/2."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  5,
+                                                   "source_mark_pattern":  "5 official marks: numerator sin(theta), denominator rewrite, double-angle cosine, substitution or quotient identity, answer.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Apply the sine double-angle identity to the numerator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(64 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Rewrite denominator as -2(1-2sin^2(theta/2)).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2(1-2sin^2(32 degrees))"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Apply 1-2sin^2(theta/2)=cos(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2cos(64 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Reduce quotient using the tangent identity.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-(1/2)tan(theta)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  5,
+                                                                                               "criterion":  "Substitute k=tan(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-k/2"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     },
+                     {
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q5",
+                         "source_subquestion":  "5.1.2",
+                         "source_exam_printed_page":  7,
+                         "source_memo_printed_pages":  [
+                                                           13
+                                                       ],
+                         "variant_set_id":  "2025_P2_Q5_SET_THETA_66",
+                         "variant_id":  "2025_P2_Q5.1.2_THETA_66",
+                         "skill_id":  "trig.identities",
+                         "teaching_objective_id":  "TO_2025_P2_Q5_5_1_2_DOUBLE_ANGLE_V1",
+                         "playbook_id":  "2025_P2_Q5_S7_V1",
+                         "variant_status":  "candidate_pending_independent_math_QA",
+                         "assessment_use":  "formative_practice_only_not_mastery",
+                         "examiner_fingerprint":  {
+                                                      "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                                      "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                                      "diagram":  "No official diagram is required."
+                                                  },
+                         "parameters":  {
+                                            "theta_deg":  66,
+                                            "complement_deg":  24,
+                                            "half_angle_deg":  33,
+                                            "target_angle_deg":  42,
+                                            "parameter":  "k=tan(theta)",
+                                            "theta_domain":  "acute angle; excludes the source anchor 50 degrees"
+                                        },
+                         "variant_question":  "Given tan(66 degrees)=k, simplify [2sin(33 degrees)cos(33 degrees)]/[-2+4sin^2(33 degrees)] in terms of k. (5 marks)",
+                         "expected_answers":  [
+                                                  {
+                                                      "value":  "-k/2",
+                                                      "route":  "symbolically derived with original domain retained where applicable"
+                                                  }
+                                              ],
+                         "worked_solution":  [
+                                                 "2sin(33 degrees)cos(33 degrees)=sin(66 degrees).",
+                                                 "-2+4sin^2(33 degrees)=-2(1-2sin^2(33 degrees))=-2cos(66 degrees).",
+                                                 "The quotient is sin(66 degrees)/(-2cos(66 degrees))=-(1/2)tan(66 degrees)=-k/2."
+                                             ],
+                         "marking_blueprint":  {
+                                                   "total_marks":  5,
+                                                   "source_mark_pattern":  "5 official marks: numerator sin(theta), denominator rewrite, double-angle cosine, substitution or quotient identity, answer.",
+                                                   "method_groups":  [
+                                                                         {
+                                                                             "id":  "A",
+                                                                             "steps":  [
+                                                                                           {
+                                                                                               "index":  1,
+                                                                                               "criterion":  "Apply the sine double-angle identity to the numerator.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "sin(66 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  2,
+                                                                                               "criterion":  "Rewrite denominator as -2(1-2sin^2(theta/2)).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2(1-2sin^2(33 degrees))"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  3,
+                                                                                               "criterion":  "Apply 1-2sin^2(theta/2)=cos(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-2cos(66 degrees)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  4,
+                                                                                               "criterion":  "Reduce quotient using the tangent identity.",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-(1/2)tan(theta)"
+                                                                                                                  ],
+                                                                                               "match_mode":  "identity_equivalence"
+                                                                                           },
+                                                                                           {
+                                                                                               "index":  5,
+                                                                                               "criterion":  "Substitute k=tan(theta).",
+                                                                                               "marks":  1,
+                                                                                               "accepted_forms":  [
+                                                                                                                      "-k/2"
+                                                                                                                  ],
+                                                                                               "match_mode":  "equivalent_expression"
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                                     ]
+                                               },
+                         "diagram_status":  "No official diagram; symbolic trigonometry.",
+                         "diagnosis_policy":  {
+                                                  "missing_working":  "missing_evidence_not_misconception",
+                                                  "unrecognized_alternative":  "uncertain_not_misconception"
+                                              }
+                     }
+                 ]
+}

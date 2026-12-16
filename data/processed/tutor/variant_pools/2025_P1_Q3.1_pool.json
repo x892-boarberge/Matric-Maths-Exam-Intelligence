@@ -1,0 +1,2926 @@
+{
+  "schema_version": 1,
+  "pool_id": "2025_P1_Q3.1_S7",
+  "source": {
+    "year": 2025,
+    "paper": "P1",
+    "question_id": "2025_P1_Q3",
+    "subquestion": "3.1",
+    "exam_document": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+    "marking_source": "data/raw/memos/2025_nov_p1_memo_maths.pdf",
+    "pool_authoring_note": "Thirty linked quadratic torpedo-depth patterns with independently recomputed terms, vertices and second-time roots."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2025_P1_Q3.1_SET_01",
+      "variant_set_id": "2025_P1_Q3_LINKED_01",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 10 m, 19 m and 26 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=34",
+      "expected": "T_5=34",
+      "demonstration": "T_1=10, T_2=19, T_3=26.\nFirst differences: 9, 7; second difference=-2.\nContinue: 5, 3.\nT_4=26+5=31; T_5=31+3=34.",
+      "alternative_working": [
+        "second difference=-2; next differences 5, 3",
+        "T_5=26+5+3=34",
+        "T_5=34"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 9, 7",
+            "9, 7, 5, 3"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=34",
+            "34"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 5, 3"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=26+5+3=34",
+            "T_5=34"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=10, T_2=19, T_3=26",
+            "First differences: -9, -7 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=26-5-3=18"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 12,
+        "constant": -1,
+        "t1": 10,
+        "t2": 19,
+        "t3": 26,
+        "t4": 31,
+        "t5": 34,
+        "first_difference_1": 9,
+        "first_difference_2": 7,
+        "first_difference_3": 5,
+        "first_difference_4": 3,
+        "vertex_time": 6,
+        "maximum_depth": 35,
+        "second_time_for_t3": 9,
+        "variant_set_id": "2025_P1_Q3_LINKED_01"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_02",
+      "variant_set_id": "2025_P1_Q3_LINKED_02",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 12 m, 23 m and 32 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=44",
+      "expected": "T_5=44",
+      "demonstration": "T_1=12, T_2=23, T_3=32.\nFirst differences: 11, 9; second difference=-2.\nContinue: 7, 5.\nT_4=32+7=39; T_5=39+5=44.",
+      "alternative_working": [
+        "second difference=-2; next differences 7, 5",
+        "T_5=32+7+5=44",
+        "T_5=44"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 11, 9",
+            "11, 9, 7, 5"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=44",
+            "44"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 7, 5"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=32+7+5=44",
+            "T_5=44"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=12, T_2=23, T_3=32",
+            "First differences: -11, -9 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=32-7-5=20"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 14,
+        "constant": -1,
+        "t1": 12,
+        "t2": 23,
+        "t3": 32,
+        "t4": 39,
+        "t5": 44,
+        "first_difference_1": 11,
+        "first_difference_2": 9,
+        "first_difference_3": 7,
+        "first_difference_4": 5,
+        "vertex_time": 7,
+        "maximum_depth": 48,
+        "second_time_for_t3": 11,
+        "variant_set_id": "2025_P1_Q3_LINKED_02"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_03",
+      "variant_set_id": "2025_P1_Q3_LINKED_03",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 14 m, 27 m and 38 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=54",
+      "expected": "T_5=54",
+      "demonstration": "T_1=14, T_2=27, T_3=38.\nFirst differences: 13, 11; second difference=-2.\nContinue: 9, 7.\nT_4=38+9=47; T_5=47+7=54.",
+      "alternative_working": [
+        "second difference=-2; next differences 9, 7",
+        "T_5=38+9+7=54",
+        "T_5=54"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 13, 11",
+            "13, 11, 9, 7"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=54",
+            "54"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 9, 7"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=38+9+7=54",
+            "T_5=54"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=14, T_2=27, T_3=38",
+            "First differences: -13, -11 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=38-9-7=22"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 16,
+        "constant": -1,
+        "t1": 14,
+        "t2": 27,
+        "t3": 38,
+        "t4": 47,
+        "t5": 54,
+        "first_difference_1": 13,
+        "first_difference_2": 11,
+        "first_difference_3": 9,
+        "first_difference_4": 7,
+        "vertex_time": 8,
+        "maximum_depth": 63,
+        "second_time_for_t3": 13,
+        "variant_set_id": "2025_P1_Q3_LINKED_03"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_04",
+      "variant_set_id": "2025_P1_Q3_LINKED_04",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 16 m, 31 m and 44 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=64",
+      "expected": "T_5=64",
+      "demonstration": "T_1=16, T_2=31, T_3=44.\nFirst differences: 15, 13; second difference=-2.\nContinue: 11, 9.\nT_4=44+11=55; T_5=55+9=64.",
+      "alternative_working": [
+        "second difference=-2; next differences 11, 9",
+        "T_5=44+11+9=64",
+        "T_5=64"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 15, 13",
+            "15, 13, 11, 9"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=64",
+            "64"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 11, 9"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=44+11+9=64",
+            "T_5=64"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=16, T_2=31, T_3=44",
+            "First differences: -15, -13 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=44-11-9=24"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 18,
+        "constant": -1,
+        "t1": 16,
+        "t2": 31,
+        "t3": 44,
+        "t4": 55,
+        "t5": 64,
+        "first_difference_1": 15,
+        "first_difference_2": 13,
+        "first_difference_3": 11,
+        "first_difference_4": 9,
+        "vertex_time": 9,
+        "maximum_depth": 80,
+        "second_time_for_t3": 15,
+        "variant_set_id": "2025_P1_Q3_LINKED_04"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_05",
+      "variant_set_id": "2025_P1_Q3_LINKED_05",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 18 m, 35 m and 50 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=74",
+      "expected": "T_5=74",
+      "demonstration": "T_1=18, T_2=35, T_3=50.\nFirst differences: 17, 15; second difference=-2.\nContinue: 13, 11.\nT_4=50+13=63; T_5=63+11=74.",
+      "alternative_working": [
+        "second difference=-2; next differences 13, 11",
+        "T_5=50+13+11=74",
+        "T_5=74"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 17, 15",
+            "17, 15, 13, 11"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=74",
+            "74"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 13, 11"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=50+13+11=74",
+            "T_5=74"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=18, T_2=35, T_3=50",
+            "First differences: -17, -15 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=50-13-11=26"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 20,
+        "constant": -1,
+        "t1": 18,
+        "t2": 35,
+        "t3": 50,
+        "t4": 63,
+        "t5": 74,
+        "first_difference_1": 17,
+        "first_difference_2": 15,
+        "first_difference_3": 13,
+        "first_difference_4": 11,
+        "vertex_time": 10,
+        "maximum_depth": 99,
+        "second_time_for_t3": 17,
+        "variant_set_id": "2025_P1_Q3_LINKED_05"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_06",
+      "variant_set_id": "2025_P1_Q3_LINKED_06",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 20 m, 39 m and 56 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=84",
+      "expected": "T_5=84",
+      "demonstration": "T_1=20, T_2=39, T_3=56.\nFirst differences: 19, 17; second difference=-2.\nContinue: 15, 13.\nT_4=56+15=71; T_5=71+13=84.",
+      "alternative_working": [
+        "second difference=-2; next differences 15, 13",
+        "T_5=56+15+13=84",
+        "T_5=84"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 19, 17",
+            "19, 17, 15, 13"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=84",
+            "84"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 15, 13"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=56+15+13=84",
+            "T_5=84"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=20, T_2=39, T_3=56",
+            "First differences: -19, -17 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=56-15-13=28"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 22,
+        "constant": -1,
+        "t1": 20,
+        "t2": 39,
+        "t3": 56,
+        "t4": 71,
+        "t5": 84,
+        "first_difference_1": 19,
+        "first_difference_2": 17,
+        "first_difference_3": 15,
+        "first_difference_4": 13,
+        "vertex_time": 11,
+        "maximum_depth": 120,
+        "second_time_for_t3": 19,
+        "variant_set_id": "2025_P1_Q3_LINKED_06"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_07",
+      "variant_set_id": "2025_P1_Q3_LINKED_07",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 22 m, 43 m and 62 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=94",
+      "expected": "T_5=94",
+      "demonstration": "T_1=22, T_2=43, T_3=62.\nFirst differences: 21, 19; second difference=-2.\nContinue: 17, 15.\nT_4=62+17=79; T_5=79+15=94.",
+      "alternative_working": [
+        "second difference=-2; next differences 17, 15",
+        "T_5=62+17+15=94",
+        "T_5=94"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 21, 19",
+            "21, 19, 17, 15"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=94",
+            "94"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 17, 15"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=62+17+15=94",
+            "T_5=94"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=22, T_2=43, T_3=62",
+            "First differences: -21, -19 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=62-17-15=30"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 24,
+        "constant": -1,
+        "t1": 22,
+        "t2": 43,
+        "t3": 62,
+        "t4": 79,
+        "t5": 94,
+        "first_difference_1": 21,
+        "first_difference_2": 19,
+        "first_difference_3": 17,
+        "first_difference_4": 15,
+        "vertex_time": 12,
+        "maximum_depth": 143,
+        "second_time_for_t3": 21,
+        "variant_set_id": "2025_P1_Q3_LINKED_07"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_08",
+      "variant_set_id": "2025_P1_Q3_LINKED_08",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 24 m, 47 m and 68 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=104",
+      "expected": "T_5=104",
+      "demonstration": "T_1=24, T_2=47, T_3=68.\nFirst differences: 23, 21; second difference=-2.\nContinue: 19, 17.\nT_4=68+19=87; T_5=87+17=104.",
+      "alternative_working": [
+        "second difference=-2; next differences 19, 17",
+        "T_5=68+19+17=104",
+        "T_5=104"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 23, 21",
+            "23, 21, 19, 17"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=104",
+            "104"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 19, 17"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=68+19+17=104",
+            "T_5=104"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=24, T_2=47, T_3=68",
+            "First differences: -23, -21 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=68-19-17=32"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 26,
+        "constant": -1,
+        "t1": 24,
+        "t2": 47,
+        "t3": 68,
+        "t4": 87,
+        "t5": 104,
+        "first_difference_1": 23,
+        "first_difference_2": 21,
+        "first_difference_3": 19,
+        "first_difference_4": 17,
+        "vertex_time": 13,
+        "maximum_depth": 168,
+        "second_time_for_t3": 23,
+        "variant_set_id": "2025_P1_Q3_LINKED_08"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_09",
+      "variant_set_id": "2025_P1_Q3_LINKED_09",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 26 m, 51 m and 74 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=114",
+      "expected": "T_5=114",
+      "demonstration": "T_1=26, T_2=51, T_3=74.\nFirst differences: 25, 23; second difference=-2.\nContinue: 21, 19.\nT_4=74+21=95; T_5=95+19=114.",
+      "alternative_working": [
+        "second difference=-2; next differences 21, 19",
+        "T_5=74+21+19=114",
+        "T_5=114"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 25, 23",
+            "25, 23, 21, 19"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=114",
+            "114"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 21, 19"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=74+21+19=114",
+            "T_5=114"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=26, T_2=51, T_3=74",
+            "First differences: -25, -23 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=74-21-19=34"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 28,
+        "constant": -1,
+        "t1": 26,
+        "t2": 51,
+        "t3": 74,
+        "t4": 95,
+        "t5": 114,
+        "first_difference_1": 25,
+        "first_difference_2": 23,
+        "first_difference_3": 21,
+        "first_difference_4": 19,
+        "vertex_time": 14,
+        "maximum_depth": 195,
+        "second_time_for_t3": 25,
+        "variant_set_id": "2025_P1_Q3_LINKED_09"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_10",
+      "variant_set_id": "2025_P1_Q3_LINKED_10",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 28 m, 55 m and 80 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=124",
+      "expected": "T_5=124",
+      "demonstration": "T_1=28, T_2=55, T_3=80.\nFirst differences: 27, 25; second difference=-2.\nContinue: 23, 21.\nT_4=80+23=103; T_5=103+21=124.",
+      "alternative_working": [
+        "second difference=-2; next differences 23, 21",
+        "T_5=80+23+21=124",
+        "T_5=124"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 27, 25",
+            "27, 25, 23, 21"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=124",
+            "124"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 23, 21"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=80+23+21=124",
+            "T_5=124"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=28, T_2=55, T_3=80",
+            "First differences: -27, -25 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=80-23-21=36"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 30,
+        "constant": -1,
+        "t1": 28,
+        "t2": 55,
+        "t3": 80,
+        "t4": 103,
+        "t5": 124,
+        "first_difference_1": 27,
+        "first_difference_2": 25,
+        "first_difference_3": 23,
+        "first_difference_4": 21,
+        "vertex_time": 15,
+        "maximum_depth": 224,
+        "second_time_for_t3": 27,
+        "variant_set_id": "2025_P1_Q3_LINKED_10"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_11",
+      "variant_set_id": "2025_P1_Q3_LINKED_11",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 30 m, 59 m and 86 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=134",
+      "expected": "T_5=134",
+      "demonstration": "T_1=30, T_2=59, T_3=86.\nFirst differences: 29, 27; second difference=-2.\nContinue: 25, 23.\nT_4=86+25=111; T_5=111+23=134.",
+      "alternative_working": [
+        "second difference=-2; next differences 25, 23",
+        "T_5=86+25+23=134",
+        "T_5=134"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 29, 27",
+            "29, 27, 25, 23"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=134",
+            "134"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 25, 23"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=86+25+23=134",
+            "T_5=134"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=30, T_2=59, T_3=86",
+            "First differences: -29, -27 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=86-25-23=38"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 32,
+        "constant": -1,
+        "t1": 30,
+        "t2": 59,
+        "t3": 86,
+        "t4": 111,
+        "t5": 134,
+        "first_difference_1": 29,
+        "first_difference_2": 27,
+        "first_difference_3": 25,
+        "first_difference_4": 23,
+        "vertex_time": 16,
+        "maximum_depth": 255,
+        "second_time_for_t3": 29,
+        "variant_set_id": "2025_P1_Q3_LINKED_11"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_12",
+      "variant_set_id": "2025_P1_Q3_LINKED_12",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 32 m, 63 m and 92 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=144",
+      "expected": "T_5=144",
+      "demonstration": "T_1=32, T_2=63, T_3=92.\nFirst differences: 31, 29; second difference=-2.\nContinue: 27, 25.\nT_4=92+27=119; T_5=119+25=144.",
+      "alternative_working": [
+        "second difference=-2; next differences 27, 25",
+        "T_5=92+27+25=144",
+        "T_5=144"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 31, 29",
+            "31, 29, 27, 25"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=144",
+            "144"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 27, 25"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=92+27+25=144",
+            "T_5=144"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=32, T_2=63, T_3=92",
+            "First differences: -31, -29 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=92-27-25=40"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 34,
+        "constant": -1,
+        "t1": 32,
+        "t2": 63,
+        "t3": 92,
+        "t4": 119,
+        "t5": 144,
+        "first_difference_1": 31,
+        "first_difference_2": 29,
+        "first_difference_3": 27,
+        "first_difference_4": 25,
+        "vertex_time": 17,
+        "maximum_depth": 288,
+        "second_time_for_t3": 31,
+        "variant_set_id": "2025_P1_Q3_LINKED_12"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_13",
+      "variant_set_id": "2025_P1_Q3_LINKED_13",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 34 m, 67 m and 98 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=154",
+      "expected": "T_5=154",
+      "demonstration": "T_1=34, T_2=67, T_3=98.\nFirst differences: 33, 31; second difference=-2.\nContinue: 29, 27.\nT_4=98+29=127; T_5=127+27=154.",
+      "alternative_working": [
+        "second difference=-2; next differences 29, 27",
+        "T_5=98+29+27=154",
+        "T_5=154"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 33, 31",
+            "33, 31, 29, 27"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=154",
+            "154"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 29, 27"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=98+29+27=154",
+            "T_5=154"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=34, T_2=67, T_3=98",
+            "First differences: -33, -31 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=98-29-27=42"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 36,
+        "constant": -1,
+        "t1": 34,
+        "t2": 67,
+        "t3": 98,
+        "t4": 127,
+        "t5": 154,
+        "first_difference_1": 33,
+        "first_difference_2": 31,
+        "first_difference_3": 29,
+        "first_difference_4": 27,
+        "vertex_time": 18,
+        "maximum_depth": 323,
+        "second_time_for_t3": 33,
+        "variant_set_id": "2025_P1_Q3_LINKED_13"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_14",
+      "variant_set_id": "2025_P1_Q3_LINKED_14",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 36 m, 71 m and 104 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=164",
+      "expected": "T_5=164",
+      "demonstration": "T_1=36, T_2=71, T_3=104.\nFirst differences: 35, 33; second difference=-2.\nContinue: 31, 29.\nT_4=104+31=135; T_5=135+29=164.",
+      "alternative_working": [
+        "second difference=-2; next differences 31, 29",
+        "T_5=104+31+29=164",
+        "T_5=164"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 35, 33",
+            "35, 33, 31, 29"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=164",
+            "164"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 31, 29"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=104+31+29=164",
+            "T_5=164"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=36, T_2=71, T_3=104",
+            "First differences: -35, -33 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=104-31-29=44"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 38,
+        "constant": -1,
+        "t1": 36,
+        "t2": 71,
+        "t3": 104,
+        "t4": 135,
+        "t5": 164,
+        "first_difference_1": 35,
+        "first_difference_2": 33,
+        "first_difference_3": 31,
+        "first_difference_4": 29,
+        "vertex_time": 19,
+        "maximum_depth": 360,
+        "second_time_for_t3": 35,
+        "variant_set_id": "2025_P1_Q3_LINKED_14"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_15",
+      "variant_set_id": "2025_P1_Q3_LINKED_15",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 38 m, 75 m and 110 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=174",
+      "expected": "T_5=174",
+      "demonstration": "T_1=38, T_2=75, T_3=110.\nFirst differences: 37, 35; second difference=-2.\nContinue: 33, 31.\nT_4=110+33=143; T_5=143+31=174.",
+      "alternative_working": [
+        "second difference=-2; next differences 33, 31",
+        "T_5=110+33+31=174",
+        "T_5=174"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 37, 35",
+            "37, 35, 33, 31"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=174",
+            "174"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 33, 31"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=110+33+31=174",
+            "T_5=174"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=38, T_2=75, T_3=110",
+            "First differences: -37, -35 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=110-33-31=46"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 40,
+        "constant": -1,
+        "t1": 38,
+        "t2": 75,
+        "t3": 110,
+        "t4": 143,
+        "t5": 174,
+        "first_difference_1": 37,
+        "first_difference_2": 35,
+        "first_difference_3": 33,
+        "first_difference_4": 31,
+        "vertex_time": 20,
+        "maximum_depth": 399,
+        "second_time_for_t3": 37,
+        "variant_set_id": "2025_P1_Q3_LINKED_15"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_16",
+      "variant_set_id": "2025_P1_Q3_LINKED_16",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 40 m, 79 m and 116 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=184",
+      "expected": "T_5=184",
+      "demonstration": "T_1=40, T_2=79, T_3=116.\nFirst differences: 39, 37; second difference=-2.\nContinue: 35, 33.\nT_4=116+35=151; T_5=151+33=184.",
+      "alternative_working": [
+        "second difference=-2; next differences 35, 33",
+        "T_5=116+35+33=184",
+        "T_5=184"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 39, 37",
+            "39, 37, 35, 33"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=184",
+            "184"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 35, 33"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=116+35+33=184",
+            "T_5=184"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=40, T_2=79, T_3=116",
+            "First differences: -39, -37 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=116-35-33=48"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 42,
+        "constant": -1,
+        "t1": 40,
+        "t2": 79,
+        "t3": 116,
+        "t4": 151,
+        "t5": 184,
+        "first_difference_1": 39,
+        "first_difference_2": 37,
+        "first_difference_3": 35,
+        "first_difference_4": 33,
+        "vertex_time": 21,
+        "maximum_depth": 440,
+        "second_time_for_t3": 39,
+        "variant_set_id": "2025_P1_Q3_LINKED_16"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_17",
+      "variant_set_id": "2025_P1_Q3_LINKED_17",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 42 m, 83 m and 122 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=194",
+      "expected": "T_5=194",
+      "demonstration": "T_1=42, T_2=83, T_3=122.\nFirst differences: 41, 39; second difference=-2.\nContinue: 37, 35.\nT_4=122+37=159; T_5=159+35=194.",
+      "alternative_working": [
+        "second difference=-2; next differences 37, 35",
+        "T_5=122+37+35=194",
+        "T_5=194"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 41, 39",
+            "41, 39, 37, 35"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=194",
+            "194"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 37, 35"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=122+37+35=194",
+            "T_5=194"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=42, T_2=83, T_3=122",
+            "First differences: -41, -39 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=122-37-35=50"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 44,
+        "constant": -1,
+        "t1": 42,
+        "t2": 83,
+        "t3": 122,
+        "t4": 159,
+        "t5": 194,
+        "first_difference_1": 41,
+        "first_difference_2": 39,
+        "first_difference_3": 37,
+        "first_difference_4": 35,
+        "vertex_time": 22,
+        "maximum_depth": 483,
+        "second_time_for_t3": 41,
+        "variant_set_id": "2025_P1_Q3_LINKED_17"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_18",
+      "variant_set_id": "2025_P1_Q3_LINKED_18",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 44 m, 87 m and 128 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=204",
+      "expected": "T_5=204",
+      "demonstration": "T_1=44, T_2=87, T_3=128.\nFirst differences: 43, 41; second difference=-2.\nContinue: 39, 37.\nT_4=128+39=167; T_5=167+37=204.",
+      "alternative_working": [
+        "second difference=-2; next differences 39, 37",
+        "T_5=128+39+37=204",
+        "T_5=204"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 43, 41",
+            "43, 41, 39, 37"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=204",
+            "204"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 39, 37"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=128+39+37=204",
+            "T_5=204"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=44, T_2=87, T_3=128",
+            "First differences: -43, -41 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=128-39-37=52"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 46,
+        "constant": -1,
+        "t1": 44,
+        "t2": 87,
+        "t3": 128,
+        "t4": 167,
+        "t5": 204,
+        "first_difference_1": 43,
+        "first_difference_2": 41,
+        "first_difference_3": 39,
+        "first_difference_4": 37,
+        "vertex_time": 23,
+        "maximum_depth": 528,
+        "second_time_for_t3": 43,
+        "variant_set_id": "2025_P1_Q3_LINKED_18"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_19",
+      "variant_set_id": "2025_P1_Q3_LINKED_19",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 46 m, 91 m and 134 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=214",
+      "expected": "T_5=214",
+      "demonstration": "T_1=46, T_2=91, T_3=134.\nFirst differences: 45, 43; second difference=-2.\nContinue: 41, 39.\nT_4=134+41=175; T_5=175+39=214.",
+      "alternative_working": [
+        "second difference=-2; next differences 41, 39",
+        "T_5=134+41+39=214",
+        "T_5=214"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 45, 43",
+            "45, 43, 41, 39"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=214",
+            "214"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 41, 39"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=134+41+39=214",
+            "T_5=214"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=46, T_2=91, T_3=134",
+            "First differences: -45, -43 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=134-41-39=54"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 48,
+        "constant": -1,
+        "t1": 46,
+        "t2": 91,
+        "t3": 134,
+        "t4": 175,
+        "t5": 214,
+        "first_difference_1": 45,
+        "first_difference_2": 43,
+        "first_difference_3": 41,
+        "first_difference_4": 39,
+        "vertex_time": 24,
+        "maximum_depth": 575,
+        "second_time_for_t3": 45,
+        "variant_set_id": "2025_P1_Q3_LINKED_19"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_20",
+      "variant_set_id": "2025_P1_Q3_LINKED_20",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 48 m, 95 m and 140 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=224",
+      "expected": "T_5=224",
+      "demonstration": "T_1=48, T_2=95, T_3=140.\nFirst differences: 47, 45; second difference=-2.\nContinue: 43, 41.\nT_4=140+43=183; T_5=183+41=224.",
+      "alternative_working": [
+        "second difference=-2; next differences 43, 41",
+        "T_5=140+43+41=224",
+        "T_5=224"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 47, 45",
+            "47, 45, 43, 41"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=224",
+            "224"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 43, 41"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=140+43+41=224",
+            "T_5=224"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=48, T_2=95, T_3=140",
+            "First differences: -47, -45 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=140-43-41=56"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 50,
+        "constant": -1,
+        "t1": 48,
+        "t2": 95,
+        "t3": 140,
+        "t4": 183,
+        "t5": 224,
+        "first_difference_1": 47,
+        "first_difference_2": 45,
+        "first_difference_3": 43,
+        "first_difference_4": 41,
+        "vertex_time": 25,
+        "maximum_depth": 624,
+        "second_time_for_t3": 47,
+        "variant_set_id": "2025_P1_Q3_LINKED_20"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_21",
+      "variant_set_id": "2025_P1_Q3_LINKED_21",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 50 m, 99 m and 146 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=234",
+      "expected": "T_5=234",
+      "demonstration": "T_1=50, T_2=99, T_3=146.\nFirst differences: 49, 47; second difference=-2.\nContinue: 45, 43.\nT_4=146+45=191; T_5=191+43=234.",
+      "alternative_working": [
+        "second difference=-2; next differences 45, 43",
+        "T_5=146+45+43=234",
+        "T_5=234"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 49, 47",
+            "49, 47, 45, 43"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=234",
+            "234"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 45, 43"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=146+45+43=234",
+            "T_5=234"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=50, T_2=99, T_3=146",
+            "First differences: -49, -47 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=146-45-43=58"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 52,
+        "constant": -1,
+        "t1": 50,
+        "t2": 99,
+        "t3": 146,
+        "t4": 191,
+        "t5": 234,
+        "first_difference_1": 49,
+        "first_difference_2": 47,
+        "first_difference_3": 45,
+        "first_difference_4": 43,
+        "vertex_time": 26,
+        "maximum_depth": 675,
+        "second_time_for_t3": 49,
+        "variant_set_id": "2025_P1_Q3_LINKED_21"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_22",
+      "variant_set_id": "2025_P1_Q3_LINKED_22",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 52 m, 103 m and 152 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=244",
+      "expected": "T_5=244",
+      "demonstration": "T_1=52, T_2=103, T_3=152.\nFirst differences: 51, 49; second difference=-2.\nContinue: 47, 45.\nT_4=152+47=199; T_5=199+45=244.",
+      "alternative_working": [
+        "second difference=-2; next differences 47, 45",
+        "T_5=152+47+45=244",
+        "T_5=244"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 51, 49",
+            "51, 49, 47, 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=244",
+            "244"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 47, 45"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=152+47+45=244",
+            "T_5=244"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=52, T_2=103, T_3=152",
+            "First differences: -51, -49 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=152-47-45=60"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 54,
+        "constant": -1,
+        "t1": 52,
+        "t2": 103,
+        "t3": 152,
+        "t4": 199,
+        "t5": 244,
+        "first_difference_1": 51,
+        "first_difference_2": 49,
+        "first_difference_3": 47,
+        "first_difference_4": 45,
+        "vertex_time": 27,
+        "maximum_depth": 728,
+        "second_time_for_t3": 51,
+        "variant_set_id": "2025_P1_Q3_LINKED_22"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_23",
+      "variant_set_id": "2025_P1_Q3_LINKED_23",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 54 m, 107 m and 158 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=254",
+      "expected": "T_5=254",
+      "demonstration": "T_1=54, T_2=107, T_3=158.\nFirst differences: 53, 51; second difference=-2.\nContinue: 49, 47.\nT_4=158+49=207; T_5=207+47=254.",
+      "alternative_working": [
+        "second difference=-2; next differences 49, 47",
+        "T_5=158+49+47=254",
+        "T_5=254"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 53, 51",
+            "53, 51, 49, 47"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=254",
+            "254"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 49, 47"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=158+49+47=254",
+            "T_5=254"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=54, T_2=107, T_3=158",
+            "First differences: -53, -51 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=158-49-47=62"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 56,
+        "constant": -1,
+        "t1": 54,
+        "t2": 107,
+        "t3": 158,
+        "t4": 207,
+        "t5": 254,
+        "first_difference_1": 53,
+        "first_difference_2": 51,
+        "first_difference_3": 49,
+        "first_difference_4": 47,
+        "vertex_time": 28,
+        "maximum_depth": 783,
+        "second_time_for_t3": 53,
+        "variant_set_id": "2025_P1_Q3_LINKED_23"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_24",
+      "variant_set_id": "2025_P1_Q3_LINKED_24",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 56 m, 111 m and 164 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=264",
+      "expected": "T_5=264",
+      "demonstration": "T_1=56, T_2=111, T_3=164.\nFirst differences: 55, 53; second difference=-2.\nContinue: 51, 49.\nT_4=164+51=215; T_5=215+49=264.",
+      "alternative_working": [
+        "second difference=-2; next differences 51, 49",
+        "T_5=164+51+49=264",
+        "T_5=264"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 55, 53",
+            "55, 53, 51, 49"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=264",
+            "264"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 51, 49"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=164+51+49=264",
+            "T_5=264"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=56, T_2=111, T_3=164",
+            "First differences: -55, -53 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=164-51-49=64"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 58,
+        "constant": -1,
+        "t1": 56,
+        "t2": 111,
+        "t3": 164,
+        "t4": 215,
+        "t5": 264,
+        "first_difference_1": 55,
+        "first_difference_2": 53,
+        "first_difference_3": 51,
+        "first_difference_4": 49,
+        "vertex_time": 29,
+        "maximum_depth": 840,
+        "second_time_for_t3": 55,
+        "variant_set_id": "2025_P1_Q3_LINKED_24"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_25",
+      "variant_set_id": "2025_P1_Q3_LINKED_25",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 58 m, 115 m and 170 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=274",
+      "expected": "T_5=274",
+      "demonstration": "T_1=58, T_2=115, T_3=170.\nFirst differences: 57, 55; second difference=-2.\nContinue: 53, 51.\nT_4=170+53=223; T_5=223+51=274.",
+      "alternative_working": [
+        "second difference=-2; next differences 53, 51",
+        "T_5=170+53+51=274",
+        "T_5=274"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 57, 55",
+            "57, 55, 53, 51"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=274",
+            "274"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 53, 51"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=170+53+51=274",
+            "T_5=274"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=58, T_2=115, T_3=170",
+            "First differences: -57, -55 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=170-53-51=66"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 60,
+        "constant": -1,
+        "t1": 58,
+        "t2": 115,
+        "t3": 170,
+        "t4": 223,
+        "t5": 274,
+        "first_difference_1": 57,
+        "first_difference_2": 55,
+        "first_difference_3": 53,
+        "first_difference_4": 51,
+        "vertex_time": 30,
+        "maximum_depth": 899,
+        "second_time_for_t3": 57,
+        "variant_set_id": "2025_P1_Q3_LINKED_25"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_26",
+      "variant_set_id": "2025_P1_Q3_LINKED_26",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 60 m, 119 m and 176 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=284",
+      "expected": "T_5=284",
+      "demonstration": "T_1=60, T_2=119, T_3=176.\nFirst differences: 59, 57; second difference=-2.\nContinue: 55, 53.\nT_4=176+55=231; T_5=231+53=284.",
+      "alternative_working": [
+        "second difference=-2; next differences 55, 53",
+        "T_5=176+55+53=284",
+        "T_5=284"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 59, 57",
+            "59, 57, 55, 53"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=284",
+            "284"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 55, 53"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=176+55+53=284",
+            "T_5=284"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=60, T_2=119, T_3=176",
+            "First differences: -59, -57 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=176-55-53=68"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 62,
+        "constant": -1,
+        "t1": 60,
+        "t2": 119,
+        "t3": 176,
+        "t4": 231,
+        "t5": 284,
+        "first_difference_1": 59,
+        "first_difference_2": 57,
+        "first_difference_3": 55,
+        "first_difference_4": 53,
+        "vertex_time": 31,
+        "maximum_depth": 960,
+        "second_time_for_t3": 59,
+        "variant_set_id": "2025_P1_Q3_LINKED_26"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_27",
+      "variant_set_id": "2025_P1_Q3_LINKED_27",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 62 m, 123 m and 182 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=294",
+      "expected": "T_5=294",
+      "demonstration": "T_1=62, T_2=123, T_3=182.\nFirst differences: 61, 59; second difference=-2.\nContinue: 57, 55.\nT_4=182+57=239; T_5=239+55=294.",
+      "alternative_working": [
+        "second difference=-2; next differences 57, 55",
+        "T_5=182+57+55=294",
+        "T_5=294"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 61, 59",
+            "61, 59, 57, 55"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=294",
+            "294"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 57, 55"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=182+57+55=294",
+            "T_5=294"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=62, T_2=123, T_3=182",
+            "First differences: -61, -59 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=182-57-55=70"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 64,
+        "constant": -1,
+        "t1": 62,
+        "t2": 123,
+        "t3": 182,
+        "t4": 239,
+        "t5": 294,
+        "first_difference_1": 61,
+        "first_difference_2": 59,
+        "first_difference_3": 57,
+        "first_difference_4": 55,
+        "vertex_time": 32,
+        "maximum_depth": 1023,
+        "second_time_for_t3": 61,
+        "variant_set_id": "2025_P1_Q3_LINKED_27"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_28",
+      "variant_set_id": "2025_P1_Q3_LINKED_28",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 64 m, 127 m and 188 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=304",
+      "expected": "T_5=304",
+      "demonstration": "T_1=64, T_2=127, T_3=188.\nFirst differences: 63, 61; second difference=-2.\nContinue: 59, 57.\nT_4=188+59=247; T_5=247+57=304.",
+      "alternative_working": [
+        "second difference=-2; next differences 59, 57",
+        "T_5=188+59+57=304",
+        "T_5=304"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 63, 61",
+            "63, 61, 59, 57"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=304",
+            "304"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 59, 57"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=188+59+57=304",
+            "T_5=304"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=64, T_2=127, T_3=188",
+            "First differences: -63, -61 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=188-59-57=72"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 66,
+        "constant": -1,
+        "t1": 64,
+        "t2": 127,
+        "t3": 188,
+        "t4": 247,
+        "t5": 304,
+        "first_difference_1": 63,
+        "first_difference_2": 61,
+        "first_difference_3": 59,
+        "first_difference_4": 57,
+        "vertex_time": 33,
+        "maximum_depth": 1088,
+        "second_time_for_t3": 63,
+        "variant_set_id": "2025_P1_Q3_LINKED_28"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_29",
+      "variant_set_id": "2025_P1_Q3_LINKED_29",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 66 m, 131 m and 194 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=314",
+      "expected": "T_5=314",
+      "demonstration": "T_1=66, T_2=131, T_3=194.\nFirst differences: 65, 63; second difference=-2.\nContinue: 61, 59.\nT_4=194+61=255; T_5=255+59=314.",
+      "alternative_working": [
+        "second difference=-2; next differences 61, 59",
+        "T_5=194+61+59=314",
+        "T_5=314"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 65, 63",
+            "65, 63, 61, 59"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=314",
+            "314"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 61, 59"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=194+61+59=314",
+            "T_5=314"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=66, T_2=131, T_3=194",
+            "First differences: -65, -63 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=194-61-59=74"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 68,
+        "constant": -1,
+        "t1": 66,
+        "t2": 131,
+        "t3": 194,
+        "t4": 255,
+        "t5": 314,
+        "first_difference_1": 65,
+        "first_difference_2": 63,
+        "first_difference_3": 61,
+        "first_difference_4": 59,
+        "vertex_time": 34,
+        "maximum_depth": 1155,
+        "second_time_for_t3": 65,
+        "variant_set_id": "2025_P1_Q3_LINKED_29"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q3.1_SET_30",
+      "variant_set_id": "2025_P1_Q3_LINKED_30",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q3",
+      "source_subquestion": "3.1",
+      "skill_id": "sequences.quadratic.term",
+      "variant_question": "At the ends of seconds 1, 2 and 3, the torpedo depths are 68 m, 135 m and 200 m. Use the first-difference pattern to calculate the depth at the end of 5 seconds.",
+      "expected_answer": "T_5=324",
+      "expected": "T_5=324",
+      "demonstration": "T_1=68, T_2=135, T_3=200.\nFirst differences: 67, 65; second difference=-2.\nContinue: 63, 61.\nT_4=200+63=263; T_5=263+61=324.",
+      "alternative_working": [
+        "second difference=-2; next differences 63, 61",
+        "T_5=200+63+61=324",
+        "T_5=324"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Extend the first differences",
+          "marks": 1,
+          "forms": [
+            "First differences: 67, 65",
+            "67, 65, 63, 61"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Calculate T5",
+          "marks": 1,
+          "forms": [
+            "T_5=324",
+            "324"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use the constant second difference to find the next two differences",
+          "marks": 1,
+          "forms": [
+            "second difference=-2; next differences 63, 61"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Add both differences to T3",
+          "marks": 1,
+          "forms": [
+            "T_5=200+63+61=324",
+            "T_5=324"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "T_1=68, T_2=135, T_3=200",
+            "First differences: -67, -65 (using T1-T2 and T2-T3)",
+            "Continue the reversed differences: T_5=200-63-61=76"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q3_1_DIFFERENCE_SIGN",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q3_3.1"
+        }
+      ],
+      "parameters": {
+        "linear_coefficient": 70,
+        "constant": -1,
+        "t1": 68,
+        "t2": 135,
+        "t3": 200,
+        "t4": 263,
+        "t5": 324,
+        "first_difference_1": 67,
+        "first_difference_2": 65,
+        "first_difference_3": 63,
+        "first_difference_4": 61,
+        "vertex_time": 35,
+        "maximum_depth": 1224,
+        "second_time_for_t3": 67,
+        "variant_set_id": "2025_P1_Q3_LINKED_30"
+      },
+      "diagram_status": "not_required",
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    }
+  ]
+}

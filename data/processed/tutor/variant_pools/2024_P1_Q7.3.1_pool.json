@@ -1,0 +1,2626 @@
+{
+  "schema_version": 1,
+  "pool_id": "2024_P1_Q7.3.1_S7",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "question_id": "2024_P1_Q7",
+    "subquestion": "7.3.1",
+    "exam_document": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "marking_source": "data/processed/memo_step_marks/memo_step_marks_2024_P1.csv",
+    "pool_authoring_note": "Thirty coordinated deterministic financial mathematics variants with exact linked loan parameters."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_01",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_01",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R72500 is repaid over 4 years at 9% p.a., compounded monthly, in monthly instalments of R1804.17. Calculate the total interest paid over the full term.",
+      "expected_answer": "R14100.16",
+      "expected": "R14100.16",
+      "demonstration": "Number of payments=4*12=48\nTotal repayments=1804.17*48=86600.16\nInterest=86600.16-72500=R14100.16",
+      "alternative_working": [
+        "Interest=1804.17*48-72500",
+        "Interest=R14100.16"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "1804.17*48=86600.16",
+            "total=86600.16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "86600.16-72500=14100.16",
+            "interest=14100.16",
+            "R14100.16"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=1804.17*48-72500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "14100.16",
+            "interest=14100.16"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=1804.17*48=86600.16",
+            "Interest=86600.16"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "72500",
+        "annual_rate_percent": "9",
+        "years": 4,
+        "months": 48,
+        "monthly_payment": "1804.17",
+        "expected_interest": "14100.16",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_01"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_02",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_02",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R75000 is repaid over 5 years at 10% p.a., compounded monthly, in monthly instalments of R1593.53. Calculate the total interest paid over the full term.",
+      "expected_answer": "R20611.80",
+      "expected": "R20611.80",
+      "demonstration": "Number of payments=5*12=60\nTotal repayments=1593.53*60=95611.80\nInterest=95611.80-75000=R20611.80",
+      "alternative_working": [
+        "Interest=1593.53*60-75000",
+        "Interest=R20611.80"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "1593.53*60=95611.80",
+            "total=95611.80"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "95611.80-75000=20611.80",
+            "interest=20611.80",
+            "R20611.80"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=1593.53*60-75000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "20611.80",
+            "interest=20611.80"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=1593.53*60=95611.80",
+            "Interest=95611.80"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "75000",
+        "annual_rate_percent": "10",
+        "years": 5,
+        "months": 60,
+        "monthly_payment": "1593.53",
+        "expected_interest": "20611.80",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_02"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_03",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_03",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R77500 is repaid over 6 years at 11% p.a., compounded monthly, in monthly instalments of R1475.14. Calculate the total interest paid over the full term.",
+      "expected_answer": "R28710.08",
+      "expected": "R28710.08",
+      "demonstration": "Number of payments=6*12=72\nTotal repayments=1475.14*72=106210.08\nInterest=106210.08-77500=R28710.08",
+      "alternative_working": [
+        "Interest=1475.14*72-77500",
+        "Interest=R28710.08"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "1475.14*72=106210.08",
+            "total=106210.08"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "106210.08-77500=28710.08",
+            "interest=28710.08",
+            "R28710.08"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=1475.14*72-77500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "28710.08",
+            "interest=28710.08"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=1475.14*72=106210.08",
+            "Interest=106210.08"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "77500",
+        "annual_rate_percent": "11",
+        "years": 6,
+        "months": 72,
+        "monthly_payment": "1475.14",
+        "expected_interest": "28710.08",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_03"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_04",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_04",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R80000 is repaid over 4 years at 12% p.a., compounded monthly, in monthly instalments of R2106.71. Calculate the total interest paid over the full term.",
+      "expected_answer": "R21122.08",
+      "expected": "R21122.08",
+      "demonstration": "Number of payments=4*12=48\nTotal repayments=2106.71*48=101122.08\nInterest=101122.08-80000=R21122.08",
+      "alternative_working": [
+        "Interest=2106.71*48-80000",
+        "Interest=R21122.08"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2106.71*48=101122.08",
+            "total=101122.08"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "101122.08-80000=21122.08",
+            "interest=21122.08",
+            "R21122.08"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2106.71*48-80000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "21122.08",
+            "interest=21122.08"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2106.71*48=101122.08",
+            "Interest=101122.08"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "80000",
+        "annual_rate_percent": "12",
+        "years": 4,
+        "months": 48,
+        "monthly_payment": "2106.71",
+        "expected_interest": "21122.08",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_04"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_05",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_05",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R82500 is repaid over 5 years at 13% p.a., compounded monthly, in monthly instalments of R1877.13. Calculate the total interest paid over the full term.",
+      "expected_answer": "R30127.80",
+      "expected": "R30127.80",
+      "demonstration": "Number of payments=5*12=60\nTotal repayments=1877.13*60=112627.80\nInterest=112627.80-82500=R30127.80",
+      "alternative_working": [
+        "Interest=1877.13*60-82500",
+        "Interest=R30127.80"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "1877.13*60=112627.80",
+            "total=112627.80"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "112627.80-82500=30127.80",
+            "interest=30127.80",
+            "R30127.80"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=1877.13*60-82500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "30127.80",
+            "interest=30127.80"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=1877.13*60=112627.80",
+            "Interest=112627.80"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "82500",
+        "annual_rate_percent": "13",
+        "years": 5,
+        "months": 60,
+        "monthly_payment": "1877.13",
+        "expected_interest": "30127.80",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_05"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_06",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_06",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R85000 is repaid over 6 years at 14% p.a., compounded monthly, in monthly instalments of R1751.49. Calculate the total interest paid over the full term.",
+      "expected_answer": "R41107.28",
+      "expected": "R41107.28",
+      "demonstration": "Number of payments=6*12=72\nTotal repayments=1751.49*72=126107.28\nInterest=126107.28-85000=R41107.28",
+      "alternative_working": [
+        "Interest=1751.49*72-85000",
+        "Interest=R41107.28"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "1751.49*72=126107.28",
+            "total=126107.28"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "126107.28-85000=41107.28",
+            "interest=41107.28",
+            "R41107.28"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=1751.49*72-85000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "41107.28",
+            "interest=41107.28"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=1751.49*72=126107.28",
+            "Interest=126107.28"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "85000",
+        "annual_rate_percent": "14",
+        "years": 6,
+        "months": 72,
+        "monthly_payment": "1751.49",
+        "expected_interest": "41107.28",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_06"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_07",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_07",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R87500 is repaid over 4 years at 15% p.a., compounded monthly, in monthly instalments of R2435.19. Calculate the total interest paid over the full term.",
+      "expected_answer": "R29389.12",
+      "expected": "R29389.12",
+      "demonstration": "Number of payments=4*12=48\nTotal repayments=2435.19*48=116889.12\nInterest=116889.12-87500=R29389.12",
+      "alternative_working": [
+        "Interest=2435.19*48-87500",
+        "Interest=R29389.12"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2435.19*48=116889.12",
+            "total=116889.12"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "116889.12-87500=29389.12",
+            "interest=29389.12",
+            "R29389.12"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2435.19*48-87500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "29389.12",
+            "interest=29389.12"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2435.19*48=116889.12",
+            "Interest=116889.12"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "87500",
+        "annual_rate_percent": "15",
+        "years": 4,
+        "months": 48,
+        "monthly_payment": "2435.19",
+        "expected_interest": "29389.12",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_07"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_08",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_08",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R90000 is repaid over 5 years at 8% p.a., compounded monthly, in monthly instalments of R1824.88. Calculate the total interest paid over the full term.",
+      "expected_answer": "R19492.80",
+      "expected": "R19492.80",
+      "demonstration": "Number of payments=5*12=60\nTotal repayments=1824.88*60=109492.80\nInterest=109492.80-90000=R19492.80",
+      "alternative_working": [
+        "Interest=1824.88*60-90000",
+        "Interest=R19492.80"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "1824.88*60=109492.80",
+            "total=109492.80"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "109492.80-90000=19492.80",
+            "interest=19492.80",
+            "R19492.80"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=1824.88*60-90000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "19492.80",
+            "interest=19492.80"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=1824.88*60=109492.80",
+            "Interest=109492.80"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "90000",
+        "annual_rate_percent": "8",
+        "years": 5,
+        "months": 60,
+        "monthly_payment": "1824.88",
+        "expected_interest": "19492.80",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_08"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_09",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_09",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R92500 is repaid over 6 years at 9% p.a., compounded monthly, in monthly instalments of R1667.36. Calculate the total interest paid over the full term.",
+      "expected_answer": "R27549.92",
+      "expected": "R27549.92",
+      "demonstration": "Number of payments=6*12=72\nTotal repayments=1667.36*72=120049.92\nInterest=120049.92-92500=R27549.92",
+      "alternative_working": [
+        "Interest=1667.36*72-92500",
+        "Interest=R27549.92"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "1667.36*72=120049.92",
+            "total=120049.92"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "120049.92-92500=27549.92",
+            "interest=27549.92",
+            "R27549.92"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=1667.36*72-92500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "27549.92",
+            "interest=27549.92"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=1667.36*72=120049.92",
+            "Interest=120049.92"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "92500",
+        "annual_rate_percent": "9",
+        "years": 6,
+        "months": 72,
+        "monthly_payment": "1667.36",
+        "expected_interest": "27549.92",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_09"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_10",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_10",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R95000 is repaid over 4 years at 10% p.a., compounded monthly, in monthly instalments of R2409.45. Calculate the total interest paid over the full term.",
+      "expected_answer": "R20653.60",
+      "expected": "R20653.60",
+      "demonstration": "Number of payments=4*12=48\nTotal repayments=2409.45*48=115653.60\nInterest=115653.60-95000=R20653.60",
+      "alternative_working": [
+        "Interest=2409.45*48-95000",
+        "Interest=R20653.60"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2409.45*48=115653.60",
+            "total=115653.60"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "115653.60-95000=20653.60",
+            "interest=20653.60",
+            "R20653.60"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2409.45*48-95000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "20653.60",
+            "interest=20653.60"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2409.45*48=115653.60",
+            "Interest=115653.60"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "95000",
+        "annual_rate_percent": "10",
+        "years": 4,
+        "months": 48,
+        "monthly_payment": "2409.45",
+        "expected_interest": "20653.60",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_10"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_11",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_11",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R97500 is repaid over 5 years at 11% p.a., compounded monthly, in monthly instalments of R2119.89. Calculate the total interest paid over the full term.",
+      "expected_answer": "R29693.40",
+      "expected": "R29693.40",
+      "demonstration": "Number of payments=5*12=60\nTotal repayments=2119.89*60=127193.40\nInterest=127193.40-97500=R29693.40",
+      "alternative_working": [
+        "Interest=2119.89*60-97500",
+        "Interest=R29693.40"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2119.89*60=127193.40",
+            "total=127193.40"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "127193.40-97500=29693.40",
+            "interest=29693.40",
+            "R29693.40"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2119.89*60-97500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "29693.40",
+            "interest=29693.40"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2119.89*60=127193.40",
+            "Interest=127193.40"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "97500",
+        "annual_rate_percent": "11",
+        "years": 5,
+        "months": 60,
+        "monthly_payment": "2119.89",
+        "expected_interest": "29693.40",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_11"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_12",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_12",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R100000 is repaid over 6 years at 12% p.a., compounded monthly, in monthly instalments of R1955.02. Calculate the total interest paid over the full term.",
+      "expected_answer": "R40761.44",
+      "expected": "R40761.44",
+      "demonstration": "Number of payments=6*12=72\nTotal repayments=1955.02*72=140761.44\nInterest=140761.44-100000=R40761.44",
+      "alternative_working": [
+        "Interest=1955.02*72-100000",
+        "Interest=R40761.44"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "1955.02*72=140761.44",
+            "total=140761.44"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "140761.44-100000=40761.44",
+            "interest=40761.44",
+            "R40761.44"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=1955.02*72-100000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "40761.44",
+            "interest=40761.44"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=1955.02*72=140761.44",
+            "Interest=140761.44"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "100000",
+        "annual_rate_percent": "12",
+        "years": 6,
+        "months": 72,
+        "monthly_payment": "1955.02",
+        "expected_interest": "40761.44",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_12"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_13",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_13",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R102500 is repaid over 4 years at 13% p.a., compounded monthly, in monthly instalments of R2749.82. Calculate the total interest paid over the full term.",
+      "expected_answer": "R29491.36",
+      "expected": "R29491.36",
+      "demonstration": "Number of payments=4*12=48\nTotal repayments=2749.82*48=131991.36\nInterest=131991.36-102500=R29491.36",
+      "alternative_working": [
+        "Interest=2749.82*48-102500",
+        "Interest=R29491.36"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2749.82*48=131991.36",
+            "total=131991.36"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "131991.36-102500=29491.36",
+            "interest=29491.36",
+            "R29491.36"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2749.82*48-102500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "29491.36",
+            "interest=29491.36"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2749.82*48=131991.36",
+            "Interest=131991.36"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "102500",
+        "annual_rate_percent": "13",
+        "years": 4,
+        "months": 48,
+        "monthly_payment": "2749.82",
+        "expected_interest": "29491.36",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_13"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_14",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_14",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R105000 is repaid over 5 years at 14% p.a., compounded monthly, in monthly instalments of R2443.17. Calculate the total interest paid over the full term.",
+      "expected_answer": "R41590.20",
+      "expected": "R41590.20",
+      "demonstration": "Number of payments=5*12=60\nTotal repayments=2443.17*60=146590.20\nInterest=146590.20-105000=R41590.20",
+      "alternative_working": [
+        "Interest=2443.17*60-105000",
+        "Interest=R41590.20"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2443.17*60=146590.20",
+            "total=146590.20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "146590.20-105000=41590.20",
+            "interest=41590.20",
+            "R41590.20"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2443.17*60-105000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "41590.20",
+            "interest=41590.20"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2443.17*60=146590.20",
+            "Interest=146590.20"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "105000",
+        "annual_rate_percent": "14",
+        "years": 5,
+        "months": 60,
+        "monthly_payment": "2443.17",
+        "expected_interest": "41590.20",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_14"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_15",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_15",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R107500 is repaid over 6 years at 15% p.a., compounded monthly, in monthly instalments of R2273.09. Calculate the total interest paid over the full term.",
+      "expected_answer": "R56162.48",
+      "expected": "R56162.48",
+      "demonstration": "Number of payments=6*12=72\nTotal repayments=2273.09*72=163662.48\nInterest=163662.48-107500=R56162.48",
+      "alternative_working": [
+        "Interest=2273.09*72-107500",
+        "Interest=R56162.48"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2273.09*72=163662.48",
+            "total=163662.48"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "163662.48-107500=56162.48",
+            "interest=56162.48",
+            "R56162.48"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2273.09*72-107500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "56162.48",
+            "interest=56162.48"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2273.09*72=163662.48",
+            "Interest=163662.48"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "107500",
+        "annual_rate_percent": "15",
+        "years": 6,
+        "months": 72,
+        "monthly_payment": "2273.09",
+        "expected_interest": "56162.48",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_15"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_16",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_16",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R110000 is repaid over 4 years at 8% p.a., compounded monthly, in monthly instalments of R2685.42. Calculate the total interest paid over the full term.",
+      "expected_answer": "R18900.16",
+      "expected": "R18900.16",
+      "demonstration": "Number of payments=4*12=48\nTotal repayments=2685.42*48=128900.16\nInterest=128900.16-110000=R18900.16",
+      "alternative_working": [
+        "Interest=2685.42*48-110000",
+        "Interest=R18900.16"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2685.42*48=128900.16",
+            "total=128900.16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "128900.16-110000=18900.16",
+            "interest=18900.16",
+            "R18900.16"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2685.42*48-110000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "18900.16",
+            "interest=18900.16"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2685.42*48=128900.16",
+            "Interest=128900.16"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "110000",
+        "annual_rate_percent": "8",
+        "years": 4,
+        "months": 48,
+        "monthly_payment": "2685.42",
+        "expected_interest": "18900.16",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_16"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_17",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_17",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R112500 is repaid over 5 years at 9% p.a., compounded monthly, in monthly instalments of R2335.31. Calculate the total interest paid over the full term.",
+      "expected_answer": "R27618.60",
+      "expected": "R27618.60",
+      "demonstration": "Number of payments=5*12=60\nTotal repayments=2335.31*60=140118.60\nInterest=140118.60-112500=R27618.60",
+      "alternative_working": [
+        "Interest=2335.31*60-112500",
+        "Interest=R27618.60"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2335.31*60=140118.60",
+            "total=140118.60"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "140118.60-112500=27618.60",
+            "interest=27618.60",
+            "R27618.60"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2335.31*60-112500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "27618.60",
+            "interest=27618.60"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2335.31*60=140118.60",
+            "Interest=140118.60"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "112500",
+        "annual_rate_percent": "9",
+        "years": 5,
+        "months": 60,
+        "monthly_payment": "2335.31",
+        "expected_interest": "27618.60",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_17"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_18",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_18",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R115000 is repaid over 6 years at 10% p.a., compounded monthly, in monthly instalments of R2130.47. Calculate the total interest paid over the full term.",
+      "expected_answer": "R38393.84",
+      "expected": "R38393.84",
+      "demonstration": "Number of payments=6*12=72\nTotal repayments=2130.47*72=153393.84\nInterest=153393.84-115000=R38393.84",
+      "alternative_working": [
+        "Interest=2130.47*72-115000",
+        "Interest=R38393.84"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2130.47*72=153393.84",
+            "total=153393.84"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "153393.84-115000=38393.84",
+            "interest=38393.84",
+            "R38393.84"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2130.47*72-115000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "38393.84",
+            "interest=38393.84"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2130.47*72=153393.84",
+            "Interest=153393.84"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "115000",
+        "annual_rate_percent": "10",
+        "years": 6,
+        "months": 72,
+        "monthly_payment": "2130.47",
+        "expected_interest": "38393.84",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_18"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_19",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_19",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R117500 is repaid over 4 years at 11% p.a., compounded monthly, in monthly instalments of R3036.85. Calculate the total interest paid over the full term.",
+      "expected_answer": "R28268.80",
+      "expected": "R28268.80",
+      "demonstration": "Number of payments=4*12=48\nTotal repayments=3036.85*48=145768.80\nInterest=145768.80-117500=R28268.80",
+      "alternative_working": [
+        "Interest=3036.85*48-117500",
+        "Interest=R28268.80"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "3036.85*48=145768.80",
+            "total=145768.80"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "145768.80-117500=28268.80",
+            "interest=28268.80",
+            "R28268.80"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=3036.85*48-117500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "28268.80",
+            "interest=28268.80"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=3036.85*48=145768.80",
+            "Interest=145768.80"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "117500",
+        "annual_rate_percent": "11",
+        "years": 4,
+        "months": 48,
+        "monthly_payment": "3036.85",
+        "expected_interest": "28268.80",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_19"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_20",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_20",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R120000 is repaid over 5 years at 12% p.a., compounded monthly, in monthly instalments of R2669.33. Calculate the total interest paid over the full term.",
+      "expected_answer": "R40159.80",
+      "expected": "R40159.80",
+      "demonstration": "Number of payments=5*12=60\nTotal repayments=2669.33*60=160159.80\nInterest=160159.80-120000=R40159.80",
+      "alternative_working": [
+        "Interest=2669.33*60-120000",
+        "Interest=R40159.80"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2669.33*60=160159.80",
+            "total=160159.80"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "160159.80-120000=40159.80",
+            "interest=40159.80",
+            "R40159.80"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2669.33*60-120000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "40159.80",
+            "interest=40159.80"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2669.33*60=160159.80",
+            "Interest=160159.80"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "120000",
+        "annual_rate_percent": "12",
+        "years": 5,
+        "months": 60,
+        "monthly_payment": "2669.33",
+        "expected_interest": "40159.80",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_20"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_21",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_21",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R122500 is repaid over 6 years at 13% p.a., compounded monthly, in monthly instalments of R2459.08. Calculate the total interest paid over the full term.",
+      "expected_answer": "R54553.76",
+      "expected": "R54553.76",
+      "demonstration": "Number of payments=6*12=72\nTotal repayments=2459.08*72=177053.76\nInterest=177053.76-122500=R54553.76",
+      "alternative_working": [
+        "Interest=2459.08*72-122500",
+        "Interest=R54553.76"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2459.08*72=177053.76",
+            "total=177053.76"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "177053.76-122500=54553.76",
+            "interest=54553.76",
+            "R54553.76"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2459.08*72-122500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "54553.76",
+            "interest=54553.76"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2459.08*72=177053.76",
+            "Interest=177053.76"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "122500",
+        "annual_rate_percent": "13",
+        "years": 6,
+        "months": 72,
+        "monthly_payment": "2459.08",
+        "expected_interest": "54553.76",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_21"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_22",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_22",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R125000 is repaid over 4 years at 14% p.a., compounded monthly, in monthly instalments of R3415.81. Calculate the total interest paid over the full term.",
+      "expected_answer": "R38958.88",
+      "expected": "R38958.88",
+      "demonstration": "Number of payments=4*12=48\nTotal repayments=3415.81*48=163958.88\nInterest=163958.88-125000=R38958.88",
+      "alternative_working": [
+        "Interest=3415.81*48-125000",
+        "Interest=R38958.88"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "3415.81*48=163958.88",
+            "total=163958.88"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "163958.88-125000=38958.88",
+            "interest=38958.88",
+            "R38958.88"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=3415.81*48-125000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "38958.88",
+            "interest=38958.88"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=3415.81*48=163958.88",
+            "Interest=163958.88"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "125000",
+        "annual_rate_percent": "14",
+        "years": 4,
+        "months": 48,
+        "monthly_payment": "3415.81",
+        "expected_interest": "38958.88",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_22"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_23",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_23",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R127500 is repaid over 5 years at 15% p.a., compounded monthly, in monthly instalments of R3033.22. Calculate the total interest paid over the full term.",
+      "expected_answer": "R54493.20",
+      "expected": "R54493.20",
+      "demonstration": "Number of payments=5*12=60\nTotal repayments=3033.22*60=181993.20\nInterest=181993.20-127500=R54493.20",
+      "alternative_working": [
+        "Interest=3033.22*60-127500",
+        "Interest=R54493.20"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "3033.22*60=181993.20",
+            "total=181993.20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "181993.20-127500=54493.20",
+            "interest=54493.20",
+            "R54493.20"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=3033.22*60-127500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "54493.20",
+            "interest=54493.20"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=3033.22*60=181993.20",
+            "Interest=181993.20"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "127500",
+        "annual_rate_percent": "15",
+        "years": 5,
+        "months": 60,
+        "monthly_payment": "3033.22",
+        "expected_interest": "54493.20",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_23"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_24",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_24",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R130000 is repaid over 6 years at 8% p.a., compounded monthly, in monthly instalments of R2279.32. Calculate the total interest paid over the full term.",
+      "expected_answer": "R34111.04",
+      "expected": "R34111.04",
+      "demonstration": "Number of payments=6*12=72\nTotal repayments=2279.32*72=164111.04\nInterest=164111.04-130000=R34111.04",
+      "alternative_working": [
+        "Interest=2279.32*72-130000",
+        "Interest=R34111.04"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2279.32*72=164111.04",
+            "total=164111.04"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "164111.04-130000=34111.04",
+            "interest=34111.04",
+            "R34111.04"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2279.32*72-130000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "34111.04",
+            "interest=34111.04"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2279.32*72=164111.04",
+            "Interest=164111.04"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "130000",
+        "annual_rate_percent": "8",
+        "years": 6,
+        "months": 72,
+        "monthly_payment": "2279.32",
+        "expected_interest": "34111.04",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_24"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_25",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_25",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R132500 is repaid over 4 years at 9% p.a., compounded monthly, in monthly instalments of R3297.27. Calculate the total interest paid over the full term.",
+      "expected_answer": "R25768.96",
+      "expected": "R25768.96",
+      "demonstration": "Number of payments=4*12=48\nTotal repayments=3297.27*48=158268.96\nInterest=158268.96-132500=R25768.96",
+      "alternative_working": [
+        "Interest=3297.27*48-132500",
+        "Interest=R25768.96"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "3297.27*48=158268.96",
+            "total=158268.96"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "158268.96-132500=25768.96",
+            "interest=25768.96",
+            "R25768.96"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=3297.27*48-132500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "25768.96",
+            "interest=25768.96"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=3297.27*48=158268.96",
+            "Interest=158268.96"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "132500",
+        "annual_rate_percent": "9",
+        "years": 4,
+        "months": 48,
+        "monthly_payment": "3297.27",
+        "expected_interest": "25768.96",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_25"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_26",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_26",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R135000 is repaid over 5 years at 10% p.a., compounded monthly, in monthly instalments of R2868.35. Calculate the total interest paid over the full term.",
+      "expected_answer": "R37101.00",
+      "expected": "R37101.00",
+      "demonstration": "Number of payments=5*12=60\nTotal repayments=2868.35*60=172101.00\nInterest=172101.00-135000=R37101.00",
+      "alternative_working": [
+        "Interest=2868.35*60-135000",
+        "Interest=R37101.00"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2868.35*60=172101.00",
+            "total=172101.00"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "172101.00-135000=37101.00",
+            "interest=37101.00",
+            "R37101.00"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2868.35*60-135000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "37101.00",
+            "interest=37101.00"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2868.35*60=172101.00",
+            "Interest=172101.00"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "135000",
+        "annual_rate_percent": "10",
+        "years": 5,
+        "months": 60,
+        "monthly_payment": "2868.35",
+        "expected_interest": "37101.00",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_26"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_27",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_27",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R137500 is repaid over 6 years at 11% p.a., compounded monthly, in monthly instalments of R2617.19. Calculate the total interest paid over the full term.",
+      "expected_answer": "R50937.68",
+      "expected": "R50937.68",
+      "demonstration": "Number of payments=6*12=72\nTotal repayments=2617.19*72=188437.68\nInterest=188437.68-137500=R50937.68",
+      "alternative_working": [
+        "Interest=2617.19*72-137500",
+        "Interest=R50937.68"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2617.19*72=188437.68",
+            "total=188437.68"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "188437.68-137500=50937.68",
+            "interest=50937.68",
+            "R50937.68"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2617.19*72-137500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "50937.68",
+            "interest=50937.68"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2617.19*72=188437.68",
+            "Interest=188437.68"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "137500",
+        "annual_rate_percent": "11",
+        "years": 6,
+        "months": 72,
+        "monthly_payment": "2617.19",
+        "expected_interest": "50937.68",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_27"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_28",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_28",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R140000 is repaid over 4 years at 12% p.a., compounded monthly, in monthly instalments of R3686.74. Calculate the total interest paid over the full term.",
+      "expected_answer": "R36963.52",
+      "expected": "R36963.52",
+      "demonstration": "Number of payments=4*12=48\nTotal repayments=3686.74*48=176963.52\nInterest=176963.52-140000=R36963.52",
+      "alternative_working": [
+        "Interest=3686.74*48-140000",
+        "Interest=R36963.52"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "3686.74*48=176963.52",
+            "total=176963.52"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "176963.52-140000=36963.52",
+            "interest=36963.52",
+            "R36963.52"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=3686.74*48-140000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "36963.52",
+            "interest=36963.52"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=3686.74*48=176963.52",
+            "Interest=176963.52"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "140000",
+        "annual_rate_percent": "12",
+        "years": 4,
+        "months": 48,
+        "monthly_payment": "3686.74",
+        "expected_interest": "36963.52",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_28"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_29",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_29",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R142500 is repaid over 5 years at 13% p.a., compounded monthly, in monthly instalments of R3242.31. Calculate the total interest paid over the full term.",
+      "expected_answer": "R52038.60",
+      "expected": "R52038.60",
+      "demonstration": "Number of payments=5*12=60\nTotal repayments=3242.31*60=194538.60\nInterest=194538.60-142500=R52038.60",
+      "alternative_working": [
+        "Interest=3242.31*60-142500",
+        "Interest=R52038.60"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "3242.31*60=194538.60",
+            "total=194538.60"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "194538.60-142500=52038.60",
+            "interest=52038.60",
+            "R52038.60"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=3242.31*60-142500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "52038.60",
+            "interest=52038.60"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=3242.31*60=194538.60",
+            "Interest=194538.60"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "142500",
+        "annual_rate_percent": "13",
+        "years": 5,
+        "months": 60,
+        "monthly_payment": "3242.31",
+        "expected_interest": "52038.60",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_29"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q7.3.1_SET_30",
+      "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_30",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.interest",
+      "variant_question": "A loan of R145000 is repaid over 6 years at 14% p.a., compounded monthly, in monthly instalments of R2987.83. Calculate the total interest paid over the full term.",
+      "expected_answer": "R70123.76",
+      "expected": "R70123.76",
+      "demonstration": "Number of payments=6*12=72\nTotal repayments=2987.83*72=215123.76\nInterest=215123.76-145000=R70123.76",
+      "alternative_working": [
+        "Interest=2987.83*72-145000",
+        "Interest=R70123.76"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Calculate total repayments",
+          "marks": 1,
+          "forms": [
+            "2987.83*72=215123.76",
+            "total=215123.76"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Subtract principal",
+          "marks": 1,
+          "forms": [
+            "215123.76-145000=70123.76",
+            "interest=70123.76",
+            "R70123.76"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Use total repayments minus principal",
+          "marks": 1,
+          "forms": [
+            "interest=2987.83*72-145000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State total interest",
+          "marks": 1,
+          "forms": [
+            "70123.76",
+            "interest=70123.76"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Total repayments=2987.83*72=215123.76",
+            "Interest=215123.76"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": "145000",
+        "annual_rate_percent": "14",
+        "years": 6,
+        "months": 72,
+        "monthly_payment": "2987.83",
+        "expected_interest": "70123.76",
+        "variant_set_id": "2024_P1_Q7_FINANCE_LINKED_30"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "question_id": "2025_P1_Q5",
-  "foundation_text": "SASXY. Walls first, then intercepts. For inequalities, 'lower' means smaller y.",
+  "foundation_text": "P=(3;8) is both the parabola turning point and the hyperbola asymptote intersection; D=(5;6). For 5.3, read the shared graph and do not assume the equation that 5.4 asks you to establish.",
   "acronym_strip": [
     {
       "code": "SASXY",
@@ -9,147 +9,252 @@
   ],
   "subquestions": {
     "5.1": {
-      "variant_question": "Domain of g(x) = 2/(x+2) - 3.",
-      "demonstration": "Denominator cannot be zero -> x+2 != 0 -> x != -2.",
+      "variant_question": "Write the domain of g(x)=-4/(x-3)+8.",
+      "demonstration": "The denominator is zero at x=3, so g is undefined there. The domain is all real x except 3.",
       "memo_marks": [
-        "1 mark for x != -2"
+        "1 mark for excluding x=3 from the real domain"
       ],
-      "fast_path": "Set denominator = 0 to find the wall. Domain is everything except the wall.",
-      "fatal_error": "DBE says: Candidates use notation like x > -2. It is x != -2. The wall is never touched.",
+      "fast_path": "Find where the denominator is zero; exclude only that x-value.",
+      "fatal_error": "The DBE diagnostic reports candidates including the vertical asymptote in the domain.",
       "answer_book_layout": [
-        "x + 2 \u2260 0",
-        "x \u2260 -2",
-        "_________________________",
-        "Final Answer: x \u2208 R, x \u2260 -2"
+        "x-3 != 0",
+        "x != 3",
+        "Final Answer: x in R, x != 3"
       ],
-      "hack": "Domain is everywhere except the wall.",
-      "trap": "Using only > or <.",
-      "presentation": "Use interval notation."
+      "hack": "Domain excludes the vertical asymptote.",
+      "trap": "Writing x>3 or x<3 instead of excluding x=3.",
+      "presentation": "State all real numbers with the single excluded value.",
+      "question_id": "2025_P1_Q5.1",
+      "skill_id": "functions.hyperbola.domain",
+      "expected_answer": "x in R, x != 3",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q5_1_DOMAIN_ASYMPTOTE_V1"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p06.png",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "5",
+        "subquestion_ref": "5.1",
+        "source_section": "errors"
+      }
     },
     "5.2": {
-      "variant_question": "Range of f(x) = 2(x-1)^2 - 4.",
-      "demonstration": "Turning point y = -4. Opens up (a>0). Range: y >= -4.",
+      "variant_question": "Write down the range of the downward-opening parabola f with turning point P(3;8).",
+      "demonstration": "The turning point has maximum y-value 8. Since the parabola opens downward, it includes the turning point and every lower y-value: y<=8.",
       "memo_marks": [
-        "1 mark for y >= -4"
+        "1 mark for y<=8"
       ],
-      "fast_path": "Look at the TP y-value. That's your min or max.",
-      "fatal_error": "DBE says: Candidates calculate the y-intercept instead of the turning point. The range is based on the TP.",
+      "fast_path": "Use the turning-point height and whether the parabola opens up or down.",
+      "fatal_error": "The DBE diagnostic reports excluding the turning point and writing y<8.",
       "answer_book_layout": [
-        "Turning point y-value is -4",
-        "a > 0 (opens upwards)",
-        "_________________________",
-        "Final Answer: y \u2265 -4"
+        "Maximum y-value is 8",
+        "The turning point is included",
+        "Final Answer: y<=8"
       ],
-      "hack": "Start from the turning-point height.",
-      "trap": "Using the y-intercept for range.",
-      "presentation": "Use inequalities."
+      "hack": "A maximum is part of the range.",
+      "trap": "Using a strict inequality at the turning point.",
+      "presentation": "Include equality at the maximum.",
+      "question_id": "2025_P1_Q5.2",
+      "skill_id": "functions.parabola.range",
+      "expected_answer": "y <= 8",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q5_2_RANGE_INCLUDES_VERTEX_V1"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p06.png",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "5",
+        "subquestion_ref": "5.2",
+        "source_section": "errors"
+      }
     },
     "5.3.1": {
-      "variant_question": "Values of x for g(x) <= f(x).",
-      "demonstration": "Find intersections. Test intervals where g is lower. Exclude asymptote.",
+      "variant_question": "From the shared graph, determine the values of x for which g(x)<=f(x).",
+      "demonstration": "The curves meet at x=5. The vertical asymptote x=3 is not in the domain. On the graph, g is below f for 3<x<5 and meets f at x=5, so 3<x<=5.",
       "memo_marks": [
-        "1 mark intersections",
-        "1 mark intervals"
+        "1 mark for the relevant intersection/critical value x=5",
+        "1 mark for 3<x<=5, excluding x=3 and including x=5"
       ],
-      "fast_path": "Look at the sketch. Where is the hyperbola below the parabola?",
-      "fatal_error": "DBE says: Candidates solve equality only and stop, or include the asymptote. 'Lower' means smaller y.",
+      "fast_path": "Read where g is at or below f; keep the intersection where equality holds and exclude the asymptote.",
+      "fatal_error": "The DBE diagnostic reports open/closed endpoint and region-reading errors, including excluding an included intersection or including the asymptote.",
       "answer_book_layout": [
-        "Intersection points: x = ...",
-        "g is below f between ...",
-        "Exclude the asymptote x = ...",
-        "_________________________",
-        "Final Answer: x < ... or x > ..."
+        "Intersection at x=5",
+        "Exclude the vertical asymptote x=3",
+        "g is below f on (3;5]",
+        "Final Answer: 3<x<=5"
       ],
-      "hack": "Lower means smaller y. Include touch points.",
-      "trap": "Reading 'lower' as further left.",
-      "presentation": "Write the interval clearly."
+      "hack": "A pole is excluded; a point of equality is included for <=.",
+      "trap": "Using the wrong side of the intersection or closing x=3.",
+      "presentation": "Write the interval with a round endpoint at 3 and a square endpoint at 5.",
+      "question_id": "2025_P1_Q5.3.1",
+      "skill_id": "functions.inequality",
+      "expected_answer": "3 < x <= 5",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q5_3_1_GRAPH_INTERVAL_ENDPOINTS_V1"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p06.png",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "5",
+        "subquestion_ref": "5.3;5.3.1",
+        "source_section": "errors"
+      }
     },
     "5.3.2": {
-      "variant_question": "Values of x for f(x) < 6.",
-      "demonstration": "Draw horizontal line y=6. Find where parabola is below it.",
+      "variant_question": "From the shared graph, determine the values of x for which f(x)<6.",
+      "demonstration": "The parabola meets y=6 at x=1 and x=5. It opens downward, so it lies below 6 outside those roots: x<1 or x>5. The endpoints are excluded because the inequality is strict.",
       "memo_marks": [
-        "1 mark critical values",
-        "1 mark inequality"
+        "1 mark for critical values x=1 and x=5",
+        "1 mark for x<1 or x>5"
       ],
-      "fast_path": "Use the sketch. It's faster than algebra.",
-      "fatal_error": "DBE says: Candidates use <=. The question is strict <.",
+      "fast_path": "Draw y=6, locate both crossings, then select the outside regions where f is below the line.",
+      "fatal_error": "The DBE diagnostic reports using 'and' between the two outside intervals; the regions are joined by 'or'.",
       "answer_book_layout": [
-        "Draw y = 6",
-        "Intersection points are ...",
-        "Parabola is below y=6 between ...",
-        "_________________________",
-        "Final Answer: ... < x < ..."
+        "Critical values: x=1 and x=5",
+        "f is below 6 outside the two roots",
+        "Final Answer: x<1 or x>5"
       ],
-      "hack": "Bring to one side, find critical values.",
-      "trap": "Using closed intervals.",
-      "presentation": "Show critical values."
+      "hack": "A downward parabola is below a horizontal line outside its crossings when the line is below the vertex.",
+      "trap": "Joining disjoint outside intervals with 'and' or including strict endpoints.",
+      "presentation": "State both disjoint intervals and join them with 'or'.",
+      "question_id": "2025_P1_Q5.3.2",
+      "skill_id": "functions.inequality",
+      "expected_answer": "x < 1 or x > 5",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q5_3_2_DISJOINT_INTERVALS_V1"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p06.png",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "5",
+        "subquestion_ref": "5.3;5.3.2",
+        "source_section": "errors"
+      }
     },
     "5.4": {
-      "variant_question": "Show that f(x) = -1/2x^2 + 3x + 7/2.",
-      "demonstration": "TP (3;8) -> y=a(x-3)^2+8. Point D(5;6) -> 6=4a+8 -> a=-1/2. Expand.",
+      "variant_question": "Using P(3;8) and D(5;6), show that f(x)=-1/2 x^2+3x+7/2.",
+      "demonstration": "P=(3;8) is the turning point, so f(x)=a(x-3)^2+8. Substitute D=(5;6): 6=4a+8, hence a=-1/2. Expand: f(x)=-1/2(x-3)^2+8=-1/2 x^2+3x+7/2.",
       "memo_marks": [
-        "1 mark TP form",
-        "1 mark substitute",
-        "1 mark a",
-        "1 mark expand"
+        "1 mark for correct turning-point form",
+        "1 mark for substituting D and finding a=-1/2",
+        "1 mark for the correct equation of f"
       ],
-      "fast_path": "Start from the TP form. Use D to find a.",
-      "fatal_error": "DBE says: Candidates use the given 'a' in the initial steps instead of proving it. The working is the mark.",
+      "fast_path": "Start from the turning-point form, use D to find a, then state the required equation.",
+      "fatal_error": "The DBE diagnostic reports using a=3 instead of a=-3 in the vertex form; the horizontal shift is x-3.",
       "answer_book_layout": [
-        "y = a(x - 3)\u00b2 + 8",
-        "6 = a(5 - 3)\u00b2 + 8",
-        "6 = 4a + 8",
-        "a = -1/2",
-        "y = -1/2(x - 3)\u00b2 + 8",
-        "y = -1/2(x\u00b2 - 6x + 9) + 8",
-        "_________________________",
-        "Final Answer: y = -1/2x\u00b2 + 3x + 3.5"
+        "f(x)=a(x-3)^2+8",
+        "6=a(5-3)^2+8",
+        "a=-1/2",
+        "Expand and simplify",
+        "Final Answer: f(x)=-1/2 x^2+3x+7/2"
       ],
-      "hack": "Build the formula from scratch.",
-      "trap": "Using the given 'a' at the start.",
-      "presentation": "Show the substitution and expansion."
+      "hack": "The vertex x-coordinate h appears as (x-h).",
+      "trap": "Changing x-3 to x+3 or using a value for a before deriving it.",
+      "presentation": "Show P-form, substitution of D, coefficient and final equation.",
+      "question_id": "2025_P1_Q5.4",
+      "skill_id": "functions.parabola.equation",
+      "expected_answer": "f(x)=-1/2 x^2+3x+7/2",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q5_4_VERTEX_SIGN_V1"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p06.png",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "5",
+        "subquestion_ref": "5.4",
+        "source_section": "errors"
+      }
     },
     "5.5": {
-      "variant_question": "Length of MT.",
-      "demonstration": "Distance formula: \u221a((x2-x1)\u00b2 + (y2-y1)\u00b2). If horizontal, just x2-x1.",
+      "variant_question": "Using the shared definitions of f and g, calculate the length MT, where M and T are their respective x-intercepts.",
+      "demonstration": "For f=0: -1/2x^2+3x+7/2=0, so x=-1 or 7; the relevant point is M=(-1;0). For g=0: -4/(x-3)+8=0, so x=7/2 and T=(7/2;0). Both points lie on the x-axis, so MT=7/2-(-1)=9/2 units.",
       "memo_marks": [
-        "1 mark coords",
-        "1 mark distance"
+        "1 mark for setting f(x)=0",
+        "1 mark for the roots of f",
+        "1 mark for M=(-1;0)",
+        "1 mark for solving g(x)=0 to find x=7/2",
+        "1 mark for T=(7/2;0)",
+        "1 mark for MT=9/2 units"
       ],
-      "fast_path": "Read M and T from the x-axis. Just subtract the x-values.",
-      "fatal_error": "DBE says: Candidates use the full distance formula for a horizontal line, or pair the wrong points.",
+      "fast_path": "Find M from f and T from g separately, then subtract their x-coordinates.",
+      "fatal_error": "The DBE diagnostic notes that stated coordinates without the required working did not receive full marks. T belongs to g, not to the second root of f.",
       "answer_book_layout": [
-        "M(...; 0) and T(...; 0)",
-        "MT = x_T - x_M",
-        "MT = ...",
-        "_________________________",
-        "Final Answer: MT = ... units"
+        "Set f(x)=0 and solve",
+        "M=(-1;0)",
+        "Set g(x)=0 and solve for x=7/2",
+        "T=(7/2;0)",
+        "MT=7/2-(-1)=9/2 units"
       ],
-      "hack": "Subtract the x-coordinates.",
-      "trap": "Using the full distance formula for a horizontal line.",
-      "presentation": "Show the coordinates."
+      "hack": "Label the source function for each intercept before measuring the horizontal distance.",
+      "trap": "Using both roots of f as M and T, or omitting the supporting work.",
+      "presentation": "Show both coordinates and the signed subtraction along the x-axis.",
+      "question_id": "2025_P1_Q5.5",
+      "skill_id": "functions.parabola.intercepts",
+      "expected_answer": "MT=9/2",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q5_5_INTERCEPT_SOURCE_V1"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p06.png",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "5",
+        "subquestion_ref": "5.5",
+        "source_section": "errors"
+      }
     },
     "5.6": {
-      "variant_question": "Tangent to f at D.",
-      "demonstration": "f'(x) -> m = f'(x_D) -> point-slope form.",
+      "variant_question": "Determine the equation of the tangent to f at D(5;6).",
+      "demonstration": "f(x)=-1/2x^2+3x+7/2, so f'(x)=-x+3. At x=5, m=f'(5)=-2. Use D=(5;6): y-6=-2(x-5), hence y=-2x+16.",
       "memo_marks": [
-        "1 mark f'",
-        "1 mark m",
-        "1 mark equation"
+        "1 mark for f'(x)=-x+3",
+        "1 mark for m=f'(5)=-2",
+        "1 mark for y=-2x+16"
       ],
-      "fast_path": "Derivative gives the gradient. Then use point-slope.",
-      "fatal_error": "DBE says: Candidates use a secant gradient or don't use the exact point D.",
+      "fast_path": "Differentiate f, evaluate the derivative at x=5, then use point-slope form at D.",
+      "fatal_error": "The DBE diagnostic reports using the average gradient between P and D or choosing -1 instead of the derivative at D.",
       "answer_book_layout": [
-        "f'(x) = ...",
-        "m = f'(x_D) = ...",
-        "y - y_D = m(x - x_D)",
-        "y - ... = ...(x - ...)",
-        "_________________________",
-        "Final Answer: y = ..."
+        "f'(x)=-x+3",
+        "m=f'(5)=-2",
+        "y-6=-2(x-5)",
+        "Final Answer: y=-2x+16"
       ],
-      "hack": "Derivative at the point gives the gradient.",
-      "trap": "Using average gradient.",
-      "presentation": "Show f'(x) first."
+      "hack": "The tangent gradient is the derivative at the contact x-value.",
+      "trap": "Using a secant slope from P to D instead of the instantaneous gradient.",
+      "presentation": "Show the derivative, evaluated gradient and line through D.",
+      "question_id": "2025_P1_Q5.6",
+      "skill_id": "functions.parabola.tangent",
+      "expected_answer": "y=-2x+16",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q5_6_TANGENT_GRADIENT_V1"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p06.png",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "5",
+        "subquestion_ref": "5.6",
+        "source_section": "errors"
+      }
     }
   }
 }

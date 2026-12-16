@@ -1,0 +1,39 @@
+{
+  "objective_id": "TO_2024_P2_Q6_6_1_1_COS_SUM_DERIVATION_V1",
+  "skill_id": "trig.compound.prove",
+  "question_id": "2024_P2_Q6.1.1",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "6",
+    "subquestion_ref": "6.1.1",
+    "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "The report says some candidates wrote the cosine-sum expansion from the formula sheet without deriving it from the supplied cosine-difference identity."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "DBE evidence is qualitative group-level reporting. The example and probe are hypothetical educator-authored practice, not observed individual work. No active misconception trigger is asserted.",
+  "lesson": {
+    "concept": "Derive cos(x+y) from the supplied cos(x-y) identity by substituting a negative angle.",
+    "why": "The derivation depends on the signs and parity properties of sine and cosine, not on simply recalling a memorized result.",
+    "example": {
+      "problem": "Given cos(u-v)=cos u cos v+sin u sin v, derive cos(u+v).",
+      "work": [
+        "cos(u+v)=cos(u-(-v)).",
+        "=cos u cos(-v)+sin u sin(-v).",
+        "=cos u cos v-sin u sin v."
+      ],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "In the given difference identity, what should replace v to produce cos(a+2b)?",
+      "hint": "Rewrite a+2b as a-(-2b).",
+      "expected": "Replace v by -2b, then use cos(-2b)=cos(2b) and sin(-2b)=-sin(2b)."
+    }
+  },
+  "learner_message": "Show the substitution that turns a sum into a difference before simplifying the signs."
+}

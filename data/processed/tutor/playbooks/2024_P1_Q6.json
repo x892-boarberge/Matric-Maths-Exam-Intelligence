@@ -1,0 +1,92 @@
+{
+  "question_id": "2024_P1_Q6",
+  "question_version": "2024-11-P1-Q6-v1",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "paper_file": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2024_nov_p1_memo_maths.pdf",
+    "exam_page": 6,
+    "memo_page": 9
+  },
+  "foundation_text": "For f(x)=-x^2+4x+5 and g(x)=2x+2, the vertical separation is f(x)-g(x). The intersections bound its domain of positive length, and the maximum occurs at the vertex of that difference quadratic. Tangency requires a common point and equal gradients.",
+  "acronym_strip": [
+    {"code": "V", "meaning": "The turning point x-coordinate is -b/(2a)."},
+    {"code": "EH", "meaning": "Vertical length from g to f is f(x)-g(x) when f is above g."},
+    {"code": "TAN", "meaning": "Tangency requires both equal gradients and a shared point."}
+  ],
+  "subquestions": {
+    "6.1": {
+      "question_id": "2024_P1_Q6.1",
+      "skill_id": "functions.parabola.turning",
+      "question_text": "For f(x)=-x^2+4x+5, calculate the coordinates of B, the turning point of f.",
+      "paper_reads": "Calculate the coordinates of B, the turning point of f.",
+      "variant_question": "Find the turning point of f(x)=-x^2+4x+5.",
+      "expected": "B(2;9)",
+      "demonstration": "x_B=-b/(2a)=-4/(2(-1))=2.\ny_B=f(2)=-(2)^2+4(2)+5=9.\nB=(2;9).",
+      "memo_marks": ["1 mark for method to find x", "1 mark for x=2", "1 mark for y=9 and B(2;9)"],
+      "fast_path": "Use x=-b/(2a), then substitute x=2 into f.",
+      "hack": "Substitute the signed a and b into -b/(2a) before evaluating.",
+      "fatal_error": "With a=-1 and b=4, the leading minus in -b/(2a) is essential.",
+      "trap": "The y-coordinate is f(2), not the x-coordinate repeated.",
+      "presentation": "Show the vertex formula and substitution into f.",
+      "answer_book_layout": ["x_B=-4/(2(-1))=2", "y_B=f(2)=9", "B=(2;9)"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q6_1_VERTEX_SIGN"]
+    },
+    "6.2": {
+      "question_id": "2024_P1_Q6.2",
+      "skill_id": "functions.parabola.intercept",
+      "question_text": "For f(x)=-x^2+4x+5 and C(3;8), show that the line through A and C is g(x)=2x+2, where A is the other intersection with the x-axis.",
+      "paper_reads": "Show that the equation of the line through A and C is g(x)=2x+2.",
+      "variant_question": "Find A, the other x-intercept of f, and verify the line through A and C has the stated equation.",
+      "expected": "A=(-1;0); g(x)=2x+2",
+      "demonstration": "Set f(x)=0: -x^2+4x+5=0, so (x-5)(x+1)=0.\nA=(-1;0).\nGradient AC=(8-0)/(3-(-1))=2.\nThrough A: y=2(x+1)=2x+2.",
+      "memo_marks": ["1 mark for A(-1;0)", "1 mark for gradient method", "1 mark for substituting A or C to find y=2x+2"],
+      "fast_path": "Find A=(-1;0), use A and C(3;8) to calculate gradient 2, then write the line.",
+      "hack": "Find A first, then use the same point order in both gradient differences.",
+      "fatal_error": "Use the change in y divided by the change in x; do not reverse the coordinate differences in only one part.",
+      "trap": "The x-intercepts of the parabola are -1 and 5; A is the one that also lies on g.",
+      "presentation": "Show A, the gradient, and the point-slope equation.",
+      "answer_book_layout": ["A=(-1;0)", "m=(8-0)/(3+1)=2", "y=2(x+1)=2x+2"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q6_2_SECANT_SLOPE"]
+    },
+    "6.3": {
+      "question_id": "2024_P1_Q6.3",
+      "skill_id": "functions.optimisation.length",
+      "question_text": "EH is vertical and f is above g. Calculate the maximum length of EH for f(x)=-x^2+4x+5 and g(x)=2x+2.",
+      "paper_reads": "Calculate the maximum length of EH for f>g.",
+      "variant_question": "Find the maximum vertical separation between the parabola f and line g between their intersections.",
+      "expected": "Maximum EH=4 at x=1",
+      "demonstration": "EH=f(x)-g(x)=(-x^2+4x+5)-(2x+2)=-x^2+2x+3.\nThe vertex occurs at x=-2/(2(-1))=1.\nEH(1)=-1+2+3=4.\nMaximum length is 4.",
+      "memo_marks": ["1 mark for f(x)-g(x)", "1 mark for simplified EH quadratic", "1 mark for x=1", "1 mark for maximum length 4"],
+      "fast_path": "Subtract g from f, then find the vertex of the resulting downward parabola.",
+      "hack": "Write EH=f-g before simplifying the quadratic.",
+      "fatal_error": "Vertical length is upper curve minus lower curve: f-g, not g-f.",
+      "trap": "The length is positive only between the intersection points.",
+      "presentation": "Define EH(x), simplify, locate its vertex, and evaluate the maximum.",
+      "answer_book_layout": ["EH=f-g=-x^2+2x+3", "x_vertex=1", "EH_max=4"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q6_3_VERTICAL_DISTANCE"]
+    },
+    "6.4": {
+      "question_id": "2024_P1_Q6.4",
+      "skill_id": "functions.parabola.parameter",
+      "question_text": "Given k(x)=f(x+m)=-x^2-2mx-m^2+4x+4m+5, determine m such that g(x)=2x+2 is tangent to k.",
+      "paper_reads": "Determine m such that g is tangent to k.",
+      "variant_question": "Find the horizontal translation parameter m for which line g is tangent to the translated parabola k(x)=f(x+m).",
+      "expected": "m=-2",
+      "demonstration": "Official memo route A — match gradients, then require contact:\nk'(x)=-2x-2m+4 and g'(x)=2. Set k'(x)=g'(x) to get x=1-m.\nAt tangency k(1-m)=g(1-m). Since k(1-m)=f(1)=8 and g(1-m)=4-2m, 8=4-2m, so m=-2.\n\nOfficial memo route B — equate the curves and use a repeated root:\nk(x)=g(x) simplifies to x^2+(2m-2)x+m^2-4m-3=0. Tangency means the two intersection roots coincide, so the discriminant is zero.\nDelta=(2m-2)^2-4(m^2-4m-3)=8m+16=0, hence m=-2.\n\nOfficial memo route C — find the tangent point on f, then translate:\nf'(x)=-2x+4=2 gives x=1, and f(1)=8. On g(x)=2x+2, y=8 occurs at x=3. Because k(x)=f(x+m), the original point x=1 corresponds to 3+m=1, so m=-2.\nThe official memorandum allocates 5 marks to each alternative method.",
+      "memo_marks": ["1 mark for k'(x)", "1 mark for setting k'=2", "1 mark for x=1-m", "1 mark for substituting into k=g", "1 mark for m=-2"],
+      "fast_path": "Equate gradients to get the candidate tangent point, then require the same point to lie on both graphs.",
+      "hack": "After matching slopes, substitute the candidate contact point into both equations.",
+      "fatal_error": "Equal gradients alone do not establish tangency; also impose k(x)=g(x).",
+      "trap": "The translation is inside f(x+m); its derivative contains -2m in the linear coefficient.",
+      "presentation": "Differentiate, find the candidate x, substitute into both equations, and solve for m.",
+      "answer_book_layout": ["k'=-2x-2m+4", "k'=g'=2 gives x=1-m", "Substitute k(1-m)=g(1-m)", "m=-2"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q6_4_TANGENCY_CONDITION"]
+    }
+  }
+}

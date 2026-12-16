@@ -1,0 +1,20 @@
+{
+  "study_id": "SYNTH-STUDY-001",
+  "title": "Synthetic practice data research example",
+  "research_question": "How might grouped attempts affect success-rate uncertainty?",
+  "study_type": "observational",
+  "data_status": "SYNTHETIC",
+  "intended_use": "METHOD_DEMONSTRATION_ONLY",
+  "unit_of_analysis": "learner_attempt",
+  "denominator": "16 simulated attempts, with repeated learners",
+  "data_sources": [{"name": "FAKE_DATA_ONLY", "version": "v1", "sha256": "synthetic-not-a-real-checksum"}],
+  "missingness_and_exclusions": "None in example; repeated outcomes must not be treated as independent.",
+  "bias_and_confounders": "Repeated attempts, convenience synthetic sample, skill and item variation.",
+  "alternative_explanations": ["Sample clustering", "Question difficulty"],
+  "analysis_plan": "Audit the independence assumption before constructing uncertainty intervals.",
+  "uncertainty_plan": "Compare naive interval with grouping-aware treatment; no empirical output.",
+  "holdout_and_leakage_plan": "Not a predictive study; no holdout use.",
+  "reproduction_command": "python -m unittest discover -s tanaka_extensions/research_governance/tests -v",
+  "reviewer_role": "tanaka_methodologist",
+  "applicable_guidance": ["AERA-APA-NCME", "STROBE_ADAPTED"]
+}

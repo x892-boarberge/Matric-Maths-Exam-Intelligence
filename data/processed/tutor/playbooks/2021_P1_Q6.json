@@ -1,0 +1,96 @@
+{
+  "question_id": "2021_P1_Q6",
+  "question_version": "2021-11-P1-Q6-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "assessment_eligibility": "formative_only",
+  "formal_mastery_eligible": false,
+  "mathematical_verification": "Author recomputed k, the inverse-image interval, inverse equation and product sign condition for f(x)=log_4(x), and checked all official mark totals against the original DBE paper and memo. Independent QA and runtime scoring remain pending.",
+  "source": {
+    "exam_file": "data/raw/exams/2021_nov_p1_exam_maths.pdf",
+    "exam_printed_pages": [5],
+    "exam_graph_page_image": "data/processed/diagrams/pages/2021_P1_p05.png",
+    "memo_file": "data/raw/memos/2021_nov_p1_memo_maths.pdf",
+    "memo_printed_pages": [8],
+    "exam_sha256": "C8ED5E69B594C2FA82A2F2377BA449BDAB55FDB5CC2401BB02C35A7632B330E5",
+    "memo_sha256": "F7200245C6DC0EA0B22489EAC95F2AE7977E55D4877D9788291DA5FF6ECF4610",
+    "diagnostic_source": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "official_exam_url": "https://www.education.gov.za/Portals/0/CD/2021NovemberExamPapers/Non-Languages%20Nov%202021%20PDF/Mathematics/Mathematics%20P1%20Nov%202021%20Eng.pdf?ver=2022-01-19-064250-000",
+    "official_memo_url": "https://www.education.gov.za/LinkClick.aspx?fileticket=LJo4MZ4DRZM%3D&forcedownload=true&mid=10135&portalid=0&tabid=2922"
+  },
+  "question_marks_source_total": 8,
+  "foundation_text": "The source graph is f(x)=log_4(x), an increasing logarithmic function defined for x>0. Because the base 4 is greater than 1, exponentiating preserves inequality order. Its inverse is f^(-1)(x)=4^x, which is positive for every real input.",
+  "acronym_strip": [
+    {"code": "LOG/EXP", "meaning": "y=log_b(x) is equivalent to b^y=x for b>0 and b≠1."},
+    {"code": "INVERSE", "meaning": "Swap x and y, then solve for y."},
+    {"code": "PRODUCT SIGN", "meaning": "A product is negative when its factors have opposite signs."}
+  ],
+  "subquestions": {
+    "6.1": {
+      "question_id": "2021_P1_Q6.1",
+      "official_question": "The graph of f(x)=log_4(x) is drawn. B(k;2) is a point on f. Calculate k.",
+      "skill_id": "functions.log",
+      "expected": "k=16",
+      "demonstration": "Since B(k,2) lies on f, 2=log_4(k). Convert to exponential form: k=4^2=16.",
+      "official_memo_methods": ["Substitute the point into the logarithmic function, convert to exponential form and state k=16."],
+      "memo_marks": ["1 mark: substitute the point as 2=log_4(k)", "1 mark: k=16"],
+      "marks": 2,
+      "hints": ["Which coordinate is the input x and which is the output y?", "Substitute x=k and y=2 into y=log_4(x).", "Rewrite 2=log_4(k) as a power of 4."],
+      "dbe_diagnostic": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1409, "documented_error": "The DBE report lists incorrect conversions between logarithmic and exponential forms in Q6.1.", "use_boundary": "Record a log/exponential conversion error only when the learner's written equation shows the conversion. A wrong k alone does not identify the cause."},
+      "diagnosis_contract": {"correct_transformation": "Substitute B(k,2) into y=log_4(x) and convert to k=4^2.", "incorrect_transformation": "Writing 4=log_4(k), taking log_4(2)=k, or reversing base and exponent in visible work is an observed conversion error.", "missing_evidence": "k≠16 without working gives no evidence about whether point substitution or log conversion failed.", "alternative_method": "Read the point's x-coordinate from the provided graph if the point is clearly plotted; the memo route is the logarithmic equation.", "possible_foundation_probe": "Ask the learner to translate log_4(16)=2 into exponential form and verify both statements."},
+      "teaching_objective_ids": ["TO_2021_P1_Q6_6_1_LOG_VALUE_FROM_POINT_V1"],
+      "diagram_status": "source_graph_supplied_on_exam_page_5"
+    },
+    "6.2": {
+      "question_id": "2021_P1_Q6.2",
+      "official_question": "Determine the values of x for which -1≤f(x)≤2.",
+      "skill_id": "functions.log",
+      "expected": "1/4≤x≤16",
+      "demonstration": "Solve the boundary equations: -1=log_4(x) gives x=4^(-1)=1/4, and 2=log_4(x) gives x=4^2=16. Since log_4(x) is increasing, the values of x between these endpoints produce outputs between -1 and 2. Thus x∈[1/4,16].",
+      "official_memo_methods": ["Find the x-value for y=-1 as x=1/4, then state 1/4≤x≤16."],
+      "memo_marks": ["1 mark: lower boundary x=1/4", "1 mark: interval 1/4≤x≤16"],
+      "marks": 2,
+      "mathematically_valid_routes_not_explicitly_shown_in_memo": ["Using the monotonicity of log_4 and exponentiating both inequalities gives the same closed interval; the memo displays the endpoint-and-interval route."],
+      "hints": ["The inequality is about f(x), the y-value, but the requested answer is x.", "Find the x-values where f(x)=-1 and f(x)=2.", "Because the base 4 logarithm is increasing, keep the endpoint order and include both endpoints."],
+      "dbe_diagnostic": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1410, "documented_error": "The DBE report notes that candidates sometimes failed to convert the output interval into x-values; a reported common incorrect answer was 0≤x≤16.", "use_boundary": "Use this as a cohort-level diagnostic. Attribute y/x confusion only when the learner's response or explanation supports it; missing lower endpoint alone may have other causes."},
+      "diagnosis_contract": {"correct_transformation": "Map both y-boundaries through the increasing logarithmic function and report the corresponding x-interval.", "incorrect_transformation": "An interval beginning at 0 is inconsistent with the logarithm's positive domain; reversing endpoint order is an observed monotonicity/interval error when the work shows it.", "missing_evidence": "A missing or incorrect interval without working does not prove confusion between input and output values.", "alternative_method": "Graphically project horizontal levels y=-1 and y=2 onto the x-axis, or exponentiate the compound inequality; both are mathematically equivalent.", "possible_foundation_probe": "Use y=log_4(x) and ask what x corresponds to y=-1, then ask where that x-value lies on the graph."},
+      "teaching_objective_ids": ["TO_2021_P1_Q6_6_2_LOG_OUTPUT_RANGE_TO_INPUTS_V1"],
+      "diagram_status": "source_graph_supplied_on_exam_page_5"
+    },
+    "6.3": {
+      "question_id": "2021_P1_Q6.3",
+      "official_question": "Write down the equation of f^(-1), the inverse of f, in the form y=...",
+      "skill_id": "functions.log",
+      "expected": "y=4^x",
+      "demonstration": "Start with y=log_4(x). Swap x and y to obtain x=log_4(y). Convert to exponential form: y=4^x.",
+      "official_memo_methods": ["Swap x and y, then convert the logarithmic relation to exponential form."],
+      "memo_marks": ["1 mark: swap x and y", "1 mark: y=4^x"],
+      "marks": 2,
+      "hints": ["Write y=log_4(x) first.", "Swap the variables to get x=log_4(y).", "Convert the swapped equation into y-form."],
+      "dbe_diagnostic": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1411, "documented_error": "The DBE report says candidates often swapped x and y correctly but then converted logarithmic form to the wrong exponential y-form.", "use_boundary": "Diagnose conversion only when the learner's swapped equation is available. If the swap is absent, classify the missing step separately."},
+      "diagnosis_contract": {"correct_transformation": "Swap x and y in the original relation and solve for y by converting log form to exponential form.", "incorrect_transformation": "A correct swap followed by an incorrect base/exponent arrangement is a visible conversion error; a copied original function is a different observed omission.", "missing_evidence": "A final equation alone cannot show whether the variable swap or conversion was the difficult step.", "alternative_method": "The inverse is the reflection of the logarithmic graph across y=x; this confirms the same exponential relation, but the requested answer is an equation in y-form.", "possible_foundation_probe": "Ask the learner to convert x=log_4(y) into exponential form before asking for the full inverse."},
+      "teaching_objective_ids": ["TO_2021_P1_Q6_6_3_LOG_INVERSE_V1"],
+      "diagram_status": "source_graph_supplied_on_exam_page_5; inverse_graph_not_supplied"
+    },
+    "6.4": {
+      "question_id": "2021_P1_Q6.4",
+      "official_question": "For which values of x will x·f^(-1)(x)<0?",
+      "skill_id": "functions.inequality",
+      "expected": "x<0",
+      "demonstration": "From 6.3, f^(-1)(x)=4^x. Since 4^x>0 for every real x, multiplying x by 4^x preserves the sign of x. Therefore x·4^x<0 exactly when x<0. At x=0 the product is 0, so zero is excluded by the strict inequality.",
+      "official_memo_methods": ["State x<0; the official memo allocates two marks to this answer."],
+      "memo_marks": ["2 marks total: x<0 (the memo displays two answer ticks). No separate step allocation is described."],
+      "marks": 2,
+      "hints": ["Use the inverse from 6.3.", "Is 4^x positive, negative or zero for any real x?", "The product is negative only when x is negative; test x=0 against the strict sign."],
+      "dbe_diagnostic": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1412, "documented_error": "The DBE report notes difficulty visualising the inverse when it was not drawn and also incorrect algebraic attempts. The associated teaching notes recommend reasoning about the signs of factors and coordinate-plane regions.", "use_boundary": "Use this as a targeted prompt only when the learner's explanation or work indicates difficulty with the inverse or product sign. An unsupported answer alone does not identify a misconception."},
+      "diagnosis_contract": {"correct_transformation": "Use f^(-1)(x)=4^x>0 and reduce the product inequality to the sign of x.", "incorrect_transformation": "Including x=0 contradicts the strict inequality; treating 4^x as negative or zero is a visible exponential-sign error.", "missing_evidence": "A wrong interval without reasoning cannot distinguish an inverse misunderstanding from a product-sign error.", "alternative_method": "The inverse graph lies above the x-axis for all real inputs, so the product is negative exactly for negative x; this is a valid visual explanation consistent with the algebra.", "possible_foundation_probe": "Ask the learner to classify the sign of 4^x for a negative, zero and positive input, then multiply each by the sign of x."},
+      "teaching_objective_ids": ["TO_2021_P1_Q6_6_4_PRODUCT_SIGN_WITH_EXPONENTIAL_INVERSE_V1"],
+      "diagram_status": "source_log_graph_supplied; inverse_graph_must_not_be_filled_in_during_independent_assessment"
+    }
+  },
+  "integration_blocker": {
+    "status": "blocked_pending_shared_mark_count_and_skill_identity_reconciliation",
+    "affected_ids": ["2021_P1_Q6.1", "2021_P1_Q6.2", "2021_P1_Q6.3", "2021_P1_Q6.4"],
+    "note": "The active shared memo-step CSV has only one Q6.4 mark row although the authentic memo assigns 2 marks. The existing Q6.4 template uses skill_id functions.inequality while the shared row uses functions.log. Neither file was changed; Q6.4 remains blocked from formal scoring until an approved shared mark/skill reconciliation is independently reviewed."
+  },
+  "runtime_marking_status": "not_verified_draft_only"
+}

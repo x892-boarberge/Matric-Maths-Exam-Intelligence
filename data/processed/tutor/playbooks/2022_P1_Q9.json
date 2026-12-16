@@ -1,0 +1,86 @@
+{
+  "question_id": "2022_P1_Q9",
+  "question_version": "2022-11-P1-Q9-v1",
+  "content_state": "draft_formative_only",
+  "independent_review_status": "pending",
+  "source": {
+    "year": 2022,
+    "paper": "P1",
+    "paper_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "exam_pages": [
+      9
+    ],
+    "memo_pages": [
+      20
+    ],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A"
+  },
+  "marking_source_note": "The original DBE exam and authentic memo are the content authorities; calculation and memo routes were independently recomputed during authoring. This asset is draft/formative-only. The shared memo-step CSV was not consulted. Memo p.20 includes an 8-mark alternative method labeled 9.2; the exam page contains only Q9.1, so that method is represented as an alternative route and not an exam subquestion.",
+  "foundation_text": "Represent a point on y=x^2 as (x,x^2). Minimize squared distance to avoid carrying a radical while differentiating; the memo also accepts the perpendicular-tangent route.",
+  "subquestions": {
+    "9.1": {
+      "question_id": "2022_P1_Q9.1",
+      "skill_id": "calculus.optimisation",
+      "question_text": "Given f(x)=x^2, determine the minimum distance between the point (10;2) and a point on f.",
+      "paper_reads": "Given f(x)=x^2, determine the minimum distance between the point (10;2) and a point on f.",
+      "expected": "Minimum distance = 2*sqrt(17), approximately 8.25",
+      "demonstration": "Let A=(x,x^2) and B=(10,2). Then d=sqrt((x-10)^2+(x^2-2)^2), so d^2=x^4-3x^2-20x+104. Set the derivative of d^2 to zero: 4x^3-6x-20=0=(x-2)(4x^2+8x+10). The quadratic discriminant is -96, so x=2 is the only real stationary point; d^2 tends to infinity at both ends, so this gives the minimum. At x=2, d^2=68 and d=2*sqrt(17), approximately 8.25.\n\nOfficial memo alternative route, printed as 9.2 in the memo but not a separate exam item: m_AB=(x^2-2)/(x-10), m_tangent=2x, and perpendicularity gives 2x=-(x-10)/(x^2-2). Thus 2x^3-3x-10=0=(x-2)(2x^2+4x+5). The quadratic discriminant is -24, so x=2; substitute into distance to obtain the same minimum.",
+      "memo_marks": [
+        "1: state a general point (x,x^2) on f.",
+        "1: write the distance from A to B.",
+        "1: expand the coordinate differences.",
+        "1: simplify under the radical to x^4-3x^2-20x+104.",
+        "1: differentiate and obtain 4x^3-6x-20=0.",
+        "1: factor the cubic and establish the quadratic factor has no real roots.",
+        "1: state x=2.",
+        "1: substitute and give 2*sqrt(17), approximately 8.25."
+      ],
+      "official_routes": [
+        "Minimize squared distance from A=(x,x^2) to B=(10,2); its derivative has the sole real root x=2.",
+        "Use the official memo alternative: the nearest-point segment is perpendicular to the tangent, then solve the resulting cubic. The memo calls this route 9.2 although the exam has only item 9.1."
+      ],
+      "fast_path": "Build the squared distance from the two coordinate differences, then solve its stationary cubic.",
+      "hint_ladder": [
+        "Write a general point on y=x^2.",
+        "Square and add the horizontal and vertical coordinate differences.",
+        "Differentiate d^2, solve the cubic, then evaluate the distance at the real solution."
+      ],
+      "common_observable_errors": [
+        "Record a missing coordinate difference or an unsupported minimum claim only when the written work shows it."
+      ],
+      "diagnosis": {
+        "evidence_basis": "official_exam_and_authentic_memo; answers independently recomputed; diagnostic evidence is bounded population context",
+        "diagnostic_source": "data/raw/diagnostic_reports/2022_maths_diagnostic_part1.pdf",
+        "diagnostic_sha256": "1236F2BE498F82CB0FD1D2DD8056191EAF343CA20CB8071C6684690C7940E296",
+        "diagnostic_reference": "Processed diagnostic row data/processed/diagnostics/diagnostic_errors_2014_2022.csv, year=2022, question_number=9.0.",
+        "population_evidence": "The DBE report recommends that learners interrogate the objective function in optimization problems; it does not identify a specific Q9 error pattern.",
+        "observable_codes": [
+          "distance_objective_coordinate_difference_missing",
+          "minimum_not_verified_against_stationary_candidates"
+        ],
+        "interpretation_limit": "These are observable work descriptions, not inferred learner traits. The report is population context only; answer-only or missing work is unclassified.",
+        "missing_work": "unclassified"
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P1_Q9_1_MINIMUM_DISTANCE_TO_PARABOLA"
+      ],
+      "official_memo_alternative_routes": [
+        {
+          "route": "Perpendicular tangent method (memo labels this route 9.2; it is not a separate exam item)",
+          "memo_marks": [
+            "1: calculate m_AB=(x^2-2)/(x-10).",
+            "1: use m_tangent=-(x-10)/(x^2-2).",
+            "1: use f'(x)=2x.",
+            "1: equate tangent slopes.",
+            "1: write 2x^3-3x-10=0.",
+            "1: obtain x=2.",
+            "1: substitute in the distance.",
+            "1: give 2*sqrt(17), approximately 8.25."
+          ]
+        }
+      ]
+    }
+  }
+}

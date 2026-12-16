@@ -1,0 +1,2746 @@
+{
+  "schema_version": 1,
+  "pool_id": "2025_P1_Q11.3.2_S7",
+  "source": {
+    "year": 2025,
+    "paper": "P1",
+    "question_id": "2025_P1_Q11",
+    "subquestion": "11.3.2",
+    "exam_document": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+    "marking_source": "data/raw/memos/2025_nov_p1_memo_maths.pdf",
+    "pool_authoring_note": "Thirty exact-scope table, conditional-probability and race-order variants independently verified."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_01",
+      "variant_set_id": "2025_P1_Q11_RACE_01",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "8 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=15/56",
+      "expected": "P=15/56",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+5=15.\nArrange the other 6 runners in (6)! ways; total orders=8!.\nTotal=8!\nP=15(6)!/8!=15/56.",
+      "alternative_working": [
+        "1+2+...+5=15",
+        "Favourable=15(6)!",
+        "Total=8!",
+        "P=15/56"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+5=15",
+            "position pairs=15"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "15(6)!",
+            "(6)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "8!",
+            "total=8!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=15/56",
+            "15(6)!/8!=15/56"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 8 runners.",
+            "I count only exactly two runners between them, giving 5 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 8,
+        "position_pair_count": 15,
+        "favourable_orders": 10800,
+        "total_orders": 40320,
+        "probability_num": 15,
+        "probability_den": 56,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_01"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_02",
+      "variant_set_id": "2025_P1_Q11_RACE_02",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "9 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=7/24",
+      "expected": "P=7/24",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+6=21.\nArrange the other 7 runners in (7)! ways; total orders=9!.\nTotal=9!\nP=21(7)!/9!=7/24.",
+      "alternative_working": [
+        "1+2+...+6=21",
+        "Favourable=21(7)!",
+        "Total=9!",
+        "P=7/24"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+6=21",
+            "position pairs=21"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "21(7)!",
+            "(7)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "9!",
+            "total=9!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=7/24",
+            "21(7)!/9!=7/24"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 9 runners.",
+            "I count only exactly two runners between them, giving 6 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 9,
+        "position_pair_count": 21,
+        "favourable_orders": 105840,
+        "total_orders": 362880,
+        "probability_num": 7,
+        "probability_den": 24,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_02"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_03",
+      "variant_set_id": "2025_P1_Q11_RACE_03",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "10 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=14/45",
+      "expected": "P=14/45",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+7=28.\nArrange the other 8 runners in (8)! ways; total orders=10!.\nTotal=10!\nP=28(8)!/10!=14/45.",
+      "alternative_working": [
+        "1+2+...+7=28",
+        "Favourable=28(8)!",
+        "Total=10!",
+        "P=14/45"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+7=28",
+            "position pairs=28"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "28(8)!",
+            "(8)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "10!",
+            "total=10!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=14/45",
+            "28(8)!/10!=14/45"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 10 runners.",
+            "I count only exactly two runners between them, giving 7 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 10,
+        "position_pair_count": 28,
+        "favourable_orders": 1128960,
+        "total_orders": 3628800,
+        "probability_num": 14,
+        "probability_den": 45,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_03"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_04",
+      "variant_set_id": "2025_P1_Q11_RACE_04",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "11 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=18/55",
+      "expected": "P=18/55",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+8=36.\nArrange the other 9 runners in (9)! ways; total orders=11!.\nTotal=11!\nP=36(9)!/11!=18/55.",
+      "alternative_working": [
+        "1+2+...+8=36",
+        "Favourable=36(9)!",
+        "Total=11!",
+        "P=18/55"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+8=36",
+            "position pairs=36"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "36(9)!",
+            "(9)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "11!",
+            "total=11!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=18/55",
+            "36(9)!/11!=18/55"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 11 runners.",
+            "I count only exactly two runners between them, giving 8 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 11,
+        "position_pair_count": 36,
+        "favourable_orders": 13063680,
+        "total_orders": 39916800,
+        "probability_num": 18,
+        "probability_den": 55,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_04"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_05",
+      "variant_set_id": "2025_P1_Q11_RACE_05",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "12 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=15/44",
+      "expected": "P=15/44",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+9=45.\nArrange the other 10 runners in (10)! ways; total orders=12!.\nTotal=12!\nP=45(10)!/12!=15/44.",
+      "alternative_working": [
+        "1+2+...+9=45",
+        "Favourable=45(10)!",
+        "Total=12!",
+        "P=15/44"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+9=45",
+            "position pairs=45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "45(10)!",
+            "(10)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "12!",
+            "total=12!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=15/44",
+            "45(10)!/12!=15/44"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 12 runners.",
+            "I count only exactly two runners between them, giving 9 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 12,
+        "position_pair_count": 45,
+        "favourable_orders": 163296000,
+        "total_orders": 479001600,
+        "probability_num": 15,
+        "probability_den": 44,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_05"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_06",
+      "variant_set_id": "2025_P1_Q11_RACE_06",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "13 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=55/156",
+      "expected": "P=55/156",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+10=55.\nArrange the other 11 runners in (11)! ways; total orders=13!.\nTotal=13!\nP=55(11)!/13!=55/156.",
+      "alternative_working": [
+        "1+2+...+10=55",
+        "Favourable=55(11)!",
+        "Total=13!",
+        "P=55/156"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+10=55",
+            "position pairs=55"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "55(11)!",
+            "(11)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "13!",
+            "total=13!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=55/156",
+            "55(11)!/13!=55/156"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 13 runners.",
+            "I count only exactly two runners between them, giving 10 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 13,
+        "position_pair_count": 55,
+        "favourable_orders": 2195424000,
+        "total_orders": 6227020800,
+        "probability_num": 55,
+        "probability_den": 156,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_06"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_07",
+      "variant_set_id": "2025_P1_Q11_RACE_07",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "14 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=33/91",
+      "expected": "P=33/91",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+11=66.\nArrange the other 12 runners in (12)! ways; total orders=14!.\nTotal=14!\nP=66(12)!/14!=33/91.",
+      "alternative_working": [
+        "1+2+...+11=66",
+        "Favourable=66(12)!",
+        "Total=14!",
+        "P=33/91"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+11=66",
+            "position pairs=66"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "66(12)!",
+            "(12)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "14!",
+            "total=14!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=33/91",
+            "66(12)!/14!=33/91"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 14 runners.",
+            "I count only exactly two runners between them, giving 11 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 14,
+        "position_pair_count": 66,
+        "favourable_orders": 31614105600,
+        "total_orders": 87178291200,
+        "probability_num": 33,
+        "probability_den": 91,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_07"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_08",
+      "variant_set_id": "2025_P1_Q11_RACE_08",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "15 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=13/35",
+      "expected": "P=13/35",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+12=78.\nArrange the other 13 runners in (13)! ways; total orders=15!.\nTotal=15!\nP=78(13)!/15!=13/35.",
+      "alternative_working": [
+        "1+2+...+12=78",
+        "Favourable=78(13)!",
+        "Total=15!",
+        "P=13/35"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+12=78",
+            "position pairs=78"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "78(13)!",
+            "(13)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "15!",
+            "total=15!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=13/35",
+            "78(13)!/15!=13/35"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 15 runners.",
+            "I count only exactly two runners between them, giving 12 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 15,
+        "position_pair_count": 78,
+        "favourable_orders": 485707622400,
+        "total_orders": 1307674368000,
+        "probability_num": 13,
+        "probability_den": 35,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_08"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_09",
+      "variant_set_id": "2025_P1_Q11_RACE_09",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "16 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=91/240",
+      "expected": "P=91/240",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+13=91.\nArrange the other 14 runners in (14)! ways; total orders=16!.\nTotal=16!\nP=91(14)!/16!=91/240.",
+      "alternative_working": [
+        "1+2+...+13=91",
+        "Favourable=91(14)!",
+        "Total=16!",
+        "P=91/240"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+13=91",
+            "position pairs=91"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "91(14)!",
+            "(14)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "16!",
+            "total=16!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=91/240",
+            "91(14)!/16!=91/240"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 16 runners.",
+            "I count only exactly two runners between them, giving 13 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 16,
+        "position_pair_count": 91,
+        "favourable_orders": 7933224499200,
+        "total_orders": 20922789888000,
+        "probability_num": 91,
+        "probability_den": 240,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_09"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_10",
+      "variant_set_id": "2025_P1_Q11_RACE_10",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "17 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=105/272",
+      "expected": "P=105/272",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+14=105.\nArrange the other 15 runners in (15)! ways; total orders=17!.\nTotal=17!\nP=105(15)!/17!=105/272.",
+      "alternative_working": [
+        "1+2+...+14=105",
+        "Favourable=105(15)!",
+        "Total=17!",
+        "P=105/272"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+14=105",
+            "position pairs=105"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "105(15)!",
+            "(15)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "17!",
+            "total=17!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=105/272",
+            "105(15)!/17!=105/272"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 17 runners.",
+            "I count only exactly two runners between them, giving 14 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 17,
+        "position_pair_count": 105,
+        "favourable_orders": 137305808640000,
+        "total_orders": 355687428096000,
+        "probability_num": 105,
+        "probability_den": 272,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_10"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_11",
+      "variant_set_id": "2025_P1_Q11_RACE_11",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "18 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=20/51",
+      "expected": "P=20/51",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+15=120.\nArrange the other 16 runners in (16)! ways; total orders=18!.\nTotal=18!\nP=120(16)!/18!=20/51.",
+      "alternative_working": [
+        "1+2+...+15=120",
+        "Favourable=120(16)!",
+        "Total=18!",
+        "P=20/51"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+15=120",
+            "position pairs=120"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "120(16)!",
+            "(16)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "18!",
+            "total=18!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=20/51",
+            "120(16)!/18!=20/51"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 18 runners.",
+            "I count only exactly two runners between them, giving 15 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 18,
+        "position_pair_count": 120,
+        "favourable_orders": 2510734786560000,
+        "total_orders": 6402373705728000,
+        "probability_num": 20,
+        "probability_den": 51,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_11"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_12",
+      "variant_set_id": "2025_P1_Q11_RACE_12",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "19 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=68/171",
+      "expected": "P=68/171",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+16=136.\nArrange the other 17 runners in (17)! ways; total orders=19!.\nTotal=19!\nP=136(17)!/19!=68/171.",
+      "alternative_working": [
+        "1+2+...+16=136",
+        "Favourable=136(17)!",
+        "Total=19!",
+        "P=68/171"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+16=136",
+            "position pairs=136"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "136(17)!",
+            "(17)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "19!",
+            "total=19!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=68/171",
+            "136(17)!/19!=68/171"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 19 runners.",
+            "I count only exactly two runners between them, giving 16 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 19,
+        "position_pair_count": 136,
+        "favourable_orders": 48373490221056000,
+        "total_orders": 121645100408832000,
+        "probability_num": 68,
+        "probability_den": 171,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_12"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_13",
+      "variant_set_id": "2025_P1_Q11_RACE_13",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "20 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=153/380",
+      "expected": "P=153/380",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+17=153.\nArrange the other 18 runners in (18)! ways; total orders=20!.\nTotal=20!\nP=153(18)!/20!=153/380.",
+      "alternative_working": [
+        "1+2+...+17=153",
+        "Favourable=153(18)!",
+        "Total=20!",
+        "P=153/380"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+17=153",
+            "position pairs=153"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "153(18)!",
+            "(18)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "20!",
+            "total=20!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=153/380",
+            "153(18)!/20!=153/380"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 20 runners.",
+            "I count only exactly two runners between them, giving 17 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 20,
+        "position_pair_count": 153,
+        "favourable_orders": 979563176976384000,
+        "total_orders": 2432902008176640000,
+        "probability_num": 153,
+        "probability_den": 380,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_13"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_14",
+      "variant_set_id": "2025_P1_Q11_RACE_14",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "21 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=57/140",
+      "expected": "P=57/140",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+18=171.\nArrange the other 19 runners in (19)! ways; total orders=21!.\nTotal=21!\nP=171(19)!/21!=57/140.",
+      "alternative_working": [
+        "1+2+...+18=171",
+        "Favourable=171(19)!",
+        "Total=21!",
+        "P=57/140"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+18=171",
+            "position pairs=171"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "171(19)!",
+            "(19)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "21!",
+            "total=21!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=57/140",
+            "171(19)!/21!=57/140"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 21 runners.",
+            "I count only exactly two runners between them, giving 18 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 21,
+        "position_pair_count": 171,
+        "favourable_orders": 20801312169910272000,
+        "total_orders": 51090942171709440000,
+        "probability_num": 57,
+        "probability_den": 140,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_14"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_15",
+      "variant_set_id": "2025_P1_Q11_RACE_15",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "22 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=95/231",
+      "expected": "P=95/231",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+19=190.\nArrange the other 20 runners in (20)! ways; total orders=22!.\nTotal=22!\nP=190(20)!/22!=95/231.",
+      "alternative_working": [
+        "1+2+...+19=190",
+        "Favourable=190(20)!",
+        "Total=22!",
+        "P=95/231"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+19=190",
+            "position pairs=190"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "190(20)!",
+            "(20)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "22!",
+            "total=22!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=95/231",
+            "190(20)!/22!=95/231"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 22 runners.",
+            "I count only exactly two runners between them, giving 19 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 22,
+        "position_pair_count": 190,
+        "favourable_orders": 462251381553561600000,
+        "total_orders": 1124000727777607680000,
+        "probability_num": 95,
+        "probability_den": 231,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_15"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_16",
+      "variant_set_id": "2025_P1_Q11_RACE_16",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "23 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=105/253",
+      "expected": "P=105/253",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+20=210.\nArrange the other 21 runners in (21)! ways; total orders=23!.\nTotal=23!\nP=210(21)!/23!=105/253.",
+      "alternative_working": [
+        "1+2+...+20=210",
+        "Favourable=210(21)!",
+        "Total=23!",
+        "P=105/253"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+20=210",
+            "position pairs=210"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "210(21)!",
+            "(21)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "23!",
+            "total=23!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=105/253",
+            "210(21)!/23!=105/253"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 23 runners.",
+            "I count only exactly two runners between them, giving 20 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 23,
+        "position_pair_count": 210,
+        "favourable_orders": 10729097856058982400000,
+        "total_orders": 25852016738884976640000,
+        "probability_num": 105,
+        "probability_den": 253,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_16"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_17",
+      "variant_set_id": "2025_P1_Q11_RACE_17",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "24 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=77/184",
+      "expected": "P=77/184",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+21=231.\nArrange the other 22 runners in (22)! ways; total orders=24!.\nTotal=24!\nP=231(22)!/24!=77/184.",
+      "alternative_working": [
+        "1+2+...+21=231",
+        "Favourable=231(22)!",
+        "Total=24!",
+        "P=77/184"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+21=231",
+            "position pairs=231"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "231(22)!",
+            "(22)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "24!",
+            "total=24!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=77/184",
+            "231(22)!/24!=77/184"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 24 runners.",
+            "I count only exactly two runners between them, giving 21 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 24,
+        "position_pair_count": 231,
+        "favourable_orders": 259644168116627374080000,
+        "total_orders": 620448401733239439360000,
+        "probability_num": 77,
+        "probability_den": 184,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_17"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_18",
+      "variant_set_id": "2025_P1_Q11_RACE_18",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "25 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=253/600",
+      "expected": "P=253/600",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+22=253.\nArrange the other 23 runners in (23)! ways; total orders=25!.\nTotal=25!\nP=253(23)!/25!=253/600.",
+      "alternative_working": [
+        "1+2+...+22=253",
+        "Favourable=253(23)!",
+        "Total=25!",
+        "P=253/600"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+22=253",
+            "position pairs=253"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "253(23)!",
+            "(23)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "25!",
+            "total=25!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=253/600",
+            "253(23)!/25!=253/600"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 25 runners.",
+            "I count only exactly two runners between them, giving 22 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 25,
+        "position_pair_count": 253,
+        "favourable_orders": 6540560234937899089920000,
+        "total_orders": 15511210043330985984000000,
+        "probability_num": 253,
+        "probability_den": 600,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_18"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_19",
+      "variant_set_id": "2025_P1_Q11_RACE_19",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "26 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=138/325",
+      "expected": "P=138/325",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+23=276.\nArrange the other 24 runners in (24)! ways; total orders=26!.\nTotal=26!\nP=276(24)!/26!=138/325.",
+      "alternative_working": [
+        "1+2+...+23=276",
+        "Favourable=276(24)!",
+        "Total=26!",
+        "P=138/325"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+23=276",
+            "position pairs=276"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "276(24)!",
+            "(24)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "26!",
+            "total=26!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=138/325",
+            "276(24)!/26!=138/325"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 26 runners.",
+            "I count only exactly two runners between them, giving 23 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 26,
+        "position_pair_count": 276,
+        "favourable_orders": 171243758878374085263360000,
+        "total_orders": 403291461126605635584000000,
+        "probability_num": 138,
+        "probability_den": 325,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_19"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_20",
+      "variant_set_id": "2025_P1_Q11_RACE_20",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "27 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=50/117",
+      "expected": "P=50/117",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+24=300.\nArrange the other 25 runners in (25)! ways; total orders=27!.\nTotal=27!\nP=300(25)!/27!=50/117.",
+      "alternative_working": [
+        "1+2+...+24=300",
+        "Favourable=300(25)!",
+        "Total=27!",
+        "P=50/117"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+24=300",
+            "position pairs=300"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "300(25)!",
+            "(25)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "27!",
+            "total=27!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=50/117",
+            "300(25)!/27!=50/117"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 27 runners.",
+            "I count only exactly two runners between them, giving 24 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 27,
+        "position_pair_count": 300,
+        "favourable_orders": 4653363012999295795200000000,
+        "total_orders": 10888869450418352160768000000,
+        "probability_num": 50,
+        "probability_den": 117,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_20"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_21",
+      "variant_set_id": "2025_P1_Q11_RACE_21",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "28 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=325/756",
+      "expected": "P=325/756",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+25=325.\nArrange the other 26 runners in (26)! ways; total orders=28!.\nTotal=28!\nP=325(26)!/28!=325/756.",
+      "alternative_working": [
+        "1+2+...+25=325",
+        "Favourable=325(26)!",
+        "Total=28!",
+        "P=325/756"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+25=325",
+            "position pairs=325"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "325(26)!",
+            "(26)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "28!",
+            "total=28!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=325/756",
+            "325(26)!/28!=325/756"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 28 runners.",
+            "I count only exactly two runners between them, giving 25 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 28,
+        "position_pair_count": 325,
+        "favourable_orders": 131069724866146831564800000000,
+        "total_orders": 304888344611713860501504000000,
+        "probability_num": 325,
+        "probability_den": 756,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_21"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_22",
+      "variant_set_id": "2025_P1_Q11_RACE_22",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "29 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=351/812",
+      "expected": "P=351/812",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+26=351.\nArrange the other 27 runners in (27)! ways; total orders=29!.\nTotal=29!\nP=351(27)!/29!=351/812.",
+      "alternative_working": [
+        "1+2+...+26=351",
+        "Favourable=351(27)!",
+        "Total=29!",
+        "P=351/812"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+26=351",
+            "position pairs=351"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "351(27)!",
+            "(27)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "29!",
+            "total=29!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=351/812",
+            "351(27)!/29!=351/812"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 29 runners.",
+            "I count only exactly two runners between them, giving 26 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 29,
+        "position_pair_count": 351,
+        "favourable_orders": 3821993177096841608429568000000,
+        "total_orders": 8841761993739701954543616000000,
+        "probability_num": 351,
+        "probability_den": 812,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_22"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_23",
+      "variant_set_id": "2025_P1_Q11_RACE_23",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "30 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=63/145",
+      "expected": "P=63/145",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+27=378.\nArrange the other 28 runners in (28)! ways; total orders=30!.\nTotal=30!\nP=378(28)!/30!=63/145.",
+      "alternative_working": [
+        "1+2+...+27=378",
+        "Favourable=378(28)!",
+        "Total=30!",
+        "P=63/145"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+27=378",
+            "position pairs=378"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "378(28)!",
+            "(28)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "30!",
+            "total=30!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=63/145",
+            "378(28)!/30!=63/145"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 30 runners.",
+            "I count only exactly two runners between them, giving 27 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 30,
+        "position_pair_count": 378,
+        "favourable_orders": 115247794263227839269568512000000,
+        "total_orders": 265252859812191058636308480000000,
+        "probability_num": 63,
+        "probability_den": 145,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_23"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_24",
+      "variant_set_id": "2025_P1_Q11_RACE_24",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "31 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=203/465",
+      "expected": "P=203/465",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+28=406.\nArrange the other 29 runners in (29)! ways; total orders=31!.\nTotal=31!\nP=406(29)!/31!=203/465.",
+      "alternative_working": [
+        "1+2+...+28=406",
+        "Favourable=406(29)!",
+        "Total=31!",
+        "P=203/465"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+28=406",
+            "position pairs=406"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "406(29)!",
+            "(29)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "31!",
+            "total=31!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=203/465",
+            "406(29)!/31!=203/465"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 31 runners.",
+            "I count only exactly two runners between them, giving 28 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 31,
+        "position_pair_count": 406,
+        "favourable_orders": 3589755369458318993544708096000000,
+        "total_orders": 8222838654177922817725562880000000,
+        "probability_num": 203,
+        "probability_den": 465,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_24"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_25",
+      "variant_set_id": "2025_P1_Q11_RACE_25",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "32 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=435/992",
+      "expected": "P=435/992",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+29=435.\nArrange the other 30 runners in (30)! ways; total orders=32!.\nTotal=32!\nP=435(30)!/32!=435/992.",
+      "alternative_working": [
+        "1+2+...+29=435",
+        "Favourable=435(30)!",
+        "Total=32!",
+        "P=435/992"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+29=435",
+            "position pairs=435"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "435(30)!",
+            "(30)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "32!",
+            "total=32!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=435/992",
+            "435(30)!/32!=435/992"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 32 runners.",
+            "I count only exactly two runners between them, giving 29 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 32,
+        "position_pair_count": 435,
+        "favourable_orders": 115384994018303110506794188800000000,
+        "total_orders": 263130836933693530167218012160000000,
+        "probability_num": 435,
+        "probability_den": 992,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_25"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_26",
+      "variant_set_id": "2025_P1_Q11_RACE_26",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "33 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=155/352",
+      "expected": "P=155/352",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+30=465.\nArrange the other 31 runners in (31)! ways; total orders=33!.\nTotal=33!\nP=465(31)!/33!=155/352.",
+      "alternative_working": [
+        "1+2+...+30=465",
+        "Favourable=465(31)!",
+        "Total=33!",
+        "P=155/352"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+30=465",
+            "position pairs=465"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "465(31)!",
+            "(31)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "33!",
+            "total=33!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=155/352",
+            "465(31)!/33!=155/352"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 33 runners.",
+            "I count only exactly two runners between them, giving 30 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 33,
+        "position_pair_count": 465,
+        "favourable_orders": 3823619974192734110242386739200000000,
+        "total_orders": 8683317618811886495518194401280000000,
+        "probability_num": 155,
+        "probability_den": 352,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_26"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_27",
+      "variant_set_id": "2025_P1_Q11_RACE_27",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "34 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=248/561",
+      "expected": "P=248/561",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+31=496.\nArrange the other 32 runners in (32)! ways; total orders=34!.\nTotal=34!\nP=496(32)!/34!=248/561.",
+      "alternative_working": [
+        "1+2+...+31=496",
+        "Favourable=496(32)!",
+        "Total=34!",
+        "P=248/561"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+31=496",
+            "position pairs=496"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "496(32)!",
+            "(32)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "34!",
+            "total=34!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=248/561",
+            "496(32)!/34!=248/561"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 34 runners.",
+            "I count only exactly two runners between them, giving 31 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 34,
+        "position_pair_count": 496,
+        "favourable_orders": 130512895119111990962940134031360000000,
+        "total_orders": 295232799039604140847618609643520000000,
+        "probability_num": 248,
+        "probability_den": 561,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_27"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_28",
+      "variant_set_id": "2025_P1_Q11_RACE_28",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "35 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=264/595",
+      "expected": "P=264/595",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+32=528.\nArrange the other 33 runners in (33)! ways; total orders=35!.\nTotal=35!\nP=528(33)!/35!=264/595.",
+      "alternative_working": [
+        "1+2+...+32=528",
+        "Favourable=528(33)!",
+        "Total=35!",
+        "P=264/595"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+32=528",
+            "position pairs=528"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "528(33)!",
+            "(33)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "35!",
+            "total=35!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=264/595",
+            "528(33)!/35!=264/595"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 35 runners.",
+            "I count only exactly two runners between them, giving 32 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 35,
+        "position_pair_count": 528,
+        "favourable_orders": 4584791702732676069633606643875840000000,
+        "total_orders": 10333147966386144929666651337523200000000,
+        "probability_num": 264,
+        "probability_den": 595,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_28"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_29",
+      "variant_set_id": "2025_P1_Q11_RACE_29",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "36 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=187/420",
+      "expected": "P=187/420",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+33=561.\nArrange the other 34 runners in (34)! ways; total orders=36!.\nTotal=36!\nP=561(34)!/36!=187/420.",
+      "alternative_working": [
+        "1+2+...+33=561",
+        "Favourable=561(34)!",
+        "Total=36!",
+        "P=187/420"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+33=561",
+            "position pairs=561"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "561(34)!",
+            "(34)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "36!",
+            "total=36!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=187/420",
+            "561(34)!/36!=187/420"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 36 runners.",
+            "I count only exactly two runners between them, giving 33 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 36,
+        "position_pair_count": 561,
+        "favourable_orders": 165625600261217923015514040010014720000000,
+        "total_orders": 371993326789901217467999448150835200000000,
+        "probability_num": 187,
+        "probability_den": 420,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_29"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.3.2_SET_30",
+      "variant_set_id": "2025_P1_Q11_RACE_30",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.3.2",
+      "skill_id": "probability.counting",
+      "variant_question": "37 runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "expected_answer": "P=595/1332",
+      "expected": "P=595/1332",
+      "demonstration": "The position gap must be at least 3. Position-pair count=1+2+...+34=595.\nArrange the other 35 runners in (35)! ways; total orders=37!.\nTotal=37!\nP=595(35)!/37!=595/1332.",
+      "alternative_working": [
+        "1+2+...+34=595",
+        "Favourable=595(35)!",
+        "Total=37!",
+        "P=595/1332"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Count position pairs with at least two runners between",
+          "marks": 1,
+          "forms": [
+            "1+2+...+34=595",
+            "position pairs=595"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Arrange the remaining runners",
+          "marks": 1,
+          "forms": [
+            "595(35)!",
+            "(35)! ways"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use all finish orders as the sample space",
+          "marks": 1,
+          "forms": [
+            "37!",
+            "total=37!"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Calculate the probability",
+          "marks": 1,
+          "forms": [
+            "P=595/1332",
+            "595(35)!/37!=595/1332"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "There are 37 runners.",
+            "I count only exactly two runners between them, giving 34 position pairs."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "runner_count": 37,
+        "position_pair_count": 595,
+        "favourable_orders": 6148223039999756233151657545826304000000000,
+        "total_orders": 13763753091226345046315979581580902400000000,
+        "probability_num": 595,
+        "probability_den": 1332,
+        "question_kind": "race_gap_probability",
+        "variant_set_id": "2025_P1_Q11_RACE_30"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    }
+  ]
+}

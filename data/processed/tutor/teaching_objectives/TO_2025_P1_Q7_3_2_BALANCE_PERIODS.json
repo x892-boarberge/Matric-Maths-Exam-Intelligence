@@ -1,0 +1,8 @@
+{
+  "objective_id":"TO_2025_P1_Q7_3_2_BALANCE_PERIODS_V1","skill_id":"finance.loan.final","question_id":"2025_P1_Q7.3.2",
+  "trigger_misconception":"M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS","authoring_provenance":"educator_authored_from_dbe_diagnostic",
+  "authoring_note":"The DBE diagnostic reports using the wrong number of periods when calculating the outstanding balance before the final payment.",
+  "dbe_source":{"source_label":"DBE diagnostic","source_dataset":"data/processed/diagnostics/diagnostic_errors_v9.csv","year":2025,"paper":"P1","question_number":"7","subquestion_ref":"7.3.2","source_section":"errors","error_class":"procedural","page_reference_status":"not_recorded_in_v9_row","documented_error_summary":"Candidates used the incorrect value of n in the outstanding-balance formula."},
+  "lesson":{"concept":"Use the number of regular payments already made to find the balance just before the final payment; do not use total elapsed loan months as the payment count.","why":"The three missed months accrued interest but contained no payments, so they do not count as regular repayments.","example":{"problem":"A loan had two missed months and then 10 regular payments before the final payment.","work":["The balance formula uses n=10 payments.","Do not use 12 months as the payment count."]},"probe":{"problem":"If 3 months were missed and 129 regular payments were made before payoff, what n belongs in the payment-count term?","hint":"Count payments, not total elapsed months.","expected":"129"}},
+  "learner_message":"Use the number of regular payments made, not the total months since the loan began."
+}

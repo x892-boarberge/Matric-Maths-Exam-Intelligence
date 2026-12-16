@@ -2,141 +2,61 @@
   "source": {
     "year": 2024,
     "paper": "P1",
-    "qnum": "3"
+    "qnum": "3",
+    "paper_file": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "paper_page": 4,
+    "memo_file": "data/raw/memos/2024_nov_p1_memo_maths.pdf",
+    "memo_pages": [5]
   },
-  "stem": "A circle with radius {R} cm is drawn. A second, smaller circle is drawn through the centre of the first circle and also touches the first circle internally. A third, smaller circle is drawn through the centre of the second circle and touches the second circle internally. The process of drawing circles continues and forms a geometric pattern.",
+  "stem": "A circle with radius 6 cm is drawn. A second, smaller circle is drawn through the centre of the first circle and also touches the first circle internally. A third, smaller circle is drawn through the centre of the second circle and touches the second circle internally. The process of drawing circles continues and forms a geometric pattern.",
   "subquestions": [
     {
       "n": "3.1",
-      "prompt_template": "Write down the radius of the 3rd circle.",
-      "ranges": {
-        "R": [
-          -1,
-          1,
-          2,
-          3,
-          4,
-          6,
-          8,
-          10,
-          12,
-          16,
-          17,
-          18,
-          19
-        ]
-      },
+      "prompt_template": "Write down the radius of the third circle.",
+      "ranges": {},
       "marks": 2,
-      "skill_id": "sequences.gp",
-      "derive": "r3 = R * (1/2)^2; r3_disp = r3 if r3 != int(r3) else int(r3)",
-      "expected_fn": "radius of 3rd circle = {r3_disp} cm",
+      "skill_id": "sequences.gp.term",
+      "expected_fn": "r_3 = 1.5 cm",
       "steps": [
-        "Each new circle has half the radius of the previous.",
-        "r1 = {R}",
-        "r2 = {R}/2",
-        "r3 = {R}/4 = {r3_disp} cm"
+        "Each circle's radius is half the preceding circle's radius.",
+        "r_1=6 cm, r_2=6/2=3 cm, and r_3=3/2=1.5 cm."
       ],
-      "diagnostic_class": "procedural"
+      "diagnostic_class": "procedural",
+      "diagram_status": "required"
     },
     {
       "n": "3.2",
       "prompt_template": "Calculate the sum of the areas of the first 10 circles.",
-      "ranges": {
-        "R": [
-          -8,
-          -7,
-          -6,
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          1,
-          2,
-          3,
-          4,
-          6,
-          8,
-          10,
-          12,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          26,
-          27,
-          28
-        ]
-      },
+      "ranges": {},
       "marks": 4,
-      "skill_id": "sequences.gp",
-      "derive": "a = 3.141592653589793 * R * R; r = 1/4; S10_exact_num = a * (1 - r**10); S10_exact_den = 1 - r; S10 = a * (1 - r**10) / (1 - r)",
-      "expected_fn": "S_10 = {S10_disp} cm^2",
-      "derive_display": "S10_disp = round(S10, 2)",
+      "skill_id": "sequences.gp.sum",
+      "expected_fn": "S_10 = 150.80 cm^2",
       "steps": [
-        "Areas: pi*R^2, pi*(R/2)^2, pi*(R/4)^2, ...",
-        "First term a = pi*R^2 = pi*{R}^2 = {a} cm^2",
-        "Constant ratio r = 1/4",
-        "S_n = a(1 - r^n) / (1 - r)",
-        "S_10 = {a} (1 - (1/4)^10) / (1 - 1/4)",
-        "S_10 = {S10_disp} cm^2"
+        "First area: A_1=pi(6)^2=36pi cm^2.",
+        "Area ratio: q=(1/2)^2=1/4.",
+        "S_10=36pi[1-(1/4)^10]/[1-(1/4)].",
+        "S_10=150.80 cm^2, rounded to two decimal places."
       ],
       "diagnostic_class": "procedural",
-      "given_from": [
-        "3.1"
-      ],
-      "requires_skills": [
-        "sequences.gp"
-      ]
+      "diagram_status": "required",
+      "requires_skills": ["sequences.gp.term"]
     },
     {
       "n": "3.3",
-      "prompt_template": "Which circle has a diameter of {D_num}/{D_den} cm?",
-      "ranges": {
-        "R": [
-          5,
-          6,
-          8
-        ],
-        "n_target": [
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13
-        ]
-      },
+      "prompt_template": "Which circle has a diameter of 3/128 cm?",
+      "ranges": {},
       "marks": 4,
-      "skill_id": "sequences.gp",
-      "derive": "diameter_n = 2*R*(1/2)**(n_target - 1); D_num = 2*R; D_den = 2**(n_target - 1); answer_n = n_target",
-      "expected_fn": "The {answer_n}th circle",
+      "skill_id": "sequences.gp.term",
+      "expected_fn": "n = 10",
       "steps": [
-        "Diameter of the first circle = 2R = {D_num} cm",
-        "Each successive diameter = previous * (1/2)",
-        "D_n = {D_num} * (1/2)^(n-1)",
-        "Set {D_num} * (1/2)^(n-1) = {D_num}/{D_den}:",
-        "(1/2)^(n-1) = 1/{D_den} = (1/2)^{power}",
-        "n - 1 = {power}, so n = {answer_n}"
+        "Convert the target diameter to a radius: r_target=(3/128)/2=3/256 cm.",
+        "The radius of circle n is r_n=6(1/2)^(n-1).",
+        "Set 6(1/2)^(n-1)=3/256, so (1/2)^(n-1)=1/512=(1/2)^9.",
+        "Thus n-1=9 and n=10: the 10th circle."
       ],
       "diagnostic_class": "procedural",
-      "given_from": [
-        "3.1",
-        "3.2"
-      ],
-      "requires_skills": [
-        "sequences.gp"
-      ]
+      "diagram_status": "required",
+      "requires_skills": ["sequences.gp.term"]
     }
   ],
   "diagram_page": "2024_P1_p04.png",

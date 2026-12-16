@@ -1,0 +1,225 @@
+{
+  "question_id": "2024_P2_Q8",
+  "question_version": "2024-11-P2-Q8-v1",
+  "source": {
+    "year": 2024,
+    "paper": "P2",
+    "exam_document": "data/raw/exams/2024_nov_p2_exam_maths.pdf",
+    "exam_printed_page": 10,
+    "memo_document": "data/raw/memos/2024_nov_p2_memo_maths.pdf",
+    "memo_printed_pages": [
+      17,
+      18
+    ],
+    "source_page_visual": "data/processed/diagrams/2024_p2_verify/2024_P2_Q8.png",
+    "diagnostic_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "diagnostic_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "diagnostic_page_reference_status": "The processed Q8 rows do not provide a reliable printed-page reference or stable row ID."
+  },
+  "source_question_text": "In the diagram, C is the foot of a vertical building and D is the top of the same building. The height of the building, CD, is 16 m. Two observers are standing 19 m apart at points A and B, where A, B and C lie in the same horizontal plane. A painter is working at point E on the building. The angle of elevation of D from A is 46.85°. ∠DEB = 122° and ∠BCA = 105.61°. 8.1 Calculate the length of AC, the distance between the observer at A and the foot of the building. 8.2 Calculate how far the painter at E is from the top of the building.",
+  "total_marks": 9,
+  "official_mark_totals": {
+    "8.1": 2,
+    "8.2": 7
+  },
+  "accessible_diagram_description": "Schematic perspective, not to scale. A, B and C are three points in one horizontal ground plane; AB is labelled 19 m and the angle BCA is 105.61°. The building is the vertical line DC, with C as its foot, D as its top and CD labelled 16 m. E lies on DC between D and C. Segment AD gives the 46.85° angle of elevation at A relative to horizontal AC. Segment BE forms the 122° angle DEB at E. Because DC is vertical above the horizontal plane, DC is perpendicular to AC and BC. Do not infer any unlabelled side length, coordinate, collinearity, or scale from the drawing.",
+  "source_visual_review": {
+    "source_image": "data/processed/diagrams/2024_p2_verify/2024_P2_Q8.png",
+    "image_status": "Read-only rendered examination figure reviewed.",
+    "incidence_and_construction": [
+      "A, B and C lie in a horizontal plane and form the ground triangle ABC; the given angle at C is ∠BCA=105.61°.",
+      "DC is vertical and perpendicular to the horizontal ground plane; CD=16 m.",
+      "D, E and C are collinear, with E on the building between D and C.",
+      "The elevation angle is ∠DAC=46.85°; this creates right triangle ACD.",
+      "The given ∠DEB=122° is between ED and EB; since D, E and C are collinear, the adjacent angle ∠BEC is 58°.",
+      "The observers' separation is AB=19 m. The source text does not say A, B and C are collinear; use triangle ABC and its stated angle, not a visual length estimate."
+    ],
+    "construction_text": "To reconstruct only the stated geometry: draw the horizontal plane containing A, B and C; draw vertical DC at C with D above C and CD=16 m; place E on DC between D and C; join A to C and D, and B to C and E; mark AB=19 m, ∠DAC=46.85°, ∠BCA=105.61° and ∠DEB=122°. These are incidences and supplied measurements, not a scale drawing.",
+    "not_to_scale": true,
+    "no_unlabelled_measurements_inferred": true
+  },
+  "template_conflicts": [
+    {
+      "file": "data/processed/tutor/question_templates/template_2024_P2_Q8.json",
+      "fields": [
+        "subquestions[].skill_id",
+        "diagram_spec.points_2d",
+        "diagram_spec.right_angles"
+      ],
+      "note": "The paper-specific template uses skill_id trig.3d and a schematic 2D point layout/right-angle tuples. This authored content uses the runtime skill trig.3d.length and the source incidences above; the template coordinates are not measurements and do not override the source figure."
+    },
+    {
+      "file": "data/processed/tutor/templates/templates_2024_P2.json",
+      "fields": [
+        "subquestions[n=8.2].marks",
+        "total_marks"
+      ],
+      "status": "RESOLVED",
+      "resolved_at": "2026-12-04",
+      "resolution_source": "data/raw/memos/2024_nov_p2_memo_maths.pdf, printed pages 17–18",
+      "note": "Corrected the compiled record to 7 marks for 8.2 and 9 overall from the official memorandum. The focused Q8 suite now checks both values."
+    },
+    {
+      "file": "data/processed/memo_answers/memo_answers_2024_P2.csv",
+      "fields": [
+        "question_number=8, subquestion=8.2, marks"
+      ],
+      "status": "RESOLVED",
+      "resolved_at": "2026-12-04",
+      "resolution_source": "data/raw/memos/2024_nov_p2_memo_maths.pdf, printed pages 17–18",
+      "note": "Corrected the answer row from 6 to 7 marks from the official memorandum. The former expected-failure check now passes."
+    }
+  ],
+  "integration_status": "Content and draft pools only. The Q8 pools remain draft-only pending P2 completion-ledger approval. No loader, CLI activation, shared-mark correction, or full-paper readiness is certified.",
+  "subquestions": {
+    "8.1": {
+      "question_id": "2024_P2_Q8.1",
+      "skill_id": "trig.3d.length",
+      "question_text": "Calculate the length of AC, the horizontal distance between observer A and the foot C of the building.",
+      "expected": "AC = 15 m",
+      "demonstration": [
+        "In right triangle ACD, tan(∠DAC) = opposite/adjacent = DC/AC.",
+        "tan(46.85°) = 16/AC, so AC = 16/tan(46.85°) ≈ 15.00 m; the memo gives 15 m."
+      ],
+      "memo_marks_total": 2,
+      "memo_marks": [
+        "1 mark: correct substitution into the tangent ratio, tan(∠DAC)=DC/AC.",
+        "1 mark: AC=15 m."
+      ],
+      "official_method": "Use the tangent ratio in right triangle ACD: opposite side CD divided by adjacent side AC, then make AC the subject.",
+      "acceptable_alternative_methods": [
+        {
+          "method": "Use the complementary angle ∠ADC=43.15° and write AC=16 tan(43.15°).",
+          "status": "Mathematically equivalent to the official tangent method; the memo does not separately list this form."
+        },
+        {
+          "method": "Write AC=16 cot(46.85°), using cot θ=1/tan θ.",
+          "status": "Mathematically equivalent to the official tangent method; the memo does not separately list this notation."
+        }
+      ],
+      "conceptual_explanation": "For the angle of elevation at A, CD is opposite and AC is adjacent. Tangent is opposite divided by adjacent. Since the unknown AC is in the denominator of tan(46.85°)=16/AC, multiply by AC and divide by tan(46.85°).",
+      "hint_ladder": [
+        "Use the elevation angle at A and identify the right triangle ACD.",
+        "Relative to 46.85°, label CD as opposite and AC as adjacent; choose tangent.",
+        "Solve tan(46.85°)=16/AC for AC, then check that the distance is about 15 m."
+      ],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, processed diagnostic_errors_v9.csv Q8.1 row.",
+        "diagnostic_row_lookup": {
+          "year": "2024",
+          "paper": "P2",
+          "question_number": "8",
+          "subquestion_ref": "8.1",
+          "source_section": "errors",
+          "source": "DBE diagnostic"
+        },
+        "diagnostic_row_identity_status": "The processed CSV has no stable row ID or reliable printed-page column.",
+        "page_reference_status": "not recorded in processed row",
+        "summary": "The diagnostic report describes selecting sine or cosine instead of tangent, reversing opposite and adjacent sides, and rearranging the tangent equation incorrectly.",
+        "hypothetical_example": "Hypothetical educator-authored response: sin(46.85°)=16/AC, or AC=16 tan(46.85°).",
+        "example_status": "educator-authored hypothetical, not an observed prevalence estimate or individual response",
+        "correction": "Mark the opposite and adjacent sides from angle A first; use tan θ=opposite/adjacent and rearrange the equation explicitly."
+      },
+      "answer_book_layout": [
+        "tan(46.85°)=DC/AC",
+        "AC=16/tan(46.85°)=15 m"
+      ],
+      "teaching_objective_ids": [
+        "TO_2024_P2_Q8_8_1_ELEVATION_DISTANCE_V1"
+      ],
+      "diagram_status": "Use the source diagram description and stated incidences; do not measure its appearance.",
+      "source_reference": {
+        "exam_printed_page": 10,
+        "exam_subquestion": "8.1",
+        "memo_printed_page": 17,
+        "diagnostic_row_lookup": "year=2024,paper=P2,question_number=8,subquestion_ref=8.1,source_section=errors,source=DBE diagnostic"
+      }
+    },
+    "8.2": {
+      "question_id": "2024_P2_Q8.2",
+      "skill_id": "trig.3d.length",
+      "question_text": "Calculate the distance from painter E to the top D of the building.",
+      "expected": "DE = 10.81 m",
+      "demonstration": [
+        "Use AC=15 m from 8.1. In triangle ABC, let BC=x. By the cosine rule, 19²=x²+15²−2(x)(15)cos(105.61°).",
+        "Thus x²+8.07x−136=0. The quadratic formula gives the positive length BC≈8.30 m; reject the negative root.",
+        "Since D, E and C are collinear, ∠BEC=180°−122°=58°.",
+        "Triangle EBC is right-angled at C. tan(58°)=opposite BC/adjacent EC, so EC=BC/tan(58°)≈5.19 m.",
+        "DE=DC−EC=16−5.19=10.81 m."
+      ],
+      "memo_marks_total": 7,
+      "memo_marks": [
+        "1 mark: correct substitution into the cosine rule for triangle ABC.",
+        "1 mark: form the quadratic in standard form.",
+        "1 mark: correct substitution into the quadratic formula.",
+        "1 mark: select the positive root as the length BC (memo reports 8.30 m).",
+        "1 mark: obtain ∠BEC=58° or use the memo's alternative ∠EBC=32°.",
+        "1 mark: find EC (memo reports 5.19 m).",
+        "1 mark: find DE=10.81 m."
+      ],
+      "official_method": "The printed memo's primary method first uses the cosine rule in ground triangle ABC to find BC, then solves right triangle EBC using tan(58°)=BC/EC, and subtracts EC from the full building height CD.",
+      "acceptable_alternative_methods": [
+        {
+          "method": "Memo-supported sine-rule method in triangle ABC: sin(∠CBA)/15=sin(105.61°)/19, giving ∠CBA≈49.5°; then ∠BAC≈24.89°. Use BC/sin(24.89°)=19/sin(105.61°) to obtain BC≈8.3 m. Continue with the memo's EBC right-triangle step.",
+          "official_status": "The memo explicitly presents this as an OR method; total 7 marks.",
+          "memo_mark_sequence": [
+            "Correct substitution into the sine rule.",
+            "Find the required triangle angles (CBA≈49.5°, BAC≈24.89°).",
+            "Correct substitution into the sine rule for BC.",
+            "Find BC≈8.3 m.",
+            "Find ∠BEC=58° or ∠EBC=32°.",
+            "Find EC≈5.19 m.",
+            "Find DE=10.81 m."
+          ]
+        },
+        {
+          "method": "Use the memo's complementary right-triangle angle ∠EBC=32°: tan(32°)=EC/BC, hence EC=BC tan(32°).",
+          "official_status": "Explicitly shown as an OR/OF method in the memo, within the same 7 marks."
+        }
+      ],
+      "conceptual_explanation": "There are two different triangles. The ground triangle ABC is oblique, so use its known side AB and included angle at C to find BC; do not assume AC=BC or use a right-triangle ratio there. Triangle EBC is right at C because the building is vertical above the horizontal ground. In that triangle, tan(58°)=BC/EC, so EC=BC/tan(58°), not BC tan(58°). The requested height segment is the remaining part of CD: DE=DC−EC.",
+      "rounding_note": "Intermediate precision ambiguity: the memo reports BC=8.30 m. With memo-rounded AC=15 m and the unrounded cosine-rule coefficient -2(15)cos(105.61°)≈8.0726376, the positive root is BC≈8.3043404 m, which rounds to 8.30 m. Carrying AC=14.99874618 m from the rounded elevation angle gives BC≈8.3060913 m, which rounds to 8.31 m; using the memo's displayed coefficient 8.07 alone gives about 8.30523 m, also 8.31 to nearest hundredth. Both paths give EC≈5.19 m and DE≈10.81 m to two decimals. Intermediate-mark acceptance of 8.31 m is NOT_VERIFIED; the official memo prints 8.30 m.",
+      "hint_ladder": [
+        "Separate the ground triangle ABC from the vertical right triangle EBC. Which one contains AB=19 m and ∠BCA=105.61°?",
+        "Find AC from 8.1, then use the cosine rule in triangle ABC (or the memo's sine-rule route) to obtain the positive length BC.",
+        "Use the straight line D-E-C to find ∠BEC=58°. In right triangle EBC, use tan(58°)=BC/EC, then subtract EC from 16 m."
+      ],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, processed diagnostic_errors_v9.csv Q8.2 row.",
+        "diagnostic_row_lookup": {
+          "year": "2024",
+          "paper": "P2",
+          "question_number": "8",
+          "subquestion_ref": "8.2",
+          "source_section": "errors",
+          "source": "DBE diagnostic"
+        },
+        "diagnostic_row_identity_status": "The processed CSV has no stable row ID or reliable printed-page column.",
+        "page_reference_status": "not recorded in processed row",
+        "summary": "The diagnostic report describes assuming AC=BC, errors substituting BC in the cosine rule, and inconsistent multi-step distance calculations.",
+        "hypothetical_example": "Hypothetical educator-authored response: set BC=AC=15 m, or write EC=BC tan(58°) instead of BC/tan(58°).",
+        "example_status": "educator-authored hypothetical, not an observed prevalence estimate or individual response",
+        "correction": "Keep triangle ABC and triangle EBC distinct. Use the stated side/angle data in one triangle at a time, then verify each calculated distance is consistent with its triangle."
+      },
+      "answer_book_layout": [
+        "Triangle ABC: cosine rule or memo sine-rule route to BC≈8.30 m",
+        "∠BEC=58° (or ∠EBC=32°)",
+        "tan(58°)=BC/EC; EC≈5.19 m (or EC=BC tan(32°))",
+        "DE=16−EC=10.81 m"
+      ],
+      "teaching_objective_ids": [
+        "TO_2024_P2_Q8_8_2_COMPOSITE_3D_DISTANCE_V1"
+      ],
+      "diagram_status": "Follow the stated incidences and perpendicularity; no unlabelled length or angle is read from the sketch.",
+      "source_reference": {
+        "exam_printed_page": 10,
+        "exam_subquestion": "8.2",
+        "memo_printed_pages": [
+          17,
+          18
+        ],
+        "diagnostic_row_lookup": "year=2024,paper=P2,question_number=8,subquestion_ref=8.2,source_section=errors,source=DBE diagnostic"
+      }
+    }
+  }
+}

@@ -1,5 +1,15 @@
 {
   "question_id": "2025_P1_Q4",
+  "source_provenance": {
+    "exam": {
+      "document": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+      "printed_page": 5
+    },
+    "memorandum": {
+      "document": "data/raw/memos/2025_nov_p1_memo_maths.pdf",
+      "printed_page": 8
+    }
+  },
   "foundation_text": "A log asks 'What power?' The inverse swaps input and output.",
   "acronym_strip": [
     {
@@ -9,124 +19,190 @@
   ],
   "subquestions": {
     "4.1": {
-      "variant_question": "Find t if (9;t) lies on f(x)=log_3(x).",
-      "demonstration": "t = log_3(9) -> 3^t = 9 -> t = 2.",
+      "variant_question": "Given f(x)=log_(1/3)(x) and (3;t) on f, calculate t.",
+      "demonstration": "t=log_(1/3)(3). Rewrite exponentially: (1/3)^t=3. Since (1/3)^(-1)=3, t=-1.",
       "memo_marks": [
-        "1 mark for answer"
+        "1 mark for t=-1"
       ],
-      "fast_path": "Ask yourself: 3 to the power of what is 9?",
-      "fatal_error": "DBE says: Candidates stay in log form and guess. Change to exponential form.",
+      "fast_path": "Ask which exponent makes one-third equal to 3; a base below 1 can require a negative exponent.",
+      "fatal_error": "Do not replace the base 1/3 with 3 when converting the logarithm.",
       "answer_book_layout": [
-        "t = log_3(9)",
-        "3^t = 9",
-        "3^t = 3\u00b2",
-        "_________________________",
-        "Final Answer: t = 2"
+        "t=log_(1/3)(3)",
+        "(1/3)^t=3",
+        "(1/3)^(-1)=3",
+        "Final Answer: t=-1"
       ],
-      "hack": "Change log to exponential first.",
-      "trap": "Staying in log form.",
-      "presentation": "Show exponential conversion."
+      "hack": "Change log to exponential and keep the reciprocal base.",
+      "trap": "Assuming a base below 1 gives a positive exponent because the point's x-value is greater than 1.",
+      "presentation": "Show the reciprocal base and negative exponent explicitly.",
+      "question_id": "2025_P1_Q4.1",
+      "skill_id": "functions.log.value",
+      "expected_answer": "t = -1",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q4_1_RECIPROCAL_LOG_V1"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p05.png"
     },
     "4.2": {
-      "variant_question": "x-intercept of f(x)=log_3(x).",
-      "demonstration": "y=0 -> log_3(x)=0 -> x=1. Point (1;0).",
+      "variant_question": "Write the coordinates of A, the x-intercept of f(x)=log_(1/3)(x).",
+      "demonstration": "At the x-intercept y=0. Solve log_(1/3)(x)=0, so x=(1/3)^0=1. Therefore A=(1;0).",
       "memo_marks": [
-        "1 mark for x=1",
-        "1 mark for coords"
+        "1 mark for A(1;0)"
       ],
-      "fast_path": "The x-intercept of any standard log is 1.",
-      "fatal_error": "DBE says: Candidates write (0;1). That is the y-intercept.",
+      "fast_path": "Set the output y to zero, then solve for x.",
+      "fatal_error": "Swapping the intercept coordinates gives the y-intercept, not A.",
       "answer_book_layout": [
-        "Let y = 0",
-        "log_3(x) = 0",
-        "x = 3^0",
-        "x = 1",
-        "_________________________",
-        "Final Answer: (1 ; 0)"
+        "Set y=0",
+        "log_(1/3)(x)=0",
+        "x=1",
+        "Final Answer: A(1;0)"
       ],
-      "hack": "X-intercept means output is zero.",
-      "trap": "Confusing with exponential intercept.",
-      "presentation": "Show 0 = log_b(x)."
+      "hack": "An x-intercept has second coordinate zero.",
+      "trap": "Writing the coordinates in y-intercept order.",
+      "presentation": "Write both coordinates and label A.",
+      "question_id": "2025_P1_Q4.2",
+      "skill_id": "functions.log.intercept",
+      "expected_answer": "A(1;0)",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q4_2_X_INTERCEPT_V1"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p05.png"
     },
     "4.3": {
-      "variant_question": "Inverse of f(x)=log_3(x).",
-      "demonstration": "y=log_3(x) -> x=log_3(y) -> 3^x=y.",
+      "question_id": "2025_P1_Q4.3",
+      "skill_id": "functions.log.inverse",
+      "variant_question": "For f(x) = log base 1/3 of x, determine the equation of f-inverse in the form y = ...",
+      "expected_answer": "y = (1/3)^x",
+      "parameters": {
+        "base_denominator": 3
+      },
+      "demonstration": "y = log_(1/3)(x)\nSwap x and y: x = log_(1/3)(y)\nWrite in exponential form: (1/3)^x = y\nTherefore y = (1/3)^x.",
       "memo_marks": [
         "1 mark for swapping",
-        "1 mark for exponential",
-        "1 mark for y=..."
+        "1 mark for writing the inverse with y as the subject"
       ],
-      "fast_path": "The inverse of a log is always an exponential with the same base.",
-      "fatal_error": "DBE says: Candidates write 1/f. Inverse is not reciprocal. Also, they don't make y the subject.",
+      "fast_path": "Swap x and y, then rewrite x = log_(1/3)(y) as (1/3)^x = y.",
+      "fatal_error": "The 2025 DBE diagnostic for Q4.3 reports difficulty writing the inverse equation after swapping x and y. The source does not establish every learner's cause; diagnose only an error visible in the written conversion.",
       "answer_book_layout": [
-        "y = log_3(x)",
-        "Swap x and y: x = log_3(y)",
-        "Write exponential: 3^x = y",
+        "y = log_(1/3)(x)",
+        "Swap x and y: x = log_(1/3)(y)",
+        "Write exponential: (1/3)^x = y",
         "_________________________",
-        "Final Answer: y = 3^x"
+        "Final Answer: y = (1/3)^x"
       ],
       "hack": "Use SWY.",
       "trap": "Stopping at x=...",
-      "presentation": "Final line starts with y = ..."
+      "presentation": "Final line starts with y = ...",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q4_3_INVERSE_BASE_V1"
+      ],
+      "diagram_status": "not_required",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "4",
+        "subquestion_ref": "4.3",
+        "source_section": "errors"
+      }
     },
     "4.4": {
-      "variant_question": "Asymptote of f^-1.",
-      "demonstration": "Log has vertical x=0. Inverse swaps axes -> horizontal y=0.",
+      "variant_question": "Write down the equation of the asymptote of f^-1.",
+      "demonstration": "The logarithm f has vertical asymptote x=0. Reflection in y=x swaps coordinates, so the inverse has horizontal asymptote y=0.",
       "memo_marks": [
         "1 mark for y=0"
       ],
-      "fast_path": "The vertical wall of the log becomes the horizontal floor of the exponential.",
-      "fatal_error": "DBE says: Candidates copy the vertical asymptote without flipping it. Inverse swaps axes.",
+      "fast_path": "Reflect the vertical asymptote x=0 across y=x.",
+      "fatal_error": "The DBE diagnostic reports candidates giving x=0 or another variable for the inverse asymptote. State the horizontal asymptote as y=0.",
       "answer_book_layout": [
-        "f has vertical asymptote x = 0",
-        "Inverse swaps axes -> horizontal asymptote",
-        "_________________________",
-        "Final Answer: y = 0"
+        "f has vertical asymptote x=0",
+        "Reflect across y=x",
+        "Final Answer: y=0"
       ],
-      "hack": "Vertical becomes horizontal.",
-      "trap": "Copying without flipping.",
-      "presentation": "Write y=0."
+      "hack": "Swap the coordinates of points on the asymptote.",
+      "trap": "Keeping x=0 after reflecting the graph.",
+      "presentation": "Use the correct variable: y=0.",
+      "question_id": "2025_P1_Q4.4",
+      "skill_id": "functions.log.asymptote",
+      "expected_answer": "y = 0",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q4_4_INVERSE_ASYMPTOTE_V1"
+      ],
+      "diagram_status": "not_required",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "4",
+        "subquestion_ref": "4.4",
+        "source_section": "errors"
+      }
     },
     "4.5": {
       "variant_question": "Draw f^-1.",
-      "demonstration": "Draw asymptote, plot (0;1), draw exponential shape.",
+      "demonstration": "The inverse is y=(1/3)^x.\nIt has y-intercept (0;1), since (1/3)^0=1.\nA second point is (-1;3), since (1/3)^(-1)=3.\nThe horizontal asymptote is y=0.\nBecause 0<1/3<1, the curve decreases as x increases and stays above y=0.",
       "memo_marks": [
-        "1 mark asymptote",
-        "1 mark intercept",
-        "1 mark shape"
+        "1 mark for a decreasing exponential curve with horizontal asymptote y=0",
+        "1 mark for y-intercept (0;1)",
+        "1 mark for one other correct point on the inverse curve, for example (-1;3)"
       ],
-      "fast_path": "Plot the point (0;1) first. It's the easiest point.",
-      "fatal_error": "DBE says: Candidates cross the asymptote or don't label it as a dashed line.",
+      "fast_path": "Use y=(1/3)^x: plot (0;1), then (-1;3), draw a decreasing curve approaching y=0, and state there is no x-intercept.",
+      "fatal_error": "The 2025 DBE diagnostic for Q4.5 reports that many candidates plotted the points but drew the wrong curve shape.",
       "answer_book_layout": [
-        "[Draw dashed line at y = 0]",
-        "[Plot point (0; 1)]",
-        "[Draw curve approaching y=0]",
-        "[Label the graph f^-1]"
+        "y=(1/3)^x",
+        "y-intercept (0;1)",
+        "point (-1;3)",
+        "horizontal asymptote y=0; no x-intercept",
+        "decreasing exponential curve"
       ],
       "hack": "Asymptote first, then intercept.",
       "trap": "Crossing the asymptote.",
-      "presentation": "Label the graph."
+      "presentation": "Label the graph.",
+      "question_id": "2025_P1_Q4.5",
+      "skill_id": "functions.log.sketch",
+      "expected": "decreasing exponential; asymptote y=0; y-intercept (0;1); point (-1;3); no x-intercept",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q4_5_INVERSE_GRAPH_SHAPE_V1"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/tutor/question_diagrams/2025_P1_Q4_5_inverse.png",
+      "diagram_context": "Answer-bearing worked-solution illustration. Keep behind the existing official-solution release gate and never show during independent assessment."
     },
     "4.6": {
-      "variant_question": "Translate f^-1 5 units right. Find y where x>4.",
-      "demonstration": "h(x) = 3^(x-5). If x>4, h(x) > 3^-1 = 1/3.",
+      "variant_question": "The graph of f^-1 is translated 5 units to the right to form h. Determine the y-values of h where x>4.",
+      "demonstration": "f^-1(x)=(1/3)^x, so h(x)=(1/3)^(x-5). If x>4 then x-5>-1. Since 0<1/3<1, h is decreasing: 0<h(x)<(1/3)^(-1)=3. Thus 0<y<3.",
       "memo_marks": [
-        "1 mark for equation",
-        "1 mark for inequality"
+        "1 mark for h(x)=(1/3)^(x-5)",
+        "1 mark for 0<y<3"
       ],
-      "fast_path": "Replace x with (x-5). Then substitute x=4 into the new equation.",
-      "fatal_error": "DBE says: Candidates translate the wrong way. Right shift = subtract inside.",
+      "fast_path": "Translate by replacing x with x-5, then use monotonicity and the boundary value at x=4.",
+      "fatal_error": "The DBE diagnostic reports writing the interval in terms of x rather than the requested y-values. Preserve the decreasing shape of the base 1/3 exponential.",
       "answer_book_layout": [
-        "h(x) = 3^(x - 5)",
-        "For x > 4:",
-        "h(4) = 3^(4-5) = 3^-1 = 1/3",
-        "Since it's increasing, h(x) > 1/3",
-        "_________________________",
-        "Final Answer: y > 1/3"
+        "h(x)=(1/3)^(x-5)",
+        "For x>4, x-5>-1",
+        "Since the base is between 0 and 1, 0<h(x)<(1/3)^(-1)=3",
+        "Final Answer: 0<y<3"
       ],
-      "hack": "Right shift -> x becomes (x - 5).",
-      "trap": "Shifting the wrong way.",
-      "presentation": "Write the new equation first."
+      "hack": "Right shift means x-5; a reciprocal-base exponential decreases.",
+      "trap": "Using base 3 or reporting the restriction as an x-interval.",
+      "presentation": "Give the requested interval for y, with strict endpoints.",
+      "question_id": "2025_P1_Q4.6",
+      "skill_id": "functions.log.range",
+      "expected_answer": "0 < y < 3",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q4_6_Y_RANGE_V1"
+      ],
+      "diagram_status": "not_required",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "4",
+        "subquestion_ref": "4.6",
+        "source_section": "errors"
+      }
     }
   }
 }

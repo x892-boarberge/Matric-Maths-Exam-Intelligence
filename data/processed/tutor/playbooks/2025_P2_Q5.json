@@ -1,0 +1,203 @@
+{
+    "schema_version":  1,
+    "playbook_id":  "2025_P2_Q5_S7_V1",
+    "question_id":  "2025_P2_Q5",
+    "question_version":  "2025-11-P2-Q5-v1",
+    "authoring_status":  "draft_awaiting_independent_mathematical_QA",
+    "activation_status":  "draft_only_not_mastery_eligible",
+    "source":  {
+                   "exam_document":  "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+                   "exam_sha256":  "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+                   "exam_printed_page":  7,
+                   "official_memo_url":  "https://www.education.gov.za/LinkClick.aspx?fileticket=0Hh6qly8lfU%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742",
+                   "memo_printed_pages":  [
+                                              13,
+                                              14
+                                          ],
+                   "memo_sha256":  "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+                   "excluded_local_memo_path":  "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+                   "excluded_local_memo_sha256":  "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+                   "excluded_local_memo_reason":  "Not the authentic 2025 P2 marking guideline; excluded from Q5 authoring.",
+                   "official_repository_copy":  "../Matric-Maths-Exam-Intelligence/data/raw/memos/2025_nov_p2_memo_maths_official_dbe.pdf (protected read-only source)",
+                   "exam_page_review":  "Original exam printed page 7 visually inspected; Q5 has five trigonometry subquestions and no diagram.",
+                   "memo_page_review":  "Authentic DBE Mathematics P2/Wiskunde V2 marking guidelines, printed pages 13-14, checked against the protected read-only copy and official PDF.",
+                   "official_exam_url":  "https://www.education.gov.za/LinkClick.aspx?fileticket=8t-92qfBEV0%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742"
+               },
+    "source_question_text":  "2025 November Mathematics P2 Question 5: given tan(50 degrees)=k, express cos(40 degrees), [2sin(25)cos(25)]/[-2+4sin^2(25)], and sin(10 degrees) in k; then simplify [sin(540 degrees+x)cos(90 degrees+x)]/sin(-x) and determine where its square root is real for x in [0,360] degrees.",
+    "examiner_fingerprint":  {
+                                 "shared_with_official":  "Complementary-angle and tangent side ratios; double-angle transformations; express a related sine in k; reduction/co-ratio/odd-function simplification; preserve domain when testing a trigonometric radical.",
+                                 "status":  "Author-inferred structural fingerprint, not a DBE label.",
+                                 "diagram":  "No official diagram is required."
+                             },
+    "teaching_policy":  {
+                            "missing_working":  "missing evidence, not misconception",
+                            "diagnosis":  "Separate observed algebraic steps from hypotheses; an unrecognized potentially valid route remains uncertain.",
+                            "learner_misconceptions":  "No Q5-specific learner misconception data used or claimed.",
+                            "alternatives":  "Use only equivalent mathematical methods; preserve source mark totals and original expression domain."
+                        },
+    "subquestions":  [
+                         {
+                             "n":  "5.1.1",
+                             "question_id":  "2025_P2_Q5.1.1",
+                             "skill_id":  "trig.identities",
+                             "marks":  2,
+                             "official_prompt":  "Given tan 50 degrees = k, express cos 40 degrees in terms of k.",
+                             "expected":  "k/sqrt(k^2+1)",
+                             "worked_solution":  [
+                                                     "Represent the right-triangle sides opposite:adjacent as k:1.",
+                                                     "Pythagoras gives hypotenuse sqrt(k^2+1); cos 40 = sin 50 = k/sqrt(k^2+1)."
+                                                 ],
+                             "official_memo_ticks":  [
+                                                         "1 mark: third side sqrt(k^2+1) from Pythagoras.",
+                                                         "1 mark: final ratio cos 40 = k/sqrt(k^2+1)."
+                                                     ],
+                             "teaching_objective_id":  "TO_2025_P2_Q5_5_1_1_TAN_COMPLEMENT_V1",
+                             "hints":  [
+                                           "Let theta be the acute angle shown in this variant, with tan(theta)=k. Use cos(90 degrees-theta)=sin(theta).",
+                                           "Represent tan(theta)=k as opposite:adjacent=k:1; use Pythagoras to find the hypotenuse sqrt(k^2+1).",
+                                           "Form sin(theta) as opposite/hypotenuse, so the requested complementary cosine is k/sqrt(k^2+1)."
+                                       ],
+                             "diagnosis":  "Only classify a ratio, complement or Pythagoras error when the submitted work shows it. Missing working is missing evidence.",
+                             "diagram_status":  "No official diagram is present or required for Q5.",
+                             "source_memo_printed_pages":  [
+                                                               13
+                                                           ],
+                             "valid_alternative_methods":  [
+                                                               "For the displayed acute theta, represent tan(theta)=k as triangle sides k:1 and use Pythagoras, or use tan^2(theta)+1=sec^2(theta); then apply cos(90 degrees-theta)=sin(theta)."
+                                                           ],
+                             "worked_solution_scope":  "Official theta=50 degrees anchor worked solution; substitute the angle displayed in a variant before applying the general identity."
+                         },
+                         {
+                             "n":  "5.1.2",
+                             "question_id":  "2025_P2_Q5.1.2",
+                             "skill_id":  "trig.identities",
+                             "marks":  5,
+                             "official_prompt":  "Given tan 50 degrees = k, simplify [2 sin 25 degrees cos 25 degrees]/[-2+4 sin^2 25 degrees] in terms of k.",
+                             "expected":  "-k/2",
+                             "worked_solution":  [
+                                                     "2sin25 cos25 = sin50.",
+                                                     "-2+4sin^2(25)=-2(1-2sin^2(25))=-2cos50.",
+                                                     "The quotient is sin50/(-2cos50)=-(1/2)tan50=-k/2."
+                                                 ],
+                             "official_memo_ticks":  [
+                                                         "5 marks: numerator sin50; denominator rewrite as -2(1-2sin^2(25)); apply the double-angle identity; substitute tan50=k or use the quotient identity; answer -k/2."
+                                                     ],
+                             "teaching_objective_id":  "TO_2025_P2_Q5_5_1_2_DOUBLE_ANGLE_V1",
+                             "hints":  [
+                                           "Let theta be the angle shown in the variant. Rewrite 2sin(theta/2)cos(theta/2) as sin(theta).",
+                                           "Factor the denominator as -2(1-2sin^2(theta/2)), then use 1-2sin^2(theta/2)=cos(theta).",
+                                           "Reduce the quotient to -(1/2)tan(theta), then substitute tan(theta)=k."
+                                       ],
+                             "diagnosis":  "A sign or identity error is supported only by the submitted steps; a final answer alone does not identify its cause.",
+                             "diagram_status":  "No official diagram is present or required for Q5.",
+                             "source_memo_printed_pages":  [
+                                                               13
+                                                           ],
+                             "valid_alternative_methods":  [
+                                                               "For the displayed theta, use double-angle identities to rewrite the quotient as sin(theta)/(-2cos(theta)), then as -(1/2)tan(theta)=-k/2."
+                                                           ],
+                             "worked_solution_scope":  "Official theta=50 degrees anchor worked solution; substitute the angle displayed in a variant before applying the general identity."
+                         },
+                         {
+                             "n":  "5.1.3",
+                             "question_id":  "2025_P2_Q5.1.3",
+                             "skill_id":  "trig.identities",
+                             "marks":  4,
+                             "official_prompt":  "Given tan 50 degrees = k, express sin 10 degrees in terms of k.",
+                             "expected":  "(k^2-1)/(k^2+1)",
+                             "worked_solution":  [
+                                                     "Method 1: sin10=sin(50-40); expand to sin50 cos40-cos50 sin40 and use co-ratios to obtain sin^2(50)-cos^2(50)=(k^2-1)/(k^2+1).",
+                                                     "Method 2: sin10=cos80=cos(2 times 40); use 2cos^2(40)-1 and cos40=k/sqrt(k^2+1), giving (k^2-1)/(k^2+1).",
+                                                     "Official-anchor-only method 3 from memo p.14: sin(10 degrees)=sin(60 degrees-50 degrees); this exact-angle route applies only when theta=50 degrees."
+                                                 ],
+                             "official_memo_ticks":  [
+                                                         "Method 1: 4 marks as shown in the memo: angle transformation (1), sine-difference expansion (1), first product/substitution (1), second product/subtraction to final result (1).",
+                                                         "Method 2: 4 marks: rewrite as cos(2 times 40) (1), expand the double angle (1), substitute the cosine-in-k expression across the two resulting terms (2).",
+                                                         "Method 3 on printed p.14: 4 marks: rewrite as sin(60-50) (1), expand (1), substitute the two exact-angle terms (2)."
+                                                     ],
+                             "teaching_objective_id":  "TO_2025_P2_Q5_5_1_3_TAN_COMPOUND_V1",
+                             "hints":  [
+                                           "Let theta be the angle shown in the variant. Rewrite the target sin(2theta-90 degrees) using a complementary angle or as -cos(2theta).",
+                                           "Use either sin(2theta-90 degrees)=cos(2(90 degrees-theta)) or the sine-difference identity for theta-(90 degrees-theta); keep theta symbolic.",
+                                           "For acute theta, use sin(theta)=k/sqrt(1+k^2) and cos(theta)=1/sqrt(1+k^2), then simplify to (k^2-1)/(k^2+1)."
+                                       ],
+                             "diagnosis":  "Look for an observed compound-angle, co-ratio or substitution error. Do not infer a misconception from omitted work.",
+                             "diagram_status":  "No official diagram is present or required for Q5.",
+                             "source_memo_printed_pages":  [
+                                                               13,
+                                                               14
+                                                           ],
+                             "valid_alternative_methods":  [
+                                                               "General method for each displayed theta: rewrite sin(2theta-90 degrees)=sin(theta-(90 degrees-theta)), expand, and use co-ratios with tan(theta)=k.",
+                                                               "General method for each displayed theta: rewrite sin(2theta-90 degrees)=cos(2(90 degrees-theta)), apply a cosine double-angle identity, and substitute the tangent ratio."
+                                                           ],
+                             "anchor_only_official_method":  "The authentic memo also shows sin(60 degrees-50 degrees) for the official theta=50 degrees question. This exact-angle route depends on theta=50 degrees and is anchor-only; do not present it as a generic method for theta variants.",
+                             "worked_solution_scope":  "Official theta=50 degrees anchor worked solution; substitute the angle displayed in a variant before applying the general identity."
+                         },
+                         {
+                             "n":  "5.2.1",
+                             "question_id":  "2025_P2_Q5.2.1",
+                             "skill_id":  "trig.identities",
+                             "marks":  4,
+                             "official_prompt":  "Given [sin(540 degrees+x) cos(90 degrees+x)]/sin(-x), simplify fully to one trigonometric ratio.",
+                             "expected":  "-sin(x)",
+                             "worked_solution":  [
+                                                     "sin(540+x)=-sin(x).",
+                                                     "cos(90+x)=-sin(x) and sin(-x)=-sin(x).",
+                                                     "The quotient is (-sin(x))(-sin(x))/(-sin(x))=-sin(x), where sin(x) is nonzero."
+                                                 ],
+                             "official_memo_ticks":  [
+                                                         "1 mark each for sin(540+x)=-sin(x), cos(90+x)=-sin(x), sin(-x)=-sin(x), and the final ratio -sin(x).",
+                                                         "The original denominator restriction is retained as a teaching note; it is not an extra condition for the final-ratio mark."
+                                                     ],
+                             "teaching_objective_id":  "TO_2025_P2_Q5_5_2_1_REDUCTION_V1",
+                             "hints":  [
+                                           "For this variant, let a be its displayed shift and set u=x-a before reducing the angles.",
+                                           "Apply the shift, co-ratio and odd-function identities to the terms in u.",
+                                           "Simplify to -sin(u); retain sin(u) nonzero as a separate original-domain note."
+                                       ],
+                             "diagnosis":  "A missed reduction identity or invalid cancellation is supported only by shown work; missing working is missing evidence.",
+                             "diagram_status":  "No official diagram is present or required for Q5.",
+                             "source_memo_printed_pages":  [
+                                                               14
+                                                           ],
+                             "valid_alternative_methods":  [
+                                                               "For each shifted variant set u=x-a, then reduce sin(540+u), cos(90+u) and sin(-u) before simplifying; cancel only where sin(u) is nonzero."
+                                                           ],
+                             "worked_solution_scope":  "Official x-only anchor example; variants first set u=x-a. The original domain is a teaching note, not an extra final-ratio mark condition."
+                         },
+                         {
+                             "n":  "5.2.2",
+                             "question_id":  "2025_P2_Q5.2.2",
+                             "skill_id":  "trig.identities",
+                             "marks":  2,
+                             "official_prompt":  "Hence, for x in [0,360] degrees, determine where sqrt([sin(540 degrees+x) cos(90 degrees+x)]/sin(-x)) is real.",
+                             "expected":  "x in (180,360) degrees",
+                             "worked_solution":  [
+                                                     "The radicand simplifies to -sin(x), and the original denominator requires sin(x) nonzero.",
+                                                     "A real square root requires -sin(x)\u003e=0; together with sin(x) nonzero this is sin(x)\u003c0.",
+                                                     "Therefore x lies strictly between 180 and 360 degrees."
+                                                 ],
+                             "official_memo_ticks":  [
+                                                         "Official-marking contract unresolved: the two-mark interval allocation and endpoint convention have not been independently verified at criterion level; do not score this item."
+                                                     ],
+                             "teaching_objective_id":  "TO_2025_P2_Q5_5_2_2_RADICAL_DOMAIN_V1",
+                             "hints":  [
+                                           "For the displayed shift a, set u=x-a before simplifying the radicand.",
+                                           "Require the simplified radicand to be nonnegative and separately exclude points where the original denominator sin(-u) is zero.",
+                                           "Solve the sign condition in u, then translate its intervals back to x on [0,360] using u=x-a."
+                                       ],
+                             "diagnosis":  "An included excluded endpoint is an observed domain issue only if present. Missing working is missing evidence.",
+                             "diagram_status":  "No official diagram is present or required for Q5.",
+                             "source_memo_printed_pages":  [
+                                                               14
+                                                           ],
+                             "valid_alternative_methods":  [
+                                                               "For each shifted variant set u=x-a, use a sign chart for -sin(u), exclude denominator zeros sin(-u)=0, and translate the resulting interval back to x."
+                                                           ],
+                             "marking_readiness":  "blocked_formative_only_unverified_two_mark_allocation_and_endpoint_convention",
+                             "scoring_note":  "The candidate interval can be used for formative discussion. Do not award formal marks or mastery credit until the authentic memo endpoint convention and a defensible two-mark contract are independently verified.",
+                             "worked_solution_scope":  "Official x-only anchor example; each shifted variant defines u=x-a and uses that variant shift a. Marking remains blocked and formative-only."
+                         }
+                     ]
+}

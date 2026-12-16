@@ -1,0 +1,3826 @@
+{
+  "schema_version": 1,
+  "pool_id": "2025_P1_Q7.3.1_S7",
+  "source": {
+    "year": 2025,
+    "paper": "P1",
+    "question_id": "2025_P1_Q7",
+    "subquestion": "7.3.1",
+    "exam_document": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+    "marking_source": "data/raw/memos/2025_nov_p1_memo_maths.pdf",
+    "pool_authoring_note": "Thirty exact-provenance finance variants independently checked for quarterly annuity timing, missed-payment amortization and final-month interest."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_finance_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_01",
+      "variant_set_id": "2025_P1_Q7_LOAN_01",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R700000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 5.8% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "91 months",
+      "expected": "91 months",
+      "demonstration": "i=5.8/12=0.0048333333333333333333333333333333333333333333333333.\nBalance after 3 missed months=700000(1+i)^3=R710199.14.\nPresent value of repayments: 710199.14=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333.\nTaking logarithms gives n=87.204.\nRound up to 88 full payments.\nTotal from loan date=3+88=91 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=700000(1+i)^3",
+        "710199.14=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333",
+        "n=87.204",
+        "88 full payments",
+        "Total=3+88=91 months",
+        "91 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=700000(1+i)^3",
+            "R710199.14"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "710199.14=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=87.204",
+            "n=87.20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "88 full payments",
+            "n=88"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "91 months",
+            "3+88=91 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R700000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=87.204 payment months.",
+            "Total=ceil(n)=88 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 700000,
+        "annual_rate_bps": 580,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0048333333333333333333333333333333333333333333333333",
+        "balance_after_missed_cents": 71019914,
+        "continuous_n": "87.204174332831649940072339673120604399271929936586",
+        "full_payments": 88,
+        "total_months": 91,
+        "full_payments_before_final": 87,
+        "final_balance_cents": 203582,
+        "final_payment_cents": 204566,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_01"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_02",
+      "variant_set_id": "2025_P1_Q7_LOAN_02",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R700000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.2% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "92 months",
+      "expected": "92 months",
+      "demonstration": "i=6.2/12=0.0051666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=700000(1+i)^3=R710906.15.\nPresent value of repayments: 710906.15=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=88.828.\nRound up to 89 full payments.\nTotal from loan date=3+89=92 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=700000(1+i)^3",
+        "710906.15=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667",
+        "n=88.828",
+        "89 full payments",
+        "Total=3+89=92 months",
+        "92 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=700000(1+i)^3",
+            "R710906.15"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "710906.15=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=88.828",
+            "n=88.83"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "89 full payments",
+            "n=89"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "92 months",
+            "3+89=92 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R700000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=88.828 payment months.",
+            "Total=ceil(n)=89 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 700000,
+        "annual_rate_bps": 620,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0051666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 71090615,
+        "continuous_n": "88.827643560499108106100762253557079179569518547037",
+        "full_payments": 89,
+        "total_months": 92,
+        "full_payments_before_final": 88,
+        "final_balance_cents": 823756,
+        "final_payment_cents": 828012,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_02"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_03",
+      "variant_set_id": "2025_P1_Q7_LOAN_03",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R700000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.5% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "94 months",
+      "expected": "94 months",
+      "demonstration": "i=6.5/12=0.0054166666666666666666666666666666666666666666666667.\nBalance after 3 missed months=700000(1+i)^3=R711436.73.\nPresent value of repayments: 711436.73=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667.\nTaking logarithms gives n=90.099.\nRound up to 91 full payments.\nTotal from loan date=3+91=94 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=700000(1+i)^3",
+        "711436.73=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667",
+        "n=90.099",
+        "91 full payments",
+        "Total=3+91=94 months",
+        "94 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=700000(1+i)^3",
+            "R711436.73"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "711436.73=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=90.099",
+            "n=90.10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "91 full payments",
+            "n=91"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "94 months",
+            "3+91=94 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R700000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=90.099 payment months.",
+            "Total=ceil(n)=91 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 700000,
+        "annual_rate_bps": 650,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0054166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 71143673,
+        "continuous_n": "90.099342647268556918819513291980142491012927061968",
+        "full_payments": 91,
+        "total_months": 94,
+        "full_payments_before_final": 90,
+        "final_balance_cents": 99047,
+        "final_payment_cents": 99584,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_03"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_04",
+      "variant_set_id": "2025_P1_Q7_LOAN_04",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R700000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.8% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "95 months",
+      "expected": "95 months",
+      "demonstration": "i=6.8/12=0.0056666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=700000(1+i)^3=R711967.56.\nPresent value of repayments: 711967.56=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=91.421.\nRound up to 92 full payments.\nTotal from loan date=3+92=95 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=700000(1+i)^3",
+        "711967.56=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667",
+        "n=91.421",
+        "92 full payments",
+        "Total=3+92=95 months",
+        "95 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=700000(1+i)^3",
+            "R711967.56"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "711967.56=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=91.421",
+            "n=91.42"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "92 full payments",
+            "n=92"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "95 months",
+            "3+92=95 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R700000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=91.421 payment months.",
+            "Total=ceil(n)=92 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 700000,
+        "annual_rate_bps": 680,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0056666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 71196756,
+        "continuous_n": "91.420876495571155780487642200033941094703074890776",
+        "full_payments": 92,
+        "total_months": 95,
+        "full_payments_before_final": 91,
+        "final_balance_cents": 419190,
+        "final_payment_cents": 421565,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_04"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_05",
+      "variant_set_id": "2025_P1_Q7_LOAN_05",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R700000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 7.1% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "96 months",
+      "expected": "96 months",
+      "demonstration": "i=7.1/12=0.0059166666666666666666666666666666666666666666666667.\nBalance after 3 missed months=700000(1+i)^3=R712498.66.\nPresent value of repayments: 712498.66=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667.\nTaking logarithms gives n=92.796.\nRound up to 93 full payments.\nTotal from loan date=3+93=96 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=700000(1+i)^3",
+        "712498.66=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667",
+        "n=92.796",
+        "93 full payments",
+        "Total=3+93=96 months",
+        "96 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=700000(1+i)^3",
+            "R712498.66"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "712498.66=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=92.796",
+            "n=92.80"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "93 full payments",
+            "n=93"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "96 months",
+            "3+93=96 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R700000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=92.796 payment months.",
+            "Total=ceil(n)=93 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 700000,
+        "annual_rate_bps": 710,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0059166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 71249866,
+        "continuous_n": "92.795708318069312440550548011376180077476969413741",
+        "full_payments": 93,
+        "total_months": 96,
+        "full_payments_before_final": 92,
+        "final_balance_cents": 791504,
+        "final_payment_cents": 796187,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_05"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_06",
+      "variant_set_id": "2025_P1_Q7_LOAN_06",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R700000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 7.4% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "98 months",
+      "expected": "98 months",
+      "demonstration": "i=7.4/12=0.0061666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=700000(1+i)^3=R713030.02.\nPresent value of repayments: 713030.02=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=94.228.\nRound up to 95 full payments.\nTotal from loan date=3+95=98 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=700000(1+i)^3",
+        "713030.02=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667",
+        "n=94.228",
+        "95 full payments",
+        "Total=3+95=98 months",
+        "98 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=700000(1+i)^3",
+            "R713030.02"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "713030.02=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=94.228",
+            "n=94.23"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "95 full payments",
+            "n=95"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "98 months",
+            "3+95=98 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R700000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=94.228 payment months.",
+            "Total=ceil(n)=95 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 700000,
+        "annual_rate_bps": 740,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0061666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 71303002,
+        "continuous_n": "94.227652035062399301598356258442486858518921437485",
+        "full_payments": 95,
+        "total_months": 98,
+        "full_payments_before_final": 94,
+        "final_balance_cents": 226795,
+        "final_payment_cents": 228193,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_06"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_07",
+      "variant_set_id": "2025_P1_Q7_LOAN_07",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R800000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 5.8% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "107 months",
+      "expected": "107 months",
+      "demonstration": "i=5.8/12=0.0048333333333333333333333333333333333333333333333333.\nBalance after 3 missed months=800000(1+i)^3=R811656.16.\nPresent value of repayments: 811656.16=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333.\nTaking logarithms gives n=103.299.\nRound up to 104 full payments.\nTotal from loan date=3+104=107 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=800000(1+i)^3",
+        "811656.16=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333",
+        "n=103.299",
+        "104 full payments",
+        "Total=3+104=107 months",
+        "107 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=800000(1+i)^3",
+            "R811656.16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "811656.16=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=103.299",
+            "n=103.30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "104 full payments",
+            "n=104"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "107 months",
+            "3+104=107 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R800000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=103.299 payment months.",
+            "Total=ceil(n)=104 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 800000,
+        "annual_rate_bps": 580,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0048333333333333333333333333333333333333333333333333",
+        "balance_after_missed_cents": 81165616,
+        "continuous_n": "103.29878040147956523011992827357528814043439844484",
+        "full_payments": 104,
+        "total_months": 107,
+        "full_payments_before_final": 103,
+        "final_balance_cents": 297846,
+        "final_payment_cents": 299285,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_07"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_08",
+      "variant_set_id": "2025_P1_Q7_LOAN_08",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R800000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.2% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "109 months",
+      "expected": "109 months",
+      "demonstration": "i=6.2/12=0.0051666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=800000(1+i)^3=R812464.18.\nPresent value of repayments: 812464.18=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=105.627.\nRound up to 106 full payments.\nTotal from loan date=3+106=109 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=800000(1+i)^3",
+        "812464.18=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667",
+        "n=105.627",
+        "106 full payments",
+        "Total=3+106=109 months",
+        "109 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=800000(1+i)^3",
+            "R812464.18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "812464.18=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=105.627",
+            "n=105.63"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "106 full payments",
+            "n=106"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "109 months",
+            "3+106=109 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R800000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=105.627 payment months.",
+            "Total=ceil(n)=106 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 800000,
+        "annual_rate_bps": 620,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0051666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 81246418,
+        "continuous_n": "105.62731777109235992392730649278934701933475498348",
+        "full_payments": 106,
+        "total_months": 109,
+        "full_payments_before_final": 105,
+        "final_balance_cents": 624692,
+        "final_payment_cents": 627920,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_08"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_09",
+      "variant_set_id": "2025_P1_Q7_LOAN_09",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R800000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.5% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "111 months",
+      "expected": "111 months",
+      "demonstration": "i=6.5/12=0.0054166666666666666666666666666666666666666666666667.\nBalance after 3 missed months=800000(1+i)^3=R813070.54.\nPresent value of repayments: 813070.54=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667.\nTaking logarithms gives n=107.470.\nRound up to 108 full payments.\nTotal from loan date=3+108=111 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=800000(1+i)^3",
+        "813070.54=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667",
+        "n=107.470",
+        "108 full payments",
+        "Total=3+108=111 months",
+        "111 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=800000(1+i)^3",
+            "R813070.54"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "813070.54=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=107.470",
+            "n=107.47"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "108 full payments",
+            "n=108"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "111 months",
+            "3+108=111 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R800000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=107.470 payment months.",
+            "Total=ceil(n)=108 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 800000,
+        "annual_rate_bps": 650,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0054166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 81307054,
+        "continuous_n": "107.46970456382651715394587361999002507234737813133",
+        "full_payments": 108,
+        "total_months": 111,
+        "full_payments_before_final": 107,
+        "final_balance_cents": 467844,
+        "final_payment_cents": 470378,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_09"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_10",
+      "variant_set_id": "2025_P1_Q7_LOAN_10",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R800000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.8% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "113 months",
+      "expected": "113 months",
+      "demonstration": "i=6.8/12=0.0056666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=800000(1+i)^3=R813677.21.\nPresent value of repayments: 813677.21=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=109.402.\nRound up to 110 full payments.\nTotal from loan date=3+110=113 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=800000(1+i)^3",
+        "813677.21=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667",
+        "n=109.402",
+        "110 full payments",
+        "Total=3+110=113 months",
+        "113 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=800000(1+i)^3",
+            "R813677.21"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "813677.21=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=109.402",
+            "n=109.40"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "110 full payments",
+            "n=110"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "113 months",
+            "3+110=113 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R800000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=109.402 payment months.",
+            "Total=ceil(n)=110 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 800000,
+        "annual_rate_bps": 680,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0056666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 81367721,
+        "continuous_n": "109.40206024102364608203682886038014881182256506658",
+        "full_payments": 110,
+        "total_months": 113,
+        "full_payments_before_final": 109,
+        "final_balance_cents": 400471,
+        "final_payment_cents": 402740,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_10"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_11",
+      "variant_set_id": "2025_P1_Q7_LOAN_11",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R800000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 7.1% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "115 months",
+      "expected": "115 months",
+      "demonstration": "i=7.1/12=0.0059166666666666666666666666666666666666666666666667.\nBalance after 3 missed months=800000(1+i)^3=R814284.18.\nPresent value of repayments: 814284.18=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667.\nTaking logarithms gives n=111.432.\nRound up to 112 full payments.\nTotal from loan date=3+112=115 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=800000(1+i)^3",
+        "814284.18=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667",
+        "n=111.432",
+        "112 full payments",
+        "Total=3+112=115 months",
+        "115 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=800000(1+i)^3",
+            "R814284.18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "814284.18=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=111.432",
+            "n=111.43"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "112 full payments",
+            "n=112"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "115 months",
+            "3+112=115 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R800000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=111.432 payment months.",
+            "Total=ceil(n)=112 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 800000,
+        "annual_rate_bps": 710,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0059166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 81428418,
+        "continuous_n": "111.43225070877099009856668662283649776192337975256",
+        "full_payments": 112,
+        "total_months": 115,
+        "full_payments_before_final": 111,
+        "final_balance_cents": 430428,
+        "final_payment_cents": 432975,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_11"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_12",
+      "variant_set_id": "2025_P1_Q7_LOAN_12",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R800000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 7.4% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "117 months",
+      "expected": "117 months",
+      "demonstration": "i=7.4/12=0.0061666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=800000(1+i)^3=R814891.45.\nPresent value of repayments: 814891.45=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=113.569.\nRound up to 114 full payments.\nTotal from loan date=3+114=117 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=800000(1+i)^3",
+        "814891.45=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667",
+        "n=113.569",
+        "114 full payments",
+        "Total=3+114=117 months",
+        "117 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=800000(1+i)^3",
+            "R814891.45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "814891.45=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=113.569",
+            "n=113.57"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "114 full payments",
+            "n=114"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "117 months",
+            "3+114=117 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R800000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=113.569 payment months.",
+            "Total=ceil(n)=114 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 800000,
+        "annual_rate_bps": 740,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0061666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 81489145,
+        "continuous_n": "113.56917259657795081186273581443367659175233012933",
+        "full_payments": 114,
+        "total_months": 117,
+        "full_payments_before_final": 113,
+        "final_balance_cents": 566434,
+        "final_payment_cents": 569927,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_12"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_13",
+      "variant_set_id": "2025_P1_Q7_LOAN_13",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R900000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 5.8% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "124 months",
+      "expected": "124 months",
+      "demonstration": "i=5.8/12=0.0048333333333333333333333333333333333333333333333333.\nBalance after 3 missed months=900000(1+i)^3=R913113.18.\nPresent value of repayments: 913113.18=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333.\nTaking logarithms gives n=120.748.\nRound up to 121 full payments.\nTotal from loan date=3+121=124 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=900000(1+i)^3",
+        "913113.18=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333",
+        "n=120.748",
+        "121 full payments",
+        "Total=3+121=124 months",
+        "124 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=900000(1+i)^3",
+            "R913113.18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "913113.18=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=120.748",
+            "n=120.75"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "121 full payments",
+            "n=121"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "124 months",
+            "3+121=124 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R900000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=120.748 payment months.",
+            "Total=ceil(n)=121 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 900000,
+        "annual_rate_bps": 580,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0048333333333333333333333333333333333333333333333333",
+        "balance_after_missed_cents": 91311318,
+        "continuous_n": "120.74825888437262363009452024523432806532417248980",
+        "full_payments": 121,
+        "total_months": 124,
+        "full_payments_before_final": 120,
+        "final_balance_cents": 745111,
+        "final_payment_cents": 748712,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_13"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_14",
+      "variant_set_id": "2025_P1_Q7_LOAN_14",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R900000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.2% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "128 months",
+      "expected": "128 months",
+      "demonstration": "i=6.2/12=0.0051666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=900000(1+i)^3=R914022.20.\nPresent value of repayments: 914022.20=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=124.020.\nRound up to 125 full payments.\nTotal from loan date=3+125=128 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=900000(1+i)^3",
+        "914022.20=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667",
+        "n=124.020",
+        "125 full payments",
+        "Total=3+125=128 months",
+        "128 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=900000(1+i)^3",
+            "R914022.20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "914022.20=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=124.020",
+            "n=124.02"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "125 full payments",
+            "n=125"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "128 months",
+            "3+125=128 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R900000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=124.020 payment months.",
+            "Total=ceil(n)=125 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 900000,
+        "annual_rate_bps": 620,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0051666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 91402220,
+        "continuous_n": "124.02046344566500842878655134017493433642064526472",
+        "full_payments": 125,
+        "total_months": 128,
+        "full_payments_before_final": 124,
+        "final_balance_cents": 20410,
+        "final_payment_cents": 20515,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_14"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_15",
+      "variant_set_id": "2025_P1_Q7_LOAN_15",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R900000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.5% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "130 months",
+      "expected": "130 months",
+      "demonstration": "i=6.5/12=0.0054166666666666666666666666666666666666666666666667.\nBalance after 3 missed months=900000(1+i)^3=R914704.36.\nPresent value of repayments: 914704.36=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667.\nTaking logarithms gives n=126.640.\nRound up to 127 full payments.\nTotal from loan date=3+127=130 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=900000(1+i)^3",
+        "914704.36=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667",
+        "n=126.640",
+        "127 full payments",
+        "Total=3+127=130 months",
+        "130 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=900000(1+i)^3",
+            "R914704.36"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "914704.36=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=126.640",
+            "n=126.64"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "127 full payments",
+            "n=127"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "130 months",
+            "3+127=130 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R900000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=126.640 payment months.",
+            "Total=ceil(n)=127 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 900000,
+        "annual_rate_bps": 650,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0054166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 91470436,
+        "continuous_n": "126.64042018078537353557872814405555964495330738567",
+        "full_payments": 127,
+        "total_months": 130,
+        "full_payments_before_final": 126,
+        "final_balance_cents": 637589,
+        "final_payment_cents": 641042,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_15"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_16",
+      "variant_set_id": "2025_P1_Q7_LOAN_16",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R900000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.8% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "133 months",
+      "expected": "133 months",
+      "demonstration": "i=6.8/12=0.0056666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=900000(1+i)^3=R915386.86.\nPresent value of repayments: 915386.86=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=129.419.\nRound up to 130 full payments.\nTotal from loan date=3+130=133 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=900000(1+i)^3",
+        "915386.86=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667",
+        "n=129.419",
+        "130 full payments",
+        "Total=3+130=133 months",
+        "133 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=900000(1+i)^3",
+            "R915386.86"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "915386.86=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=129.419",
+            "n=129.42"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "130 full payments",
+            "n=130"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "133 months",
+            "3+130=133 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R900000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=129.419 payment months.",
+            "Total=ceil(n)=130 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 900000,
+        "annual_rate_bps": 680,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0056666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 91538686,
+        "continuous_n": "129.41903227400261521486739803090657312937829500686",
+        "full_payments": 130,
+        "total_months": 133,
+        "full_payments_before_final": 129,
+        "final_balance_cents": 417356,
+        "final_payment_cents": 419721,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_16"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_17",
+      "variant_set_id": "2025_P1_Q7_LOAN_17",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R900000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 7.1% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "136 months",
+      "expected": "136 months",
+      "demonstration": "i=7.1/12=0.0059166666666666666666666666666666666666666666666667.\nBalance after 3 missed months=900000(1+i)^3=R916069.71.\nPresent value of repayments: 916069.71=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667.\nTaking logarithms gives n=132.374.\nRound up to 133 full payments.\nTotal from loan date=3+133=136 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=900000(1+i)^3",
+        "916069.71=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667",
+        "n=132.374",
+        "133 full payments",
+        "Total=3+133=136 months",
+        "136 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=900000(1+i)^3",
+            "R916069.71"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "916069.71=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=132.374",
+            "n=132.37"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "133 full payments",
+            "n=133"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "136 months",
+            "3+133=136 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R900000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=132.374 payment months.",
+            "Total=ceil(n)=133 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 900000,
+        "annual_rate_bps": 710,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0059166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 91606971,
+        "continuous_n": "132.37373588894743335061024754754323667524924350157",
+        "full_payments": 133,
+        "total_months": 136,
+        "full_payments_before_final": 132,
+        "final_balance_cents": 372223,
+        "final_payment_cents": 374425,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_17"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_18",
+      "variant_set_id": "2025_P1_Q7_LOAN_18",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R900000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 7.4% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "139 months",
+      "expected": "139 months",
+      "demonstration": "i=7.4/12=0.0061666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=900000(1+i)^3=R916752.89.\nPresent value of repayments: 916752.89=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=135.525.\nRound up to 136 full payments.\nTotal from loan date=3+136=139 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=900000(1+i)^3",
+        "916752.89=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667",
+        "n=135.525",
+        "136 full payments",
+        "Total=3+136=139 months",
+        "139 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=900000(1+i)^3",
+            "R916752.89"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "916752.89=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=135.525",
+            "n=135.52"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "136 full payments",
+            "n=136"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "139 months",
+            "3+136=139 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R900000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=135.525 payment months.",
+            "Total=ceil(n)=136 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 900000,
+        "annual_rate_bps": 740,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0061666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 91675289,
+        "continuous_n": "135.52486200866270260649062916130765199864406036096",
+        "full_payments": 136,
+        "total_months": 139,
+        "full_payments_before_final": 135,
+        "final_balance_cents": 522406,
+        "final_payment_cents": 525628,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_18"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_19",
+      "variant_set_id": "2025_P1_Q7_LOAN_19",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R1000000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 5.8% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "143 months",
+      "expected": "143 months",
+      "demonstration": "i=5.8/12=0.0048333333333333333333333333333333333333333333333333.\nBalance after 3 missed months=1000000(1+i)^3=R1014570.20.\nPresent value of repayments: 1014570.20=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333.\nTaking logarithms gives n=139.802.\nRound up to 140 full payments.\nTotal from loan date=3+140=143 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=1000000(1+i)^3",
+        "1014570.20=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333",
+        "n=139.802",
+        "140 full payments",
+        "Total=3+140=143 months",
+        "143 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=1000000(1+i)^3",
+            "R1014570.20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "1014570.20=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=139.802",
+            "n=139.80"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "140 full payments",
+            "n=140"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "143 months",
+            "3+140=143 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R1000000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=139.802 payment months.",
+            "Total=ceil(n)=140 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1000000,
+        "annual_rate_bps": 580,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0048333333333333333333333333333333333333333333333333",
+        "balance_after_missed_cents": 101457020,
+        "continuous_n": "139.80186399464814334540324906691696830473592854051",
+        "full_payments": 140,
+        "total_months": 143,
+        "full_payments_before_final": 139,
+        "final_balance_cents": 798387,
+        "final_payment_cents": 802246,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_19"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_20",
+      "variant_set_id": "2025_P1_Q7_LOAN_20",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R1000000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.2% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "148 months",
+      "expected": "148 months",
+      "demonstration": "i=6.2/12=0.0051666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=1000000(1+i)^3=R1015580.22.\nPresent value of repayments: 1015580.22=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=144.341.\nRound up to 145 full payments.\nTotal from loan date=3+145=148 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=1000000(1+i)^3",
+        "1015580.22=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667",
+        "n=144.341",
+        "145 full payments",
+        "Total=3+145=148 months",
+        "148 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=1000000(1+i)^3",
+            "R1015580.22"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "1015580.22=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=144.341",
+            "n=144.34"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "145 full payments",
+            "n=145"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "148 months",
+            "3+145=148 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R1000000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=144.341 payment months.",
+            "Total=ceil(n)=145 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1000000,
+        "annual_rate_bps": 620,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0051666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 101558022,
+        "continuous_n": "144.34135067332175897041421726485815549698720249982",
+        "full_payments": 145,
+        "total_months": 148,
+        "full_payments_before_final": 144,
+        "final_balance_cents": 340173,
+        "final_payment_cents": 341930,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_20"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_21",
+      "variant_set_id": "2025_P1_Q7_LOAN_21",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R1000000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.5% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "152 months",
+      "expected": "152 months",
+      "demonstration": "i=6.5/12=0.0054166666666666666666666666666666666666666666666667.\nBalance after 3 missed months=1000000(1+i)^3=R1016338.18.\nPresent value of repayments: 1016338.18=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667.\nTaking logarithms gives n=148.028.\nRound up to 149 full payments.\nTotal from loan date=3+149=152 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=1000000(1+i)^3",
+        "1016338.18=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667",
+        "n=148.028",
+        "149 full payments",
+        "Total=3+149=152 months",
+        "152 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=1000000(1+i)^3",
+            "R1016338.18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "1016338.18=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=148.028",
+            "n=148.03"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "149 full payments",
+            "n=149"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "152 months",
+            "3+149=152 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R1000000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=148.028 payment months.",
+            "Total=ceil(n)=149 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1000000,
+        "annual_rate_bps": 650,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0054166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 101633818,
+        "continuous_n": "148.02829850954317097350999921030180251831016764089",
+        "full_payments": 149,
+        "total_months": 152,
+        "full_payments_before_final": 148,
+        "final_balance_cents": 28220,
+        "final_payment_cents": 28373,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_21"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_22",
+      "variant_set_id": "2025_P1_Q7_LOAN_22",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R1000000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.8% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "155 months",
+      "expected": "155 months",
+      "demonstration": "i=6.8/12=0.0056666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=1000000(1+i)^3=R1017096.52.\nPresent value of repayments: 1017096.52=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=151.992.\nRound up to 152 full payments.\nTotal from loan date=3+152=155 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=1000000(1+i)^3",
+        "1017096.52=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667",
+        "n=151.992",
+        "152 full payments",
+        "Total=3+152=155 months",
+        "155 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=1000000(1+i)^3",
+            "R1017096.52"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "1017096.52=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=151.992",
+            "n=151.99"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "152 full payments",
+            "n=152"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "155 months",
+            "3+152=155 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R1000000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=151.992 payment months.",
+            "Total=ceil(n)=152 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1000000,
+        "annual_rate_bps": 680,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0056666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 101709652,
+        "continuous_n": "151.99232808593421972410413928918880436783789541753",
+        "full_payments": 152,
+        "total_months": 155,
+        "full_payments_before_final": 151,
+        "final_balance_cents": 986757,
+        "final_payment_cents": 992348,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_22"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_23",
+      "variant_set_id": "2025_P1_Q7_LOAN_23",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R1000000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 7.1% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "160 months",
+      "expected": "160 months",
+      "demonstration": "i=7.1/12=0.0059166666666666666666666666666666666666666666666667.\nBalance after 3 missed months=1000000(1+i)^3=R1017855.23.\nPresent value of repayments: 1017855.23=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667.\nTaking logarithms gives n=156.272.\nRound up to 157 full payments.\nTotal from loan date=3+157=160 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=1000000(1+i)^3",
+        "1017855.23=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667",
+        "n=156.272",
+        "157 full payments",
+        "Total=3+157=160 months",
+        "160 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=1000000(1+i)^3",
+            "R1017855.23"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "1017855.23=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=156.272",
+            "n=156.27"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "157 full payments",
+            "n=157"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "160 months",
+            "3+157=160 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R1000000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=156.272 payment months.",
+            "Total=ceil(n)=157 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1000000,
+        "annual_rate_bps": 710,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0059166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 101785523,
+        "continuous_n": "156.27184739544161185180279500257199755847277795994",
+        "full_payments": 157,
+        "total_months": 160,
+        "full_payments_before_final": 156,
+        "final_balance_cents": 270829,
+        "final_payment_cents": 272431,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_23"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_24",
+      "variant_set_id": "2025_P1_Q7_LOAN_24",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R1000000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 7.4% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "164 months",
+      "expected": "164 months",
+      "demonstration": "i=7.4/12=0.0061666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=1000000(1+i)^3=R1018614.32.\nPresent value of repayments: 1018614.32=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=160.913.\nRound up to 161 full payments.\nTotal from loan date=3+161=164 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=1000000(1+i)^3",
+        "1018614.32=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667",
+        "n=160.913",
+        "161 full payments",
+        "Total=3+161=164 months",
+        "164 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=1000000(1+i)^3",
+            "R1018614.32"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "1018614.32=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=160.913",
+            "n=160.91"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "161 full payments",
+            "n=161"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "164 months",
+            "3+161=164 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R1000000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=160.913 payment months.",
+            "Total=ceil(n)=161 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1000000,
+        "annual_rate_bps": 740,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0061666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 101861432,
+        "continuous_n": "160.91346379036418253900829831838427633870116512418",
+        "full_payments": 161,
+        "total_months": 164,
+        "full_payments_before_final": 160,
+        "final_balance_cents": 908106,
+        "final_payment_cents": 913706,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_24"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_25",
+      "variant_set_id": "2025_P1_Q7_LOAN_25",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R1100000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 5.8% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "164 months",
+      "expected": "164 months",
+      "demonstration": "i=5.8/12=0.0048333333333333333333333333333333333333333333333333.\nBalance after 3 missed months=1100000(1+i)^3=R1116027.22.\nPresent value of repayments: 1116027.22=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333.\nTaking logarithms gives n=160.785.\nRound up to 161 full payments.\nTotal from loan date=3+161=164 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=1100000(1+i)^3",
+        "1116027.22=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333",
+        "n=160.785",
+        "161 full payments",
+        "Total=3+161=164 months",
+        "164 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=1100000(1+i)^3",
+            "R1116027.22"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "1116027.22=10000[1-(1+0.0048333333333333333333333333333333333333333333333333)^(-n)]/0.0048333333333333333333333333333333333333333333333333",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=160.785",
+            "n=160.78"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "161 full payments",
+            "n=161"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "164 months",
+            "3+161=164 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R1100000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=160.785 payment months.",
+            "Total=ceil(n)=161 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1100000,
+        "annual_rate_bps": 580,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0048333333333333333333333333333333333333333333333333",
+        "balance_after_missed_cents": 111602722,
+        "continuous_n": "160.78466483290820284425989396381320378649198129881",
+        "full_payments": 161,
+        "total_months": 164,
+        "full_payments_before_final": 160,
+        "final_balance_cents": 781295,
+        "final_payment_cents": 785071,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_25"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_26",
+      "variant_set_id": "2025_P1_Q7_LOAN_26",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R1100000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.2% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "171 months",
+      "expected": "171 months",
+      "demonstration": "i=6.2/12=0.0051666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=1100000(1+i)^3=R1117138.24.\nPresent value of repayments: 1117138.24=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=167.042.\nRound up to 168 full payments.\nTotal from loan date=3+168=171 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=1100000(1+i)^3",
+        "1117138.24=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667",
+        "n=167.042",
+        "168 full payments",
+        "Total=3+168=171 months",
+        "171 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=1100000(1+i)^3",
+            "R1117138.24"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "1117138.24=10000[1-(1+0.0051666666666666666666666666666666666666666666666667)^(-n)]/0.0051666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=167.042",
+            "n=167.04"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "168 full payments",
+            "n=168"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "171 months",
+            "3+168=171 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R1100000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=167.042 payment months.",
+            "Total=ceil(n)=168 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1100000,
+        "annual_rate_bps": 620,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0051666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 111713824,
+        "continuous_n": "167.04188765777967528256054038933641717446114945428",
+        "full_payments": 168,
+        "total_months": 171,
+        "full_payments_before_final": 167,
+        "final_balance_cents": 41776,
+        "final_payment_cents": 41992,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_26"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_27",
+      "variant_set_id": "2025_P1_Q7_LOAN_27",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R1100000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.5% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "176 months",
+      "expected": "176 months",
+      "demonstration": "i=6.5/12=0.0054166666666666666666666666666666666666666666666667.\nBalance after 3 missed months=1100000(1+i)^3=R1117972.00.\nPresent value of repayments: 1117972.00=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667.\nTaking logarithms gives n=172.214.\nRound up to 173 full payments.\nTotal from loan date=3+173=176 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=1100000(1+i)^3",
+        "1117972.00=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667",
+        "n=172.214",
+        "173 full payments",
+        "Total=3+173=176 months",
+        "176 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=1100000(1+i)^3",
+            "R1117972.00"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "1117972.00=10000[1-(1+0.0054166666666666666666666666666666666666666666666667)^(-n)]/0.0054166666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=172.214",
+            "n=172.21"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "173 full payments",
+            "n=173"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "176 months",
+            "3+173=176 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R1100000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=172.214 payment months.",
+            "Total=ceil(n)=173 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1100000,
+        "annual_rate_bps": 650,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0054166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 111797200,
+        "continuous_n": "172.21407958758365069262940053109588710262989651732",
+        "full_payments": 173,
+        "total_months": 176,
+        "full_payments_before_final": 172,
+        "final_balance_cents": 213378,
+        "final_payment_cents": 214534,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_27"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_28",
+      "variant_set_id": "2025_P1_Q7_LOAN_28",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R1100000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 6.8% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "181 months",
+      "expected": "181 months",
+      "demonstration": "i=6.8/12=0.0056666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=1100000(1+i)^3=R1118806.17.\nPresent value of repayments: 1118806.17=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=177.872.\nRound up to 178 full payments.\nTotal from loan date=3+178=181 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=1100000(1+i)^3",
+        "1118806.17=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667",
+        "n=177.872",
+        "178 full payments",
+        "Total=3+178=181 months",
+        "181 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=1100000(1+i)^3",
+            "R1118806.17"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "1118806.17=10000[1-(1+0.0056666666666666666666666666666666666666666666666667)^(-n)]/0.0056666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=177.872",
+            "n=177.87"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "178 full payments",
+            "n=178"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "181 months",
+            "3+178=181 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R1100000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=177.872 payment months.",
+            "Total=ceil(n)=178 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1100000,
+        "annual_rate_bps": 680,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0056666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 111880617,
+        "continuous_n": "177.87179228609338960979166604074879977573033569827",
+        "full_payments": 178,
+        "total_months": 181,
+        "full_payments_before_final": 177,
+        "final_balance_cents": 867193,
+        "final_payment_cents": 872107,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_28"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_29",
+      "variant_set_id": "2025_P1_Q7_LOAN_29",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R1100000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 7.1% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "188 months",
+      "expected": "188 months",
+      "demonstration": "i=7.1/12=0.0059166666666666666666666666666666666666666666666667.\nBalance after 3 missed months=1100000(1+i)^3=R1119640.75.\nPresent value of repayments: 1119640.75=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667.\nTaking logarithms gives n=184.101.\nRound up to 185 full payments.\nTotal from loan date=3+185=188 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=1100000(1+i)^3",
+        "1119640.75=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667",
+        "n=184.101",
+        "185 full payments",
+        "Total=3+185=188 months",
+        "188 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=1100000(1+i)^3",
+            "R1119640.75"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "1119640.75=10000[1-(1+0.0059166666666666666666666666666666666666666666666667)^(-n)]/0.0059166666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=184.101",
+            "n=184.10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "185 full payments",
+            "n=185"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "188 months",
+            "3+185=188 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R1100000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=184.101 payment months.",
+            "Total=ceil(n)=185 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1100000,
+        "annual_rate_bps": 710,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0059166666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 111964075,
+        "continuous_n": "184.10088321353858752749145669396620678324458988880",
+        "full_payments": 185,
+        "total_months": 188,
+        "full_payments_before_final": 184,
+        "final_balance_cents": 100556,
+        "final_payment_cents": 101151,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_29"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q7.3.1_SET_30",
+      "variant_set_id": "2025_P1_Q7_LOAN_30",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q7",
+      "source_subquestion": "7.3.1",
+      "skill_id": "finance.loan.n",
+      "variant_question": "A loan of R1100000 is granted on 28 February 2024; first payment after three missed months; monthly repayments begin 30 June 2024 at 7.4% p.a. compounded monthly. The monthly repayment is R10000. How many completed months from the loan date are needed to settle it?",
+      "expected_answer": "195 months",
+      "expected": "195 months",
+      "demonstration": "i=7.4/12=0.0061666666666666666666666666666666666666666666666667.\nBalance after 3 missed months=1100000(1+i)^3=R1120475.75.\nPresent value of repayments: 1120475.75=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667.\nTaking logarithms gives n=191.011.\nRound up to 192 full payments.\nTotal from loan date=3+192=195 months.",
+      "alternative_working": [
+        "Balance after 3 missed months=1100000(1+i)^3",
+        "1120475.75=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667",
+        "n=191.011",
+        "192 full payments",
+        "Total=3+192=195 months",
+        "195 months"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Grow the balance through the three missed months",
+          "marks": 1,
+          "forms": [
+            "Balance after 3 missed months=1100000(1+i)^3",
+            "R1120475.75"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Use present value of monthly repayments",
+          "marks": 1,
+          "forms": [
+            "1120475.75=10000[1-(1+0.0061666666666666666666666666666666666666666666666667)^(-n)]/0.0061666666666666666666666666666666666666666666666667",
+            "PV annuity formula"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Use logarithms to solve for n",
+          "marks": 1,
+          "forms": [
+            "n=191.011",
+            "n=191.01"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Round up to full monthly payments",
+          "marks": 1,
+          "forms": [
+            "192 full payments",
+            "n=192"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Add missed months to total elapsed time",
+          "marks": 1,
+          "forms": [
+            "195 months",
+            "3+192=195 months"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "The loan is R1100000 and the first 3 payments are missed.",
+            "I use the original principal at the first repayment date; no interest is added for the missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "F=10000[((1+i)^n-1)/i].",
+            "I used a future value formula to solve the loan repayment period."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_USES_FUTURE_VALUE",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        },
+        {
+          "working": [
+            "n=191.011 payment months.",
+            "Total=ceil(n)=192 months only; I did not add the 3 missed months."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q7"
+        }
+      ],
+      "parameters": {
+        "principal": 1100000,
+        "annual_rate_bps": 740,
+        "payment": 10000,
+        "missed_months": 3,
+        "monthly_rate": "0.0061666666666666666666666666666666666666666666666667",
+        "balance_after_missed_cents": 112047575,
+        "continuous_n": "191.01108815052857506445532425588224494244271246028",
+        "full_payments": 192,
+        "total_months": 195,
+        "full_payments_before_final": 191,
+        "final_balance_cents": 11054,
+        "final_payment_cents": 11122,
+        "question_kind": "loan_with_missed_initial_payments",
+        "linked_set_id": "2025_P1_Q7_LOAN_30"
+      },
+      "variant_authoring_provenance": "synthetic_date_and_parameter_faithful_finance_variation",
+      "diagram_status": "not_required"
+    }
+  ]
+}

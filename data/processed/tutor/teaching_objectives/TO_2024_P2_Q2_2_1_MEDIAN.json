@@ -1,0 +1,35 @@
+{
+  "objective_id": "TO_2024_P2_Q2_2_1_MEDIAN_V1",
+  "skill_id": "stats.median",
+  "question_id": "2024_P2_Q2.1",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "2",
+    "subquestion_ref": "2.1",
+    "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "Candidates gave the median position instead of the value, misread minor gridlines, used (N+1)/2 rather than N/2, or stated only an interval."
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "Qualitative cohort evidence informs the lesson; it does not establish an active learner misconception. No trigger is asserted. Examples and probes are educator-authored and not observed learner responses.",
+  "lesson": {
+    "concept": "For N observations on an ogive, the median is read at cumulative frequency N/2; the answer is the corresponding x-axis value.",
+    "why": "An ogive accumulates the number of observations up to each x-value. The median location is half the total count, while the median value is the time read from the horizontal axis.",
+    "example": {
+      "problem": "A piecewise-linear ogive for 40 commuters passes through (48,20), with cumulative frequency on the vertical axis. Estimate the median commute time.",
+      "work": ["N/2=40/2=20", "At cumulative frequency 20, x=48", "Median=48 minutes"],
+      "provenance": "educator_authored_example"
+    },
+    "probe": {
+      "problem": "An ogive represents 72 observations. At cumulative frequency 36 the curve has x=58. Estimate the median value.",
+      "hint": "Use N/2 as the cumulative-frequency position, then report the horizontal-axis value.",
+      "expected": "58"
+    }
+  },
+  "learner_message": "Use N/2 to locate the median on the cumulative-frequency axis. Then read the corresponding value from the x-axis; the position is not the answer."
+}

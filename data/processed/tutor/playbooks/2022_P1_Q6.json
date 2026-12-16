@@ -1,0 +1,99 @@
+{
+  "question_id": "2022_P1_Q6",
+  "question_version": "2022-11-P1-Q6-v1",
+  "content_state": "draft_formative_only",
+  "independent_review_status": "pending",
+  "operational_grading_status": "blocked_shared_marking_identity_mismatch",
+  "source": {
+    "year": 2022,
+    "paper": "P1",
+    "paper_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "exam_pages": [7],
+    "memo_pages": [14, 15],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A"
+  },
+  "marking_source_note": "Official question marks and solution routes below were checked against the original DBE November 2022 P1 question and authentic memo. The shared memo_step_marks_2022_P1.csv identities currently point to unrelated logarithm questions and must not be used for operational grading. This package is draft/formative only.",
+  "foundation_text": "Use nominal annual rate divided by the compounding frequency to obtain the periodic rate. For a quarterly investment over two years there are eight periods. A series of equal month-end deposits uses the future-value ordinary-annuity formula. For a deferred loan, locate the value one period before the first payment, count every monthly payment in the stated term, and use the present-value annuity formula; here the first payment is at month 6 and the final payment at month 72, so there are 67 payments and the balance grows for five months to month 5.",
+  "acronym_strip": [
+    {"code": "NOM", "meaning": "Periodic rate = nominal annual rate divided by periods per year."},
+    {"code": "FV", "meaning": "Month-end deposits form an ordinary annuity; count every deposit."},
+    {"code": "DEFER", "meaning": "Value the loan one period before the first payment; a month-6 first payment means five months of growth to month 5."},
+    {"code": "ROUND", "meaning": "Keep full precision during calculations and round the reported money amount to cents at the end."}
+  ],
+  "subquestions": {
+    "6.1": {
+      "question_id": "2022_P1_Q6.1",
+      "skill_id": "finance.compound.r",
+      "question_text": "R12 000 is invested at m% p.a., compounded quarterly. After 24 months it is worth R13 459. Determine m.",
+      "paper_reads": "A=R12 000; nominal rate m% p.a.; compounded quarterly; term 24 months; final value R13 459. Determine m.",
+      "expected": "m approximately 5.78% p.a.",
+      "demonstration": "There are n=2×4=8 quarterly periods and the quarterly rate is i=m/400. 13 459=12 000(1+m/400)^8. Therefore m=400[(13 459/12 000)^(1/8)-1]≈5.78% p.a.",
+      "memo_marks": ["1 mark: use n=8 quarterly periods", "1 mark: substitute into the compound-interest formula", "1 mark: solve the eighth root/rate equation", "1 mark: m=5.78% p.a."],
+      "official_routes": ["Use A=P(1+i)^n with i=m/400 and n=8."],
+      "fast_path": "Convert 24 months to 8 quarters before entering the rate equation.",
+      "hint_ladder": ["How many quarters are in 24 months?", "Write the quarterly rate as m/400.", "Solve 13 459/12 000=(1+m/400)^8, delaying rounding until m."],
+      "common_observable_errors": ["Using a simple-interest expression instead of compound growth.", "Using n=4, 12, or 24 instead of the eight quarterly periods."],
+      "diagnosis": {
+        "evidence_basis": "DBE_diagnostic_report_2022_question_6_FINANCE plus observed learner working",
+        "dbe_reference": "data/processed/diagnostics/diagnostic_errors_2014_2022.csv; year=2022, question_number=6.0, question_title=FINANCE; report identifies simple-interest substitution and incorrect n values 4, 12, or 24 in Q6.1.",
+        "observable_codes": ["explicit_simple_interest_formula", "period_count_not_equal_to_8"],
+        "interpretation_limit": "Only label the observed formula or period-count choice. Do not infer a broader finance weakness from a wrong final answer or missing working.",
+        "missing_work": "unclassified"
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q6_1_NOMINAL_RATE"]
+    },
+    "6.2": {
+      "question_id": "2022_P1_Q6.2",
+      "skill_id": "finance.annuity.future",
+      "question_text": "Tino deposits R1 000 on 31 January 2022 and R1 000 on the last day of every month through 31 December 2022. The account pays 7.5% p.a. compounded monthly. Will the account contain at least R13 000 on 1 January 2023? Justify with a calculation.",
+      "paper_reads": "There are 12 equal deposits, from 31 January through 31 December inclusive, with monthly compounding. Decide whether the balance on 1 January 2023 is enough for a R13 000 computer.",
+      "expected": "R12 421.22; no, short by R578.78",
+      "demonstration": "There are 12 month-end deposits of R1 000. Let i=0.075/12. F=1 000[((1+i)^12-1)/i]=R12 421.22, rounded to cents at the end. Since R12 421.22<R13 000, Tino does not have sufficient funds; the shortfall is R578.78.",
+      "memo_marks": ["1 mark: appropriate future-value annuity formula", "1 mark: substitute R1 000, i=0.075/12 and n=12", "1 mark: F=R12 421.22", "1 mark: correct no/insufficient-funds conclusion"],
+      "official_routes": ["Use the future value of an ordinary annuity for twelve month-end deposits."],
+      "fast_path": "The first deposit is at the end of January and the final one at the end of December: count 12 deposits and 12 monthly periods to 31 December.",
+      "hint_ladder": ["How many deposits are made from January through December inclusive?", "Use F=x[((1+i)^n-1)/i] with x=1 000, i=0.075/12, n=12.", "Compare the calculated balance with R13 000."],
+      "common_observable_errors": ["Using a present-value annuity formula for the accumulated balance.", "Counting only 11 deposits despite the January and December deposits both being specified."],
+      "diagnosis": {"evidence_basis": "learner_work_only", "dbe_question_specific_misconception_claim": false, "missing_work": "unclassified"},
+      "teaching_objective_ids": ["TO_2022_P1_Q6_2_ORDINARY_ANNUITY"]
+    },
+    "6.3.1": {
+      "question_id": "2022_P1_Q6.3.1",
+      "skill_id": "finance.loan.n",
+      "question_text": "A car costs R250 000. Thabo pays a 15% deposit and borrows the balance. Calculate the loan value.",
+      "paper_reads": "The car costs R250 000; deposit 15%; loan is for the balance. Calculate the loan value.",
+      "expected": "R212 500",
+      "demonstration": "Deposit=0.15×250 000=R37 500. Loan=250 000-37 500=R212 500 (equivalently 0.85×250 000).",
+      "memo_marks": ["1 mark: R212 500"],
+      "official_routes": ["Calculate 85% of R250 000 or subtract the 15% deposit."],
+      "fast_path": "The borrowed balance is 100%-15%=85% of the car price.",
+      "hint_ladder": ["What percentage remains after the deposit?", "Find 85% of R250 000.", "Alternatively calculate the deposit then subtract it."],
+      "common_observable_errors": ["Using the deposit amount as the loan principal reverses the requested quantity."],
+      "diagnosis": {"evidence_basis": "learner_work_only", "dbe_question_specific_misconception_claim": false, "missing_work": "unclassified"},
+      "teaching_objective_ids": ["TO_2022_P1_Q6_3_1_LOAN_PRINCIPAL"]
+    },
+    "6.3.2": {
+      "question_id": "2022_P1_Q6.3.2",
+      "skill_id": "finance.loan.n",
+      "question_text": "A R250 000 car is purchased with a 15% deposit and a loan for the balance at 13% p.a. compounded monthly. The first repayment is made 6 months after the loan is granted, and the loan is repaid over 6 years from the grant date. Calculate the monthly instalment.",
+      "paper_reads": "The car costs R250 000; deposit 15%; rate 13% p.a. compounded monthly; first repayment at month 6; term 6 years after grant; calculate the monthly instalment.",
+      "expected": "R4 724.96 per month",
+      "demonstration": "From Q6.3.1 the principal is R212 500. Let i=0.13/12. The first payment is at month 6, so value the loan one period earlier, at month 5: A=212 500(1+i)^5=R224 262.53. From month 6 through month 72 inclusive there are 67 monthly payments. Use 224 262.53=x[1-(1+i)^(-67)]/i. Thus x=224 262.53i/[1-(1+i)^(-67)]=R4 724.96 per month, rounding at the end.",
+      "memo_marks": ["5 marks total: correct five-month deferred balance A=R224 262.53; correct ordinary-annuity present-value method; correct monthly rate i=0.13/12 and n=67 payments; substitution and solution for x; x=R4 724.96."],
+      "official_routes": ["Accumulate the loan to one month before the first payment (five months), then equate this amount to the present value of 67 monthly payments."],
+      "fast_path": "Place the valuation date one period before the month-6 first payment. Month 5 is five months after the grant, not six.",
+      "hint_ladder": ["Mark the grant at month 0, first payment at month 6, and final payment at month 72.", "The annuity present-value formula is valued one period before its first payment; grow the principal to month 5.", "Count payments from month 6 to month 72 inclusive, then solve the annuity equation for x."],
+      "common_observable_errors": ["Using the initial principal directly as the annuity value ignores the deferral.", "Growing the principal six months and also using the ordinary-annuity PV formula places the value one period too late.", "Using 72 payments ignores the six-month delay within the six-year term."],
+      "diagnosis": {
+        "evidence_basis": "DBE_diagnostic_report_2022_question_6_FINANCE plus observed learner working",
+        "dbe_reference": "data/processed/diagnostics/diagnostic_errors_2014_2022.csv; year=2022, question_number=6.0, question_title=FINANCE; report says many candidates failed to account for deferred payment and did not add interest to the initial loan amount in Q6.3.2.",
+        "observable_codes": ["no_deferred_growth_shown", "wrong_valuation_date", "wrong_payment_count"],
+        "interpretation_limit": "The DBE report supports these as reported candidate errors. Classify an individual learner only when the corresponding working is observed; an answer-only response or missing working is insufficient to infer the misconception.",
+        "missing_work": "unclassified"
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q6_3_2_DEFERRED_REPAYMENT"]
+    }
+  }
+}

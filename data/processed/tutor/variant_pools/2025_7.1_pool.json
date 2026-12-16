@@ -1,0 +1,2356 @@
+{
+  "pool_id": "2025_P1_Q7.1_FINANCE_COMPOUND_GROWTH_V1",
+  "source": {
+    "year": 2025,
+    "paper": "P1",
+    "question_id": "2025_P1_Q7.1",
+    "exam_document": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+    "memorandum_document": "data/raw/memos/2025_nov_p1_memo_maths.pdf",
+    "diagnostic_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "diagnostic_subquestion_ref": "7.1",
+    "diagnostic_source_page": null
+  },
+  "variant_authoring_provenance": "educator_authored; parameter variations preserve the cited year's question structure",
+  "variants": [
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_01",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 35000,
+        "annual_rate_percent": "5.6",
+        "years": 3,
+        "compounding_per_year": 1,
+        "periods": 3,
+        "expected_amount": "41215.43"
+      },
+      "variant_question": "A holiday costs R35000 now. Its cost is predicted to increase by 5.6% per annum. What will it cost in 3 years' time?",
+      "expected_answer": "A = R41215.43",
+      "expected": "A = R41215.43",
+      "demonstration": "P = R35000; r = 5.6/100; n = 3\nA = 35000(1 + 5.6/100)^3\nA = R41215.43",
+      "alternative_working": [
+        "A = 35000(1 + 0.056)^3",
+        "A = R41215.43"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 35000(1 + 5.6/100)^3",
+            "A=35000(1+0.056)^3"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=41215.43",
+            "41215.43"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 35000; i = 5.6/100; n = 3",
+            "A = P(1 + in) = 35000(1 + 0.056*3) = R40880.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 35000",
+            "P = A(1 + 0.056)^3",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_02",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 30000,
+        "annual_rate_percent": "6.7",
+        "years": 6,
+        "compounding_per_year": 1,
+        "periods": 6,
+        "expected_amount": "44269.82"
+      },
+      "variant_question": "A holiday costs R30000 now. Its cost is predicted to increase by 6.7% per annum. What will it cost in 6 years' time?",
+      "expected_answer": "A = R44269.82",
+      "expected": "A = R44269.82",
+      "demonstration": "P = R30000; r = 6.7/100; n = 6\nA = 30000(1 + 6.7/100)^6\nA = R44269.82",
+      "alternative_working": [
+        "A = 30000(1 + 0.067)^6",
+        "A = R44269.82"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 30000(1 + 6.7/100)^6",
+            "A=30000(1+0.067)^6"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=44269.82",
+            "44269.82"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 30000; i = 6.7/100; n = 6",
+            "A = P(1 + in) = 30000(1 + 0.067*6) = R42060.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 30000",
+            "P = A(1 + 0.067)^6",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_03",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 35000,
+        "annual_rate_percent": "9.1",
+        "years": 6,
+        "compounding_per_year": 1,
+        "periods": 6,
+        "expected_amount": "59022.36"
+      },
+      "variant_question": "A holiday costs R35000 now. Its cost is predicted to increase by 9.1% per annum. What will it cost in 6 years' time?",
+      "expected_answer": "A = R59022.36",
+      "expected": "A = R59022.36",
+      "demonstration": "P = R35000; r = 9.1/100; n = 6\nA = 35000(1 + 9.1/100)^6\nA = R59022.36",
+      "alternative_working": [
+        "A = 35000(1 + 0.091)^6",
+        "A = R59022.36"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 35000(1 + 9.1/100)^6",
+            "A=35000(1+0.091)^6"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=59022.36",
+            "59022.36"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 35000; i = 9.1/100; n = 6",
+            "A = P(1 + in) = 35000(1 + 0.091*6) = R54110.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 35000",
+            "P = A(1 + 0.091)^6",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_04",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 35000,
+        "annual_rate_percent": "9.1",
+        "years": 3,
+        "compounding_per_year": 1,
+        "periods": 3,
+        "expected_amount": "45450.88"
+      },
+      "variant_question": "A holiday costs R35000 now. Its cost is predicted to increase by 9.1% per annum. What will it cost in 3 years' time?",
+      "expected_answer": "A = R45450.88",
+      "expected": "A = R45450.88",
+      "demonstration": "P = R35000; r = 9.1/100; n = 3\nA = 35000(1 + 9.1/100)^3\nA = R45450.88",
+      "alternative_working": [
+        "A = 35000(1 + 0.091)^3",
+        "A = R45450.88"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 35000(1 + 9.1/100)^3",
+            "A=35000(1+0.091)^3"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=45450.88",
+            "45450.88"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 35000; i = 9.1/100; n = 3",
+            "A = P(1 + in) = 35000(1 + 0.091*3) = R44555.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 35000",
+            "P = A(1 + 0.091)^3",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_05",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 50000,
+        "annual_rate_percent": "6.7",
+        "years": 7,
+        "compounding_per_year": 1,
+        "periods": 7,
+        "expected_amount": "78726.50"
+      },
+      "variant_question": "A holiday costs R50000 now. Its cost is predicted to increase by 6.7% per annum. What will it cost in 7 years' time?",
+      "expected_answer": "A = R78726.50",
+      "expected": "A = R78726.50",
+      "demonstration": "P = R50000; r = 6.7/100; n = 7\nA = 50000(1 + 6.7/100)^7\nA = R78726.50",
+      "alternative_working": [
+        "A = 50000(1 + 0.067)^7",
+        "A = R78726.50"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 50000(1 + 6.7/100)^7",
+            "A=50000(1+0.067)^7"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=78726.50",
+            "78726.50"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 50000; i = 6.7/100; n = 7",
+            "A = P(1 + in) = 50000(1 + 0.067*7) = R73450.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 50000",
+            "P = A(1 + 0.067)^7",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_06",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 25000,
+        "annual_rate_percent": "9.1",
+        "years": 5,
+        "compounding_per_year": 1,
+        "periods": 5,
+        "expected_amount": "38642.37"
+      },
+      "variant_question": "A holiday costs R25000 now. Its cost is predicted to increase by 9.1% per annum. What will it cost in 5 years' time?",
+      "expected_answer": "A = R38642.37",
+      "expected": "A = R38642.37",
+      "demonstration": "P = R25000; r = 9.1/100; n = 5\nA = 25000(1 + 9.1/100)^5\nA = R38642.37",
+      "alternative_working": [
+        "A = 25000(1 + 0.091)^5",
+        "A = R38642.37"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 25000(1 + 9.1/100)^5",
+            "A=25000(1+0.091)^5"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=38642.37",
+            "38642.37"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 25000; i = 9.1/100; n = 5",
+            "A = P(1 + in) = 25000(1 + 0.091*5) = R36375.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 25000",
+            "P = A(1 + 0.091)^5",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_07",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 50000,
+        "annual_rate_percent": "7.8",
+        "years": 5,
+        "compounding_per_year": 1,
+        "periods": 5,
+        "expected_amount": "72788.67"
+      },
+      "variant_question": "A holiday costs R50000 now. Its cost is predicted to increase by 7.8% per annum. What will it cost in 5 years' time?",
+      "expected_answer": "A = R72788.67",
+      "expected": "A = R72788.67",
+      "demonstration": "P = R50000; r = 7.8/100; n = 5\nA = 50000(1 + 7.8/100)^5\nA = R72788.67",
+      "alternative_working": [
+        "A = 50000(1 + 0.078)^5",
+        "A = R72788.67"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 50000(1 + 7.8/100)^5",
+            "A=50000(1+0.078)^5"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=72788.67",
+            "72788.67"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 50000; i = 7.8/100; n = 5",
+            "A = P(1 + in) = 50000(1 + 0.078*5) = R69500.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 50000",
+            "P = A(1 + 0.078)^5",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_08",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 50000,
+        "annual_rate_percent": "6.7",
+        "years": 3,
+        "compounding_per_year": 1,
+        "periods": 3,
+        "expected_amount": "60738.39"
+      },
+      "variant_question": "A holiday costs R50000 now. Its cost is predicted to increase by 6.7% per annum. What will it cost in 3 years' time?",
+      "expected_answer": "A = R60738.39",
+      "expected": "A = R60738.39",
+      "demonstration": "P = R50000; r = 6.7/100; n = 3\nA = 50000(1 + 6.7/100)^3\nA = R60738.39",
+      "alternative_working": [
+        "A = 50000(1 + 0.067)^3",
+        "A = R60738.39"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 50000(1 + 6.7/100)^3",
+            "A=50000(1+0.067)^3"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=60738.39",
+            "60738.39"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 50000; i = 6.7/100; n = 3",
+            "A = P(1 + in) = 50000(1 + 0.067*3) = R60050.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 50000",
+            "P = A(1 + 0.067)^3",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_09",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 45000,
+        "annual_rate_percent": "6.7",
+        "years": 6,
+        "compounding_per_year": 1,
+        "periods": 6,
+        "expected_amount": "66404.73"
+      },
+      "variant_question": "A holiday costs R45000 now. Its cost is predicted to increase by 6.7% per annum. What will it cost in 6 years' time?",
+      "expected_answer": "A = R66404.73",
+      "expected": "A = R66404.73",
+      "demonstration": "P = R45000; r = 6.7/100; n = 6\nA = 45000(1 + 6.7/100)^6\nA = R66404.73",
+      "alternative_working": [
+        "A = 45000(1 + 0.067)^6",
+        "A = R66404.73"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 45000(1 + 6.7/100)^6",
+            "A=45000(1+0.067)^6"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=66404.73",
+            "66404.73"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 45000; i = 6.7/100; n = 6",
+            "A = P(1 + in) = 45000(1 + 0.067*6) = R63090.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 45000",
+            "P = A(1 + 0.067)^6",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_10",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 25000,
+        "annual_rate_percent": "7.8",
+        "years": 6,
+        "compounding_per_year": 1,
+        "periods": 6,
+        "expected_amount": "39233.10"
+      },
+      "variant_question": "A holiday costs R25000 now. Its cost is predicted to increase by 7.8% per annum. What will it cost in 6 years' time?",
+      "expected_answer": "A = R39233.10",
+      "expected": "A = R39233.10",
+      "demonstration": "P = R25000; r = 7.8/100; n = 6\nA = 25000(1 + 7.8/100)^6\nA = R39233.10",
+      "alternative_working": [
+        "A = 25000(1 + 0.078)^6",
+        "A = R39233.10"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 25000(1 + 7.8/100)^6",
+            "A=25000(1+0.078)^6"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=39233.10",
+            "39233.10"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 25000; i = 7.8/100; n = 6",
+            "A = P(1 + in) = 25000(1 + 0.078*6) = R36700.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 25000",
+            "P = A(1 + 0.078)^6",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_11",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 45000,
+        "annual_rate_percent": "9.1",
+        "years": 3,
+        "compounding_per_year": 1,
+        "periods": 3,
+        "expected_amount": "58436.85"
+      },
+      "variant_question": "A holiday costs R45000 now. Its cost is predicted to increase by 9.1% per annum. What will it cost in 3 years' time?",
+      "expected_answer": "A = R58436.85",
+      "expected": "A = R58436.85",
+      "demonstration": "P = R45000; r = 9.1/100; n = 3\nA = 45000(1 + 9.1/100)^3\nA = R58436.85",
+      "alternative_working": [
+        "A = 45000(1 + 0.091)^3",
+        "A = R58436.85"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 45000(1 + 9.1/100)^3",
+            "A=45000(1+0.091)^3"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=58436.85",
+            "58436.85"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 45000; i = 9.1/100; n = 3",
+            "A = P(1 + in) = 45000(1 + 0.091*3) = R57285.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 45000",
+            "P = A(1 + 0.091)^3",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_12",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 30000,
+        "annual_rate_percent": "8.3",
+        "years": 7,
+        "compounding_per_year": 1,
+        "periods": 7,
+        "expected_amount": "52422.83"
+      },
+      "variant_question": "A holiday costs R30000 now. Its cost is predicted to increase by 8.3% per annum. What will it cost in 7 years' time?",
+      "expected_answer": "A = R52422.83",
+      "expected": "A = R52422.83",
+      "demonstration": "P = R30000; r = 8.3/100; n = 7\nA = 30000(1 + 8.3/100)^7\nA = R52422.83",
+      "alternative_working": [
+        "A = 30000(1 + 0.083)^7",
+        "A = R52422.83"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 30000(1 + 8.3/100)^7",
+            "A=30000(1+0.083)^7"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=52422.83",
+            "52422.83"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 30000; i = 8.3/100; n = 7",
+            "A = P(1 + in) = 30000(1 + 0.083*7) = R47430.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 30000",
+            "P = A(1 + 0.083)^7",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_13",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 25000,
+        "annual_rate_percent": "7.8",
+        "years": 3,
+        "compounding_per_year": 1,
+        "periods": 3,
+        "expected_amount": "31318.16"
+      },
+      "variant_question": "A holiday costs R25000 now. Its cost is predicted to increase by 7.8% per annum. What will it cost in 3 years' time?",
+      "expected_answer": "A = R31318.16",
+      "expected": "A = R31318.16",
+      "demonstration": "P = R25000; r = 7.8/100; n = 3\nA = 25000(1 + 7.8/100)^3\nA = R31318.16",
+      "alternative_working": [
+        "A = 25000(1 + 0.078)^3",
+        "A = R31318.16"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 25000(1 + 7.8/100)^3",
+            "A=25000(1+0.078)^3"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=31318.16",
+            "31318.16"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 25000; i = 7.8/100; n = 3",
+            "A = P(1 + in) = 25000(1 + 0.078*3) = R30850.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 25000",
+            "P = A(1 + 0.078)^3",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_14",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 25000,
+        "annual_rate_percent": "7.8",
+        "years": 7,
+        "compounding_per_year": 1,
+        "periods": 7,
+        "expected_amount": "42293.28"
+      },
+      "variant_question": "A holiday costs R25000 now. Its cost is predicted to increase by 7.8% per annum. What will it cost in 7 years' time?",
+      "expected_answer": "A = R42293.28",
+      "expected": "A = R42293.28",
+      "demonstration": "P = R25000; r = 7.8/100; n = 7\nA = 25000(1 + 7.8/100)^7\nA = R42293.28",
+      "alternative_working": [
+        "A = 25000(1 + 0.078)^7",
+        "A = R42293.28"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 25000(1 + 7.8/100)^7",
+            "A=25000(1+0.078)^7"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=42293.28",
+            "42293.28"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 25000; i = 7.8/100; n = 7",
+            "A = P(1 + in) = 25000(1 + 0.078*7) = R38650.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 25000",
+            "P = A(1 + 0.078)^7",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_15",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 30000,
+        "annual_rate_percent": "9.1",
+        "years": 5,
+        "compounding_per_year": 1,
+        "periods": 5,
+        "expected_amount": "46370.84"
+      },
+      "variant_question": "A holiday costs R30000 now. Its cost is predicted to increase by 9.1% per annum. What will it cost in 5 years' time?",
+      "expected_answer": "A = R46370.84",
+      "expected": "A = R46370.84",
+      "demonstration": "P = R30000; r = 9.1/100; n = 5\nA = 30000(1 + 9.1/100)^5\nA = R46370.84",
+      "alternative_working": [
+        "A = 30000(1 + 0.091)^5",
+        "A = R46370.84"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 30000(1 + 9.1/100)^5",
+            "A=30000(1+0.091)^5"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=46370.84",
+            "46370.84"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 30000; i = 9.1/100; n = 5",
+            "A = P(1 + in) = 30000(1 + 0.091*5) = R43650.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 30000",
+            "P = A(1 + 0.091)^5",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_16",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 50000,
+        "annual_rate_percent": "9.1",
+        "years": 3,
+        "compounding_per_year": 1,
+        "periods": 3,
+        "expected_amount": "64929.83"
+      },
+      "variant_question": "A holiday costs R50000 now. Its cost is predicted to increase by 9.1% per annum. What will it cost in 3 years' time?",
+      "expected_answer": "A = R64929.83",
+      "expected": "A = R64929.83",
+      "demonstration": "P = R50000; r = 9.1/100; n = 3\nA = 50000(1 + 9.1/100)^3\nA = R64929.83",
+      "alternative_working": [
+        "A = 50000(1 + 0.091)^3",
+        "A = R64929.83"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 50000(1 + 9.1/100)^3",
+            "A=50000(1+0.091)^3"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=64929.83",
+            "64929.83"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 50000; i = 9.1/100; n = 3",
+            "A = P(1 + in) = 50000(1 + 0.091*3) = R63650.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 50000",
+            "P = A(1 + 0.091)^3",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_17",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 40000,
+        "annual_rate_percent": "9.1",
+        "years": 4,
+        "compounding_per_year": 1,
+        "periods": 4,
+        "expected_amount": "56670.75"
+      },
+      "variant_question": "A holiday costs R40000 now. Its cost is predicted to increase by 9.1% per annum. What will it cost in 4 years' time?",
+      "expected_answer": "A = R56670.75",
+      "expected": "A = R56670.75",
+      "demonstration": "P = R40000; r = 9.1/100; n = 4\nA = 40000(1 + 9.1/100)^4\nA = R56670.75",
+      "alternative_working": [
+        "A = 40000(1 + 0.091)^4",
+        "A = R56670.75"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 40000(1 + 9.1/100)^4",
+            "A=40000(1+0.091)^4"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=56670.75",
+            "56670.75"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 40000; i = 9.1/100; n = 4",
+            "A = P(1 + in) = 40000(1 + 0.091*4) = R54560.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 40000",
+            "P = A(1 + 0.091)^4",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_18",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 45000,
+        "annual_rate_percent": "5.6",
+        "years": 3,
+        "compounding_per_year": 1,
+        "periods": 3,
+        "expected_amount": "52991.26"
+      },
+      "variant_question": "A holiday costs R45000 now. Its cost is predicted to increase by 5.6% per annum. What will it cost in 3 years' time?",
+      "expected_answer": "A = R52991.26",
+      "expected": "A = R52991.26",
+      "demonstration": "P = R45000; r = 5.6/100; n = 3\nA = 45000(1 + 5.6/100)^3\nA = R52991.26",
+      "alternative_working": [
+        "A = 45000(1 + 0.056)^3",
+        "A = R52991.26"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 45000(1 + 5.6/100)^3",
+            "A=45000(1+0.056)^3"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=52991.26",
+            "52991.26"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 45000; i = 5.6/100; n = 3",
+            "A = P(1 + in) = 45000(1 + 0.056*3) = R52560.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 45000",
+            "P = A(1 + 0.056)^3",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_19",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 30000,
+        "annual_rate_percent": "7.8",
+        "years": 5,
+        "compounding_per_year": 1,
+        "periods": 5,
+        "expected_amount": "43673.20"
+      },
+      "variant_question": "A holiday costs R30000 now. Its cost is predicted to increase by 7.8% per annum. What will it cost in 5 years' time?",
+      "expected_answer": "A = R43673.20",
+      "expected": "A = R43673.20",
+      "demonstration": "P = R30000; r = 7.8/100; n = 5\nA = 30000(1 + 7.8/100)^5\nA = R43673.20",
+      "alternative_working": [
+        "A = 30000(1 + 0.078)^5",
+        "A = R43673.20"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 30000(1 + 7.8/100)^5",
+            "A=30000(1+0.078)^5"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=43673.20",
+            "43673.20"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 30000; i = 7.8/100; n = 5",
+            "A = P(1 + in) = 30000(1 + 0.078*5) = R41700.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 30000",
+            "P = A(1 + 0.078)^5",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_20",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 40000,
+        "annual_rate_percent": "7.8",
+        "years": 4,
+        "compounding_per_year": 1,
+        "periods": 4,
+        "expected_amount": "54017.57"
+      },
+      "variant_question": "A holiday costs R40000 now. Its cost is predicted to increase by 7.8% per annum. What will it cost in 4 years' time?",
+      "expected_answer": "A = R54017.57",
+      "expected": "A = R54017.57",
+      "demonstration": "P = R40000; r = 7.8/100; n = 4\nA = 40000(1 + 7.8/100)^4\nA = R54017.57",
+      "alternative_working": [
+        "A = 40000(1 + 0.078)^4",
+        "A = R54017.57"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 40000(1 + 7.8/100)^4",
+            "A=40000(1+0.078)^4"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=54017.57",
+            "54017.57"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 40000; i = 7.8/100; n = 4",
+            "A = P(1 + in) = 40000(1 + 0.078*4) = R52480.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 40000",
+            "P = A(1 + 0.078)^4",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_21",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 35000,
+        "annual_rate_percent": "5.6",
+        "years": 6,
+        "compounding_per_year": 1,
+        "periods": 6,
+        "expected_amount": "48534.61"
+      },
+      "variant_question": "A holiday costs R35000 now. Its cost is predicted to increase by 5.6% per annum. What will it cost in 6 years' time?",
+      "expected_answer": "A = R48534.61",
+      "expected": "A = R48534.61",
+      "demonstration": "P = R35000; r = 5.6/100; n = 6\nA = 35000(1 + 5.6/100)^6\nA = R48534.61",
+      "alternative_working": [
+        "A = 35000(1 + 0.056)^6",
+        "A = R48534.61"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 35000(1 + 5.6/100)^6",
+            "A=35000(1+0.056)^6"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=48534.61",
+            "48534.61"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 35000; i = 5.6/100; n = 6",
+            "A = P(1 + in) = 35000(1 + 0.056*6) = R46760.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 35000",
+            "P = A(1 + 0.056)^6",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_22",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 35000,
+        "annual_rate_percent": "7.8",
+        "years": 6,
+        "compounding_per_year": 1,
+        "periods": 6,
+        "expected_amount": "54926.33"
+      },
+      "variant_question": "A holiday costs R35000 now. Its cost is predicted to increase by 7.8% per annum. What will it cost in 6 years' time?",
+      "expected_answer": "A = R54926.33",
+      "expected": "A = R54926.33",
+      "demonstration": "P = R35000; r = 7.8/100; n = 6\nA = 35000(1 + 7.8/100)^6\nA = R54926.33",
+      "alternative_working": [
+        "A = 35000(1 + 0.078)^6",
+        "A = R54926.33"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 35000(1 + 7.8/100)^6",
+            "A=35000(1+0.078)^6"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=54926.33",
+            "54926.33"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 35000; i = 7.8/100; n = 6",
+            "A = P(1 + in) = 35000(1 + 0.078*6) = R51380.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 35000",
+            "P = A(1 + 0.078)^6",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_23",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 40000,
+        "annual_rate_percent": "9.1",
+        "years": 6,
+        "compounding_per_year": 1,
+        "periods": 6,
+        "expected_amount": "67454.12"
+      },
+      "variant_question": "A holiday costs R40000 now. Its cost is predicted to increase by 9.1% per annum. What will it cost in 6 years' time?",
+      "expected_answer": "A = R67454.12",
+      "expected": "A = R67454.12",
+      "demonstration": "P = R40000; r = 9.1/100; n = 6\nA = 40000(1 + 9.1/100)^6\nA = R67454.12",
+      "alternative_working": [
+        "A = 40000(1 + 0.091)^6",
+        "A = R67454.12"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 40000(1 + 9.1/100)^6",
+            "A=40000(1+0.091)^6"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=67454.12",
+            "67454.12"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 40000; i = 9.1/100; n = 6",
+            "A = P(1 + in) = 40000(1 + 0.091*6) = R61840.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 40000",
+            "P = A(1 + 0.091)^6",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_24",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 25000,
+        "annual_rate_percent": "9.1",
+        "years": 4,
+        "compounding_per_year": 1,
+        "periods": 4,
+        "expected_amount": "35419.22"
+      },
+      "variant_question": "A holiday costs R25000 now. Its cost is predicted to increase by 9.1% per annum. What will it cost in 4 years' time?",
+      "expected_answer": "A = R35419.22",
+      "expected": "A = R35419.22",
+      "demonstration": "P = R25000; r = 9.1/100; n = 4\nA = 25000(1 + 9.1/100)^4\nA = R35419.22",
+      "alternative_working": [
+        "A = 25000(1 + 0.091)^4",
+        "A = R35419.22"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 25000(1 + 9.1/100)^4",
+            "A=25000(1+0.091)^4"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=35419.22",
+            "35419.22"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 25000; i = 9.1/100; n = 4",
+            "A = P(1 + in) = 25000(1 + 0.091*4) = R34100.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 25000",
+            "P = A(1 + 0.091)^4",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_25",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 35000,
+        "annual_rate_percent": "8.3",
+        "years": 5,
+        "compounding_per_year": 1,
+        "periods": 5,
+        "expected_amount": "52144.72"
+      },
+      "variant_question": "A holiday costs R35000 now. Its cost is predicted to increase by 8.3% per annum. What will it cost in 5 years' time?",
+      "expected_answer": "A = R52144.72",
+      "expected": "A = R52144.72",
+      "demonstration": "P = R35000; r = 8.3/100; n = 5\nA = 35000(1 + 8.3/100)^5\nA = R52144.72",
+      "alternative_working": [
+        "A = 35000(1 + 0.083)^5",
+        "A = R52144.72"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 35000(1 + 8.3/100)^5",
+            "A=35000(1+0.083)^5"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=52144.72",
+            "52144.72"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 35000; i = 8.3/100; n = 5",
+            "A = P(1 + in) = 35000(1 + 0.083*5) = R49525.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 35000",
+            "P = A(1 + 0.083)^5",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_26",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 45000,
+        "annual_rate_percent": "7.8",
+        "years": 6,
+        "compounding_per_year": 1,
+        "periods": 6,
+        "expected_amount": "70619.57"
+      },
+      "variant_question": "A holiday costs R45000 now. Its cost is predicted to increase by 7.8% per annum. What will it cost in 6 years' time?",
+      "expected_answer": "A = R70619.57",
+      "expected": "A = R70619.57",
+      "demonstration": "P = R45000; r = 7.8/100; n = 6\nA = 45000(1 + 7.8/100)^6\nA = R70619.57",
+      "alternative_working": [
+        "A = 45000(1 + 0.078)^6",
+        "A = R70619.57"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 45000(1 + 7.8/100)^6",
+            "A=45000(1+0.078)^6"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=70619.57",
+            "70619.57"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 45000; i = 7.8/100; n = 6",
+            "A = P(1 + in) = 45000(1 + 0.078*6) = R66060.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 45000",
+            "P = A(1 + 0.078)^6",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_27",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 30000,
+        "annual_rate_percent": "6.7",
+        "years": 4,
+        "compounding_per_year": 1,
+        "periods": 4,
+        "expected_amount": "38884.72"
+      },
+      "variant_question": "A holiday costs R30000 now. Its cost is predicted to increase by 6.7% per annum. What will it cost in 4 years' time?",
+      "expected_answer": "A = R38884.72",
+      "expected": "A = R38884.72",
+      "demonstration": "P = R30000; r = 6.7/100; n = 4\nA = 30000(1 + 6.7/100)^4\nA = R38884.72",
+      "alternative_working": [
+        "A = 30000(1 + 0.067)^4",
+        "A = R38884.72"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 30000(1 + 6.7/100)^4",
+            "A=30000(1+0.067)^4"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=38884.72",
+            "38884.72"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 30000; i = 6.7/100; n = 4",
+            "A = P(1 + in) = 30000(1 + 0.067*4) = R38040.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 30000",
+            "P = A(1 + 0.067)^4",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_28",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 40000,
+        "annual_rate_percent": "6.7",
+        "years": 5,
+        "compounding_per_year": 1,
+        "periods": 5,
+        "expected_amount": "55319.99"
+      },
+      "variant_question": "A holiday costs R40000 now. Its cost is predicted to increase by 6.7% per annum. What will it cost in 5 years' time?",
+      "expected_answer": "A = R55319.99",
+      "expected": "A = R55319.99",
+      "demonstration": "P = R40000; r = 6.7/100; n = 5\nA = 40000(1 + 6.7/100)^5\nA = R55319.99",
+      "alternative_working": [
+        "A = 40000(1 + 0.067)^5",
+        "A = R55319.99"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 40000(1 + 6.7/100)^5",
+            "A=40000(1+0.067)^5"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=55319.99",
+            "55319.99"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 40000; i = 6.7/100; n = 5",
+            "A = P(1 + in) = 40000(1 + 0.067*5) = R53400.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 40000",
+            "P = A(1 + 0.067)^5",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_29",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 30000,
+        "annual_rate_percent": "9.1",
+        "years": 4,
+        "compounding_per_year": 1,
+        "periods": 4,
+        "expected_amount": "42503.07"
+      },
+      "variant_question": "A holiday costs R30000 now. Its cost is predicted to increase by 9.1% per annum. What will it cost in 4 years' time?",
+      "expected_answer": "A = R42503.07",
+      "expected": "A = R42503.07",
+      "demonstration": "P = R30000; r = 9.1/100; n = 4\nA = 30000(1 + 9.1/100)^4\nA = R42503.07",
+      "alternative_working": [
+        "A = 30000(1 + 0.091)^4",
+        "A = R42503.07"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 30000(1 + 9.1/100)^4",
+            "A=30000(1+0.091)^4"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=42503.07",
+            "42503.07"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 30000; i = 9.1/100; n = 4",
+            "A = P(1 + in) = 30000(1 + 0.091*4) = R40920.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 30000",
+            "P = A(1 + 0.091)^4",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2025_P1_Q7.1_FIN_30",
+      "source_question_id": "2025_P1_Q7",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 40000,
+        "annual_rate_percent": "8.3",
+        "years": 5,
+        "compounding_per_year": 1,
+        "periods": 5,
+        "expected_amount": "59593.96"
+      },
+      "variant_question": "A holiday costs R40000 now. Its cost is predicted to increase by 8.3% per annum. What will it cost in 5 years' time?",
+      "expected_answer": "A = R59593.96",
+      "expected": "A = R59593.96",
+      "demonstration": "P = R40000; r = 8.3/100; n = 5\nA = 40000(1 + 8.3/100)^5\nA = R59593.96",
+      "alternative_working": [
+        "A = 40000(1 + 0.083)^5",
+        "A = R59593.96"
+      ],
+      "memo_marks": [
+        "1 mark: substitution into compound-growth formula",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into the compound-growth formula",
+          "marks": 1,
+          "forms": [
+            "A = 40000(1 + 8.3/100)^5",
+            "A=40000(1+0.083)^5"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "State the future cost",
+          "marks": 1,
+          "forms": [
+            "A=59593.96",
+            "59593.96"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_SIMPLE_VS_COMPOUND",
+          "working": [
+            "P = 40000; i = 8.3/100; n = 5",
+            "A = P(1 + in) = 40000(1 + 0.083*5) = R56600.00"
+          ],
+          "expected_misconception_id": "M_FIN_SIMPLE_VS_COMPOUND"
+        },
+        {
+          "misconception_id": "M_FIN_AMOUNT_ROLE_SWAP",
+          "working": [
+            "A = 40000",
+            "P = A(1 + 0.083)^5",
+            "I used P for the future amount and A for today's amount."
+          ],
+          "expected_misconception_id": "M_FIN_AMOUNT_ROLE_SWAP"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    }
+  ]
+}

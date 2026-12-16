@@ -11,6 +11,23 @@ if not CLI.exists():
 
 src = CLI.read_text(encoding="utf-8")
 
+required_evidence_guards = (
+    "class EvidenceUnavailableError",
+    "def _evidence_query_error",
+    "raise _evidence_query_error",
+    "def _evidence_coverage_note",
+)
+missing_evidence_guards = [
+    guard for guard in required_evidence_guards if guard not in src
+]
+if missing_evidence_guards or "decisions = []" in src:
+    missing = ", ".join(missing_evidence_guards) or "unsafe empty fallback"
+    print(
+        "ERROR: refusing to patch a CLI without fail-closed evidence handling "
+        f"and coverage reporting ({missing})."
+    )
+    sys.exit(1)
+
 if "def _render_from_node" in src:
     print("Already patched (found _render_from_node). Nothing to do.")
     sys.exit(0)
@@ -32,18 +49,21 @@ NEW_CODE = '''def generate_class_view(learner_ids=None, days=30, use_node=None, 
     if use_node is True or (use_node is None and node_id):
         try:
             sys.path.insert(0, str(ROOT))
-            from src.tutor.cohort_nodes import get_node, list_members
+            from src.tutor.cohort_nodes import get_node
             target_node = node_id or "default_class"
             node = get_node(target_node)
             if node:
                 computed = datetime.fromisoformat(node["computed_at"].replace("Z", "+00:00"))
                 age = (datetime.now(timezone.utc) - computed).total_seconds()
-                is_fresh = age < 86400
+                is_fresh = node.get("freshness_status") == "fresh" and age < 86400
                 if is_fresh:
-                    members = list_members(target_node)
-                    return _render_from_node(node, members, days)
-                elif use_node is True:
-                    print(f"  [node {target_node} is stale ({age/3600:.1f}h) - using raw]")
+                    return _render_from_node(node, [], days)
+                else:
+                    print(
+                        f"  [node {target_node} is "
+                        f"{node.get('freshness_status', 'unknown')} "
+                        f"({age/3600:.1f}h old) - using raw]"
+                    )
         except Exception as e:
             print(f"  [node read failed: {e} - falling back to raw]")
 
@@ -63,7 +83,10 @@ NEW_CODE = '''def generate_class_view(learner_ids=None, days=30, use_node=None, 
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     class_agg = aggregate_class(summaries, days)
     class_plan = build_class_plan(summaries, class_agg, days, data_version=ts)
+    class_plan["source_missing"] = []
+    class_plan["source_coverage_status"] = "complete"
     md = render_class_brief(class_plan)
+    md += _evidence_coverage_note(class_plan["source_missing"])
 
     PLANS_DIR.mkdir(parents=True, exist_ok=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -83,6 +106,13 @@ def _render_from_node(node, member_ids, days):
         "plan_version": "1.3-node",
         "generated_at": node["computed_at"],
         "data_version": node["data_version"],
+        "source_generation": node.get("source_generation"),
+        "freshness_status": node.get("freshness_status", "unknown"),
+        "source_missing": node.get("source_missing"),
+        "source_coverage_status": (
+            "unknown" if node.get("source_missing") is None else
+            "incomplete" if node.get("source_missing") else "complete"
+        ),
         "source": "node",
         "scope": "cohort",
         "window_days": days,
@@ -120,6 +150,7 @@ def _render_from_node(node, member_ids, days):
         "thresholds": node.get("threshold_snapshot", {}),
     }
     md = render_class_brief(plan)
+    md += _evidence_coverage_note(plan["source_missing"])
 
     PLANS_DIR.mkdir(parents=True, exist_ok=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -131,9 +162,29 @@ def _render_from_node(node, member_ids, days):
     brief_path.write_text(md, encoding="utf-8")
     return md, plan_path, brief_path
 
+
+def _evidence_coverage_note(source_missing):
+    if source_missing is None:
+        detail = (
+            "**Evidence coverage unknown.** Missing-source metadata was not "
+            "available; absence must not be interpreted as zero observations."
+        )
+    elif source_missing:
+        sources = ", ".join(f"`{source}`" for source in source_missing)
+        detail = (
+            f"**Incomplete evidence.** Unavailable source table(s): {sources}. "
+            "Their absence must not be interpreted as zero observations."
+        )
+    else:
+        detail = (
+            "**Evidence sources available.** A zero record count means no "
+            "records were observed in an available source."
+        )
+    return f"\\n\\n## Evidence coverage\\n\\n{detail}\\n"
+
 '''
 
-new_src, n = pat.subn(NEW_CODE, src, count=1)
+new_src, n = pat.subn(lambda _match: NEW_CODE, src, count=1)
 if n == 0:
     print("FAIL: generate_class_view pattern didn't match")
     sys.exit(1)

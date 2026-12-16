@@ -1,0 +1,96 @@
+{
+  "question_id": "2024_P1_Q7",
+  "source": {
+    "exam": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "memorandum": "data/raw/memos/2024_nov_p1_memo_maths.pdf",
+    "question_page": 7,
+    "memo_page": 11,
+    "memo_pages": [11, 12, 13]
+  },
+  "foundation_text": "Match the interest rate to the compounding period, then count every quarter.",
+  "subquestions": {
+    "7.1": {
+      "question_id": "2024_P1_Q7.1",
+      "skill_id": "finance.compound",
+      "question_text": "Mary's grandparents deposited R5 000 into a savings account on the day she was born. The account pays interest at a rate of 6.8% p.a., compounded quarterly. Calculate the accumulated amount in this account on Mary's 16th birthday.",
+      "paper_reads": "Calculate the accumulated amount after 16 years at 6.8% p.a. compounded quarterly.",
+      "variant_question": "Mary's grandparents deposited R5 000 into a savings account on the day she was born. The account pays interest at 6.8% p.a., compounded quarterly. Calculate the accumulated amount on Mary's 16th birthday.",
+      "expected_answer": "A = R14 706.56",
+      "expected": "R14 706.56",
+      "demonstration": "i = 6.8/400 = 0.017 per quarter; n = 16 × 4 = 64\nA = 5 000(1 + 0.017)^64\nA = R14 706.56",
+      "memo_marks": [
+        "1 mark: state the periodic rate i and number of periods n",
+        "1 mark: substitute into the compound-interest formula",
+        "1 mark: accumulated amount R14 706.56"
+      ],
+      "fast_path": "Use A = P(1+i)^n with i = 6.8/400 and n = 64 quarters.",
+      "hack": "Write the quarterly rate and number of quarters before substituting into A=P(1+i)^n.",
+      "trap": "Using 16 as the exponent counts years rather than quarterly periods; using 6.8/100 as the periodic rate ignores quarterly compounding.",
+      "fatal_error": "The 2024 DBE diagnostic row reports both omission of quarterly compounding and using 16 rather than 64 periods. It does not identify the cause for an individual learner.",
+      "teaching_objective_ids": ["TO_2024_P1_Q7_1_COMPOUND_FREQUENCY_V1"],
+      "presentation": "Show i and n first, then the formula substitution, then round the final amount to cents.",
+      "answer_book_layout": [
+        "i = 6.8/400 = 0.017 and n = 16 × 4 = 64",
+        "A = 5 000(1 + 0.017)^64",
+        "A = R14 706.56"
+      ],
+      "diagram_status": "not_required"
+    },
+    "7.2": {
+      "question_id": "2024_P1_Q7.2",
+      "skill_id": "finance.simple_interest",
+      "question_text": "After 4 years, the value of a printer was half of its original value. Determine the rate at which it depreciated over this period, if depreciation was calculated according to a straight-line method.",
+      "paper_reads": "After 4 years, the printer is worth half its original value. Find the straight-line depreciation rate.",
+      "variant_question": "After 4 years the printer's value is half its original value. Find the annual straight-line depreciation rate.",
+      "expected": "r = 12.5% p.a.",
+      "demonstration": "A=P(1-in)\nP/2=P(1-4i)\n1/2=1-4i, so i=1/8=12.5% p.a.",
+      "memo_marks": ["1 mark for substituting into the straight-line formula", "1 mark for 12.5% per annum"],
+      "alternative_demonstration": "Official memorandum alternative: Straight-line depreciation distributes the 50% loss evenly across the four years. Annual rate = 50% / 4 = 12.5% p.a.",
+      "fast_path": "A straight-line fall of 50% over 4 years is 50%/4=12.5% per year.",
+      "hack": "Divide the total loss of original value equally across the years.",
+      "fatal_error": "Straight-line depreciation subtracts the same fraction of the original value each year; do not use compound depreciation.",
+      "trap": "The total decrease is 50%, not the annual decrease.",
+      "presentation": "State the simple depreciation relation and solve for the annual rate.",
+      "answer_book_layout": ["P/2=P(1-4i)", "1/2=1-4i", "i=12.5% p.a."],
+      "diagram_status": "not_required",
+      "teaching_objective_ids": ["TO_2024_P1_Q7_2_STRAIGHT_LINE_RATE_V1"]
+    },
+    "7.3.1": {
+      "question_id": "2024_P1_Q7.3.1",
+      "skill_id": "finance.loan.interest",
+      "question_text": "A loan of R100 000 is repaid over 5 years in monthly instalments of R2 300.98. Calculate the total interest paid over the 5 years.",
+      "paper_reads": "Calculate the total interest paid over five years.",
+      "variant_question": "For the loan, calculate total repayments and subtract the original amount borrowed to find interest paid.",
+      "expected": "R38 058.80",
+      "demonstration": "Number of monthly payments = 5(12)=60.\nTotal paid = R2 300.98(60)=R138 058.80.\nInterest = R138 058.80-R100 000=R38 058.80.",
+      "memo_marks": ["1 mark for total repayments R138 058.80", "1 mark for subtracting principal to get R38 058.80 interest"],
+      "fast_path": "Total interest = monthly payment × 60 − original principal.",
+      "hack": "Count every monthly payment, then subtract the amount borrowed.",
+      "fatal_error": "The total instalments include repayment of principal; do not call the entire R138 058.80 interest.",
+      "trap": "Count 60 monthly payments across 5 years.",
+      "presentation": "Show total repayments first, then subtract the original loan.",
+      "answer_book_layout": ["2 300.98×60=138 058.80", "Interest=138 058.80−100 000", "Interest=R38 058.80"],
+      "diagram_status": "not_required",
+      "teaching_objective_ids": ["TO_2024_P1_Q7_31_INTEREST_COMPONENT_V1"]
+    },
+    "7.3.2": {
+      "question_id": "2024_P1_Q7.3.2",
+      "skill_id": "finance.loan.n",
+      "question_text": "After 2 years, Tshepo pays his R2 300.98 monthly instalment and an additional R20 000 into the loan. He continues the original monthly instalment. Determine how many months earlier the loan will be repaid.",
+      "paper_reads": "A R20 000 additional payment is made after two years; determine months saved.",
+      "variant_question": "Find the balance after 24 monthly payments, subtract the extra payment, solve for the new remaining term, and compare with the original 36 months remaining.",
+      "expected": "12 months earlier",
+      "demonstration": "Official method A — present value of the 36 remaining instalments.\ni=13.5/1200=0.01125 per month; n=60-24=36.\nBalance before the extra payment = 2300.98[1-(1.01125)^(-36)]/0.01125 = R67 804.94.\nBalance after the R20 000 extra payment = R47 804.94.\nSolve 47 804.94=2300.98[1-(1.01125)^(-n)]/0.01125 to get n≈23.83.\nMonths saved=36-23.83≈12 months.",
+      "alternative_demonstration": "Official method B — accumulate the loan and 24 instalments to the payment date.\nA=100000(1.01125)^24=R130 799.12.\nF=2300.98[(1.01125)^24-1]/0.01125=R62 993.92.\nBalance before extra payment=A-F=R67 805.20; after R20 000 extra payment it is R47 805.20.\nSolving 47 805.20=2300.98[1-(1.01125)^(-n)]/0.01125 gives n≈23.80.\nMonths saved=36-23.80≈12 months.\n\nOfficial method C — discount the R20 000 lump sum and the annuity to the loan date.\ni=13.5/1200=0.01125; the lump sum is paid at month 24.\n100000=2300.98[1-(1.01125)^(-n)]/0.01125+20000(1.01125)^(-24).\nThe present value assigned to the instalments is about R84 709.38, giving n≈47.80 months from the start of the repayments.\n60-47.80≈12 months earlier.",
+      "memo_marks": ["Official method A (7 marks): monthly rate and 36 remaining months; present-value annuity substitution; balance R67 804.94; subtract R20 000; solve n≈23.83; compare with 36; conclude 12 months earlier.", "Official method B (7 marks): n=24 and monthly rate; future value of loan and paid instalments; balance R67 805.20; subtract R20 000; solve n≈23.80; compare with 36; conclude 12 months earlier.", "Official method C (7 marks): monthly rate and n=24 for the lump-sum date; substitute the annuity and discounted lump sum into the principal equation; simplify the annuity present value to about R84 709.38; solve n≈47.80 months from the start; compare with the original 60 months and conclude about 12 months earlier."],
+      "fast_path": "The balance after two years is about R67 804.94. Subtract R20 000, solve the remaining-payment annuity, then compare with the original 36 months remaining.",
+      "hack": "Find the balance on the top-up date, subtract R20 000, and solve for the new number of payments.",
+      "fatal_error": "Do not subtract the extra payment from the original R100 000; first calculate the balance at the payment date.",
+      "trap": "The comparison is against the 36 scheduled months left after two years, not against the full 60 months.",
+      "presentation": "Show the payment-date balance, lump-sum reduction, new term, then months saved.",
+      "answer_book_layout": ["Method A: i=13.5/1200; n=36; balance=R67 804.94", "After extra payment=R47 804.94; solve n≈23.83", "36−23.83≈12 months earlier", "Method B: A−F=R67 805.20; after extra payment=R47 805.20; solve n≈23.80", "Method C: 100000=2300.98[1−(1.01125)^(-n)]/0.01125+20000(1.01125)^(-24); n≈47.80", "60−47.80≈12 months earlier"],
+      "diagram_status": "not_required",
+      "teaching_objective_ids": ["TO_2024_P1_Q7_32_LUMP_SUM_BALANCE_V1"]
+    }
+  }
+}

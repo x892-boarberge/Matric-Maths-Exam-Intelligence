@@ -1,18 +1,19 @@
 """
 Teaching objectives runtime.
 
-Each objective is sourced from a DBE recommendation. It is not a hint
-and it is not a quote shown to the learner. It is a short lesson
-Tanaka delivers at the point of need, tests with a probe, and then
-hands the original problem back.
+Shared objectives may be sourced from DBE recommendations. Question-scoped
+objectives identify educator-authored hypothetical errors explicitly. An
+objective is a short lesson Tanaka delivers at the point of need, tests with
+a probe, and then hands the original problem back.
 
 Public:
-    find_for(misconception_id) -> dict | None
+    find_for(misconception_id, question_id=None) -> dict | None
     teach(objective)           -> dict   (interactive; returns outcome)
 """
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Optional
 
@@ -24,11 +25,11 @@ _CACHE: Optional[dict] = None
 
 
 def _load_all() -> dict:
-    """Return {misconception_id: objective_dict}, cached."""
+    """Return separate shared and question-scoped objective indexes."""
     global _CACHE
     if _CACHE is not None:
         return _CACHE
-    out = {}
+    out = {"generic": {}, "question": {}}
     if not OBJ_DIR.exists():
         _CACHE = out
         return out
@@ -39,7 +40,11 @@ def _load_all() -> dict:
             continue
         mid = obj.get("trigger_misconception")
         if mid:
-            out[mid] = obj
+            question_id = obj.get("question_id")
+            if question_id:
+                out["question"].setdefault(question_id, {})[mid] = obj
+            else:
+                out["generic"][mid] = obj
     _CACHE = out
     return out
 
@@ -61,7 +66,23 @@ def _norm_id(mid):
     return mid
 
 
-def find_for(misconception_id: str) -> Optional[dict]:
+def _question_scope_id(question_id: Optional[str]) -> Optional[str]:
+    if not isinstance(question_id, str):
+        return None
+    match = re.match(
+        r"^(?:drill_)?(2025_P1_Q2\.(?:1\.1|1\.2|1\.3|2\.1|2\.2))(?:_|$)",
+        question_id,
+    )
+    if match:
+        return match.group(1)
+    match = re.match(
+        r"^(?:drill_)?(2024_P1_Q2\.(?:1\.1|1\.2|2\.1|2\.2))(?:_|$)",
+        question_id,
+    )
+    return match.group(1) if match else question_id
+
+
+def find_for(misconception_id: str, question_id: Optional[str] = None) -> Optional[dict]:
     """Return the objective that teaches this misconception, or None.
 
     Tries the exact id first, then the topic-stripped version, so
@@ -70,13 +91,19 @@ def find_for(misconception_id: str) -> Optional[dict]:
     if not misconception_id:
         return None
     cache = _load_all()
-    obj = cache.get(misconception_id)
+    scope = _question_scope_id(question_id)
+    scoped = cache["question"].get(scope, {}) if scope else {}
+    obj = scoped.get(misconception_id)
     if obj is not None:
         return obj
     normalised = _norm_id(misconception_id)
-    if normalised != misconception_id:
-        return cache.get(normalised)
-    return None
+    if normalised != misconception_id and scoped.get(normalised) is not None:
+        return scoped[normalised]
+    generic = cache["generic"]
+    obj = generic.get(misconception_id)
+    if obj is not None:
+        return obj
+    return generic.get(normalised) if normalised != misconception_id else None
 
 
 def teach(objective: dict, *, probe_reader=None) -> dict:

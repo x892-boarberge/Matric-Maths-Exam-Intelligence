@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import sys
 import pathlib
+import sqlite3
 from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -17,12 +18,18 @@ from src.tutor.event_log import SessionLogger, read_events
 from src.tutor.n08_loader import get_library
 from src.tutor.mapping_adapter import v1_to_v2
 from src.tutor.question_loader import load_corpus
-from src.tutor.drill import run as run_drill
+from src.tutor.drill import (
+    run as run_drill,
+    record_teaching_objective_delivery,
+)
 try:
     from .cli_navigation import pick_navigated_problem
 except ImportError:
     from cli_navigation import pick_navigated_problem
-from src.tutor.learner_store import open_store
+from src.tutor.learner_store import (
+    LearnerStoreStorageError,
+    open_production_store,
+)
 from src.tutor.session_open import warm_open, TUTOR_NAME
 from src.tutor.schemas import MasteryState
 
@@ -211,8 +218,9 @@ def _diagram_path_for(problem):
                 full = ROOT / img
                 if full.exists():
                     return full
-        except Exception:
-            pass
+        except (LearnerStoreStorageError, sqlite3.Error, RuntimeError):
+            print("ERROR: the attempt could not be persisted; submission aborted.")
+            raise SystemExit(1)
 
     # 2. Fall back to the page map with the template's naming convention.
     stem = year + "_nov_p" + paper[1] + "_exam_maths"
@@ -243,8 +251,9 @@ def _open_diagram(problem):
     try:
         _os.startfile(str(path))
         return path
-    except Exception:
-        pass
+    except (LearnerStoreStorageError, sqlite3.Error, RuntimeError):
+        print("ERROR: the variant attempt could not be persisted.")
+        raise SystemExit(1)
     try:
         import subprocess
         subprocess.run(["explorer.exe", str(path.resolve())], check=False, timeout=3)
@@ -486,12 +495,14 @@ def show_learner_dashboard(store, learner_id):
 
 def main() -> None:
     # ---- Setup once: learner id and store persist across topics ----
-    learner_id = input("\nEnter learner id (or press Enter for 'cli_user'): ").strip()
+    store_path = ROOT / "data" / "learner_store" / "learners.db"
+    store = open_production_store(store_path)
+
+    learner_id = input(
+        "\nEnter learner id (or press Enter for 'cli_user'): "
+    ).strip()
     if not learner_id:
         learner_id = "cli_user"
-
-    store_path = ROOT / "data" / "learner_store" / "learners.db"
-    store = open_store(store_path)
 
     # ---- Session banner (printed once, before the warm open) ----
     show_banner(learner_id, store_path)
@@ -732,6 +743,7 @@ def main() -> None:
             print("  hint level:   " + (action.hint_level.value if action.hint_level else "-"))
             print("  action:       " + action.action.value)
             print("  tutor:        " + action.tutor_message)
+            engine.record_delivered_action(action)
 
             if action.diagnosis.error_type.value == "none":
                 print()
@@ -772,6 +784,128 @@ def main() -> None:
 # ══════════════════════════════════════════════════════════════
 
 
+def _load_variant_pool_for_problem(problem, subquestion_id=None):
+    """Load an exact approved pool and attach its immutable attempt identity."""
+    import hashlib
+    from src.tutor.variant_pool_identity import verified_pool_path
+
+    pool_dir = ROOT / "data" / "processed" / "tutor" / "variant_pools"
+    resolved = verified_pool_path(pool_dir, problem, subquestion_id)
+    if resolved is None:
+        return []
+    pool_path, pool = resolved
+    try:
+        pool_sha256 = hashlib.sha256(pool_path.read_bytes()).hexdigest()
+    except OSError:
+        return []
+    parts = str(getattr(problem, "problem_id", "") or "").split("_")
+    year = parts[0] if len(parts) >= 3 else ""
+    paper = parts[1] if len(parts) >= 3 else ""
+    marking_path = ROOT / "data" / "processed" / "memo_step_marks" / f"memo_step_marks_{year}_{paper}.csv"
+    try:
+        marking_rule_version = "sha256:" + hashlib.sha256(marking_path.read_bytes()).hexdigest()
+    except OSError:
+        marking_rule_version = None
+
+    prepared = []
+    for item in pool:
+        if not isinstance(item, dict):
+            continue
+        variant = dict(item)
+        content_version = variant.get("_content_version")
+        if not isinstance(content_version, dict):
+            content_version = {
+                "content_version_id": f"legacy-pool-sha256:{pool_sha256}",
+                "pool_sha256": pool_sha256,
+                "marking_rule_version": marking_rule_version,
+                "use_scope": "HISTORICAL_SCOPE_NOT_INFERRED",
+                "version_source": "legacy_hash_bound_loader",
+            }
+        else:
+            content_version = dict(content_version)
+            content_version.setdefault("pool_sha256", pool_sha256)
+            content_version.setdefault("marking_rule_version", marking_rule_version)
+            content_version["version_source"] = "append_only_content_registry"
+        variant["_content_version"] = content_version
+        prepared.append(variant)
+    return prepared
+
+
+def _variant_attempt_identity(store, learner_id, problem, variant, *, modality="typed_cli"):
+    """Build a prospective, versioned identity envelope without backfilling legacy rows."""
+    import hashlib
+    import json
+
+    content = variant.get("_content_version") or {}
+    question_id = str(getattr(problem, "problem_id", "") or "")
+    variant_id = str(variant.get("variant_id") or "")
+    version_id = str(content.get("content_version_id") or "")
+    pool_sha256 = str(content.get("pool_sha256") or "")
+    marking_version = content.get("marking_rule_version")
+    blueprint = variant.get("step_scheme")
+    blueprint_sha256 = hashlib.sha256(
+        json.dumps(blueprint, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest() if blueprint is not None else None
+
+    matching_exposures = 0
+    legacy_unknown_exposures = 0
+    for row in store.conn.execute(
+        "SELECT evidence_json FROM attempt WHERE learner_id=? AND question_id LIKE 'VAR_Q%'",
+        (learner_id,),
+    ).fetchall():
+        try:
+            evidence = json.loads(row[0] or "{}")
+        except (TypeError, ValueError):
+            continue
+        raw = evidence.get("raw") or {}
+        if not raw.get("is_variant") or raw.get("source_question") != question_id:
+            continue
+        prior = evidence.get("variant_identity")
+        if not isinstance(prior, dict) or not prior.get("variant_id") or not prior.get("content_version_id"):
+            legacy_unknown_exposures += 1
+            continue
+        if (
+            prior.get("source_question_id") == question_id
+            and prior.get("content_version_id") == version_id
+            and prior.get("variant_id") == variant_id
+        ):
+            matching_exposures += 1
+
+    if not variant_id or not version_id or not pool_sha256:
+        identity_status = "INCOMPLETE_CONTENT_IDENTITY"
+        exposure_state = "NOT_CLASSIFIED"
+    elif legacy_unknown_exposures:
+        identity_status = "TRACEABLE_WITH_LEGACY_HISTORY_GAP"
+        exposure_state = "LEGACY_HISTORY_INCOMPLETE"
+    else:
+        identity_status = "TRACEABLE"
+        exposure_state = "REPEATED_IN_VERSION" if matching_exposures else "FIRST_TRACKED_IN_VERSION"
+
+    return {
+        "schema_version": 1,
+        "identity_status": identity_status,
+        "source_question_id": question_id,
+        "skill_id": str(getattr(problem, "skill_id", "") or ""),
+        "variant_id": variant_id or None,
+        "content_version_id": version_id or None,
+        "content_version_source": content.get("version_source", "legacy_hash_bound_loader"),
+        "pool_sha256": pool_sha256 or None,
+        "marking_rule_version": marking_version,
+        "variant_blueprint_sha256": blueprint_sha256,
+        "prompt_snapshot": str(variant.get("variant_question") or ""),
+        "practice_mode": "formative_variant_practice",
+        "independent_assessment": False,
+        "assistance_during_attempt": "not_captured",
+        "modality": modality,
+        "exposure": {
+            "state": exposure_state,
+            "prior_exposure_count_in_version": matching_exposures,
+            "exposure_number_in_version": matching_exposures + 1 if variant_id and version_id else None,
+            "unidentified_legacy_exposure_count": legacy_unknown_exposures,
+        },
+    }
+
+
 def _show_playbook_if_available(problem):
     """Loads the exact question playbook and prints the tutor's variant."""
     import json, re
@@ -782,7 +916,7 @@ def _show_playbook_if_available(problem):
     parent_id = f"{parts[0]}_{parts[1]}_{parts[2].split('.')[0]}"
     subq_id = parts[2][1:]
 
-    playbook_file = Path(__file__).resolve().parents[1] / "data" / "processed" / "tutor" / "playbooks" / f"{parent_id}.json"
+    playbook_file = ROOT / "data" / "processed" / "tutor" / "playbooks" / f"{parent_id}.json"
     if not playbook_file.exists():
         return False
 
@@ -792,35 +926,27 @@ def _show_playbook_if_available(problem):
         if not entry:
             return False
 
+        # A playbook's embedded ``variant_question`` is historical content,
+        # not a validation certificate. Show a similar problem only from the
+        # exact-identity verified pool. In particular, do not fall back to an
+        # embedded or legacy example when that pool is missing or invalid.
+        _pool_data = _load_variant_pool_for_problem(problem, subq_id)
+        if not _pool_data:
+            return False
+        _example_original = entry.get("variant_question", "")
+        _candidates = [v for v in _pool_data
+                       if v.get("variant_question", "") != _example_original]
+        if not _candidates:
+            return False
+        import random as _rnd
+        _v = _rnd.choice(_candidates)
+        _example_q = _v.get("variant_question", "")
+        _example_demo = _v.get("demonstration") or _v.get("answer_book_layout")
+
         print()
         print("=" * 60)
         print("  Let's look at a similar problem together.")
         print("=" * 60)
-
-        # lazy example fix: pull a random variant from the pool, not the current question
-        _example_q = entry.get("variant_question", "")
-        _example_demo = None
-        try:
-            import random as _rnd, json as _json
-            from pathlib import Path as _EP
-            _pid = getattr(problem, "problem_id", "") or ""
-            _sub_id = _pid.split("_Q")[-1] if "_Q" in _pid else _pid.split("_")[-1]
-            _yr = _pid.split("_")[0] if "_" in _pid else ""
-            _pp = _EP("data/processed/tutor/variant_pools")
-            _pool_p = _pp / f"{_yr}_{_sub_id}_pool.json"
-            if not _pool_p.exists():
-                _pool_p = _pp / f"{_sub_id}_pool.json"
-            if _pool_p.exists():
-                _pool_data = _json.loads(_pool_p.read_text(encoding="utf-8-sig"))
-                # Filter out variants identical to the current question
-                _candidates = [v for v in _pool_data
-                               if v.get("variant_question", "") != _example_q]
-                if _candidates:
-                    _v = _rnd.choice(_candidates)
-                    _example_q = _v.get("variant_question", _example_q)
-                    _example_demo = _v.get("demonstration") or _v.get("answer_book_layout")
-        except Exception:
-            pass
 
         if _example_q:
             print(f"\n  Example: {_example_q}\n")
@@ -851,14 +977,19 @@ def _show_playbook_if_available(problem):
 
         print("=" * 60)
         print()
-        return True
+        return {
+            "playbook": entry,
+            "example_question": _example_q,
+            "example_demonstration": _example_demo,
+        }
     except Exception as e:
         print(f"  [Playbook Error: {e}]")
         return False
 
 def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                        skip_diagram=False, skip_dependencies=False,
-                       variant_practice_done=False):
+                       variant_practice_done=False, *,
+                       source_provenance="unknown"):
     """Run one anchor through observe -> grade -> diagnose -> teach -> retry."""
     variant_attempts = 0
     _variant_practice_done = variant_practice_done
@@ -962,9 +1093,21 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
         else:
             print(f"  mark:   (no memo step scheme for {problem.problem_id})")
 
-        diag = _diagnose(problem.skill_id, learner_text,
-                         problem.expected_answer)
+        diag = _diagnose(
+            problem.skill_id, learner_text, problem.expected_answer,
+            prompt=problem.prompt, question_id=problem.problem_id,
+            learner_lines=learner_lines,
+            accepted_as_full=bool(
+                step_result
+                and int(step_result.get("total_marks") or 0) > 0
+                and int(step_result.get("awarded_marks") or 0) == int(step_result.get("total_marks") or 0)
+            ),
+        )
         misconception = diag.misconception_id
+        # Resolve the question-scoped objective before the special sign-error
+        # wording branch. That branch prints targeted feedback, but must not
+        # bypass actual teaching delivery or intervention evidence recording.
+        obj = _to.find_for(misconception, problem.problem_id) if misconception else None
         source = "text" if misconception else None
 
         # Only fall back to step diagnosis if the math is actually WRONG.
@@ -981,8 +1124,9 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                 misconception = mid
                 source = "step"
 
+        _attempt_id = None
         try:
-            store.save_attempt(
+            _attempt_id = store.save_attempt(
                 session_id=session_id,
                 learner_id=learner_id,
                 skill_id=problem.skill_id,
@@ -992,9 +1136,11 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                 hint_level=None,
                 error_type=diag.error_type.value,
                 question_id=problem.problem_id,
+                provenance=source_provenance,
             )
-        except Exception:
-            pass
+        except (LearnerStoreStorageError, sqlite3.Error, RuntimeError) as exc:
+            print(f"ERROR: attempt could not be persisted: {exc}")
+            raise SystemExit(1)
 
         _all_steps_matched = True
         _step_awarded = 0
@@ -1028,28 +1174,29 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                 if hw_choice == "1":
                     print("\n  Starting 5 practice questions...")
                     # Fire 5 variants
-                    # Look for year-specific pool first, then fallback to generic
-                    _year = problem.problem_id.split("_")[0]
-                    _pool_path_yr = ROOT / "data" / "processed" / "tutor" / "variant_pools" / f"{_year}_{sub_id}_pool.json"
-                    _pool_path_gen = ROOT / "data" / "processed" / "tutor" / "variant_pools" / f"{sub_id}_pool.json"
-                    pool_path = _pool_path_yr if _pool_path_yr.exists() else _pool_path_gen
-                    if pool_path.exists():
-                        import json, random
-                        with open(pool_path, encoding="utf-8") as f:
-                            pool = json.load(f)
+                    pool = _load_variant_pool_for_problem(problem, sub_id)
+                    if pool:
+                        import random
                         for i in range(5):
                             var_data = random.choice(pool)
                             print(f"\n  [{i+1}/5] {var_data['variant_question']}")
                             print("  (Type 'done' when finished, or press Enter to skip)")
                             ans = input("  > ").strip()
                             if ans.lower() == "done":
-                                print("  ✅ Recorded.")
+                                print("  ✓ Variant prompt completed.")
                             # In a full build, we would grade this. For now, we just loop to track the flow.
                     return
                 elif hw_choice == "2":
                     # Log homework assignment to the store
-                    store.log_event(learner_id, problem.skill_id, problem.problem_id, "HOMEWORK_ASSIGNED", f"5 variants for {sub_id}", session_id)
-                    print("  ✅ Saved as homework. Moving on.")
+                    if not store.log_event(
+                        learner_id, problem.skill_id, problem.problem_id,
+                        "HOMEWORK_ASSIGNED",
+                        f"5 variants for {sub_id}",
+                        session_id,
+                    ):
+                        print("  ERROR: homework assignment could not be persisted.")
+                    else:
+                        print("  ✅ Saved as homework. Moving on.")
                     return
                 else:
                     print("  Skipping to next question.")
@@ -1058,7 +1205,7 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
 
         # "Answer correct but method incomplete" — ONLY when the math
         # grader confirms the answer is actually correct.
-        if g.kind.value == "match" and not _all_steps_matched:
+        if g.kind.value == "match" and not _all_steps_matched and not misconception:
             print()
             print("=" * 60)
             print(f"  Answer correct. Method incomplete — "
@@ -1070,8 +1217,9 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
             print()
             try:
                 _pb = _show_playbook_if_available(problem)
-            except Exception:
-                pass
+            except (LearnerStoreStorageError, sqlite3.Error, RuntimeError) as exc:
+                print(f"ERROR: variant attempt could not be persisted: {exc}")
+                raise SystemExit(1)
             return
 
         print()
@@ -1094,7 +1242,7 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
 
             # 2. If not a sign flip, use the generic JSON message
             else:
-                obj = _to.find_for(misconception)
+                obj = _to.find_for(misconception, problem.problem_id)
                 _lesson = None
                 try:
                     from src.tutor.diagnosis import get_teaching
@@ -1126,13 +1274,44 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
 
             # Try the specific question playbook first
             played_book = _show_playbook_if_available(problem)
+            if played_book and _attempt_id:
+                _playbook = played_book.get("playbook") or {}
+                _delivered_type = (
+                    "worked_example"
+                    if (played_book.get("example_demonstration")
+                        or _playbook.get("memo_steps"))
+                    else "hint"
+                )
+                store.interventions.record_delivered_intervention(
+                    attempt_id=_attempt_id,
+                    delivery_key="question-playbook",
+                    action_type=_delivered_type,
+                    action_desc="Question-specific playbook delivered",
+                    version=store.interventions.content_version(played_book),
+                    assistance={"kind": "question_playbook"},
+                    details={"delivery_kind": "question_playbook"},
+                )
+
+                if obj and obj.get("question_id") == problem.problem_id:
+                    try:
+                        _teaching_outcome = _to.teach(obj)
+                    except Exception as _e:
+                        pass
+                    else:
+                        record_teaching_objective_delivery(
+                            store, _attempt_id, obj, _teaching_outcome
+                        )
 
             # If no playbook, fallback to the generic objective
             if not played_book and obj is not None:
                 try:
-                    _to.teach(obj)
+                    _teaching_outcome = _to.teach(obj)
                 except Exception as _e:
                     pass
+                else:
+                    record_teaching_objective_delivery(
+                        store, _attempt_id, obj, _teaching_outcome
+                    )
         else:
             # ── FLOOR: no rule fired. Never say "no rule fired".
             # Name the failing memo step (learner-facing), then the
@@ -1168,7 +1347,7 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
             _msgs = []
             for _mid in _shape_mids:
                 try:
-                    _obj = _to.find_for(_mid)
+                    _obj = _to.find_for(_mid, problem.problem_id)
                     if _obj and _obj.get("learner_message"):
                         _msgs.append(_obj["learner_message"])
                 except Exception:
@@ -1199,7 +1378,13 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
             print("  (Type 'skip' at the input prompt to go back to the original question)")
             print("  " + "=" * 56)
             _variant_practice_done = True
-            store.log_event(learner_id, problem.skill_id, problem.problem_id, "AUTO_VARIANT_SERVED", "System automatically served a variant after failure.", session_id)
+            if not store.log_event(
+                learner_id, problem.skill_id, problem.problem_id,
+                "AUTO_VARIANT_SERVED",
+                "System automatically served a variant after failure.",
+                session_id,
+            ):
+                print("  ERROR: variant-served outcome could not be persisted.")
         else:
             # ALWAYS auto-fire. No prompt.
             print()
@@ -1213,23 +1398,22 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
             import random as _rv
             _variant_practice_done = True
 
-            store.log_event(learner_id, problem.skill_id, problem.problem_id, "MANUAL_VARIANT_REQUEST", "Learner voluntarily asked for a variant.", session_id)
+            if not store.log_event(
+                learner_id, problem.skill_id, problem.problem_id,
+                "MANUAL_VARIANT_REQUEST",
+                "Learner voluntarily asked for a variant.",
+                session_id,
+            ):
+                print("  ERROR: variant-request outcome could not be persisted.")
 
             _parts = problem.problem_id.split("_")
             _sub_id = _parts[2][1:] if len(_parts) >= 3 else problem.problem_id
-            # Look for year-specific pool first, then fallback to generic
-            _year = problem.problem_id.split("_")[0]
-            _pool_path_yr = ROOT / "data" / "processed" / "tutor" / "variant_pools" / f"{_year}_{_sub_id}_pool.json"
-            _pool_path_gen = ROOT / "data" / "processed" / "tutor" / "variant_pools" / f"{_sub_id}_pool.json"
-            _pool_path = _pool_path_yr if _pool_path_yr.exists() else _pool_path_gen
+            _pool = _load_variant_pool_for_problem(problem, _sub_id)
+            if not _pool:
+                print("\n  [No validated variants are available. You can retry the original question.]\n")
+                continue
 
-            if not _pool_path.exists():
-                print("\n  [No variants available for this question yet. Moving on.]\n")
-                return "NEXT"
-            if _pool_path.exists():
-                with open(_pool_path, encoding="utf-8") as _f:
-                    _pool = _jv.load(_f)
-
+            if _pool:
                 _variant_attempts = 0
                 while True:
                     _variant_attempts += 1
@@ -1306,12 +1490,13 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                             print("  better to rest than to burn out. I've saved a note that you")
                             print("  struggled with this shape, so we can pick it up fresh next time.")
                             print("  " + "=" * 56)
-                            store.log_event(
+                            if not store.log_event(
                                 learner_id, problem.skill_id, problem.problem_id,
                                 "QUIT_AFTER_VARIANTS",
                                 "Quit after " + str(_variant_attempts) + " variants",
                                 session_id
-                            )
+                            ):
+                                print("  ERROR: quit outcome could not be persisted.")
                             print()
                             print("  Where to next?")
                             print("    1. Back to original question")
@@ -1369,8 +1554,12 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                         _mid_pre = None
 
                     try:
+                        _variant_identity = _variant_attempt_identity(
+                            store, learner_id, problem, _var, modality="typed_cli"
+                        )
                         _var_evidence = {
-                            "version": 1,
+                            "version": 2,
+                            "variant_identity_contract_version": 1,
                             "raw": {
                                 "question_id": "VAR_Q" + _sub_id,
                                 "skill_id": problem.skill_id,
@@ -1385,13 +1574,15 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                                 "matcher": _gv.matcher,
                                 "expected_answer": _var["expected"],
                             },
+                            "variant_identity": _variant_identity,
                             "diagnosis": {"misconception_id": _mid_pre} if _mid_pre else None,
                         }
                         store.save_attempt(
                             session_id=session_id, learner_id=learner_id, skill_id=problem.skill_id,
                             response=_var_text[:500], diagnosis_rule_id="", misconception_id=_mid_pre,
                             hint_level=None, error_type=_gv.kind.value, evidence=_var_evidence,
-                            question_id="VAR_Q" + _sub_id
+                            question_id="VAR_Q" + _sub_id,
+                            provenance=source_provenance,
                         )
                     except Exception:
                         pass
@@ -1514,8 +1705,6 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                         print("  Tanaka: Let's try another one.")
                         print("  (Type 'skip' at the input prompt to stop)")
                         print("  " + "=" * 56)
-            else:
-                print("  [No variant pool found for " + _sub_id + "]")
             continue
 
     print()
@@ -1956,35 +2145,31 @@ def _maybe_run_retention_check(learner_id, store, engine, session_id, logger):
 
         print()
         print("=" * 60)
-        if passed_check:
-            print(f"  ✅ Durable mastery verified — {passes}/{threshold_n}")
-        else:
-            print(f"  ⚠️  Durable mastery NOT verified — {passes}/{threshold_n} (needed {threshold_k})")
-            print("     Provisional mastery did not hold. Marked as failed.")
-        print("=" * 60)
-
         # Log the result — find the most recent pending/failed decision for this skill
         try:
-            import sqlite3 as _sq
-            conn = _sq.connect(ROOT / "data" / "learner_store" / "learners.db")
-            try:
-                row = conn.execute(
-                    "SELECT decision_id FROM mastery_decision "
-                    "WHERE learner_id = ? AND skill_id = ? "
-                    "AND retention_status IN ('pending', 'failed') "
-                    "ORDER BY decided_at DESC LIMIT 1",
-                    (learner_id, skill_id),
-                ).fetchone()
-                if row:
-                    log_retention_result(
-                        conn, row[0], passed_check, question_ids,
-                        {"per_question": per_question, "passes": passes, "of": threshold_n},
-                    )
-                    print(f"  (Retention result logged to mastery_decision)")
+            conn = store.conn
+            row = conn.execute(
+                "SELECT decision_id FROM mastery_decision "
+                "WHERE learner_id = ? AND skill_id = ? "
+                "AND retention_status IN ('pending', 'failed') "
+                "ORDER BY decided_at DESC LIMIT 1",
+                (learner_id, skill_id),
+            ).fetchone()
+            if row:
+                status = log_retention_result(
+                    conn, row[0], passed_check, question_ids,
+                    {"per_question": per_question, "passes": passes, "of": threshold_n},
+                )
+                if status not in ("passed", "failed"):
+                    raise RuntimeError("retention result was not persisted")
+                if passed_check:
+                    print(f"  ✅ Durable mastery verified — {passes}/{threshold_n}")
                 else:
-                    print(f"  [No pending decision found for {skill_id}]")
-            finally:
-                conn.close()
+                    print(f"  ⚠️  Durable mastery NOT verified — {passes}/{threshold_n} (needed {threshold_k})")
+                    print("     Provisional mastery did not hold. Marked as failed.")
+                print("  (Retention result logged to mastery_decision)")
+            else:
+                print(f"  [No pending decision found for {skill_id}]")
         except Exception as _e:
             print(f"  [Could not log retention result: {_e}]")
 
@@ -1994,50 +2179,57 @@ def _maybe_run_retention_check(learner_id, store, engine, session_id, logger):
         return False
 
 
-def _log_session_drill_outcomes(learner_id, session_id, drill_actions_shown):
+def _log_session_drill_outcomes(
+    learner_id, session_id, drill_actions_shown, store,
+):
     """After session ends, log each drill's outcome by counting
     misconception hits vs passes on the affected skill in this session."""
     if not _PLAN_RUNNER_OK or not drill_actions_shown:
         return
     try:
-        import sqlite3 as _sq
-        conn = _sq.connect(ROOT / "data" / "learner_store" / "learners.db")
-        try:
-            for drill in drill_actions_shown:
-                skill_id = drill.get("skill_id")
-                mid = drill.get("misconception_id")
-                action_id = drill.get("action_id")
-                if not skill_id:
-                    continue
-                rows = conn.execute(
-                    "SELECT error_type, misconception_id FROM attempt "
-                    "WHERE learner_id = ? AND session_id = ? AND skill_id = ?",
-                    (learner_id, session_id, skill_id),
-                ).fetchall()
-                if not rows:
-                    continue
-                total = len(rows)
-                passes = sum(1 for r in rows
-                             if str(r[0] or "").lower() in ("none", "match"))
-                miscon_hits = sum(1 for r in rows if r[1] == mid)
-                attempted = total > 0
-                passed = attempted and miscon_hits == 0 and passes >= 3
-                log_drill_outcome(
-                    conn, learner_id, session_id, skill_id, action_id,
-                    attempted, passed, misconception_id=mid,
-                    evidence_extra={
-                        "attempts": total, "passes": passes,
-                        "misconception_hits": miscon_hits,
-                    },
-                )
-        finally:
-            conn.close()
-    except Exception:
-        pass
+        conn = store.conn
+        for drill in drill_actions_shown:
+            skill_id = drill.get("skill_id")
+            mid = drill.get("misconception_id")
+            action_id = drill.get("action_id")
+            if not skill_id:
+                continue
+            rows = conn.execute(
+                "SELECT error_type, misconception_id FROM attempt "
+                "WHERE learner_id = ? AND session_id = ? AND skill_id = ?",
+                (learner_id, session_id, skill_id),
+            ).fetchall()
+            if not rows:
+                continue
+            total = len(rows)
+            passes = sum(1 for r in rows
+                         if str(r[0] or "").lower() in ("none", "match"))
+            miscon_hits = sum(1 for r in rows if r[1] == mid)
+            attempted = total > 0
+            passed = attempted and miscon_hits == 0 and passes >= 3
+            event_id = log_drill_outcome(
+                conn, learner_id, session_id, skill_id, action_id,
+                attempted, passed, misconception_id=mid,
+                evidence_extra={
+                    "attempts": total, "passes": passes,
+                    "misconception_hits": miscon_hits,
+                },
+                store=store,
+            )
+            if not event_id:
+                raise RuntimeError("drill outcome was not persisted")
+    except Exception as exc:
+        print(f"  [Could not log drill outcome: {exc}]")
 
 
-def _run_whole_question(engine, store, learner_id, session_id, group, logger):
-    """Present the question as an answer book."""
+def _run_whole_question(engine, store, learner_id, session_id, group, logger, *,
+                        source_provenance="unknown"):
+    """Present the question as an answer book.
+
+    Ordinary CLI use remains ``unknown`` provenance. The explicit parameter
+    also lets isolated harnesses tag their test attempts without inferring
+    real-learner status from the CLI entrypoint.
+    """
     if not group:
         return
     parts = group[0].problem_id.split("_")
@@ -2087,7 +2279,8 @@ def _run_whole_question(engine, store, learner_id, session_id, group, logger):
             keep_going = _run_single_anchor(engine, store, learner_id, session_id,
                                subq, logger,
                                skip_diagram=True, skip_dependencies=True,
-                               variant_practice_done=_variant_practice_this_subq)
+                               variant_practice_done=_variant_practice_this_subq,
+                               source_provenance=source_provenance)
 
             if keep_going == "QUIT":
                 break
@@ -2119,7 +2312,9 @@ def _run_whole_question(engine, store, learner_id, session_id, group, logger):
 
     # Log drill outcomes if any were shown this session
     if _drills_shown_this_session:
-        _log_session_drill_outcomes(learner_id, session_id, _drills_shown_this_session)
+        _log_session_drill_outcomes(
+            learner_id, session_id, _drills_shown_this_session, store,
+        )
 
     try:
         _skill = group[0].skill_id if group else ""

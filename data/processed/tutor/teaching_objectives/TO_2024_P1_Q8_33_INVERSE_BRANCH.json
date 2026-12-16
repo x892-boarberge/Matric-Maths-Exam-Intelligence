@@ -1,0 +1,24 @@
+{
+  "objective_id": "TO_2024_P1_Q8_33_INVERSE_BRANCH_V1",
+  "skill_id": "calculus.inverse",
+  "question_id": "2024_P1_Q8.3.3",
+  "trigger_misconception": "M_2024_P1_Q8_INVERSE_BRANCH_SIGN",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_csv_line": 2016,
+    "year": 2024,
+    "paper": "P1",
+    "question_number": "8",
+    "subquestion_ref": "8.3.3",
+    "source_section": "errors",
+    "error_class": "general",
+    "source_page_number": null,
+    "page_reference_status": "not_recorded_in_v9_row",
+    "documented_error_summary": "The report says candidates wrote the positive square-root branch instead of selecting the negative root required by f inverse(x)<=0."
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The lesson is educator-authored from the 2024 DBE finding. The report supports this visible error pattern but does not establish an individual learner's cause; diagnose only when submitted working shows the positive branch being selected despite the non-positive condition.",
+  "lesson": {"concept": "After swapping x and y, solving x=-6y^2 gives y=±sqrt(-x/6). The condition y<=0 selects the negative branch.", "why": "The inverse's output is the original input, so the original-domain restriction determines which sign to retain.", "example": {"problem": "For f(x)=-2x^2 restricted to x>=0, find the inverse branch.", "work": ["x=-2y^2.", "y=±sqrt(-x/2).", "Since the original input is nonnegative, select y=+sqrt(-x/2)."]}, "probe": {"problem": "For f(x)=-6x^2 restricted to x<=0, which inverse branch is used?", "hint": "The inverse output must be non-positive.", "expected": "y=-sqrt(-x/6)"}},
+  "learner_message": "Both roots solve the squared equation; the condition f inverse(x)<=0 selects the negative root."
+}

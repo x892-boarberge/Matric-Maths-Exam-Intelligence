@@ -1,0 +1,3150 @@
+{
+  "schema_version": 1,
+  "pool_id": "2024_P1_Q12.2_S6",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "question_id": "2024_P1_Q12",
+    "exam_document": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "marking_source": "data/processed/memo_step_marks/memo_step_marks_2024_P1.csv",
+    "pool_authoring_note": "Constrained letter-digit-letter-digit codes; count and bounds use the official 2024 contract."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_01",
+      "variant_set_id": "2024_P1_Q12_COUNT_01",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters D, F, I, Q, U, V may not be used; the code may not start with W or Z; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "15390",
+      "expected": "15390",
+      "demonstration": "First letter: 26 - 6 - 2 = 18.\nSecond letter: 26 - 6 - 1 = 19.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 18 x 19 x 9 x 5 = 15390.",
+      "alternative_working": [
+        "18",
+        "19",
+        "10 x 5 - 5 = 45",
+        "Total = 18 x 19 x 45 = 15390",
+        "15390"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "19"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 15390",
+            "15390"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 19 x 5",
+            "Total = 24700"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "documented_response_pattern_in_dbe_2024_p1_q12_2"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "D",
+          "F",
+          "I",
+          "Q",
+          "U",
+          "V"
+        ],
+        "initial_forbidden_letters": [
+          "W",
+          "Z"
+        ],
+        "first_letter_choices": 18,
+        "second_letter_choices": 19,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 15390,
+        "new_total": 27000,
+        "percentage_increase": 75.44,
+        "variant_set_id": "2024_P1_Q12_COUNT_01"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_02",
+      "variant_set_id": "2024_P1_Q12_COUNT_02",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters G, H may not be used; the code may not start with C; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "23805",
+      "expected": "23805",
+      "demonstration": "First letter: 26 - 2 - 1 = 23.\nSecond letter: 26 - 2 - 1 = 23.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 23 x 23 x 9 x 5 = 23805.",
+      "alternative_working": [
+        "23",
+        "23",
+        "10 x 5 - 5 = 45",
+        "Total = 23 x 23 x 45 = 23805",
+        "23805"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "23"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "23"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 23805",
+            "23805"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 23 x 5",
+            "Total = 29900"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "G",
+          "H"
+        ],
+        "initial_forbidden_letters": [
+          "C"
+        ],
+        "first_letter_choices": 23,
+        "second_letter_choices": 23,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 23805,
+        "new_total": 28125,
+        "percentage_increase": 18.15,
+        "variant_set_id": "2024_P1_Q12_COUNT_02"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_03",
+      "variant_set_id": "2024_P1_Q12_COUNT_03",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters J, K may not be used; the code may not start with D or E; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "22770",
+      "expected": "22770",
+      "demonstration": "First letter: 26 - 2 - 2 = 22.\nSecond letter: 26 - 2 - 1 = 23.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 22 x 23 x 9 x 5 = 22770.",
+      "alternative_working": [
+        "22",
+        "23",
+        "10 x 5 - 5 = 45",
+        "Total = 22 x 23 x 45 = 22770",
+        "22770"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "22"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "23"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 22770",
+            "22770"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 23 x 5",
+            "Total = 29900"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "J",
+          "K"
+        ],
+        "initial_forbidden_letters": [
+          "D",
+          "E"
+        ],
+        "first_letter_choices": 22,
+        "second_letter_choices": 23,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 22770,
+        "new_total": 27000,
+        "percentage_increase": 18.58,
+        "variant_set_id": "2024_P1_Q12_COUNT_03"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_04",
+      "variant_set_id": "2024_P1_Q12_COUNT_04",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters M, N may not be used; the code may not start with E or F or G; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "21735",
+      "expected": "21735",
+      "demonstration": "First letter: 26 - 2 - 3 = 21.\nSecond letter: 26 - 2 - 1 = 23.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 21 x 23 x 9 x 5 = 21735.",
+      "alternative_working": [
+        "21",
+        "23",
+        "10 x 5 - 5 = 45",
+        "Total = 21 x 23 x 45 = 21735",
+        "21735"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "21"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "23"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 21735",
+            "21735"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 23 x 5",
+            "Total = 29900"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "M",
+          "N"
+        ],
+        "initial_forbidden_letters": [
+          "E",
+          "F",
+          "G"
+        ],
+        "first_letter_choices": 21,
+        "second_letter_choices": 23,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 21735,
+        "new_total": 25875,
+        "percentage_increase": 19.05,
+        "variant_set_id": "2024_P1_Q12_COUNT_04"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_05",
+      "variant_set_id": "2024_P1_Q12_COUNT_05",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters P, Q may not be used; the code may not start with F or G or H or I; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "20700",
+      "expected": "20700",
+      "demonstration": "First letter: 26 - 2 - 4 = 20.\nSecond letter: 26 - 2 - 1 = 23.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 20 x 23 x 9 x 5 = 20700.",
+      "alternative_working": [
+        "20",
+        "23",
+        "10 x 5 - 5 = 45",
+        "Total = 20 x 23 x 45 = 20700",
+        "20700"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "23"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 20700",
+            "20700"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 23 x 5",
+            "Total = 29900"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "P",
+          "Q"
+        ],
+        "initial_forbidden_letters": [
+          "F",
+          "G",
+          "H",
+          "I"
+        ],
+        "first_letter_choices": 20,
+        "second_letter_choices": 23,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 20700,
+        "new_total": 24750,
+        "percentage_increase": 19.57,
+        "variant_set_id": "2024_P1_Q12_COUNT_05"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_06",
+      "variant_set_id": "2024_P1_Q12_COUNT_06",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters S, T may not be used; the code may not start with G or H or I or J or K; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "19665",
+      "expected": "19665",
+      "demonstration": "First letter: 26 - 2 - 5 = 19.\nSecond letter: 26 - 2 - 1 = 23.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 19 x 23 x 9 x 5 = 19665.",
+      "alternative_working": [
+        "19",
+        "23",
+        "10 x 5 - 5 = 45",
+        "Total = 19 x 23 x 45 = 19665",
+        "19665"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "19"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "23"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 19665",
+            "19665"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 23 x 5",
+            "Total = 29900"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "S",
+          "T"
+        ],
+        "initial_forbidden_letters": [
+          "G",
+          "H",
+          "I",
+          "J",
+          "K"
+        ],
+        "first_letter_choices": 19,
+        "second_letter_choices": 23,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 19665,
+        "new_total": 23625,
+        "percentage_increase": 20.14,
+        "variant_set_id": "2024_P1_Q12_COUNT_06"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_07",
+      "variant_set_id": "2024_P1_Q12_COUNT_07",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters V, W, X may not be used; the code may not start with H; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "21780",
+      "expected": "21780",
+      "demonstration": "First letter: 26 - 3 - 1 = 22.\nSecond letter: 26 - 3 - 1 = 22.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 22 x 22 x 9 x 5 = 21780.",
+      "alternative_working": [
+        "22",
+        "22",
+        "10 x 5 - 5 = 45",
+        "Total = 22 x 22 x 45 = 21780",
+        "21780"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "22"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "22"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 21780",
+            "21780"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 22 x 5",
+            "Total = 28600"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "V",
+          "W",
+          "X"
+        ],
+        "initial_forbidden_letters": [
+          "H"
+        ],
+        "first_letter_choices": 22,
+        "second_letter_choices": 22,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 21780,
+        "new_total": 28125,
+        "percentage_increase": 29.13,
+        "variant_set_id": "2024_P1_Q12_COUNT_07"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_08",
+      "variant_set_id": "2024_P1_Q12_COUNT_08",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters Y, Z, A may not be used; the code may not start with J or K; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "20790",
+      "expected": "20790",
+      "demonstration": "First letter: 26 - 3 - 2 = 21.\nSecond letter: 26 - 3 - 1 = 22.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 21 x 22 x 9 x 5 = 20790.",
+      "alternative_working": [
+        "21",
+        "22",
+        "10 x 5 - 5 = 45",
+        "Total = 21 x 22 x 45 = 20790",
+        "20790"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "21"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "22"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 20790",
+            "20790"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 22 x 5",
+            "Total = 28600"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "Y",
+          "Z",
+          "A"
+        ],
+        "initial_forbidden_letters": [
+          "J",
+          "K"
+        ],
+        "first_letter_choices": 21,
+        "second_letter_choices": 22,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 20790,
+        "new_total": 27000,
+        "percentage_increase": 29.87,
+        "variant_set_id": "2024_P1_Q12_COUNT_08"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_09",
+      "variant_set_id": "2024_P1_Q12_COUNT_09",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters B, C, D may not be used; the code may not start with M or N or O; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "19800",
+      "expected": "19800",
+      "demonstration": "First letter: 26 - 3 - 3 = 20.\nSecond letter: 26 - 3 - 1 = 22.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 20 x 22 x 9 x 5 = 19800.",
+      "alternative_working": [
+        "20",
+        "22",
+        "10 x 5 - 5 = 45",
+        "Total = 20 x 22 x 45 = 19800",
+        "19800"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "22"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 19800",
+            "19800"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 22 x 5",
+            "Total = 28600"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "B",
+          "C",
+          "D"
+        ],
+        "initial_forbidden_letters": [
+          "M",
+          "N",
+          "O"
+        ],
+        "first_letter_choices": 20,
+        "second_letter_choices": 22,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 19800,
+        "new_total": 25875,
+        "percentage_increase": 30.68,
+        "variant_set_id": "2024_P1_Q12_COUNT_09"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_10",
+      "variant_set_id": "2024_P1_Q12_COUNT_10",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters E, F, G may not be used; the code may not start with N or O or P or Q; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "18810",
+      "expected": "18810",
+      "demonstration": "First letter: 26 - 3 - 4 = 19.\nSecond letter: 26 - 3 - 1 = 22.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 19 x 22 x 9 x 5 = 18810.",
+      "alternative_working": [
+        "19",
+        "22",
+        "10 x 5 - 5 = 45",
+        "Total = 19 x 22 x 45 = 18810",
+        "18810"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "19"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "22"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 18810",
+            "18810"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 22 x 5",
+            "Total = 28600"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "E",
+          "F",
+          "G"
+        ],
+        "initial_forbidden_letters": [
+          "N",
+          "O",
+          "P",
+          "Q"
+        ],
+        "first_letter_choices": 19,
+        "second_letter_choices": 22,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 18810,
+        "new_total": 24750,
+        "percentage_increase": 31.58,
+        "variant_set_id": "2024_P1_Q12_COUNT_10"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_11",
+      "variant_set_id": "2024_P1_Q12_COUNT_11",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters H, I, J may not be used; the code may not start with O or P or Q or R or S; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "17820",
+      "expected": "17820",
+      "demonstration": "First letter: 26 - 3 - 5 = 18.\nSecond letter: 26 - 3 - 1 = 22.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 18 x 22 x 9 x 5 = 17820.",
+      "alternative_working": [
+        "18",
+        "22",
+        "10 x 5 - 5 = 45",
+        "Total = 18 x 22 x 45 = 17820",
+        "17820"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "22"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 17820",
+            "17820"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 22 x 5",
+            "Total = 28600"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "H",
+          "I",
+          "J"
+        ],
+        "initial_forbidden_letters": [
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S"
+        ],
+        "first_letter_choices": 18,
+        "second_letter_choices": 22,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 17820,
+        "new_total": 23625,
+        "percentage_increase": 32.58,
+        "variant_set_id": "2024_P1_Q12_COUNT_11"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_12",
+      "variant_set_id": "2024_P1_Q12_COUNT_12",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters K, L, M, N may not be used; the code may not start with Q; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "19845",
+      "expected": "19845",
+      "demonstration": "First letter: 26 - 4 - 1 = 21.\nSecond letter: 26 - 4 - 1 = 21.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 21 x 21 x 9 x 5 = 19845.",
+      "alternative_working": [
+        "21",
+        "21",
+        "10 x 5 - 5 = 45",
+        "Total = 21 x 21 x 45 = 19845",
+        "19845"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "21"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "21"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 19845",
+            "19845"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 21 x 5",
+            "Total = 27300"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "K",
+          "L",
+          "M",
+          "N"
+        ],
+        "initial_forbidden_letters": [
+          "Q"
+        ],
+        "first_letter_choices": 21,
+        "second_letter_choices": 21,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 19845,
+        "new_total": 28125,
+        "percentage_increase": 41.72,
+        "variant_set_id": "2024_P1_Q12_COUNT_12"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_13",
+      "variant_set_id": "2024_P1_Q12_COUNT_13",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters N, O, P, Q may not be used; the code may not start with R or S; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "18900",
+      "expected": "18900",
+      "demonstration": "First letter: 26 - 4 - 2 = 20.\nSecond letter: 26 - 4 - 1 = 21.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 20 x 21 x 9 x 5 = 18900.",
+      "alternative_working": [
+        "20",
+        "21",
+        "10 x 5 - 5 = 45",
+        "Total = 20 x 21 x 45 = 18900",
+        "18900"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "21"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 18900",
+            "18900"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 21 x 5",
+            "Total = 27300"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "N",
+          "O",
+          "P",
+          "Q"
+        ],
+        "initial_forbidden_letters": [
+          "R",
+          "S"
+        ],
+        "first_letter_choices": 20,
+        "second_letter_choices": 21,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 18900,
+        "new_total": 27000,
+        "percentage_increase": 42.86,
+        "variant_set_id": "2024_P1_Q12_COUNT_13"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_14",
+      "variant_set_id": "2024_P1_Q12_COUNT_14",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters Q, R, S, T may not be used; the code may not start with O or P or U; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "17955",
+      "expected": "17955",
+      "demonstration": "First letter: 26 - 4 - 3 = 19.\nSecond letter: 26 - 4 - 1 = 21.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 19 x 21 x 9 x 5 = 17955.",
+      "alternative_working": [
+        "19",
+        "21",
+        "10 x 5 - 5 = 45",
+        "Total = 19 x 21 x 45 = 17955",
+        "17955"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "19"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "21"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 17955",
+            "17955"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 21 x 5",
+            "Total = 27300"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "initial_forbidden_letters": [
+          "O",
+          "P",
+          "U"
+        ],
+        "first_letter_choices": 19,
+        "second_letter_choices": 21,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 17955,
+        "new_total": 25875,
+        "percentage_increase": 44.11,
+        "variant_set_id": "2024_P1_Q12_COUNT_14"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_15",
+      "variant_set_id": "2024_P1_Q12_COUNT_15",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters T, U, V, W may not be used; the code may not start with P or Q or R or S; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "17010",
+      "expected": "17010",
+      "demonstration": "First letter: 26 - 4 - 4 = 18.\nSecond letter: 26 - 4 - 1 = 21.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 18 x 21 x 9 x 5 = 17010.",
+      "alternative_working": [
+        "18",
+        "21",
+        "10 x 5 - 5 = 45",
+        "Total = 18 x 21 x 45 = 17010",
+        "17010"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "21"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 17010",
+            "17010"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 21 x 5",
+            "Total = 27300"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "T",
+          "U",
+          "V",
+          "W"
+        ],
+        "initial_forbidden_letters": [
+          "P",
+          "Q",
+          "R",
+          "S"
+        ],
+        "first_letter_choices": 18,
+        "second_letter_choices": 21,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 17010,
+        "new_total": 24750,
+        "percentage_increase": 45.5,
+        "variant_set_id": "2024_P1_Q12_COUNT_15"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_16",
+      "variant_set_id": "2024_P1_Q12_COUNT_16",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters W, X, Y, Z may not be used; the code may not start with Q or R or S or T or U; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "16065",
+      "expected": "16065",
+      "demonstration": "First letter: 26 - 4 - 5 = 17.\nSecond letter: 26 - 4 - 1 = 21.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 17 x 21 x 9 x 5 = 16065.",
+      "alternative_working": [
+        "17",
+        "21",
+        "10 x 5 - 5 = 45",
+        "Total = 17 x 21 x 45 = 16065",
+        "16065"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "17"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "21"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 16065",
+            "16065"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 21 x 5",
+            "Total = 27300"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "initial_forbidden_letters": [
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U"
+        ],
+        "first_letter_choices": 17,
+        "second_letter_choices": 21,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 16065,
+        "new_total": 23625,
+        "percentage_increase": 47.06,
+        "variant_set_id": "2024_P1_Q12_COUNT_16"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_17",
+      "variant_set_id": "2024_P1_Q12_COUNT_17",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters Z, A, B, C, D may not be used; the code may not start with V; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "18000",
+      "expected": "18000",
+      "demonstration": "First letter: 26 - 5 - 1 = 20.\nSecond letter: 26 - 5 - 1 = 20.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 20 x 20 x 9 x 5 = 18000.",
+      "alternative_working": [
+        "20",
+        "20",
+        "10 x 5 - 5 = 45",
+        "Total = 20 x 20 x 45 = 18000",
+        "18000"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 18000",
+            "18000"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 20 x 5",
+            "Total = 26000"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "Z",
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "initial_forbidden_letters": [
+          "V"
+        ],
+        "first_letter_choices": 20,
+        "second_letter_choices": 20,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 18000,
+        "new_total": 28125,
+        "percentage_increase": 56.25,
+        "variant_set_id": "2024_P1_Q12_COUNT_17"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_18",
+      "variant_set_id": "2024_P1_Q12_COUNT_18",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters C, D, E, F, G may not be used; the code may not start with X or Y; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "17100",
+      "expected": "17100",
+      "demonstration": "First letter: 26 - 5 - 2 = 19.\nSecond letter: 26 - 5 - 1 = 20.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 19 x 20 x 9 x 5 = 17100.",
+      "alternative_working": [
+        "19",
+        "20",
+        "10 x 5 - 5 = 45",
+        "Total = 19 x 20 x 45 = 17100",
+        "17100"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "19"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 17100",
+            "17100"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 20 x 5",
+            "Total = 26000"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "initial_forbidden_letters": [
+          "X",
+          "Y"
+        ],
+        "first_letter_choices": 19,
+        "second_letter_choices": 20,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 17100,
+        "new_total": 27000,
+        "percentage_increase": 57.89,
+        "variant_set_id": "2024_P1_Q12_COUNT_18"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_19",
+      "variant_set_id": "2024_P1_Q12_COUNT_19",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters F, G, H, I, J may not be used; the code may not start with Y or Z or A; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "16200",
+      "expected": "16200",
+      "demonstration": "First letter: 26 - 5 - 3 = 18.\nSecond letter: 26 - 5 - 1 = 20.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 18 x 20 x 9 x 5 = 16200.",
+      "alternative_working": [
+        "18",
+        "20",
+        "10 x 5 - 5 = 45",
+        "Total = 18 x 20 x 45 = 16200",
+        "16200"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 16200",
+            "16200"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 20 x 5",
+            "Total = 26000"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "F",
+          "G",
+          "H",
+          "I",
+          "J"
+        ],
+        "initial_forbidden_letters": [
+          "Y",
+          "Z",
+          "A"
+        ],
+        "first_letter_choices": 18,
+        "second_letter_choices": 20,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 16200,
+        "new_total": 25875,
+        "percentage_increase": 59.72,
+        "variant_set_id": "2024_P1_Q12_COUNT_19"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_20",
+      "variant_set_id": "2024_P1_Q12_COUNT_20",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters I, J, K, L, M may not be used; the code may not start with Z or A or B or C; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "15300",
+      "expected": "15300",
+      "demonstration": "First letter: 26 - 5 - 4 = 17.\nSecond letter: 26 - 5 - 1 = 20.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 17 x 20 x 9 x 5 = 15300.",
+      "alternative_working": [
+        "17",
+        "20",
+        "10 x 5 - 5 = 45",
+        "Total = 17 x 20 x 45 = 15300",
+        "15300"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "17"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 15300",
+            "15300"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 20 x 5",
+            "Total = 26000"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "I",
+          "J",
+          "K",
+          "L",
+          "M"
+        ],
+        "initial_forbidden_letters": [
+          "Z",
+          "A",
+          "B",
+          "C"
+        ],
+        "first_letter_choices": 17,
+        "second_letter_choices": 20,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 15300,
+        "new_total": 24750,
+        "percentage_increase": 61.76,
+        "variant_set_id": "2024_P1_Q12_COUNT_20"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_21",
+      "variant_set_id": "2024_P1_Q12_COUNT_21",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters L, M, N, O, P may not be used; the code may not start with A or B or C or D or E; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "14400",
+      "expected": "14400",
+      "demonstration": "First letter: 26 - 5 - 5 = 16.\nSecond letter: 26 - 5 - 1 = 20.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 16 x 20 x 9 x 5 = 14400.",
+      "alternative_working": [
+        "16",
+        "20",
+        "10 x 5 - 5 = 45",
+        "Total = 16 x 20 x 45 = 14400",
+        "14400"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 14400",
+            "14400"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 20 x 5",
+            "Total = 26000"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "L",
+          "M",
+          "N",
+          "O",
+          "P"
+        ],
+        "initial_forbidden_letters": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "first_letter_choices": 16,
+        "second_letter_choices": 20,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 14400,
+        "new_total": 23625,
+        "percentage_increase": 64.06,
+        "variant_set_id": "2024_P1_Q12_COUNT_21"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_22",
+      "variant_set_id": "2024_P1_Q12_COUNT_22",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters O, P, Q, R, S, T may not be used; the code may not start with C; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "16245",
+      "expected": "16245",
+      "demonstration": "First letter: 26 - 6 - 1 = 19.\nSecond letter: 26 - 6 - 1 = 19.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 19 x 19 x 9 x 5 = 16245.",
+      "alternative_working": [
+        "19",
+        "19",
+        "10 x 5 - 5 = 45",
+        "Total = 19 x 19 x 45 = 16245",
+        "16245"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "19"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "19"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 16245",
+            "16245"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 19 x 5",
+            "Total = 24700"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "initial_forbidden_letters": [
+          "C"
+        ],
+        "first_letter_choices": 19,
+        "second_letter_choices": 19,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 16245,
+        "new_total": 28125,
+        "percentage_increase": 73.13,
+        "variant_set_id": "2024_P1_Q12_COUNT_22"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_23",
+      "variant_set_id": "2024_P1_Q12_COUNT_23",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters R, S, T, U, V, W may not be used; the code may not start with D or E or F; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "14535",
+      "expected": "14535",
+      "demonstration": "First letter: 26 - 6 - 3 = 17.\nSecond letter: 26 - 6 - 1 = 19.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 17 x 19 x 9 x 5 = 14535.",
+      "alternative_working": [
+        "17",
+        "19",
+        "10 x 5 - 5 = 45",
+        "Total = 17 x 19 x 45 = 14535",
+        "14535"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "17"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "19"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 14535",
+            "14535"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 19 x 5",
+            "Total = 24700"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W"
+        ],
+        "initial_forbidden_letters": [
+          "D",
+          "E",
+          "F"
+        ],
+        "first_letter_choices": 17,
+        "second_letter_choices": 19,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 14535,
+        "new_total": 25875,
+        "percentage_increase": 78.02,
+        "variant_set_id": "2024_P1_Q12_COUNT_23"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_24",
+      "variant_set_id": "2024_P1_Q12_COUNT_24",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters U, V, W, X, Y, Z may not be used; the code may not start with E or F or G or H; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "13680",
+      "expected": "13680",
+      "demonstration": "First letter: 26 - 6 - 4 = 16.\nSecond letter: 26 - 6 - 1 = 19.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 16 x 19 x 9 x 5 = 13680.",
+      "alternative_working": [
+        "16",
+        "19",
+        "10 x 5 - 5 = 45",
+        "Total = 16 x 19 x 45 = 13680",
+        "13680"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "19"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 13680",
+            "13680"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 19 x 5",
+            "Total = 24700"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "initial_forbidden_letters": [
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "first_letter_choices": 16,
+        "second_letter_choices": 19,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 13680,
+        "new_total": 24750,
+        "percentage_increase": 80.92,
+        "variant_set_id": "2024_P1_Q12_COUNT_24"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_25",
+      "variant_set_id": "2024_P1_Q12_COUNT_25",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters X, Y, Z, A, B, C may not be used; the code may not start with I or J or K or L or M; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "12825",
+      "expected": "12825",
+      "demonstration": "First letter: 26 - 6 - 5 = 15.\nSecond letter: 26 - 6 - 1 = 19.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 15 x 19 x 9 x 5 = 12825.",
+      "alternative_working": [
+        "15",
+        "19",
+        "10 x 5 - 5 = 45",
+        "Total = 15 x 19 x 45 = 12825",
+        "12825"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "15"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "19"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 12825",
+            "12825"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 19 x 5",
+            "Total = 24700"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "X",
+          "Y",
+          "Z",
+          "A",
+          "B",
+          "C"
+        ],
+        "initial_forbidden_letters": [
+          "I",
+          "J",
+          "K",
+          "L",
+          "M"
+        ],
+        "first_letter_choices": 15,
+        "second_letter_choices": 19,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 12825,
+        "new_total": 23625,
+        "percentage_increase": 84.21,
+        "variant_set_id": "2024_P1_Q12_COUNT_25"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_26",
+      "variant_set_id": "2024_P1_Q12_COUNT_26",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters A, B, C, D, E, F, G may not be used; the code may not start with O; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "14580",
+      "expected": "14580",
+      "demonstration": "First letter: 26 - 7 - 1 = 18.\nSecond letter: 26 - 7 - 1 = 18.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 18 x 18 x 9 x 5 = 14580.",
+      "alternative_working": [
+        "18",
+        "18",
+        "10 x 5 - 5 = 45",
+        "Total = 18 x 18 x 45 = 14580",
+        "14580"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 14580",
+            "14580"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 18 x 5",
+            "Total = 23400"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "initial_forbidden_letters": [
+          "O"
+        ],
+        "first_letter_choices": 18,
+        "second_letter_choices": 18,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 14580,
+        "new_total": 28125,
+        "percentage_increase": 92.9,
+        "variant_set_id": "2024_P1_Q12_COUNT_26"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_27",
+      "variant_set_id": "2024_P1_Q12_COUNT_27",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters D, E, F, G, H, I, J may not be used; the code may not start with P or Q; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "13770",
+      "expected": "13770",
+      "demonstration": "First letter: 26 - 7 - 2 = 17.\nSecond letter: 26 - 7 - 1 = 18.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 17 x 18 x 9 x 5 = 13770.",
+      "alternative_working": [
+        "17",
+        "18",
+        "10 x 5 - 5 = 45",
+        "Total = 17 x 18 x 45 = 13770",
+        "13770"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "17"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 13770",
+            "13770"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 18 x 5",
+            "Total = 23400"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J"
+        ],
+        "initial_forbidden_letters": [
+          "P",
+          "Q"
+        ],
+        "first_letter_choices": 17,
+        "second_letter_choices": 18,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 13770,
+        "new_total": 27000,
+        "percentage_increase": 96.08,
+        "variant_set_id": "2024_P1_Q12_COUNT_27"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_28",
+      "variant_set_id": "2024_P1_Q12_COUNT_28",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters G, H, I, J, K, L, M may not be used; the code may not start with Q or R or S; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "12960",
+      "expected": "12960",
+      "demonstration": "First letter: 26 - 7 - 3 = 16.\nSecond letter: 26 - 7 - 1 = 18.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 16 x 18 x 9 x 5 = 12960.",
+      "alternative_working": [
+        "16",
+        "18",
+        "10 x 5 - 5 = 45",
+        "Total = 16 x 18 x 45 = 12960",
+        "12960"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 12960",
+            "12960"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 18 x 5",
+            "Total = 23400"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M"
+        ],
+        "initial_forbidden_letters": [
+          "Q",
+          "R",
+          "S"
+        ],
+        "first_letter_choices": 16,
+        "second_letter_choices": 18,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 12960,
+        "new_total": 25875,
+        "percentage_increase": 99.65,
+        "variant_set_id": "2024_P1_Q12_COUNT_28"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_29",
+      "variant_set_id": "2024_P1_Q12_COUNT_29",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters J, K, L, M, N, O, P may not be used; the code may not start with R or S or T or U; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "12150",
+      "expected": "12150",
+      "demonstration": "First letter: 26 - 7 - 4 = 15.\nSecond letter: 26 - 7 - 1 = 18.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 15 x 18 x 9 x 5 = 12150.",
+      "alternative_working": [
+        "15",
+        "18",
+        "10 x 5 - 5 = 45",
+        "Total = 15 x 18 x 45 = 12150",
+        "12150"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "15"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 12150",
+            "12150"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 18 x 5",
+            "Total = 23400"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P"
+        ],
+        "initial_forbidden_letters": [
+          "R",
+          "S",
+          "T",
+          "U"
+        ],
+        "first_letter_choices": 15,
+        "second_letter_choices": 18,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 12150,
+        "new_total": 24750,
+        "percentage_increase": 103.7,
+        "variant_set_id": "2024_P1_Q12_COUNT_29"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2024_P1_Q12.2_COUNT_30",
+      "variant_set_id": "2024_P1_Q12_COUNT_30",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q12",
+      "source_subquestion": "12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "A code uses 26 letters and digits 0 to 9 in the form letter-digit-letter-digit. The letters M, N, O, P, Q, R, S may not be used; the code may not start with L or T or U or V or W; letters and digits may not be repeated; the last digit must be odd. How many codes are possible?",
+      "expected_answer": "11340",
+      "expected": "11340",
+      "demonstration": "First letter: 26 - 7 - 5 = 14.\nSecond letter: 26 - 7 - 1 = 18.\nFor each of 5 odd final digits, the first digit has 9 choices: 9 x 5 = 45.\nTotal = 14 x 18 x 9 x 5 = 11340.",
+      "alternative_working": [
+        "14",
+        "18",
+        "10 x 5 - 5 = 45",
+        "Total = 14 x 18 x 45 = 11340",
+        "11340"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "First letter choices",
+          "marks": 1,
+          "forms": [
+            "14"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Second letter choices",
+          "marks": 1,
+          "forms": [
+            "18"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "First digit choices for a fixed odd last digit",
+          "marks": 1,
+          "forms": [
+            "9",
+            "10 - 1",
+            "10 x 5 - 5 = 45"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Odd final digit choices and total",
+          "marks": 1,
+          "forms": [
+            "5; 11340",
+            "11340"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "26 x 10 x 18 x 5",
+            "Total = 23400"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+          "authoring_provenance": "synthetic_hypothesis_based_on_dbe_documented_response_pattern"
+        }
+      ],
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": [
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S"
+        ],
+        "initial_forbidden_letters": [
+          "L",
+          "T",
+          "U",
+          "V",
+          "W"
+        ],
+        "first_letter_choices": 14,
+        "second_letter_choices": 18,
+        "first_digit_choices_given_odd_last": 9,
+        "odd_last_digit_choices": 5,
+        "old_total": 11340,
+        "new_total": 23625,
+        "percentage_increase": 108.33,
+        "variant_set_id": "2024_P1_Q12_COUNT_30"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    }
+  ]
+}

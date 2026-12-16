@@ -4,55 +4,79 @@
   "acronym_strip": [],
   "subquestions": {
     "10.1": {
-      "variant_question": "Show V = 25x^2/4pi - x^3/4pi for a sheet of perimeter 50.",
-      "demonstration": "1. 2x + 2h = 50 -> h = 25 - x.\n2. x = 2\u03c0r -> r = x/2\u03c0.\n3. V = \u03c0r^2h = \u03c0(x/2\u03c0)^2(25-x) = x^2/4\u03c0(25-x) = 25x^2/4\u03c0 - x^3/4\u03c0.",
+      "variant_question": "A rectangular sheet has sides x and h, x>h, and perimeter 50. It is rolled into an open-ended cylinder of height h, with x as the circumference. Show V=25x^2/(4*pi)-x^3/(4*pi).",
+      "demonstration": "2x+2h=50, so h=25-x. The sheet width x becomes the circumference: x=2*pi*r, so r=x/(2*pi). V=pi*r^2*h=pi(x/(2*pi))^2(25-x)=x^2(25-x)/(4*pi)=25x^2/(4*pi)-x^3/(4*pi).",
       "memo_marks": [
-        "1 mark h",
-        "1 mark r",
-        "1 mark volume substitute",
-        "1 mark simplify"
+        "1 mark for h=25-x from 2x+2h=50",
+        "1 mark for r=x/(2*pi)",
+        "1 mark for substituting into cylinder volume and simplifying"
       ],
-      "fast_path": "Get h and r in terms of x first.",
-      "fatal_error": "DBE says: Candidates use x as the radius instead of the circumference. x = 2\u03c0r, so r = x/2\u03c0.",
+      "fast_path": "Use the perimeter for h, circumference for r, then substitute both into V=pi*r^2*h.",
+      "fatal_error": "The DBE diagnostic reports using x+h=P or treating x as the radius instead of the circumference.",
       "answer_book_layout": [
-        "Perimeter: 2x + 2h = 50  =>  h = 25 - x",
-        "Circumference: x = 2\u03c0r  =>  r = x / (2\u03c0)",
-        "Volume: V = \u03c0r\u00b2h",
-        "V = \u03c0(x / 2\u03c0)\u00b2 * (25 - x)",
-        "V = \u03c0(x\u00b2 / 4\u03c0\u00b2) * (25 - x)",
-        "V = (x\u00b2 / 4\u03c0) * (25 - x)",
-        "V = 25x\u00b2 / 4\u03c0 - x\u00b3 / 4\u03c0",
-        "_________________________",
-        "Final Answer: V = 25x\u00b2/4\u03c0 - x\u00b3/4\u03c0"
+        "2x+2h=50 -> h=25-x",
+        "x=2*pi*r -> r=x/(2*pi)",
+        "V=pi*r^2*h",
+        "V=x^2(25-x)/(4*pi)",
+        "Final Answer: V=25x^2/(4*pi)-x^3/(4*pi)"
       ],
-      "hack": "x is circumference, not radius.",
-      "trap": "Algebra errors.",
-      "presentation": "Show substitution."
+      "hack": "The rolled side x is a circumference, not a radius.",
+      "trap": "Forgetting both sides in the perimeter or using x as r.",
+      "presentation": "Derive h and r in terms of x before writing V.",
+      "question_id": "2025_P1_Q10.1",
+      "skill_id": "calculus.optimisation.volume",
+      "expected_answer": "V=25x^2/(4*pi)-x^3/(4*pi)",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q10_1_PERIMETER",
+        "TO_2025_P1_Q10_1_CIRCUMFERENCE_RADIUS"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p10.png",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "10",
+        "subquestion_ref": "10.1",
+        "source_section": "errors"
+      }
     },
     "10.2": {
-      "variant_question": "Calculate x that maximises V.",
-      "demonstration": "1. V' = 50x/4\u03c0 - 3x^2/4\u03c0 = 0.\n2. 50x - 3x^2 = 0 -> x(50-3x) = 0.\n3. x = 50/3.",
+      "variant_question": "For V(x)=25x^2/(4*pi)-x^3/(4*pi), find x that maximises the cylinder volume, given x>h and 2x+2h=50.",
+      "demonstration": "V'(x)=(50x-3x^2)/(4*pi). Set V'=0: x(50-3x)=0, so x=0 or x=50/3. The physical domain is 12.5<x<25, so discard x=0 and retain x=50/3. Also V''(50/3)<0, confirming a maximum.",
       "memo_marks": [
-        "1 mark V'=0",
-        "1 mark solve",
-        "1 mark justify"
+        "1 mark for differentiating V and setting V'=0",
+        "1 mark for solving x(50-3x)=0",
+        "1 mark for rejecting x=0 and selecting x=50/3 in the physical domain"
       ],
-      "fast_path": "Differentiate the formula from 10.1 and set to 0.",
-      "fatal_error": "DBE says: Candidates start over instead of using the formula from 10.1.",
+      "fast_path": "Use V from 10.1, solve V'=0, then retain the critical point in the valid cylinder domain.",
+      "fatal_error": "The DBE diagnostic reports setting V=0 instead of V'=0, treating pi as a variable or retaining x=0 as the maximum.",
       "answer_book_layout": [
-        "V = 25x\u00b2/4\u03c0 - x\u00b3/4\u03c0",
-        "V'(x) = 50x/4\u03c0 - 3x\u00b2/4\u03c0 = 0",
-        "Multiply by 4\u03c0:",
-        "50x - 3x\u00b2 = 0",
-        "x(50 - 3x) = 0",
-        "x = 0 or x = 50/3",
-        "Since x > 0, x = 50/3.",
-        "_________________________",
-        "Final Answer: x = 50/3"
+        "V'(x)=(50x-3x^2)/(4*pi)",
+        "Set V'=0: x(50-3x)=0",
+        "x=0 or x=50/3",
+        "12.5<x<25, so x=50/3",
+        "Final Answer: x=50/3"
       ],
-      "hack": "Derivative of volume = 0.",
-      "trap": "Not differentiating.",
-      "presentation": "Show V'(x)=0."
+      "hack": "Differentiate to find the candidate maximum; use the physical domain to discard zero.",
+      "trap": "Solving V=0 or keeping the extraneous x=0 critical point.",
+      "presentation": "Show V'=0, both roots and the domain choice.",
+      "question_id": "2025_P1_Q10.2",
+      "skill_id": "calculus.optimisation.max",
+      "expected_answer": "x=50/3",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q10_2_DERIVATIVE_NOT_VOLUME",
+        "TO_2025_P1_Q10_2_REJECTS_ZERO_ROOT"
+      ],
+      "diagram_status": "not_required",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "10",
+        "subquestion_ref": "10.2",
+        "source_section": "errors"
+      }
     }
   }
 }

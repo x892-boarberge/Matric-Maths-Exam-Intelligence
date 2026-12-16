@@ -1,0 +1,38 @@
+{
+  "objective_id": "TO_2025_P1_Q2_222_SIGMA_COUNT_V1",
+  "skill_id": "sequences.ap.sum",
+  "question_id": "2025_P1_Q2.2.2",
+  "trigger_misconception": "M_SEQ_SIGMA_COUNT",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2025,
+    "paper": "P1",
+    "question_number": "2",
+    "subquestion_ref": "2.2.2",
+    "source_section": "errors",
+    "error_class": "notation",
+    "source_page_number": null,
+    "page_reference_status": "not_recorded_in_v9_row"
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The lesson targets the specifically documented inclusive-term-count error. The same DBE row also mentions a first-term substitution issue, which this tutor does not currently diagnose; that aspect is not claimed as supported here.",
+  "lesson": {
+    "concept": "A sigma index includes both endpoints. From p=k through p=117, the number of terms is 117-k+1=118-k.",
+    "why": "Subtracting the lower index from the upper index gives the number of steps between endpoints, not the count of included integers.",
+    "example": {
+      "problem": "Use the term rule 4p-1 for the sum from p=21 to p=117.",
+      "work": [
+        "Number of terms: n=117-21+1=97.",
+        "First term: a=4(21)-1=83; common difference d=4.",
+        "S_97=97/2[2(83)+(97-1)4]=97/2(550)=26 675."
+      ]
+    },
+    "probe": {
+      "problem": "How many indices are included from p=8 through p=30, inclusive?",
+      "hint": "Use upper index minus lower index plus one.",
+      "expected": "23"
+    }
+  },
+  "learner_message": "Count both endpoints: the number of terms from p=k through p=117 is 117-k+1, or 118-k."
+}

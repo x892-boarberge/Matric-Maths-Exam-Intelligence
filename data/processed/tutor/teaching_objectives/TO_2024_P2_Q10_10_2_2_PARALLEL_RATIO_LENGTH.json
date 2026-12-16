@@ -1,0 +1,43 @@
+{
+  "objective_id": "TO_2024_P2_Q10_10_2_2_PARALLEL_RATIO_LENGTH_V1",
+  "skill_id": "euclidean.prop_theorem",
+  "question_id": "2024_P2_Q10.2.2",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "10",
+    "subquestion_ref": "10.2.2",
+    "source_section": "errors",
+    "source": "DBE diagnostic",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "Some candidates invoked proportionality before proving OR parallel WS, omitted the parallel-line condition in the theorem reason, or used sides that do not belong to the relevant triangles."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "DBE diagnostic evidence is qualitative group reporting. Any learner example below is an educator-authored hypothetical, not an observed individual response. No active misconception trigger is asserted.",
+  "lesson": {
+    "concept": "Combine an established parallel segment with a given ratio on one transversal, then transfer the ratio to the matching segments on the second transversal and add collinear lengths.",
+    "why": "The ratio OV:OT is not the needed ratio OV:VT. The intersection splits OT, and the corresponding segments on the other transversal are RS and ST. PT is found along the straight line P-R-S-T.",
+    "example": {
+      "problem": "Using the Q10.2.1 result OR parallel WS and the source condition OV:OT=1:4, find PT when ST=15 units.",
+      "work": [
+        "Since OV:OT=1:4 and V lies between O and T, VT:OT=3:4 and OV:VT=1:3.",
+        "With OR parallel SV (S,V,W are collinear), triangles TRO and TSV are similar; the proportional theorem gives OV/VT=RS/ST=1/3.",
+        "RS/15=1/3, so RS=5 units.",
+        "OR is perpendicular from the centre to chord PS, so PR=RS=5 units.",
+        "P,R,S,T are collinear in that order, so PT=PR+RS+ST=5+5+15=25 units."
+      ],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "You know OV:OT=1:4. If OT is split at V, what is the ratio OV:VT?",
+      "hint": "Let OT have four equal parts. OV is one part; VT consists of the remaining three parts.",
+      "expected": "OV:VT=1:3; the proportional theorem then gives RS:ST=1:3.",
+      "provenance": "hypothetical_educator_authored_probe"
+    }
+  },
+  "learner_message": "First prove the parallel pair, then name the two triangles or corresponding sides. Do not substitute PT/PS or OT/OV for a proportion involving segments from the actual transversals."
+}

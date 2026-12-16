@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "playbook_id": "2025_P2_Q8_S7_V1",
+  "question_id": "2025_P2_Q8",
+  "question_version": "2025-11-P2-Q8-v1",
+  "authoring_status": "draft_awaiting_independent_mathematical_QA",
+  "activation_status": "draft_only_formative_practice_not_mastery_eligible",
+  "formal_mastery_eligible": false,
+  "source": {
+    "exam_document": "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+    "exam_printed_page": 9,
+    "exam_sha256": "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+    "official_memo_document": "data/raw/memos/2025_nov_p2_memo_maths_official_dbe.pdf",
+    "memo_printed_pages": [18],
+    "memo_sha256": "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+    "excluded_misidentified_memo": "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+    "excluded_misidentified_memo_sha256": "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+    "source_review": "Original examination printed page 9 and authentic bilingual DBE Mathematics P2 marking-guideline printed page 18 visually inspected. Only the source page diagram and its explicit givens are used; no inferred measurements from the drawing are used."
+  },
+  "source_question_text": "The portable stage has a horizontal base BKLC with angle KBC=104 degrees and angle BKC=52.6 degrees. The rectangular vertical backdrop ABCD has area 648 cm^2 and AB:BC=1:2. It is partly enclosed with triangular sides ABK and DCL. 8.1 Show AB=18 cm (2). 8.2 Calculate AC (2). 8.3 Calculate KC (2). 8.4 If AB=BK, calculate angle KAC (4).",
+  "examiner_fingerprint": {
+    "shared_with_official": "Translate a length ratio and area into rectangle dimensions; apply Pythagoras in the vertical rectangular backdrop; apply the sine rule in a horizontal base triangle; use perpendicular vertical/horizontal edges, Pythagoras and the cosine rule for a 3D angle.",
+    "status": "Author-inferred structural fingerprint, not a DBE label.",
+    "diagram": "Use only the original examination source diagram on printed page 9. Do not use the previous constructed coordinate sketch or any answer-bearing edge labels in independent practice."
+  },
+  "teaching_policy": {
+    "missing_working": "missing evidence, not misconception",
+    "diagnosis": "Track rectangle ratio, area setup, Pythagoras, sine-rule correspondence, perpendicularity, cosine-rule substitution, and final rounding as separate observations.",
+    "learner_misconceptions": "No Question 8 learner misconception data is claimed.",
+    "alternatives": "Use only lengths and angles stated in the prompt or established in earlier subquestions. Do not infer equal lengths, right angles, scale, or unlabelled measurements from the picture."
+  },
+  "subquestions": [
+    {
+      "n": "8.1",
+      "question_id": "2025_P2_Q8.1",
+      "skill_id": "trig.3d",
+      "marks": 2,
+      "official_prompt": "Show that AB=18 cm.",
+      "expected": "BC=2AB and 648=AB times BC=2AB^2, hence AB^2=324. As AB is a length, AB=18 cm.",
+      "worked_solution": [
+        "The stated ratio AB:BC=1:2 gives BC=2AB.",
+        "For rectangle ABCD, area=AB times BC=648; hence 2AB^2=648 and AB^2=324.",
+        "AB is a positive length, so AB=18 cm."
+      ],
+      "official_memo_ticks": [
+        "The printed memo checks BC=2AB.",
+        "The printed memo checks substitution into the rectangle-area relation, leading to AB=18; total 2 marks."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q8_8_1_RECTANGLE_RATIO_V1",
+      "hints": [
+        "Use the stated side ratio to write BC in terms of AB.",
+        "The area of a rectangle is length times width; substitute the ratio expression.",
+        "Take the positive square root because AB is a length."
+      ],
+      "diagnosis": "Separate ratio translation from the area equation and positive-length conclusion. Do not infer a ratio or equality from the appearance of the drawing.",
+      "valid_alternative_methods": ["Let AB=t and BC=2t; solve 2t^2=648 and use t>0."],
+      "diagram_status": "Use original source page 9 only; the labels AB:BC and area 648 are given in text, while no other scale measurement may be inferred.",
+      "source_memo_printed_pages": [18],
+      "marking_status": "draft_source_criteria_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "8.2",
+      "question_id": "2025_P2_Q8.2",
+      "skill_id": "trig.3d",
+      "marks": 2,
+      "official_prompt": "Calculate the length of AC.",
+      "expected": "AC=sqrt(18^2+36^2)=18sqrt(5) cm, approximately 40.25 cm to two decimal places.",
+      "worked_solution": [
+        "The ratio and area give AB=18 cm from 8.1 and BC=2AB=36 cm.",
+        "ABCD is a rectangle, so triangle ABC is right-angled at B. Pythagoras gives AC^2=18^2+36^2=1620.",
+        "AC=18sqrt(5) cm, approximately 40.25 cm to two decimal places."
+      ],
+      "official_memo_ticks": ["1 mark: AC^2=18^2+36^2 using Pythagoras.", "1 mark: AC=18sqrt(5)=40.25 cm."],
+      "teaching_objective_id": "TO_2025_P2_Q8_8_2_RECTANGLE_DIAGONAL_V1",
+      "hints": [
+        "First find BC from the given ratio and the result of 8.1.",
+        "Use the right triangle formed by the rectangle's sides and diagonal.",
+        "Keep the exact surd, then round the centimetre value to two decimal places."
+      ],
+      "diagnosis": "Check the dimensions, the right-triangle relation, and simplification separately. If only a final value is provided, its error source is unknown.",
+      "valid_alternative_methods": ["Use the diagonal formula for a rectangle, sqrt(AB^2+BC^2), which is Pythagoras in triangle ABC."],
+      "diagram_status": "Original page 9 diagram is available; use only the right angle implied by the rectangular backdrop and its expressly stated dimensions.",
+      "source_memo_printed_pages": [18],
+      "marking_status": "draft_source_ticks_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "8.3",
+      "question_id": "2025_P2_Q8.3",
+      "skill_id": "trig.3d",
+      "marks": 2,
+      "official_prompt": "Calculate the length of diagonal KC.",
+      "expected": "KC=36sin(104 degrees)/sin(52.6 degrees)=43.970296... cm, so KC=43.97 cm to two decimal places.",
+      "worked_solution": [
+        "In horizontal triangle KBC, BC=36 cm, angle KBC=104 degrees, and angle BKC=52.6 degrees.",
+        "By the sine rule, KC/sin(104 degrees)=BC/sin(52.6 degrees)=36/sin(52.6 degrees).",
+        "KC=36sin(104 degrees)/sin(52.6 degrees)=43.970296... cm=43.97 cm to two decimal places."
+      ],
+      "official_memo_ticks": ["1 mark: correct sine-rule substitution KC/sin(104 degrees)=36/sin(52.6 degrees).", "1 mark: KC=43.97 cm."],
+      "teaching_objective_id": "TO_2025_P2_Q8_8_3_SINE_RULE_BASE_V1",
+      "hints": [
+        "Identify which side is opposite the 104-degree angle and which side is opposite 52.6 degrees.",
+        "Pair KC with sin(104 degrees) and BC=36 with sin(52.6 degrees).",
+        "Calculate in degree mode and round the final centimetre value to two decimal places."
+      ],
+      "diagnosis": "A sine-rule correspondence error is an observed issue only when the learner's ratio is shown. Do not diagnose from a wrong KC value alone.",
+      "valid_alternative_methods": ["Rearrange the same sine rule to isolate KC; equivalent exact ratio forms are acceptable mathematically."],
+      "diagram_status": "Use the source triangle and its marked angles; the picture is not to scale.",
+      "source_memo_printed_pages": [18],
+      "marking_status": "draft_source_ticks_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "8.4",
+      "question_id": "2025_P2_Q8.4",
+      "skill_id": "trig.3d",
+      "marks": 4,
+      "official_prompt": "If AB=BK, calculate the size of angle KAC.",
+      "expected": "AK=18sqrt(2) cm, and the cosine rule in triangle AKC gives angle KAC=80.60 degrees to two decimal places.",
+      "worked_solution": [
+        "From 8.1, AB=18 cm. The additional condition gives BK=18 cm. Since AB is vertical and BK lies on the horizontal base, AB is perpendicular to BK.",
+        "In right triangle ABK, AK^2=AB^2+BK^2=18^2+18^2, so AK=18sqrt(2) cm.",
+        "Triangle AKC has sides AK=18sqrt(2), AC=18sqrt(5), and KC=43.97 cm (using the value from 8.3). Apply the cosine rule: KC^2=AK^2+AC^2-2(AK)(AC)cos(angle KAC).",
+        "Substitution gives cos(angle KAC) approximately 0.1633 (the memo rounds this intermediate value to 0.16), so angle KAC approximately 80.6019 degrees = 80.60 degrees to two decimal places."
+      ],
+      "official_memo_ticks": [
+        "1 mark: AK=18sqrt(2) cm from Pythagoras.",
+        "1 mark: correct cosine-rule substitution for angle KAC.",
+        "1 mark: simplification to cos(angle KAC) approximately 0.16.",
+        "1 mark: angle KAC=80.60 degrees."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q8_8_4_COSINE_RULE_ANGLE_V1",
+      "hints": [
+        "Use AB=BK=18 and the vertical-to-horizontal perpendicular relationship to find AK.",
+        "In triangle AKC, identify the three sides opposite the included angle at A.",
+        "Use the cosine rule and round only at the requested final precision."
+      ],
+      "diagnosis": "Keep the perpendicularity inference, AK calculation, side correspondence, cosine-rule substitution, inverse cosine, and rounding distinct. If the learner assumes a right angle solely from visual appearance without the vertical/horizontal context, request the reasoning. A missing step is not a misconception.",
+      "valid_alternative_methods": ["Any mathematically equivalent calculation of angle KAC using the established side lengths is conceptually valid; specific alternate method mark allocation is not stated by the inspected memo and remains subject to independent marking review."],
+      "diagram_status": "Use only the original source page 9 diagram and explicit conditions; do not use its apparent scale or add calculated lengths to a source image shown during independent assessment.",
+      "source_memo_printed_pages": [18],
+      "marking_status": "draft_source_ticks_transcribed_independent_QA_pending"
+    }
+  ],
+  "variant_pool_status": "No non-anchor variants authored in this batch; exact-year anchor content remains draft and mastery-ineligible pending independent QA."
+}

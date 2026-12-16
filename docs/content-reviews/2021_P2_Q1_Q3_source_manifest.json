@@ -1,0 +1,157 @@
+{
+  "batch_id": "2021_NOV_P2_Q1_Q3_DRAFT_CONTENT_2026-12-06",
+  "paper": "2021 November Mathematics Paper 2",
+  "scope": {
+    "official_question_families": 3,
+    "official_subquestions": 19,
+    "official_marks": 44,
+    "questions": {
+      "Q1": {"subquestions": 6, "marks": 10, "exam_printed_pages": [3], "memo_printed_pages": [3]},
+      "Q2": {"subquestions": 4, "marks": 10, "exam_printed_pages": [4], "memo_printed_pages": [4]},
+      "Q3": {"subquestions": 9, "marks": 24, "exam_printed_pages": [5], "memo_printed_pages": [5, 6, 7]}
+    }
+  },
+  "source_documents": [
+    {
+      "role": "official examination paper",
+      "path": "data/raw/exams/2021_nov_p2_exam_maths.pdf",
+      "sha256": "1054BD93001C333EBE55775F6E8D7F3F19FE2C989E84EA91EA301230C4795ACA",
+      "printed_pages_used": [3, 4, 5]
+    },
+    {
+      "role": "authentic DBE marking guidelines",
+      "path": "data/raw/memos/2021_nov_p2_memo_maths.pdf",
+      "sha256": "3B91FE0382A7388787AAA361E06384ED8C6C4C9AD6AC2C75DA30C4DDC20DE69C",
+      "printed_pages_used": [3, 4, 5, 6, 7]
+    },
+    {
+      "role": "DBE diagnostic report",
+      "path": "data/raw/diagnostic_reports/2021_maths_diagnostic_part1.pdf",
+      "sha256": "7D7135E03C9271B93866C5B1C7EFBA4B7542710789A9C8E846FB45336D45CB6A",
+      "printed_page_note": "Question-linked processed rows were used. Their CSV export does not preserve exact printed report page numbers; no page is claimed."
+    },
+    {
+      "role": "question-linked diagnostic extraction",
+      "path": "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+      "sha256": "EB4E091F1E73A263D249EE0C62786EEB07E5E45DECFD2B43C2FFFC05594EC541",
+      "rows_used": [696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714],
+      "use_boundary": "Cohort-level observations only; no learner-specific misconception is activated."
+    }
+  ],
+  "visual_sources": [
+    {
+      "role": "official page image used to inspect data and Graph A/B",
+      "path": "data/processed/diagrams/pages/2021_P2_p03.png",
+      "sha256": "22D65961BEA3490BCF98BC7E7D53EFC97D85CB68D378540269CE8EF677276175",
+      "visual_review": "The printed data and both boxplots were inspected. Q1 values are taken from the table; no pixels were measured to infer statistics."
+    },
+    {
+      "role": "official page image used to inspect Q2 source table",
+      "path": "data/processed/diagrams/pages/2021_P2_p04.png",
+      "sha256": "1AFBA6C2D52E453FD872A380BD2F69298CE94D0A0B3E0FA52A2F071C13CB855D",
+      "visual_review": "The ten x/y pairs and axis roles were checked. The answer-book plotting grid is not shown, so no grid scale is invented."
+    },
+    {
+      "role": "official page image used to inspect Q3 coordinate diagram",
+      "path": "data/processed/diagrams/pages/2021_P2_p05.png",
+      "sha256": "BCD21D8A764D682ADEAC97265C4EFC52738A3E2E6A7177326567A83810625F56",
+      "visual_review": "Printed coordinate labels and line relationships were checked. S is not drawn; no measurements were inferred from the sketch."
+    }
+  ],
+  "existing_target_discovery": {
+    "templates_preexisted": true,
+    "templates_were_tracked_and_clean_before_authoring": true,
+    "template_hashes_before_authoring": {
+      "data/processed/tutor/question_templates/template_2021_P2_Q1.json": "BF6528863318F8469F3251E1F5190E788D53FA785ED2D6306227839F61BFA853",
+      "data/processed/tutor/question_templates/template_2021_P2_Q2.json": "263C3B82BC399394EE0C56D1C377AB8F200E68C85EF78A740120E3FD2EB2CBE7",
+      "data/processed/tutor/question_templates/template_2021_P2_Q3.json": "04A35BBEED1A4555BCBB740CFDD55C6556A4ED0276E1571692FDF24AC9CF6443"
+    },
+    "missing_before_authoring": [
+      "data/processed/tutor/playbooks/2021_P2_Q1.json",
+      "data/processed/tutor/playbooks/2021_P2_Q2.json",
+      "data/processed/tutor/playbooks/2021_P2_Q3.json",
+      "2021 P2 Q1-Q3 teaching objectives",
+      "data/processed/tutor/variant_pools/2021_P2_Q3.1.1_pool.json",
+      "tests/test_2021_p2_q1_q3_content.py",
+      "docs/content-reviews/2021_P2_Q1_Q3_source_manifest.json"
+    ],
+    "git_ignore_checks": "Representative target paths were checked before the first write. A final git check-ignore --no-index -v check covered all 26 new output/recovery paths; none are ignored.",
+    "scope_limit": "No raw paper, memo, diagnostic source, shared grader CSV, registry, production policy, learner store or unrelated agent file was modified."
+  },
+  "template_change": {
+    "path": "data/processed/tutor/question_templates/template_2021_P2_Q3.json",
+    "before_sha256": "04A35BBEED1A4555BCBB740CFDD55C6556A4ED0276E1571692FDF24AC9CF6443",
+    "after_sha256": "7B37ECF29D534B4DCFF2AF71B418BAF91FB4466F44C759A7E6FAF2FCE637F6E4",
+    "reason": "Q3.3.3 had the label 'Midpoint of ES' although the coordinates and official memo calculate the midpoint of AE. Corrected the displayed answer and step explanation.",
+    "recovery_copy": {
+      "path": "reports/quality-gates/content-recovery/2021_P2_Q1_Q3/template_2021_P2_Q3.pre-authoring.json",
+      "sha256": "04A35BBEED1A4555BCBB740CFDD55C6556A4ED0276E1571692FDF24AC9CF6443",
+      "identical_to_original": true,
+      "outside_loader_paths": true
+    }
+  },
+  "source_verified_math_anchors": [
+    {"question_id": "2021_P2_Q1.1.1", "result": "sum=396; mean=22"},
+    {"question_id": "2021_P2_Q1.1.2", "result": "sum(x^2)=10574; population variance=931/9; sigma=sqrt(931)/3=10.170765..."},
+    {"question_id": "2021_P2_Q1.1.3", "result": "threshold=32.17; five observations strictly exceed it"},
+    {"question_id": "2021_P2_Q1.2", "result": "ordered total 396; sold total 360; unsold total 36"},
+    {"question_id": "2021_P2_Q1.3.1", "result": "five-number summary=(10,14,18.5,35,41); IQR=21; Graph B"},
+    {"question_id": "2021_P2_Q2.2", "result": "xbar=31.5; ybar=34.6; Sxx=172.5; Sxy=-306; a=90.4782608696; b=-1.7739130435"},
+    {"question_id": "2021_P2_Q2.3", "result": "full precision at x=38 gives 23.069565...; rounded memo coefficients give 23.22"},
+    {"question_id": "2021_P2_Q2.4", "result": "Syy=612.4; r=-306/sqrt(172.5*612.4) approximately -0.9415"},
+    {"question_id": "2021_P2_Q3.3.2", "result": "inclination route gives 34.70 degrees; cosine-rule route independently agrees"},
+    {"question_id": "2021_P2_Q3.3.3", "result": "diagonals AE and CS meet at midpoint AE=(5,5); optional derived S=(6,12)"},
+    {"question_id": "2021_P2_Q3.4.1", "result": "roots p=16,-4; condition p>0 selects T=(16,16)"},
+    {"question_id": "2021_P2_Q3.4.2a", "result": "centre (12,0), radius 4sqrt(17), equation (x-12)^2+y^2=272"},
+    {"question_id": "2021_P2_Q3.4.2b", "result": "radius slope 1/4; tangent slope -4; y=-4x-20"}
+  ],
+  "shared_step_mark_discrepancies": [
+    {"question_id":"2021_P2_Q2.3","paper_memo_marks":2,"shared_step_mark_csv_marks":1,"source":"exam printed p4; authentic memo printed p4","decision":"Do not edit shared CSV; leave grading inactive and reconcile separately."},
+    {"question_id":"2021_P2_Q3.3.1","paper_memo_marks":2,"shared_step_mark_csv_marks":3,"source":"exam printed p5; authentic memo printed p6","decision":"Do not edit shared CSV; keep this draft only."},
+    {"question_id":"2021_P2_Q3.3.3","paper_memo_marks":2,"shared_step_mark_csv_marks":1,"source":"exam printed p5; authentic memo printed p6","decision":"Do not edit shared CSV; midpoint template uses official 2 marks."},
+    {"question_id":"2021_P2_Q3.4.2a","paper_memo_marks":2,"shared_step_mark_csv_marks":1,"source":"exam printed p5; authentic memo printed p7","decision":"Do not edit shared CSV; keep this draft only."}
+  ],
+  "unresolved_source_issues": [
+    {
+      "question_id": "2021_P2_Q2.3",
+      "issue": "Memo displays full-precision 23.07 and rounded-coefficient 23.22. The DBE report says a fractional container count should be rounded to a whole count. The shared CSV also has one mark rather than the paper/memo's two.",
+      "status": "marking contract unresolved; draft/formative only",
+      "required_next_review": "Independent mathematics and assessment review against original memo and DBE diagnostic source; do not activate until the whole-container interpretation and mark allocation are resolved."
+    },
+    {
+      "question_id": "2021_P2_Q2.3 diagnostic mapping",
+      "issue": "The diagnostic CSV row is question_number=2 but has subquestion_ref=1.3; its text names price 38 and fractional 23.22. The mapping in this draft is content-based and explicitly flagged.",
+      "status": "mapped by wording, not treated as corrected source metadata"
+    },
+    {
+      "question_id": "2021_P2_Q3.3.1, Q3.3.3, Q3.4.2a",
+      "issue": "Shared step-mark CSV mark totals disagree with the printed paper and authentic memo.",
+      "status": "shared marking files untouched; question content remains unactivated"
+    },
+    {
+      "question_id": "2021_P2 Q1-Q3 DBE page references",
+      "issue": "Processed diagnostic rows do not preserve exact printed report pages.",
+      "status": "CSV line and question identifiers are cited; no exact report page is claimed."
+    }
+  ],
+  "variant_pool": {
+    "path": "data/processed/tutor/variant_pools/2021_P2_Q3.1.1_pool.json",
+    "proposed_variants": 10,
+    "individual_blueprints": true,
+    "independent_math_review_status": "pending",
+    "marking_blueprint_review_status": "pending",
+    "assessment_eligibility": "FORMATIVE_ONLY",
+    "formal_mastery_eligible": false,
+    "registry_activation": "not performed; no activation manifest entry was added"
+  },
+  "verification": {
+    "author_math_review": "completed by author for all 19 subquestions and ten proposed Q3.1.1 variants",
+    "independent_math_review": "pending",
+    "non_py_structural_check": "PowerShell ConvertFrom-Json parsed all 24 new JSON assets; question/template mark totals and all 19 objective joins matched (0 join errors).",
+    "git_diff_check": "git diff --check on the sole modified tracked template exited 0.",
+    "pytest": "not run",
+    "python_environment_blocker": "configurePythonEnvironment and getPythonExecutableCommand both returned: Codex tool call for unknown thread 01a24a9b-6f18-7e91-b104-948cdef67aaf. Per instruction, raw Python and pytest were not used to bypass this.",
+    "manual_source_visual_check": "Q1 printed page 3, Q2 printed page 4, and Q3 printed page 5 images inspected; no diagram measurements were inferred.",
+    "runtime_or_grading_status": "not tested; no official marking, answer release or mastery policy was activated"
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "question_id": "2022_P2_Q2",
+  "question_version": "2022-11-P2-Q2-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "independent_review_status": "pending",
+  "operational_grading_status": "not_assessed; draft formative content only",
+  "mathematical_verification": "The author independently recalculated answers and checked subquestion marks against the authentic memo. Independent QA has not been performed.",
+  "source": {
+    "exam_file": "data/raw/exams/2022_nov_p2_exam_maths.pdf",
+    "exam_printed_pages": [
+      4
+    ],
+    "memo_file": "data/raw/memos/2022_nov_p2_memo_maths.pdf",
+    "memo_printed_pages": [
+      4
+    ],
+    "exam_sha256": "2AB6C4C7D1C8F202B20041BFCF46A1D5D390B8CA22D53EE80D75701EB851F000",
+    "memo_sha256": "683ADC90ABBDAB1804B14FF1015819FA3A732B707663138FCFE6EDDEBCAB7549",
+    "diagnostic_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "diagnostic_page_reference_status": "The processed CSV has no separate printed-page field."
+  },
+  "source_interpretation_notes": [
+    "The authentic memo printed p4 states ANSWER ONLY: Full marks for Q2.",
+    "The memo accepts ‘shift right’ or ‘become steeper.’ Since each fixed-salary/fixed-litre percentage scales by 22.79/21.43, the ogive stretches right and local slopes decrease; the steeper wording remains memo-accepted but is mathematically in tension."
+  ],
+  "question_source_summary": "A company’s ogive shows cumulative frequency by the percentage of monthly salary spent on fuel.",
+  "foundation_text": "Read values from the curve, distinguish attained endpoints from axis limits, use an interval for modal class, and interpret ‘more than’ as a complement.",
+  "question_marks_source_total": 8,
+  "subquestions": {
+    "2.1": {
+      "question_id": "2022_P2_Q2.1",
+      "official_question": "How many people are employed at this company?",
+      "skill_id": "stats.ogive",
+      "expected": "60 employees.",
+      "demonstration": "The ogive ends at cumulative frequency 60; this is the total.",
+      "official_memo_methods": [
+        "Read the highest cumulative frequency attained by the curve, 60."
+      ],
+      "memo_marks": [
+        "1 mark: 60 employees"
+      ],
+      "marks": 1,
+      "exam_printed_page": 4,
+      "memo_printed_page": 4,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "Read the last plotted point.",
+        "Do not use the axis ceiling.",
+        "The endpoint is 60."
+      ],
+      "common_observable_errors": [
+        "Some answered 70, the top axis label, rather than the final cumulative frequency attained by the curve."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1670,
+        "year": 2022,
+        "paper": "P2",
+        "question_number": "2",
+        "subquestion_ref": "2.1",
+        "error_class": "general",
+        "documented_error_summary": "Some answered 70, the top axis label, rather than the final cumulative frequency attained by the curve.",
+        "page_reference_status": "not separately recorded by processed CSV",
+        "use_boundary": "Cohort-level DBE evidence only; use visible learner work before attributing an individual error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Read the total from the cumulative-frequency endpoint.",
+        "incorrect_transformation": "Some answered 70, the top axis label, rather than the final cumulative frequency attained by the curve.",
+        "missing_evidence": "A final answer alone does not reveal the learner’s route; ask a neutral follow-up.",
+        "alternative_method": "Accept equivalent mathematics consistent with the official paper and memo.",
+        "possible_foundation_probe": "An ogive axis ends at 100 but the curve ends at 72; state the total.",
+        "diagnostic_boundary": "DBE findings are cohort-level, not an individual diagnosis; use visible learner work only."
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P2_Q2_21_TOTAL_EMPLOYEES_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2022_P2_p04.png"
+      ]
+    },
+    "2.2": {
+      "question_id": "2022_P2_Q2.2",
+      "official_question": "Write down the modal class of the data.",
+      "skill_id": "stats.mode",
+      "expected": "20<x≤25.",
+      "demonstration": "The steepest ogive segment is from 20 to 25; therefore the modal class is 20<x≤25.",
+      "official_memo_methods": [
+        "Identify the interval represented by the steepest segment; answer 20<x≤25."
+      ],
+      "memo_marks": [
+        "1 mark: 20<x≤25"
+      ],
+      "marks": 1,
+      "exam_printed_page": 4,
+      "memo_printed_page": 4,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "A modal class is an interval.",
+        "Find the steepest rise.",
+        "The class is 20<x≤25."
+      ],
+      "common_observable_errors": [
+        "Many gave a single value instead of an interval for the modal class."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1671,
+        "year": 2022,
+        "paper": "P2",
+        "question_number": "2",
+        "subquestion_ref": "2.2",
+        "error_class": "general",
+        "documented_error_summary": "Many gave a single value instead of an interval for the modal class.",
+        "page_reference_status": "not separately recorded by processed CSV",
+        "use_boundary": "Cohort-level DBE evidence only; use visible learner work before attributing an individual error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "A modal class is the interval with greatest frequency.",
+        "incorrect_transformation": "Many gave a single value instead of an interval for the modal class.",
+        "missing_evidence": "A final answer alone does not reveal the learner’s route; ask a neutral follow-up.",
+        "alternative_method": "Accept equivalent mathematics consistent with the official paper and memo.",
+        "possible_foundation_probe": "An equal-width ogive has its steepest segment from 30 to 40; state the modal class.",
+        "diagnostic_boundary": "DBE findings are cohort-level, not an individual diagnosis; use visible learner work only."
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P2_Q2_22_MODAL_CLASS_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2022_P2_p04.png"
+      ]
+    },
+    "2.3": {
+      "question_id": "2022_P2_Q2.3",
+      "official_question": "How many employees spent more than 22.5% of their monthly salary on fuel?",
+      "skill_id": "stats.percentile",
+      "expected": "26 employees.",
+      "demonstration": "At 22.5%, cumulative frequency=34; more than 22.5%: 60−34=26.",
+      "official_memo_methods": [
+        "Read 34 from the ogive at 22.5%, then subtract from total 60."
+      ],
+      "memo_marks": [
+        "1 mark: cumulative frequency 34",
+        "1 mark: 60−34=26"
+      ],
+      "marks": 2,
+      "exam_printed_page": 4,
+      "memo_printed_page": 4,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "What does the cumulative frequency at 22.5% count?",
+        "It counts employees at or below that value.",
+        "Subtract 34 from 60 to get 26."
+      ],
+      "common_observable_errors": [
+        "Some gave 34—the cumulative frequency at or below 22.5%—instead of subtracting from 60 for those above the cutoff."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1672,
+        "year": 2022,
+        "paper": "P2",
+        "question_number": "2",
+        "subquestion_ref": "2.3",
+        "error_class": "procedural",
+        "documented_error_summary": "Some gave 34—the cumulative frequency at or below 22.5%—instead of subtracting from 60 for those above the cutoff.",
+        "page_reference_status": "not separately recorded by processed CSV",
+        "use_boundary": "Cohort-level DBE evidence only; use visible learner work before attributing an individual error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Use the complement of a cumulative count to find the number above a cutoff.",
+        "incorrect_transformation": "Some gave 34—the cumulative frequency at or below 22.5%—instead of subtracting from 60 for those above the cutoff.",
+        "missing_evidence": "A final answer alone does not reveal the learner’s route; ask a neutral follow-up.",
+        "alternative_method": "Accept equivalent mathematics consistent with the official paper and memo.",
+        "possible_foundation_probe": "Of 80 observations, 45 are at or below a cutoff. How many are above it?",
+        "diagnostic_boundary": "DBE findings are cohort-level, not an individual diagnosis; use visible learner work only."
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P2_Q2_23_CUMULATIVE_COMPLEMENT_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2022_P2_p04.png"
+      ]
+    },
+    "2.4": {
+      "question_id": "2022_P2_Q2.4",
+      "official_question": "An employee spent R2 400 of his salary on fuel in that particular month. Determine the monthly salary of this employee if he spends 7% of his salary on fuel.",
+      "skill_id": "stats.application",
+      "expected": "R34 285.71.",
+      "demonstration": "Salary=2,400/(7/100)=2,400×100/7=R34,285.714…=R34,285.71.",
+      "official_memo_methods": [
+        "Express R2,400 as 7% of salary; multiply by 100/7."
+      ],
+      "memo_marks": [
+        "1 mark: Salary=(100/7)×2,400",
+        "1 mark: R34,285.71"
+      ],
+      "marks": 2,
+      "exam_printed_page": 4,
+      "memo_printed_page": 4,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "R2,400 is 7% of which amount?",
+        "Write 2,400=0.07×salary.",
+        "Divide by 0.07."
+      ],
+      "common_observable_errors": [
+        "The diagnostic says some calculated 7% of R2,400 or multiplied R2,400 by 7; the processed row has no subquestion_ref, but its R2,400/7% wording matches Q2.4."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1673,
+        "year": 2022,
+        "paper": "P2",
+        "question_number": "2",
+        "subquestion_ref": null,
+        "error_class": "procedural",
+        "documented_error_summary": "The diagnostic says some calculated 7% of R2,400 or multiplied R2,400 by 7; the processed row has no subquestion_ref, but its R2,400/7% wording matches Q2.4.",
+        "page_reference_status": "not separately recorded by processed CSV",
+        "mapping_note": "The processed row has no subquestion_ref; its R2,400 and 7% wording matches Q2.4.",
+        "use_boundary": "Cohort-level DBE evidence only; use visible learner work before attributing an individual error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Recover a whole when its percentage part is known.",
+        "incorrect_transformation": "The diagnostic says some calculated 7% of R2,400 or multiplied R2,400 by 7; the processed row has no subquestion_ref, but its R2,400/7% wording matches Q2.4.",
+        "missing_evidence": "A final answer alone does not reveal the learner’s route; ask a neutral follow-up.",
+        "alternative_method": "Accept equivalent mathematics consistent with the official paper and memo.",
+        "possible_foundation_probe": "R150 is 6% of a monthly amount; find the whole.",
+        "diagnostic_boundary": "DBE findings are cohort-level, not an individual diagnosis; use visible learner work only."
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P2_Q2_24_SALARY_PERCENT_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2022_P2_p04.png"
+      ]
+    },
+    "2.5": {
+      "question_id": "2022_P2_Q2.5",
+      "official_question": "The monthly salaries of these employees remain constant and the number of litres of fuel used in each month also remains constant. If the fuel price increases from R21.43 per litre to R22.79 per litre at the beginning of the next month, how will the above ogive change?",
+      "skill_id": "stats.ogive",
+      "expected": "The official memo accepts either: it shifts right OR becomes steeper. Do not require both.",
+      "demonstration": "Each employee’s fuel-spend percentage is multiplied by 22.79/21.43≈1.06346. Thus x-values stretch right while cumulative frequencies remain fixed. A common horizontal scale factor reduces local slopes, so “become steeper” conflicts with this implication.",
+      "official_memo_methods": [
+        "The authentic memo p4 accepts “shift right” or “become steeper”. Preserve both memo wordings; note the common-factor model entails a rightward stretch with smaller local slopes."
+      ],
+      "memo_marks": [
+        "2 marks total for the correct memo-accepted graph interpretation; the memo does not show a mark split."
+      ],
+      "mark_resolution": "Pending. Preserve either memo-listed wording as a whole-answer alternative. Do not divide the two marks into one mark for each wording or award two marks for combining both; no separate criteria are evidenced in the memorandum.",
+      "marks": 2,
+      "exam_printed_page": 4,
+      "memo_printed_page": 4,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "Price rises while litres and salaries stay fixed.",
+        "Each employee’s fuel spend as a percentage increases.",
+        "The memo accepts a shift right or “steeper”; common proportional scaling gives a rightward stretch."
+      ],
+      "common_observable_errors": [
+        "Many could not relate the fuel-price increase to the ogive and gave unrelated responses or did not attempt the question."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1674,
+        "year": 2022,
+        "paper": "P2",
+        "question_number": "2",
+        "subquestion_ref": "2.5",
+        "error_class": "procedural",
+        "documented_error_summary": "Many could not relate the fuel-price increase to the ogive and gave unrelated responses or did not attempt the question.",
+        "page_reference_status": "not separately recorded by processed CSV",
+        "use_boundary": "Cohort-level DBE evidence only; use visible learner work before attributing an individual error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Track how a common increase in fuel price changes the percentages represented on an ogive.",
+        "incorrect_transformation": "Many could not relate the fuel-price increase to the ogive and gave unrelated responses or did not attempt the question.",
+        "missing_evidence": "A final answer alone does not reveal the learner’s route; ask a neutral follow-up.",
+        "alternative_method": "Accept equivalent mathematics consistent with the official paper and memo.",
+        "possible_foundation_probe": "All data values are multiplied by 1.1 while counts stay fixed. How do ogive x-coordinates change?",
+        "diagnostic_boundary": "DBE findings are cohort-level, not an individual diagnosis; use visible learner work only."
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P2_Q2_25_OGIVE_PRICE_SHIFT_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2022_P2_p04.png"
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "objective_id": "TO_2022_P1_Q7_1_FIRST_PRINCIPLES",
+  "question_id": "2022_P1_Q7.1",
+  "skill_id": "calculus.first_principles",
+  "source": {
+    "exam_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "exam_page": 7,
+    "memo_page": 15,
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A",
+    "diagnostic_source": "data/raw/diagnostic_reports/2022_maths_diagnostic_part1.pdf",
+    "diagnostic_sha256": "1236F2BE498F82CB0FD1D2DD8056191EAF343CA20CB8071C6684690C7940E296",
+    "diagnostic_reference": "Printed pp. 204-205; processed diagnostic row year=2022, question_number=7.0."
+  },
+  "trigger_misconception": null,
+  "diagnostic_policy": {
+    "population_evidence": "The DBE report describes notation, substitution, bracket-handling and factorisation errors in Q7.1.",
+    "observations": [
+      "The work omits/misplaces parentheses around f(x+h)-f(x).",
+      "The numerator substitution is incorrect.",
+      "The common factor h is factored or cancelled incorrectly."
+    ],
+    "inference_rule": "Use a code only when the matching written step is visible. A wrong final derivative or missing work does not establish which error occurred.",
+    "missing_work": "unclassified"
+  },
+  "authoring_provenance": "official_exam_and_authentic_memo; answers independently recomputed; diagnostic evidence is bounded population context",
+  "lesson": {
+    "concept": "Use [f(x+h)-f(x)]/h and take the limit as h approaches zero.",
+    "why": "Keep the complete difference in brackets until all of f(x) has been subtracted.",
+    "example": {
+      "problem": "Find f'(x) for f(x)=x^2 from first principles.",
+      "work": [
+        "f(x+h)=(x+h)^2=x^2+2xh+h^2.",
+        "[f(x+h)-f(x)]/h=(2xh+h^2)/h=2x+h.",
+        "As h approaches zero, f'(x)=2x."
+      ]
+    },
+    "probe": {
+      "problem": "Find f'(x) for f(x)=x^2+x from first principles.",
+      "hint": "Expand f(x+h), then subtract the complete expression x^2+x.",
+      "expected": "f'(x)=2x+1"
+    }
+  },
+  "learner_message": "Expand f(x+h), then subtract the complete expression x^2+x."
+}

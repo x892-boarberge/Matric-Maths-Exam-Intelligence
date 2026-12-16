@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "playbook_id": "2025_P2_Q9_S7_V1",
+  "question_id": "2025_P2_Q9",
+  "question_version": "2025-11-P2-Q9-v1",
+  "authoring_status": "draft_awaiting_independent_mathematical_QA",
+  "activation_status": "draft_only_formative_practice_not_mastery_eligible",
+  "formal_mastery_eligible": false,
+  "source": {
+    "exam_document": "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+    "exam_printed_pages": [10, 11],
+    "exam_sha256": "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+    "official_memo_document": "data/raw/memos/2025_nov_p2_memo_maths_official_dbe.pdf",
+    "memo_printed_pages": [19, 20],
+    "memo_sha256": "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+    "excluded_misidentified_memo": "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+    "excluded_misidentified_memo_sha256": "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+    "source_review": "Original examination printed pages 10–11 and authentic bilingual DBE P2 marking guidelines printed pages 19–20 visually inspected. The non-official P1 memo copy was not used."
+  },
+  "source_question_text": "9.1 O is the centre of a circle and K,T,P lie on it. Prove the centre angle TOP is twice the circumference angle TKP. (5) 9.2 POF is a diameter, MF is tangent at F, OM intersects the circle at L, and angle P=32 degrees. Calculate O2 with reasons (2) and M with reasons (3).",
+  "examiner_fingerprint": {
+    "shared_with_official": "Circle-centre theorem proof using radii and triangle angles; central-angle and tangent-radius facts; calculate an exterior triangle angle using a diameter and tangent.",
+    "status": "Author-inferred structural fingerprint, not a DBE label.",
+    "diagram": "Use the corresponding original examination page image for each subquestion; do not substitute a constructed angle-labelled diagram."
+  },
+  "teaching_policy": {
+    "missing_working": "missing evidence, not misconception",
+    "diagnosis": "Record construction, theorem statement, reason and final relation separately. A valid alternative proof remains uncertain until checked against the geometry; a missing reason is missing evidence.",
+    "learner_misconceptions": "No Question 9 learner misconception data is claimed.",
+    "diagram_policy": "The source drawing is schematic. Use only the stated incidences, centre/radius facts, diameter and tangent condition; do not infer an unmarked length or angle from scale."
+  },
+  "subquestions": [
+    {
+      "n": "9.1",
+      "question_id": "2025_P2_Q9.1",
+      "skill_id": "geometry.circle",
+      "marks": 5,
+      "official_prompt": "Prove that angle TOP = 2 times angle TKP.",
+      "expected": "angle TOP = 2 angle TKP.",
+      "worked_solution": [
+        "Construct the line KO produced beyond O to meet the circle at X.",
+        "Let angle TK O be K1, angle OKP be K2, angle T O X be O1, and angle X O P be O2; then angle TKP=K1+K2 and angle TOP=O1+O2.",
+        "In isosceles triangle KOT, OK=OT because both are radii. The exterior-angle theorem gives O1=K1+angle KTO, and the base angles satisfy angle KTO=K1; hence O1=2K1.",
+        "In isosceles triangle KOP, OK=OP. Applying the same exterior-angle and equal-base-angle argument gives O2=2K2.",
+        "Therefore angle TOP=O1+O2=2K1+2K2=2(K1+K2)=2 angle TKP."
+      ],
+      "official_memo_ticks": [
+        "1 mark: construct KO produced (memo method 1).",
+        "1 mark: exterior-angle statement together with the equal base angles in triangle KOT (S/R).",
+        "1 mark: deduce O1=2K1.",
+        "1 mark: deduce O2=2K2 by the corresponding radii argument.",
+        "1 mark: sum the two central subangles and identify angle TKP=K1+K2."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q9_9_1_CENTRE_ANGLE_PROOF_V1",
+      "hints": [
+        "Join K to O and continue the line past O.",
+        "Use equal radii to identify the base angles in triangles KOT and KOP.",
+        "Apply the exterior-angle theorem to each triangle, then add the two centre angles and the two angles at K."
+      ],
+      "diagnosis": "Keep the construction, equal-radii statements, exterior-angle reasoning, and final angle sum distinct. A correct proof beginning with the other method in the memo is valid; an unrecognized proof should be reviewed rather than diagnosed as wrong.",
+      "valid_alternative_methods": [
+        "The authentic memo also constructs KO without producing it. In triangles KOT and KOP, use equal radii and the triangle angle sum to express the two central angles adjacent to KO as 180 degrees minus twice the corresponding angle at K. The remaining centre angle is 360 degrees minus their sum, which equals twice angle TKP."
+      ],
+      "source_memo_printed_pages": [19],
+      "diagram_status": "Original question diagram, printed page 10; no generated angle labels are used.",
+      "marking_status": "draft_source_method_and_five_mark_total_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "9.2.1",
+      "question_id": "2025_P2_Q9.2.1",
+      "skill_id": "geometry.circle",
+      "marks": 2,
+      "official_prompt": "Calculate, with reasons, angle O2.",
+      "expected": "angle O2=64 degrees.",
+      "worked_solution": [
+        "The 32-degree angle at P is an angle at the circumference subtended by chord LF; O2 is the centre angle subtended by the same chord.",
+        "By the angle-at-the-centre theorem, O2=2(32 degrees)=64 degrees."
+      ],
+      "official_memo_ticks": [
+        "1 mark: statement O2=64 degrees.",
+        "1 mark: angle-at-the-centre theorem, or the memo's equal-radii triangle argument followed by an exterior angle."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q9_9_2_1_CENTRE_ANGLE_CALC_V1",
+      "hints": ["Identify the chord intercepted by the 32-degree circumference angle.", "Angle O2 is the centre angle standing on the same chord."],
+      "diagnosis": "A factor-of-two error is an observed circle-theorem issue only when the learner identifies the two angles. Missing reasons are missing evidence.",
+      "valid_alternative_methods": ["Use OP=OL, so triangle POL is isosceles: angle PLO=32 degrees; then the exterior angle at O gives O2=64 degrees, as shown in the memo."],
+      "source_memo_printed_pages": [20],
+      "diagram_status": "Original question diagram, printed page 11.",
+      "marking_status": "draft_source_answer_and_two_marks_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "9.2.2",
+      "question_id": "2025_P2_Q9.2.2",
+      "skill_id": "geometry.circle",
+      "marks": 3,
+      "official_prompt": "Calculate, with reasons, angle M.",
+      "expected": "angle M=26 degrees.",
+      "worked_solution": [
+        "Since POF is a diameter, OF lies on the diameter through F. The tangent MF is perpendicular to radius OF, so angle MFO=90 degrees.",
+        "Because O, L and M are collinear with L on ray OM, angle MOF is O2=64 degrees from 9.2.1.",
+        "In triangle MFO, angle M=180 degrees-90 degrees-64 degrees=26 degrees."
+      ],
+      "official_memo_ticks": [
+        "1 mark: state angle MFO=90 degrees.",
+        "1 mark: reason: tangent is perpendicular to the radius/diameter at F.",
+        "1 mark: use the triangle angle sum with O2=64 degrees to obtain M=26 degrees."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q9_9_2_2_TANGENT_TRIANGLE_ANGLE_V1",
+      "hints": ["The radius to a tangent point is perpendicular to the tangent.", "Use O2 from 9.2.1 as the angle at O in triangle MFO.", "Subtract the right angle and 64 degrees from 180 degrees."],
+      "diagnosis": "Keep tangent-radius reasoning and triangle-angle subtraction separate. A learner who gives 26 degrees without work has supplied insufficient evidence of the method.",
+      "valid_alternative_methods": [],
+      "source_memo_printed_pages": [20],
+      "diagram_status": "Original question diagram, printed page 11.",
+      "marking_status": "draft_source_answer_and_three_mark_total_transcribed_independent_QA_pending"
+    }
+  ],
+  "variant_pool_status": "No non-anchor variants authored; circle-proof variants need separately constructed and independently reviewed geometry before use."
+}

@@ -1,12 +1,12 @@
 {
-  "stem": "Given: T_n = n^2 + bn + 9 and the first first-difference is 7.",
+  "stem": "Given T_n = n^2 + bn + 9. The first term of the sequence of first differences is 7.",
   "subquestions": [
     {
       "n": "3.1",
       "prompt_template": "Show that b = 4.",
       "ranges": {},
       "marks": 2,
-      "skill_id": "sequences.quadratic",
+      "skill_id": "sequences.quadratic.difference",
       "expected_fn": "b = 4",
       "steps": [
         "T_n = n^2 + bn + 9",
@@ -20,7 +20,7 @@
       "prompt_template": "Determine T_60.",
       "ranges": {},
       "marks": 2,
-      "skill_id": "sequences.quadratic",
+      "skill_id": "sequences.quadratic.term",
       "expected_fn": "T_60 = 3849",
       "steps": [
         "T_n = n^2 + 4n + 9",
@@ -36,23 +36,14 @@
     {
       "n": "3.3",
       "prompt_template": "Determine the general term of first differences T_p = mp + q.",
-      "ranges": {
-        "shift": [
-          -1,
-          1,
-          2,
-          3,
-          4,
-          5
-        ]
-      },
+      "ranges": {},
       "marks": 3,
-      "skill_id": "sequences.quadratic",
-      "expected_fn": "T_p = 2p + 5",
+      "skill_id": "sequences.quadratic.difference",
+      "expected_fn": "T_p = 2p + 5 for the first-difference sequence",
       "steps": [
-        "T_1 - T_0 style: first diff at position 1 = 7",
-        "d increases by 2 (second difference).",
-        "T_p = 2p + 5."
+        "The first differences are 7, 9, 11, ... .",
+        "The common second difference is 2.",
+        "T_p = 7 + (p - 1)2 = 2p + 5 for the first-difference sequence."
       ],
       "given_from": [
         "3.1",
@@ -65,23 +56,14 @@
     {
       "n": "3.4",
       "prompt_template": "Which consecutive terms have a first difference of 157?",
-      "ranges": {
-        "shift": [
-          -1,
-          1,
-          2,
-          3,
-          4,
-          5
-        ]
-      },
+      "ranges": {},
       "marks": 3,
-      "skill_id": "sequences.quadratic",
+      "skill_id": "sequences.quadratic.difference",
       "expected_fn": "Between T_76 and T_77",
       "steps": [
-        "T_n - T_{n-1} = 2n + 3",
-        "2n + 3 = 157",
-        "n = 77."
+        "Set the first-difference term equal to 157: 2p + 5 = 157.",
+        "Solve: p = 76.",
+        "The 76th difference is between T_76 and T_77."
       ],
       "given_from": [
         "3.1",
@@ -96,6 +78,14 @@
   "source": {
     "year": 2022,
     "paper": "P1",
-    "qnum": "3"
+    "qnum": "3",
+    "exam_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "exam_pages": [4],
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "memo_pages": [9],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A",
+    "content_status": "draft_formative_only",
+    "shared_mapping_status": "blocked_by_conflicting_2022_P1_Q3_memo_answer_and_step_mark_exports"
   }
 }

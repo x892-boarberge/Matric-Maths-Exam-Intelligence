@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "playbook_id": "2025_P2_Q6_S7_V1",
+  "question_id": "2025_P2_Q6",
+  "question_version": "2025-11-P2-Q6-v1",
+  "authoring_status": "draft_awaiting_independent_mathematical_QA",
+  "activation_status": "draft_only_formative_practice_not_mastery_eligible",
+  "formal_mastery_eligible": false,
+  "source": {
+    "exam_document": "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+    "exam_printed_page": 7,
+    "exam_sha256": "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+    "official_memo_document": "data/raw/memos/2025_nov_p2_memo_maths_official_dbe.pdf",
+    "memo_printed_pages": [15, 16],
+    "memo_sha256": "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+    "excluded_misidentified_memo": "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+    "excluded_misidentified_memo_sha256": "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+    "source_review": "Original examination printed page 7 and the authentic bilingual DBE Mathematics P2 marking-guideline printed pages 15–16 visually inspected. The similarly named non-official memo was not used."
+  },
+  "source_question_text": "6.1 Prove [tan(180 degrees - x)](1 - cos^2 x) + cos^2 x = ((sin x - cos x)(1 + sin x cos x))/(-cos x). (6) 6.2 The first three terms sin^2 x, cos^2 x, (1/2)sin 2x form an arithmetic sequence with nonzero common difference. Determine the general solution for x. (7)",
+  "examiner_fingerprint": {
+    "shared_with_official": "Trigonometric identity proof from either side; convert the AP condition into a factored trigonometric equation; find general tangent solutions and apply the stated nonzero-common-difference restriction.",
+    "status": "Author-inferred structural fingerprint, not a DBE label.",
+    "diagram": "No diagram is supplied or required for Question 6."
+  },
+  "teaching_policy": {
+    "missing_working": "missing evidence, not misconception",
+    "diagnosis": "Record each identity or equation actually shown. A valid unrecognized proof route is uncertain pending review; do not infer a misconception from a missing step.",
+    "learner_misconceptions": "No Question 6 learner misconception data is claimed.",
+    "alternatives": "The memo accepts a proof beginning from either the LHS or RHS for 6.1. Do not score the mathematically excluded zero-difference family in 6.2 as a solution."
+  },
+  "subquestions": [
+    {
+      "n": "6.1",
+      "question_id": "2025_P2_Q6.1",
+      "skill_id": "trig.proof",
+      "marks": 6,
+      "official_prompt": "Prove that [tan(180 degrees - x)](1 - cos^2 x) + cos^2 x = ((sin x - cos x)(1 + sin x cos x))/(-cos x).",
+      "expected": "The stated identity holds for cos x not equal to 0, the common domain restriction of the displayed tangent and right-hand side.",
+      "worked_solution": [
+        "Start with the LHS: tan(180 degrees - x)(1 - cos^2 x) + cos^2 x.",
+        "Use tan(180 degrees - x) = -tan x and 1 - cos^2 x = sin^2 x.",
+        "Use tan x = sin x/cos x to get -sin^3 x/cos x + cos^2 x = (cos^3 x - sin^3 x)/cos x = (sin^3 x - cos^3 x)/(-cos x).",
+        "Factor the difference of cubes: (sin x - cos x)(sin^2 x + sin x cos x + cos^2 x)/(-cos x).",
+        "Apply sin^2 x + cos^2 x = 1. The result is ((sin x - cos x)(1 + sin x cos x))/(-cos x), the RHS."
+      ],
+      "official_memo_ticks": [
+        "1 mark: tan(180 degrees - x) = -tan x.",
+        "1 mark: 1 - cos^2 x = sin^2 x.",
+        "1 mark: apply the quotient identity for tan x.",
+        "1 mark: simplify to a single fraction.",
+        "1 mark: factor the difference of cubes.",
+        "1 mark: use sin^2 x + cos^2 x = 1 and reach the stated expression."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q6_6_1_TRIG_PROOF_V1",
+      "hints": [
+        "Which angle-reduction identity simplifies tan(180 degrees - x)?",
+        "Replace 1 - cos^2 x with an equivalent expression, then write tan x as a quotient.",
+        "Combine the two terms into one fraction and look for a difference of cubes."
+      ],
+      "diagnosis": "Only report an observed sign, identity, quotient, or factorisation error when the learner's written step shows it. If working is absent, report insufficient evidence. If another algebraically valid proof is not recognized, retain it for review rather than calling it wrong.",
+      "valid_alternative_methods": [
+        "The authentic memo also proves the result from the RHS: insert sin^2 x + cos^2 x = 1, expand the numerator, simplify to (sin^3 x - cos^3 x)/(-cos x), split the fraction, and use sin^2 x = 1 - cos^2 x and tan x = sin x/cos x to recover the LHS."
+      ],
+      "diagram_status": "No official diagram is required.",
+      "source_memo_printed_pages": [15],
+      "marking_status": "draft_source_ticks_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "6.2",
+      "question_id": "2025_P2_Q6.2",
+      "skill_id": "trig.identities",
+      "marks": 7,
+      "official_prompt": "The first three terms sin^2 x, cos^2 x and one-half sin 2x are an arithmetic sequence. Its common difference is not zero. Determine the general solution for x.",
+      "expected": "x = 116.57 degrees + 180 degrees k, k an integer, with the exact family obtained from tan x = -2. The tan x = 1 family gives common difference 0 and is excluded.",
+      "worked_solution": [
+        "For an arithmetic sequence, cos^2 x - sin^2 x = (1/2)sin 2x - cos^2 x.",
+        "Use sin 2x = 2 sin x cos x and collect terms: 2cos^2 x - sin x cos x - sin^2 x = 0.",
+        "Factor: (2cos x + sin x)(cos x - sin x) = 0.",
+        "Thus tan x = -2 or tan x = 1. The tan x = 1 family is x = 45 degrees + 180 degrees k; at those values all three terms equal one-half, so the common difference is zero and the question excludes them.",
+        "For tan x = -2, the reference angle is arctan(2) = 63.4349... degrees. Since tangent is negative, the solution family is x = 116.5651... degrees + 180 degrees k, or x = 116.57 degrees + 180 degrees k to two decimal places, k in Z."
+      ],
+      "official_memo_ticks": [
+        "1 mark: equate the consecutive differences as shown.",
+        "1 mark: use sin 2x = 2 sin x cos x.",
+        "1 mark: obtain the standard-form equation.",
+        "1 mark: factor the equation.",
+        "1 mark: obtain both tangent equations.",
+        "1 mark: obtain 116.57 degrees for the tan x = -2 branch.",
+        "1 mark: give x = 116.57 degrees + 180 degrees k, k in Z."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q6_6_2_AP_TRIG_V1",
+      "hints": [
+        "Write the AP condition as second term minus first term equals third term minus second term.",
+        "Replace one-half sin 2x with sin x cos x, then factor the resulting quadratic expression in sin x and cos x.",
+        "Solve both tangent equations, then substitute the tan x = 1 family into the three terms and apply the nonzero-common-difference condition."
+      ],
+      "diagnosis": "Record whether the learner equates consecutive differences, applies the double-angle identity, factors correctly, solves each tangent equation, and applies the nonzero-difference restriction. A missing restriction is an observed omission only if the learner's final work includes the excluded branch. Do not infer weakness from a final answer alone.",
+      "valid_alternative_methods": [
+        "The authentic memo also factors by first grouping (cos x - sin x)(cos x + sin x) + cos x(cos x - sin x), then factors out (cos x - sin x). This yields the same tangent equations and the same nonzero-difference exclusion."
+      ],
+      "source_memo_printed_pages": [16],
+      "source_notation_review": "The printed memo's final display appears to join the valid 116.57-degree solution family with an 'or x not equal to 45 degrees + 180 degrees k' expression. Read literally as a set union, that expression is not equivalent to the stem's AP equation. The stem and direct substitution show that only tan x = -2 survives the nonzero-difference condition. This interpretation is documented for independent QA; do not activate formal scoring until the printed notation is reviewed.",
+      "marking_status": "draft_math_solution_clear_official_final_line_requires_independent_notation_review"
+    }
+  ],
+  "variant_pool_status": "No non-anchor variants authored in this batch; exact-year anchor content remains draft and mastery-ineligible pending independent QA."
+}

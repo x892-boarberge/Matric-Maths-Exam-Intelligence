@@ -1,0 +1,225 @@
+{
+    "schema":  "methodmarker.owner-review-bundle/v1",
+    "batch_id":  "2026-12-06-2024-P1-Q1-Q3",
+    "created_at":  "2026-12-06",
+    "status":  "DRAFT_FOR_FOUNDER_CONTENT_REVIEW",
+    "approval_requested":  false,
+    "activation_authorized":  false,
+    "scope":  "Grouped source and mathematical-content review of 2024 P1 Q1 and Q3. Does not approve marking activation, formal assessment, mastery, or official-answer release.",
+    "source_documents":  [
+                             {
+                                 "role":  "exam",
+                                 "path":  "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+                                 "sha256":  "e001fe6df14e38411c7080d21ef207324300abd8a73ae911f0cc8d8cb8d793c4"
+                             },
+                             {
+                                 "role":  "authentic_memo",
+                                 "path":  "data/raw/memos/2024_nov_p1_memo_maths.pdf",
+                                 "sha256":  "7d058ff75597dfac729e5757121f64d307262ff158a9dfc46c1fb714f5c587d5"
+                             }
+                         ],
+    "question_families":  [
+                              {
+                                  "question_id":  "2024_P1_Q1",
+                                  "subquestions":  7,
+                                  "topic":  "Algebra and coordinate-pair solving",
+                                  "review_status":  "independent source/math review documented; Q1.2 matcher regression now passes",
+                                  "owner_review_scope":  "anchor content and source mapping only",
+                                  "blockers":  [
+                                                   "No exact-year pool activation: trusted content registry is unconfigured.",
+                                                   "Full-question mark behavior is not being certified by this bundle."
+                                               ]
+                              },
+                              {
+                                  "question_id":  "2024_P1_Q3",
+                                  "subquestions":  3,
+                                  "topic":  "Geometric sequences: nested-circle radii, areas and diameters",
+                                  "review_status":  "independent source/math review documented; Q3.3 ordinal text repaired and independently compared with recovery snapshot",
+                                  "owner_review_scope":  "anchor content and reviewed Q3.2/Q3.3 variant mathematics only",
+                                  "blockers":  [
+                                                   "Q3 CLI selection remains blocked at the verified exact-year pool registry.",
+                                                   "Q3.1 variant pool does not have the same independent 30-row review scope as Q3.2/Q3.3.",
+                                                   "No variant pool is eligible for formal assessment through the current registry."
+                                               ]
+                              }
+                          ],
+    "qa_reports":  [
+                       "docs/agent-qa/2024_p1_q1_q3_independent_review_20261206.md",
+                       "docs/agent-qa/2026-12-06_shared_blocker_fixes_independent_review.md"
+                   ],
+    "test_evidence":  [
+                          {
+                              "command":  "pytest -q tests/test_math_grader_coordinate_fractions.py tests/test_2024_p1_q1_q3_dbe_provenance.py tests/test_s7_2024_p1_q1.py",
+                              "result":  "11 passed in 155.74s"
+                          },
+                          {
+                              "command":  "pytest -q tests/test_2024_p1_q3_ordinal_forms.py tests/test_s7_2024_p1_q3.py -k \"not actual_cli\"",
+                              "result":  "7 passed, 1 deselected in 67.86s"
+                          },
+                          {
+                              "command":  "pytest -q tests/test_s7_2024_p1_q3.py",
+                              "result":  "7 passed, 1 failed: verified_exact_year_variant_pool_unavailable at registry gate; no gate bypass"
+                          }
+                      ],
+    "variant_review":  {
+                           "not_included_in_approval":  [
+                                                            "Other Q1/Q3 variants without independent variant-level review"
+                                                        ],
+                           "independently_checked":  [
+                                                         "2024_P1_Q3.2: 30 variants",
+                                                         "2024_P1_Q3.3: 30 variants"
+                                                     ]
+                       },
+    "registry_gate":  {
+                          "trusted_source_hashes_configured":  false,
+                          "trusted_registry_head_configured":  false,
+                          "activation":  "FAIL_CLOSED",
+                          "trusted_public_keys_configured":  false
+                      },
+    "files":  [
+                  {
+                      "path":  "data/processed/memo_answers/memo_answers_2024_P1.csv",
+                      "sha256":  "20731070e2e2ce5fc0081ff69d017f079c238545c7c7cbf8eb40c3ac479bee53"
+                  },
+                  {
+                      "path":  "data/processed/memo_step_marks/memo_step_marks_2024_P1.csv",
+                      "sha256":  "d5987058773bf5f763b030f63a0f542fc8fd11d0ca1f6fb0de2a394c9b5747c8"
+                  },
+                  {
+                      "path":  "data/processed/tutor/playbooks/2024_P1_Q1.json",
+                      "sha256":  "a2605b9f877d697e8364e7c054f8681eabe1232e3683f1132c8b0650b73f7752"
+                  },
+                  {
+                      "path":  "data/processed/tutor/playbooks/2024_P1_Q3.json",
+                      "sha256":  "e39ec5664a4266e5ee7131eb191289946ae81c03e4ec70370f30598626e134c8"
+                  },
+                  {
+                      "path":  "data/processed/tutor/question_templates/template_2024_P1_Q1.json",
+                      "sha256":  "a85e39b409fefdc30428c353d7ee6d23c60caff22f63197745006d86da008b94"
+                  },
+                  {
+                      "path":  "data/processed/tutor/question_templates/template_2024_P1_Q3.json",
+                      "sha256":  "6bc887ea9c1a95d4da0a3ee63ccb02dd27159593743a14585e80409a38376c65"
+                  },
+                  {
+                      "path":  "data/processed/tutor/teaching_objectives/TO_2024_P1_Q1_111_ZERO_PRODUCT.json",
+                      "sha256":  "bb7a01ac6954006724ed6713f195acd460df973e898edfb72ac765d9ce675fba"
+                  },
+                  {
+                      "path":  "data/processed/tutor/teaching_objectives/TO_2024_P1_Q1_112_STANDARD_FORM.json",
+                      "sha256":  "6de897c757ac804c94167402d53434177fa6df4807af5d147486db58daff0ca6"
+                  },
+                  {
+                      "path":  "data/processed/tutor/teaching_objectives/TO_2024_P1_Q1_113_INEQUALITY_INTERVALS.json",
+                      "sha256":  "206ca153282f35d42425f0d94b860399ab27a9093b5f5a7699c3dfb0da9792db"
+                  },
+                  {
+                      "path":  "data/processed/tutor/teaching_objectives/TO_2024_P1_Q1_114_HIDDEN_QUADRATIC.json",
+                      "sha256":  "874232d7fe5b73860761fa3b6aa96e50bc217744bfecc39326bc9e2d596f1016"
+                  },
+                  {
+                      "path":  "data/processed/tutor/teaching_objectives/TO_2024_P1_Q1_115_SURD_CHECK.json",
+                      "sha256":  "22112b8e7ee600a82b56a85d30101cf2c857c7498c2234739f8c330ce4428024"
+                  },
+                  {
+                      "path":  "data/processed/tutor/teaching_objectives/TO_2024_P1_Q1_2_BOTH_COORDINATES.json",
+                      "sha256":  "4380faad0084815921597d52dd2c522109ff4d268947d2b9ff7081d81a61daf8"
+                  },
+                  {
+                      "path":  "data/processed/tutor/teaching_objectives/TO_2024_P1_Q1_3_TELESCOPING_PRODUCT.json",
+                      "sha256":  "c7b6b97624a5c7de4a3414f175256838d6a3a78661ee3ad12754b47e0813a735"
+                  },
+                  {
+                      "path":  "data/processed/tutor/teaching_objectives/TO_2024_P1_Q3_1_RADIUS_INDEX.json",
+                      "sha256":  "0b35b0cc7e475f9e59a6bebd8f50aa6b60decdf84caee293caf5bc6231691e5c"
+                  },
+                  {
+                      "path":  "data/processed/tutor/teaching_objectives/TO_2024_P1_Q3_2_AREA_RATIO.json",
+                      "sha256":  "456ee5e732322b8c5ad674a6f824aa9822af9bd8117655fb7eab0c77a0d20cd8"
+                  },
+                  {
+                      "path":  "data/processed/tutor/teaching_objectives/TO_2024_P1_Q3_3_DIAMETER_RADIUS.json",
+                      "sha256":  "61028a86dbd8147fb2dd868b27aaccfd46cd522275aa6ae0933988a244f60574"
+                  },
+                  {
+                      "path":  "data/processed/tutor/variant_pools/2024_P1_Q1.1.1_pool.json",
+                      "sha256":  "68659df088b3919d603ee6e272ade36e4e1b067ce3a8c0582273f00f34851cdf"
+                  },
+                  {
+                      "path":  "data/processed/tutor/variant_pools/2024_P1_Q1.1.2_pool.json",
+                      "sha256":  "e5d14a18002d31e897189852cddd3f3b39ab7bce719a4c7f590be8bdf6f554f8"
+                  },
+                  {
+                      "path":  "data/processed/tutor/variant_pools/2024_P1_Q1.1.3_pool.json",
+                      "sha256":  "9883afde3a7ccb912dfcce6a58b4f172e0c9b444cc79935d90a6630ba6a10727"
+                  },
+                  {
+                      "path":  "data/processed/tutor/variant_pools/2024_P1_Q1.1.4_pool.json",
+                      "sha256":  "f0ee114e1016ca37ace9ee52cc2b219f54c508b8c4a4d562ee323f23cf839764"
+                  },
+                  {
+                      "path":  "data/processed/tutor/variant_pools/2024_P1_Q1.1.5_pool.json",
+                      "sha256":  "a107f714a0aa781554747adbbceaa8c7412943a4c66c713ec0cbd304a5acf962"
+                  },
+                  {
+                      "path":  "data/processed/tutor/variant_pools/2024_P1_Q1.2_pool.json",
+                      "sha256":  "c8adc1fdce37e7a4175ca3fd9cb04a38d4b00d5ffce5838109b85464aafca2cd"
+                  },
+                  {
+                      "path":  "data/processed/tutor/variant_pools/2024_P1_Q1.3_pool.json",
+                      "sha256":  "10c9213243a647500af8d9ef4b87ccc710ab766225ab8b4f67d11131feb22040"
+                  },
+                  {
+                      "path":  "data/processed/tutor/variant_pools/2024_P1_Q3.1_pool.json",
+                      "sha256":  "63a71012a1cb0232b4f9124bf7540c38931fbae317e99e7526b44e373c6b5074"
+                  },
+                  {
+                      "path":  "data/processed/tutor/variant_pools/2024_P1_Q3.2_pool.json",
+                      "sha256":  "45459cba5a408276c5e740f0706129611050c462cd8e8795e20ba1ef21648db5"
+                  },
+                  {
+                      "path":  "data/processed/tutor/variant_pools/2024_P1_Q3.3_pool.json",
+                      "sha256":  "42f4447653877acfb6163f20a36fa1c2e498ff1982eb02cb13fe9519db5a5c04"
+                  },
+                  {
+                      "path":  "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+                      "sha256":  "e001fe6df14e38411c7080d21ef207324300abd8a73ae911f0cc8d8cb8d793c4"
+                  },
+                  {
+                      "path":  "data/raw/memos/2024_nov_p1_memo_maths.pdf",
+                      "sha256":  "7d058ff75597dfac729e5757121f64d307262ff158a9dfc46c1fb714f5c587d5"
+                  },
+                  {
+                      "path":  "docs/agent-qa/2024_p1_q1_q3_independent_review_20261206.md",
+                      "sha256":  "e83a6e2993cbf1eadee524921ced9c16c4da722fe55a0ed892a87160dfb29cbf"
+                  },
+                  {
+                      "path":  "docs/agent-qa/2026-12-06_shared_blocker_fixes_independent_review.md",
+                      "sha256":  "faa0e5dce56f3345bab39cfacf8ce7ab582ba60aebaf1c0cb3de802392f275f4"
+                  },
+                  {
+                      "path":  "reports/quality-gates/variant-pool-recovery/2024_P1_Q3.3_pool.pre-ordinal-repair.json",
+                      "sha256":  "4c5328a249b661bf04bbd5161ed93420b093b9e8e6221e770bd47dfa16e44afb"
+                  },
+                  {
+                      "path":  "reports/quality-gates/variant-pool-recovery/2024_P1_Q3.3_pool.pre-repair.json",
+                      "sha256":  "2e886dd57ca6a71d52fa6014d6cfeee061bd2c0337764451900e5904e27219f1"
+                  },
+                  {
+                      "path":  "tests/test_2024_p1_q3_ordinal_forms.py",
+                      "sha256":  "96c6b082e8c5dd1ea3d1903901a4924729d2db76a3f1aec26f78fb6edbb65e7b"
+                  },
+                  {
+                      "path":  "tests/test_math_grader_coordinate_fractions.py",
+                      "sha256":  "df91b5be4cc06dd91d2847c7c67ac5a0c352a2741e2f0730198256855a38041b"
+                  },
+                  {
+                      "path":  "tests/test_s7_2024_p1_q1.py",
+                      "sha256":  "6254e392776472ec831cdbe93a735f41cac60ec5878258cda46a101875b56aad"
+                  },
+                  {
+                      "path":  "tests/test_s7_2024_p1_q3.py",
+                      "sha256":  "c1caf91c91713dc2b51577c5d6bec1adecdd337487528a1cc2618f45f33b27e5"
+                  }
+              ]
+}

@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2021_P1_Q1_13_DISCRIMINANT_PROOF_V1",
+  "skill_id": "algebra.proof",
+  "question_id": "2021_P1_Q1.3",
+  "trigger_misconception": "M_2021_P1_Q1_13_EXAMPLE_INSTEAD_OF_GENERAL_PROOF",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The diagnostic reports use of arbitrary numerical examples and incomplete explanation of the negative discriminant at cohort level; do not infer a proof gap from missing work alone.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1374, "year": 2021, "paper": "P1", "question_number": "1", "subquestion_ref": "1.3", "error_class": "conceptual", "documented_error_summary": "Some candidates did not explain why Delta = -3n^2 implies non-real roots; some used arbitrary values instead of proving the claim generally."},
+  "lesson": {
+    "concept": "A proof must use the condition on the parameters to establish a result for every permitted case.",
+    "why": "The geometric-sequence condition gives n^2 = mp, so the discriminant is -3mp, which is strictly negative because m and p are positive.",
+    "example": {"problem": "If positive a,b,c are consecutive terms of a geometric sequence, show b^2 = ac. Illustrative probe, not an official examination item.", "work": ["Write b/a = c/b.", "Multiply by ab to obtain b^2 = ac.", "State that the relation follows for all such positive consecutive terms."]},
+    "probe": {"problem": "If m,n,p are consecutive GP terms, what equation relates the middle term to the first and last?", "hint": "Equate n/m and p/n.", "expected": "n^2 = mp."}
+  },
+  "diagnostic_boundary": "A numerical example is not a general proof. Classify this issue only when the work relies on chosen parameter values or omits the implication from negative discriminant to non-real roots.",
+  "learner_message": "Use the geometric-sequence condition for all three terms, then explain why the discriminant is negative."
+}

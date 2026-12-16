@@ -1,0 +1,5372 @@
+[
+  {
+    "variant_id": "2024_P1_Q2.2.2:01",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 1,
+      "second_difference": 2,
+      "third_term": 58,
+      "a": 1,
+      "b": -2,
+      "c": 55
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; 7; ... . Given T_3=58, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; 7; ... . Given T_3=58, determine T_n.",
+    "expected": "T_n = n^2 - 2n + 55",
+    "expected_answer": "T_n = n^2 - 2n + 55",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 1=3a+b, so b=-2.\nT_3=58=9(1)+3(-2)+c, so c=55.\nT_n = n^2 - 2n + 55",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "1=3a+b",
+          "b=-2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "58=9+3(-2)+c",
+          "c=55"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 2n + 55"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "1=3a+b",
+          "b=-2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=58-1-3=54",
+          "T_1=T_3-(1+3)=54"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "54=1+(-2)+c",
+          "c=55"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 2n + 55"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 1=3a+b, so b=-2.",
+      "T_3=58=9(1)+3(-2)+c, so c=55.",
+      "T_n = n^2 - 2n + 55"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "1 = 3a + b, so b = -2",
+      "T_1 = T_3 - (1 + 3) = 54",
+      "T_1 = a + b + c, so c = 55",
+      "T_n = n^2 - 2n + 55"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:02",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 2,
+      "second_difference": 2,
+      "third_term": 41,
+      "a": 1,
+      "b": -1,
+      "c": 35
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 2; 4; 6; 8; ... . Given T_3=41, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 2; 4; 6; 8; ... . Given T_3=41, determine T_n.",
+    "expected": "T_n = n^2 - 1n + 35",
+    "expected_answer": "T_n = n^2 - 1n + 35",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 2=3a+b, so b=-1.\nT_3=41=9(1)+3(-1)+c, so c=35.\nT_n = n^2 - 1n + 35",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "2=3a+b",
+          "b=-1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "41=9+3(-1)+c",
+          "c=35"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 1n + 35"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "2=3a+b",
+          "b=-1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=41-2-4=35",
+          "T_1=T_3-(2+4)=35"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "35=1+(-1)+c",
+          "c=35"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 1n + 35"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 2=3a+b, so b=-1.",
+      "T_3=41=9(1)+3(-1)+c, so c=35.",
+      "T_n = n^2 - 1n + 35"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "2 = 3a + b, so b = -1",
+      "T_1 = T_3 - (2 + 4) = 35",
+      "T_1 = a + b + c, so c = 35",
+      "T_n = n^2 - 1n + 35"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:03",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 2,
+      "second_difference": 2,
+      "third_term": 36,
+      "a": 1,
+      "b": -1,
+      "c": 30
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 2; 4; 6; 8; ... . Given T_3=36, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 2; 4; 6; 8; ... . Given T_3=36, determine T_n.",
+    "expected": "T_n = n^2 - 1n + 30",
+    "expected_answer": "T_n = n^2 - 1n + 30",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 2=3a+b, so b=-1.\nT_3=36=9(1)+3(-1)+c, so c=30.\nT_n = n^2 - 1n + 30",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "2=3a+b",
+          "b=-1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "36=9+3(-1)+c",
+          "c=30"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 1n + 30"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "2=3a+b",
+          "b=-1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=36-2-4=30",
+          "T_1=T_3-(2+4)=30"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "30=1+(-1)+c",
+          "c=30"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 1n + 30"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 2=3a+b, so b=-1.",
+      "T_3=36=9(1)+3(-1)+c, so c=30.",
+      "T_n = n^2 - 1n + 30"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "2 = 3a + b, so b = -1",
+      "T_1 = T_3 - (2 + 4) = 30",
+      "T_1 = a + b + c, so c = 30",
+      "T_n = n^2 - 1n + 30"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:04",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 4,
+      "second_difference": 2,
+      "third_term": 96,
+      "a": 1,
+      "b": 1,
+      "c": 84
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 4; 6; 8; 10; ... . Given T_3=96, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 4; 6; 8; 10; ... . Given T_3=96, determine T_n.",
+    "expected": "T_n = n^2 + 1n + 84",
+    "expected_answer": "T_n = n^2 + 1n + 84",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 4=3a+b, so b=1.\nT_3=96=9(1)+3(1)+c, so c=84.\nT_n = n^2 + 1n + 84",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "4=3a+b",
+          "b=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "96=9+3(1)+c",
+          "c=84"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 1n + 84"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "4=3a+b",
+          "b=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=96-4-6=86",
+          "T_1=T_3-(4+6)=86"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "86=1+(1)+c",
+          "c=84"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 1n + 84"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 4=3a+b, so b=1.",
+      "T_3=96=9(1)+3(1)+c, so c=84.",
+      "T_n = n^2 + 1n + 84"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "4 = 3a + b, so b = 1",
+      "T_1 = T_3 - (4 + 6) = 86",
+      "T_1 = a + b + c, so c = 84",
+      "T_n = n^2 + 1n + 84"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:05",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 5,
+      "second_difference": 2,
+      "third_term": 74,
+      "a": 1,
+      "b": 2,
+      "c": 59
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 5; 7; 9; 11; ... . Given T_3=74, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 5; 7; 9; 11; ... . Given T_3=74, determine T_n.",
+    "expected": "T_n = n^2 + 2n + 59",
+    "expected_answer": "T_n = n^2 + 2n + 59",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 5=3a+b, so b=2.\nT_3=74=9(1)+3(2)+c, so c=59.\nT_n = n^2 + 2n + 59",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "5=3a+b",
+          "b=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "74=9+3(2)+c",
+          "c=59"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 2n + 59"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "5=3a+b",
+          "b=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=74-5-7=62",
+          "T_1=T_3-(5+7)=62"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "62=1+(2)+c",
+          "c=59"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 2n + 59"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 5=3a+b, so b=2.",
+      "T_3=74=9(1)+3(2)+c, so c=59.",
+      "T_n = n^2 + 2n + 59"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "5 = 3a + b, so b = 2",
+      "T_1 = T_3 - (5 + 7) = 62",
+      "T_1 = a + b + c, so c = 59",
+      "T_n = n^2 + 2n + 59"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:06",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 5,
+      "second_difference": 2,
+      "third_term": 22,
+      "a": 1,
+      "b": 2,
+      "c": 7
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 5; 7; 9; 11; ... . Given T_3=22, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 5; 7; 9; 11; ... . Given T_3=22, determine T_n.",
+    "expected": "T_n = n^2 + 2n + 7",
+    "expected_answer": "T_n = n^2 + 2n + 7",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 5=3a+b, so b=2.\nT_3=22=9(1)+3(2)+c, so c=7.\nT_n = n^2 + 2n + 7",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "5=3a+b",
+          "b=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "22=9+3(2)+c",
+          "c=7"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 2n + 7"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "5=3a+b",
+          "b=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=22-5-7=10",
+          "T_1=T_3-(5+7)=10"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "10=1+(2)+c",
+          "c=7"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 2n + 7"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 5=3a+b, so b=2.",
+      "T_3=22=9(1)+3(2)+c, so c=7.",
+      "T_n = n^2 + 2n + 7"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "5 = 3a + b, so b = 2",
+      "T_1 = T_3 - (5 + 7) = 10",
+      "T_1 = a + b + c, so c = 7",
+      "T_n = n^2 + 2n + 7"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:07",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 4,
+      "second_difference": 2,
+      "third_term": 46,
+      "a": 1,
+      "b": 1,
+      "c": 34
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 4; 6; 8; 10; ... . Given T_3=46, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 4; 6; 8; 10; ... . Given T_3=46, determine T_n.",
+    "expected": "T_n = n^2 + 1n + 34",
+    "expected_answer": "T_n = n^2 + 1n + 34",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 4=3a+b, so b=1.\nT_3=46=9(1)+3(1)+c, so c=34.\nT_n = n^2 + 1n + 34",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "4=3a+b",
+          "b=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "46=9+3(1)+c",
+          "c=34"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 1n + 34"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "4=3a+b",
+          "b=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=46-4-6=36",
+          "T_1=T_3-(4+6)=36"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "36=1+(1)+c",
+          "c=34"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 1n + 34"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 4=3a+b, so b=1.",
+      "T_3=46=9(1)+3(1)+c, so c=34.",
+      "T_n = n^2 + 1n + 34"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "4 = 3a + b, so b = 1",
+      "T_1 = T_3 - (4 + 6) = 36",
+      "T_1 = a + b + c, so c = 34",
+      "T_n = n^2 + 1n + 34"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:08",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 3,
+      "second_difference": 2,
+      "third_term": 25,
+      "a": 1,
+      "b": 0,
+      "c": 16
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 3; 5; 7; 9; ... . Given T_3=25, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 3; 5; 7; 9; ... . Given T_3=25, determine T_n.",
+    "expected": "T_n = n^2 + 16",
+    "expected_answer": "T_n = n^2 + 16",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 3=3a+b, so b=0.\nT_3=25=9(1)+3(0)+c, so c=16.\nT_n = n^2 + 16",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "3=3a+b",
+          "b=0"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "25=9+3(0)+c",
+          "c=16"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 16"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "3=3a+b",
+          "b=0"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=25-3-5=17",
+          "T_1=T_3-(3+5)=17"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "17=1+(0)+c",
+          "c=16"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 16"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 3=3a+b, so b=0.",
+      "T_3=25=9(1)+3(0)+c, so c=16.",
+      "T_n = n^2 + 16"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "3 = 3a + b, so b = 0",
+      "T_1 = T_3 - (3 + 5) = 17",
+      "T_1 = a + b + c, so c = 16",
+      "T_n = n^2 + 16"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:09",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 5,
+      "second_difference": 2,
+      "third_term": 64,
+      "a": 1,
+      "b": 2,
+      "c": 49
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 5; 7; 9; 11; ... . Given T_3=64, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 5; 7; 9; 11; ... . Given T_3=64, determine T_n.",
+    "expected": "T_n = n^2 + 2n + 49",
+    "expected_answer": "T_n = n^2 + 2n + 49",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 5=3a+b, so b=2.\nT_3=64=9(1)+3(2)+c, so c=49.\nT_n = n^2 + 2n + 49",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "5=3a+b",
+          "b=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "64=9+3(2)+c",
+          "c=49"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 2n + 49"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "5=3a+b",
+          "b=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=64-5-7=52",
+          "T_1=T_3-(5+7)=52"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "52=1+(2)+c",
+          "c=49"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 2n + 49"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 5=3a+b, so b=2.",
+      "T_3=64=9(1)+3(2)+c, so c=49.",
+      "T_n = n^2 + 2n + 49"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "5 = 3a + b, so b = 2",
+      "T_1 = T_3 - (5 + 7) = 52",
+      "T_1 = a + b + c, so c = 49",
+      "T_n = n^2 + 2n + 49"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:10",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 4,
+      "second_difference": 2,
+      "third_term": 100,
+      "a": 1,
+      "b": 1,
+      "c": 88
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 4; 6; 8; 10; ... . Given T_3=100, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 4; 6; 8; 10; ... . Given T_3=100, determine T_n.",
+    "expected": "T_n = n^2 + 1n + 88",
+    "expected_answer": "T_n = n^2 + 1n + 88",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 4=3a+b, so b=1.\nT_3=100=9(1)+3(1)+c, so c=88.\nT_n = n^2 + 1n + 88",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "4=3a+b",
+          "b=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "100=9+3(1)+c",
+          "c=88"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 1n + 88"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "4=3a+b",
+          "b=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=100-4-6=90",
+          "T_1=T_3-(4+6)=90"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "90=1+(1)+c",
+          "c=88"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 1n + 88"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 4=3a+b, so b=1.",
+      "T_3=100=9(1)+3(1)+c, so c=88.",
+      "T_n = n^2 + 1n + 88"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "4 = 3a + b, so b = 1",
+      "T_1 = T_3 - (4 + 6) = 90",
+      "T_1 = a + b + c, so c = 88",
+      "T_n = n^2 + 1n + 88"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:11",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 1,
+      "second_difference": 2,
+      "third_term": 32,
+      "a": 1,
+      "b": -2,
+      "c": 29
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; 7; ... . Given T_3=32, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; 7; ... . Given T_3=32, determine T_n.",
+    "expected": "T_n = n^2 - 2n + 29",
+    "expected_answer": "T_n = n^2 - 2n + 29",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 1=3a+b, so b=-2.\nT_3=32=9(1)+3(-2)+c, so c=29.\nT_n = n^2 - 2n + 29",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "1=3a+b",
+          "b=-2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "32=9+3(-2)+c",
+          "c=29"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 2n + 29"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "1=3a+b",
+          "b=-2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=32-1-3=28",
+          "T_1=T_3-(1+3)=28"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "28=1+(-2)+c",
+          "c=29"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 2n + 29"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 1=3a+b, so b=-2.",
+      "T_3=32=9(1)+3(-2)+c, so c=29.",
+      "T_n = n^2 - 2n + 29"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "1 = 3a + b, so b = -2",
+      "T_1 = T_3 - (1 + 3) = 28",
+      "T_1 = a + b + c, so c = 29",
+      "T_n = n^2 - 2n + 29"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:12",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 4,
+      "second_difference": 2,
+      "third_term": 16,
+      "a": 1,
+      "b": 1,
+      "c": 4
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 4; 6; 8; 10; ... . Given T_3=16, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 4; 6; 8; 10; ... . Given T_3=16, determine T_n.",
+    "expected": "T_n = n^2 + 1n + 4",
+    "expected_answer": "T_n = n^2 + 1n + 4",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 4=3a+b, so b=1.\nT_3=16=9(1)+3(1)+c, so c=4.\nT_n = n^2 + 1n + 4",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "4=3a+b",
+          "b=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "16=9+3(1)+c",
+          "c=4"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 1n + 4"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "4=3a+b",
+          "b=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=16-4-6=6",
+          "T_1=T_3-(4+6)=6"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "6=1+(1)+c",
+          "c=4"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 1n + 4"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 4=3a+b, so b=1.",
+      "T_3=16=9(1)+3(1)+c, so c=4.",
+      "T_n = n^2 + 1n + 4"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "4 = 3a + b, so b = 1",
+      "T_1 = T_3 - (4 + 6) = 6",
+      "T_1 = a + b + c, so c = 4",
+      "T_n = n^2 + 1n + 4"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:13",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 5,
+      "second_difference": 2,
+      "third_term": 58,
+      "a": 1,
+      "b": 2,
+      "c": 43
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 5; 7; 9; 11; ... . Given T_3=58, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 5; 7; 9; 11; ... . Given T_3=58, determine T_n.",
+    "expected": "T_n = n^2 + 2n + 43",
+    "expected_answer": "T_n = n^2 + 2n + 43",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 5=3a+b, so b=2.\nT_3=58=9(1)+3(2)+c, so c=43.\nT_n = n^2 + 2n + 43",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "5=3a+b",
+          "b=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "58=9+3(2)+c",
+          "c=43"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 2n + 43"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "5=3a+b",
+          "b=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=58-5-7=46",
+          "T_1=T_3-(5+7)=46"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "46=1+(2)+c",
+          "c=43"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 2n + 43"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 5=3a+b, so b=2.",
+      "T_3=58=9(1)+3(2)+c, so c=43.",
+      "T_n = n^2 + 2n + 43"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "5 = 3a + b, so b = 2",
+      "T_1 = T_3 - (5 + 7) = 46",
+      "T_1 = a + b + c, so c = 43",
+      "T_n = n^2 + 2n + 43"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:14",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 8,
+      "second_difference": 2,
+      "third_term": 88,
+      "a": 1,
+      "b": 5,
+      "c": 64
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 8; 10; 12; 14; ... . Given T_3=88, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 8; 10; 12; 14; ... . Given T_3=88, determine T_n.",
+    "expected": "T_n = n^2 + 5n + 64",
+    "expected_answer": "T_n = n^2 + 5n + 64",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 8=3a+b, so b=5.\nT_3=88=9(1)+3(5)+c, so c=64.\nT_n = n^2 + 5n + 64",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "8=3a+b",
+          "b=5"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "88=9+3(5)+c",
+          "c=64"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 5n + 64"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "8=3a+b",
+          "b=5"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=88-8-10=70",
+          "T_1=T_3-(8+10)=70"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "70=1+(5)+c",
+          "c=64"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 5n + 64"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 8=3a+b, so b=5.",
+      "T_3=88=9(1)+3(5)+c, so c=64.",
+      "T_n = n^2 + 5n + 64"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "8 = 3a + b, so b = 5",
+      "T_1 = T_3 - (8 + 10) = 70",
+      "T_1 = a + b + c, so c = 64",
+      "T_n = n^2 + 5n + 64"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:15",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 2,
+      "second_difference": 2,
+      "third_term": 29,
+      "a": 1,
+      "b": -1,
+      "c": 23
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 2; 4; 6; 8; ... . Given T_3=29, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 2; 4; 6; 8; ... . Given T_3=29, determine T_n.",
+    "expected": "T_n = n^2 - 1n + 23",
+    "expected_answer": "T_n = n^2 - 1n + 23",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 2=3a+b, so b=-1.\nT_3=29=9(1)+3(-1)+c, so c=23.\nT_n = n^2 - 1n + 23",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "2=3a+b",
+          "b=-1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "29=9+3(-1)+c",
+          "c=23"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 1n + 23"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "2=3a+b",
+          "b=-1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=29-2-4=23",
+          "T_1=T_3-(2+4)=23"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "23=1+(-1)+c",
+          "c=23"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 1n + 23"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 2=3a+b, so b=-1.",
+      "T_3=29=9(1)+3(-1)+c, so c=23.",
+      "T_n = n^2 - 1n + 23"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "2 = 3a + b, so b = -1",
+      "T_1 = T_3 - (2 + 4) = 23",
+      "T_1 = a + b + c, so c = 23",
+      "T_n = n^2 - 1n + 23"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:16",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 4,
+      "second_difference": 2,
+      "third_term": 25,
+      "a": 1,
+      "b": 1,
+      "c": 13
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 4; 6; 8; 10; ... . Given T_3=25, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 4; 6; 8; 10; ... . Given T_3=25, determine T_n.",
+    "expected": "T_n = n^2 + 1n + 13",
+    "expected_answer": "T_n = n^2 + 1n + 13",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 4=3a+b, so b=1.\nT_3=25=9(1)+3(1)+c, so c=13.\nT_n = n^2 + 1n + 13",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "4=3a+b",
+          "b=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "25=9+3(1)+c",
+          "c=13"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 1n + 13"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "4=3a+b",
+          "b=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=25-4-6=15",
+          "T_1=T_3-(4+6)=15"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "15=1+(1)+c",
+          "c=13"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 1n + 13"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 4=3a+b, so b=1.",
+      "T_3=25=9(1)+3(1)+c, so c=13.",
+      "T_n = n^2 + 1n + 13"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "4 = 3a + b, so b = 1",
+      "T_1 = T_3 - (4 + 6) = 15",
+      "T_1 = a + b + c, so c = 13",
+      "T_n = n^2 + 1n + 13"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:17",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 5,
+      "second_difference": 2,
+      "third_term": 33,
+      "a": 1,
+      "b": 2,
+      "c": 18
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 5; 7; 9; 11; ... . Given T_3=33, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 5; 7; 9; 11; ... . Given T_3=33, determine T_n.",
+    "expected": "T_n = n^2 + 2n + 18",
+    "expected_answer": "T_n = n^2 + 2n + 18",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 5=3a+b, so b=2.\nT_3=33=9(1)+3(2)+c, so c=18.\nT_n = n^2 + 2n + 18",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "5=3a+b",
+          "b=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "33=9+3(2)+c",
+          "c=18"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 2n + 18"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "5=3a+b",
+          "b=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=33-5-7=21",
+          "T_1=T_3-(5+7)=21"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "21=1+(2)+c",
+          "c=18"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 2n + 18"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 5=3a+b, so b=2.",
+      "T_3=33=9(1)+3(2)+c, so c=18.",
+      "T_n = n^2 + 2n + 18"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "5 = 3a + b, so b = 2",
+      "T_1 = T_3 - (5 + 7) = 21",
+      "T_1 = a + b + c, so c = 18",
+      "T_n = n^2 + 2n + 18"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:18",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 7,
+      "second_difference": 2,
+      "third_term": 80,
+      "a": 1,
+      "b": 4,
+      "c": 59
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 7; 9; 11; 13; ... . Given T_3=80, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 7; 9; 11; 13; ... . Given T_3=80, determine T_n.",
+    "expected": "T_n = n^2 + 4n + 59",
+    "expected_answer": "T_n = n^2 + 4n + 59",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 7=3a+b, so b=4.\nT_3=80=9(1)+3(4)+c, so c=59.\nT_n = n^2 + 4n + 59",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "7=3a+b",
+          "b=4"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "80=9+3(4)+c",
+          "c=59"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 4n + 59"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "7=3a+b",
+          "b=4"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=80-7-9=64",
+          "T_1=T_3-(7+9)=64"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "64=1+(4)+c",
+          "c=59"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 4n + 59"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 7=3a+b, so b=4.",
+      "T_3=80=9(1)+3(4)+c, so c=59.",
+      "T_n = n^2 + 4n + 59"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "7 = 3a + b, so b = 4",
+      "T_1 = T_3 - (7 + 9) = 64",
+      "T_1 = a + b + c, so c = 59",
+      "T_n = n^2 + 4n + 59"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:19",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 3,
+      "second_difference": 2,
+      "third_term": 36,
+      "a": 1,
+      "b": 0,
+      "c": 27
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 3; 5; 7; 9; ... . Given T_3=36, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 3; 5; 7; 9; ... . Given T_3=36, determine T_n.",
+    "expected": "T_n = n^2 + 27",
+    "expected_answer": "T_n = n^2 + 27",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 3=3a+b, so b=0.\nT_3=36=9(1)+3(0)+c, so c=27.\nT_n = n^2 + 27",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "3=3a+b",
+          "b=0"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "36=9+3(0)+c",
+          "c=27"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 27"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "3=3a+b",
+          "b=0"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=36-3-5=28",
+          "T_1=T_3-(3+5)=28"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "28=1+(0)+c",
+          "c=27"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 27"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 3=3a+b, so b=0.",
+      "T_3=36=9(1)+3(0)+c, so c=27.",
+      "T_n = n^2 + 27"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "3 = 3a + b, so b = 0",
+      "T_1 = T_3 - (3 + 5) = 28",
+      "T_1 = a + b + c, so c = 27",
+      "T_n = n^2 + 27"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:20",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 1,
+      "second_difference": 2,
+      "third_term": 24,
+      "a": 1,
+      "b": -2,
+      "c": 21
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; 7; ... . Given T_3=24, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; 7; ... . Given T_3=24, determine T_n.",
+    "expected": "T_n = n^2 - 2n + 21",
+    "expected_answer": "T_n = n^2 - 2n + 21",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 1=3a+b, so b=-2.\nT_3=24=9(1)+3(-2)+c, so c=21.\nT_n = n^2 - 2n + 21",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "1=3a+b",
+          "b=-2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "24=9+3(-2)+c",
+          "c=21"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 2n + 21"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "1=3a+b",
+          "b=-2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=24-1-3=20",
+          "T_1=T_3-(1+3)=20"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "20=1+(-2)+c",
+          "c=21"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 2n + 21"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 1=3a+b, so b=-2.",
+      "T_3=24=9(1)+3(-2)+c, so c=21.",
+      "T_n = n^2 - 2n + 21"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "1 = 3a + b, so b = -2",
+      "T_1 = T_3 - (1 + 3) = 20",
+      "T_1 = a + b + c, so c = 21",
+      "T_n = n^2 - 2n + 21"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:21",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 7,
+      "second_difference": 2,
+      "third_term": 82,
+      "a": 1,
+      "b": 4,
+      "c": 61
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 7; 9; 11; 13; ... . Given T_3=82, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 7; 9; 11; 13; ... . Given T_3=82, determine T_n.",
+    "expected": "T_n = n^2 + 4n + 61",
+    "expected_answer": "T_n = n^2 + 4n + 61",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 7=3a+b, so b=4.\nT_3=82=9(1)+3(4)+c, so c=61.\nT_n = n^2 + 4n + 61",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "7=3a+b",
+          "b=4"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "82=9+3(4)+c",
+          "c=61"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 4n + 61"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "7=3a+b",
+          "b=4"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=82-7-9=66",
+          "T_1=T_3-(7+9)=66"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "66=1+(4)+c",
+          "c=61"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 4n + 61"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 7=3a+b, so b=4.",
+      "T_3=82=9(1)+3(4)+c, so c=61.",
+      "T_n = n^2 + 4n + 61"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "7 = 3a + b, so b = 4",
+      "T_1 = T_3 - (7 + 9) = 66",
+      "T_1 = a + b + c, so c = 61",
+      "T_n = n^2 + 4n + 61"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:22",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 6,
+      "second_difference": 2,
+      "third_term": 91,
+      "a": 1,
+      "b": 3,
+      "c": 73
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 6; 8; 10; 12; ... . Given T_3=91, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 6; 8; 10; 12; ... . Given T_3=91, determine T_n.",
+    "expected": "T_n = n^2 + 3n + 73",
+    "expected_answer": "T_n = n^2 + 3n + 73",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 6=3a+b, so b=3.\nT_3=91=9(1)+3(3)+c, so c=73.\nT_n = n^2 + 3n + 73",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "6=3a+b",
+          "b=3"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "91=9+3(3)+c",
+          "c=73"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 3n + 73"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "6=3a+b",
+          "b=3"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=91-6-8=77",
+          "T_1=T_3-(6+8)=77"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "77=1+(3)+c",
+          "c=73"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 3n + 73"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 6=3a+b, so b=3.",
+      "T_3=91=9(1)+3(3)+c, so c=73.",
+      "T_n = n^2 + 3n + 73"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "6 = 3a + b, so b = 3",
+      "T_1 = T_3 - (6 + 8) = 77",
+      "T_1 = a + b + c, so c = 73",
+      "T_n = n^2 + 3n + 73"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:23",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 5,
+      "second_difference": 2,
+      "third_term": 21,
+      "a": 1,
+      "b": 2,
+      "c": 6
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 5; 7; 9; 11; ... . Given T_3=21, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 5; 7; 9; 11; ... . Given T_3=21, determine T_n.",
+    "expected": "T_n = n^2 + 2n + 6",
+    "expected_answer": "T_n = n^2 + 2n + 6",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 5=3a+b, so b=2.\nT_3=21=9(1)+3(2)+c, so c=6.\nT_n = n^2 + 2n + 6",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "5=3a+b",
+          "b=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "21=9+3(2)+c",
+          "c=6"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 2n + 6"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "5=3a+b",
+          "b=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=21-5-7=9",
+          "T_1=T_3-(5+7)=9"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "9=1+(2)+c",
+          "c=6"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 2n + 6"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 5=3a+b, so b=2.",
+      "T_3=21=9(1)+3(2)+c, so c=6.",
+      "T_n = n^2 + 2n + 6"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "5 = 3a + b, so b = 2",
+      "T_1 = T_3 - (5 + 7) = 9",
+      "T_1 = a + b + c, so c = 6",
+      "T_n = n^2 + 2n + 6"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:24",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 1,
+      "second_difference": 2,
+      "third_term": 100,
+      "a": 1,
+      "b": -2,
+      "c": 97
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; 7; ... . Given T_3=100, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; 7; ... . Given T_3=100, determine T_n.",
+    "expected": "T_n = n^2 - 2n + 97",
+    "expected_answer": "T_n = n^2 - 2n + 97",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 1=3a+b, so b=-2.\nT_3=100=9(1)+3(-2)+c, so c=97.\nT_n = n^2 - 2n + 97",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "1=3a+b",
+          "b=-2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "100=9+3(-2)+c",
+          "c=97"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 2n + 97"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "1=3a+b",
+          "b=-2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=100-1-3=96",
+          "T_1=T_3-(1+3)=96"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "96=1+(-2)+c",
+          "c=97"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 2n + 97"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 1=3a+b, so b=-2.",
+      "T_3=100=9(1)+3(-2)+c, so c=97.",
+      "T_n = n^2 - 2n + 97"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "1 = 3a + b, so b = -2",
+      "T_1 = T_3 - (1 + 3) = 96",
+      "T_1 = a + b + c, so c = 97",
+      "T_n = n^2 - 2n + 97"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:25",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 1,
+      "second_difference": 2,
+      "third_term": 52,
+      "a": 1,
+      "b": -2,
+      "c": 49
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; 7; ... . Given T_3=52, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; 7; ... . Given T_3=52, determine T_n.",
+    "expected": "T_n = n^2 - 2n + 49",
+    "expected_answer": "T_n = n^2 - 2n + 49",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 1=3a+b, so b=-2.\nT_3=52=9(1)+3(-2)+c, so c=49.\nT_n = n^2 - 2n + 49",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "1=3a+b",
+          "b=-2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "52=9+3(-2)+c",
+          "c=49"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 2n + 49"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "1=3a+b",
+          "b=-2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=52-1-3=48",
+          "T_1=T_3-(1+3)=48"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "48=1+(-2)+c",
+          "c=49"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 2n + 49"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 1=3a+b, so b=-2.",
+      "T_3=52=9(1)+3(-2)+c, so c=49.",
+      "T_n = n^2 - 2n + 49"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "1 = 3a + b, so b = -2",
+      "T_1 = T_3 - (1 + 3) = 48",
+      "T_1 = a + b + c, so c = 49",
+      "T_n = n^2 - 2n + 49"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:26",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 3,
+      "second_difference": 2,
+      "third_term": 56,
+      "a": 1,
+      "b": 0,
+      "c": 47
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 3; 5; 7; 9; ... . Given T_3=56, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 3; 5; 7; 9; ... . Given T_3=56, determine T_n.",
+    "expected": "T_n = n^2 + 47",
+    "expected_answer": "T_n = n^2 + 47",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 3=3a+b, so b=0.\nT_3=56=9(1)+3(0)+c, so c=47.\nT_n = n^2 + 47",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "3=3a+b",
+          "b=0"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "56=9+3(0)+c",
+          "c=47"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 47"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "3=3a+b",
+          "b=0"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=56-3-5=48",
+          "T_1=T_3-(3+5)=48"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "48=1+(0)+c",
+          "c=47"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 47"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 3=3a+b, so b=0.",
+      "T_3=56=9(1)+3(0)+c, so c=47.",
+      "T_n = n^2 + 47"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "3 = 3a + b, so b = 0",
+      "T_1 = T_3 - (3 + 5) = 48",
+      "T_1 = a + b + c, so c = 47",
+      "T_n = n^2 + 47"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:27",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 1,
+      "second_difference": 2,
+      "third_term": 84,
+      "a": 1,
+      "b": -2,
+      "c": 81
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; 7; ... . Given T_3=84, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; 7; ... . Given T_3=84, determine T_n.",
+    "expected": "T_n = n^2 - 2n + 81",
+    "expected_answer": "T_n = n^2 - 2n + 81",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 1=3a+b, so b=-2.\nT_3=84=9(1)+3(-2)+c, so c=81.\nT_n = n^2 - 2n + 81",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "1=3a+b",
+          "b=-2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "84=9+3(-2)+c",
+          "c=81"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 2n + 81"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "1=3a+b",
+          "b=-2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=84-1-3=80",
+          "T_1=T_3-(1+3)=80"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "80=1+(-2)+c",
+          "c=81"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 - 2n + 81"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 1=3a+b, so b=-2.",
+      "T_3=84=9(1)+3(-2)+c, so c=81.",
+      "T_n = n^2 - 2n + 81"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "1 = 3a + b, so b = -2",
+      "T_1 = T_3 - (1 + 3) = 80",
+      "T_1 = a + b + c, so c = 81",
+      "T_n = n^2 - 2n + 81"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:28",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 8,
+      "second_difference": 2,
+      "third_term": 81,
+      "a": 1,
+      "b": 5,
+      "c": 57
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 8; 10; 12; 14; ... . Given T_3=81, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 8; 10; 12; 14; ... . Given T_3=81, determine T_n.",
+    "expected": "T_n = n^2 + 5n + 57",
+    "expected_answer": "T_n = n^2 + 5n + 57",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 8=3a+b, so b=5.\nT_3=81=9(1)+3(5)+c, so c=57.\nT_n = n^2 + 5n + 57",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "8=3a+b",
+          "b=5"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "81=9+3(5)+c",
+          "c=57"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 5n + 57"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "8=3a+b",
+          "b=5"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=81-8-10=63",
+          "T_1=T_3-(8+10)=63"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "63=1+(5)+c",
+          "c=57"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 5n + 57"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 8=3a+b, so b=5.",
+      "T_3=81=9(1)+3(5)+c, so c=57.",
+      "T_n = n^2 + 5n + 57"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "8 = 3a + b, so b = 5",
+      "T_1 = T_3 - (8 + 10) = 63",
+      "T_1 = a + b + c, so c = 57",
+      "T_n = n^2 + 5n + 57"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:29",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 3,
+      "second_difference": 2,
+      "third_term": 35,
+      "a": 1,
+      "b": 0,
+      "c": 26
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 3; 5; 7; 9; ... . Given T_3=35, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 3; 5; 7; 9; ... . Given T_3=35, determine T_n.",
+    "expected": "T_n = n^2 + 26",
+    "expected_answer": "T_n = n^2 + 26",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 3=3a+b, so b=0.\nT_3=35=9(1)+3(0)+c, so c=26.\nT_n = n^2 + 26",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "3=3a+b",
+          "b=0"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "35=9+3(0)+c",
+          "c=26"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 26"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "3=3a+b",
+          "b=0"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=35-3-5=27",
+          "T_1=T_3-(3+5)=27"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "27=1+(0)+c",
+          "c=26"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 26"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 3=3a+b, so b=0.",
+      "T_3=35=9(1)+3(0)+c, so c=26.",
+      "T_n = n^2 + 26"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "3 = 3a + b, so b = 0",
+      "T_1 = T_3 - (3 + 5) = 27",
+      "T_1 = a + b + c, so c = 26",
+      "T_n = n^2 + 26"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.2:30",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.2",
+    "parameters": {
+      "first_difference": 8,
+      "second_difference": 2,
+      "third_term": 24,
+      "a": 1,
+      "b": 5,
+      "c": 0
+    },
+    "skill_id": "sequences.quadratic.general",
+    "shape_id": "2024_P1_Q2.2.2",
+    "variant_question": "The first differences of a quadratic pattern are 8; 10; 12; 14; ... . Given T_3=24, determine T_n.",
+    "problem": "The first differences of a quadratic pattern are 8; 10; 12; 14; ... . Given T_3=24, determine T_n.",
+    "expected": "T_n = n^2 + 5n",
+    "expected_answer": "T_n = n^2 + 5n",
+    "demonstration": "Second difference = 2.\n2a=2.\na=1.\nFirst difference: 8=3a+b, so b=5.\nT_3=24=9(1)+3(5)+c, so c=0.\nT_n = n^2 + 5n",
+    "memo_marks": [
+      "1 mark: use the second difference",
+      "1 mark: correct a",
+      "1 mark: correct b",
+      "1 mark: correct c",
+      "1 mark: correct general term"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Relate the second difference to 2a",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "second difference=2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Find a",
+        "marks": 1,
+        "forms": [
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Use the first difference to find b",
+        "marks": 1,
+        "forms": [
+          "8=3a+b",
+          "b=5"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_3 to find c",
+        "marks": 1,
+        "forms": [
+          "24=9+3(5)+c",
+          "c=0"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 5n"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "Find a from the second difference",
+        "marks": 1,
+        "forms": [
+          "2a=2",
+          "a=1"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Find b from the first difference",
+        "marks": 1,
+        "forms": [
+          "8=3a+b",
+          "b=5"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Recover T_1 from T_3 and the first differences",
+        "marks": 1,
+        "forms": [
+          "T_1=24-8-10=6",
+          "T_1=T_3-(8+10)=6"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "Use T_1 to find c",
+        "marks": 1,
+        "forms": [
+          "6=1+(5)+c",
+          "c=0"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 5,
+        "desc": "State the general term",
+        "marks": 1,
+        "forms": [
+          "T_n = n^2 + 5n"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "For T_n=an^2+bn+c, the constant second difference is 2a.",
+    "fatal_error": "Educator-authored check: using the second difference itself as a instead of halving it.",
+    "hack": "Find a, then use the first difference for b and T_3 for c.",
+    "trap": "Substitute T_3 into the formula and check the resulting value.",
+    "presentation": "Show the second difference, coefficients, and final formula.",
+    "answer_book_layout": [
+      "Second difference = 2.",
+      "2a=2.",
+      "a=1.",
+      "First difference: 8=3a+b, so b=5.",
+      "T_3=24=9(1)+3(5)+c, so c=0.",
+      "T_n = n^2 + 5n"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "2a = 2, so a = 1",
+      "8 = 3a + b, so b = 5",
+      "T_1 = T_3 - (8 + 10) = 6",
+      "T_1 = a + b + c, so c = 0",
+      "T_n = n^2 + 5n"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "Second difference=2; 2a=2",
+          "a=2"
+        ],
+        "expected_misconception_id": "M_SEQ_QUAD_SECOND_DIFF",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  }
+]

@@ -1,0 +1,5296 @@
+{
+  "schema_version": 1,
+  "pool_id": "2025_P1_Q1.2_S7",
+  "source": {
+    "year": 2025,
+    "paper": "P1",
+    "question_id": "2025_P1_Q1",
+    "subquestion": "1.2",
+    "exam_document": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+    "marking_source": "data/raw/memos/2025_nov_p1_memo_maths.pdf",
+    "pool_authoring_note": "Thirty exact-year algebra variants with independently computed roots and memorandum-aligned scoring."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_01",
+      "variant_set_id": "2025_P1_Q1_LINKED_01",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+4 and 5xy=x^2+24.",
+      "expected_answer": "(x=-1, y=-5) or (x=6, y=2)",
+      "expected": "(x=-1, y=-5) or (x=6, y=2)",
+      "demonstration": "x=y+4.\n5xy=x^2+24.\nSubstitute: 5(y+4)y=(y+4)^2+24.\nStandard form: 4y^2+12y-40=0.\ny=-5 or y=2.\nx=-1 or x=6.\n(x=-1, y=-5) or (x=6, y=2).",
+      "alternative_working": [
+        "y=x-4",
+        "5xy=x^2+24",
+        "5x(x-4)=x^2+24",
+        "4x^2-20x-24=0",
+        "x=-1 or x=6",
+        "(x=-1, y=-5) or (x=6, y=2)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+24"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+4)y=(y+4)^2+24"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+12y-40=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-5 or y=2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-1, y=-5) or (x=6, y=2)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-4"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+24"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-4)=x^2+24"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-20x-24=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-1 or x=6"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-1, y=-5) or (x=6, y=2)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+4 and 5xy=x^2+24.",
+            "5xy=x^2",
+            "x=y+4"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 4,
+        "constant": 24,
+        "x1": -1,
+        "x2": 6,
+        "y1": -5,
+        "y2": 2,
+        "variant_set_id": "2025_P1_Q1_LINKED_01"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_02",
+      "variant_set_id": "2025_P1_Q1_LINKED_02",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+8 and 5xy=x^2+156.",
+      "expected_answer": "(x=-3, y=-11) or (x=13, y=5)",
+      "expected": "(x=-3, y=-11) or (x=13, y=5)",
+      "demonstration": "x=y+8.\n5xy=x^2+156.\nSubstitute: 5(y+8)y=(y+8)^2+156.\nStandard form: 4y^2+24y-220=0.\ny=-11 or y=5.\nx=-3 or x=13.\n(x=-3, y=-11) or (x=13, y=5).",
+      "alternative_working": [
+        "y=x-8",
+        "5xy=x^2+156",
+        "5x(x-8)=x^2+156",
+        "4x^2-40x-156=0",
+        "x=-3 or x=13",
+        "(x=-3, y=-11) or (x=13, y=5)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+156"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+8)y=(y+8)^2+156"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+24y-220=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-11 or y=5"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-3, y=-11) or (x=13, y=5)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-8"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+156"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-8)=x^2+156"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-40x-156=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-3 or x=13"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-3, y=-11) or (x=13, y=5)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+8 and 5xy=x^2+156.",
+            "5xy=x^2",
+            "x=y+8"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 8,
+        "constant": 156,
+        "x1": -3,
+        "x2": 13,
+        "y1": -11,
+        "y2": 5,
+        "variant_set_id": "2025_P1_Q1_LINKED_02"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_03",
+      "variant_set_id": "2025_P1_Q1_LINKED_03",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+12 and 5xy=x^2+400.",
+      "expected_answer": "(x=-5, y=-17) or (x=20, y=8)",
+      "expected": "(x=-5, y=-17) or (x=20, y=8)",
+      "demonstration": "x=y+12.\n5xy=x^2+400.\nSubstitute: 5(y+12)y=(y+12)^2+400.\nStandard form: 4y^2+36y-544=0.\ny=-17 or y=8.\nx=-5 or x=20.\n(x=-5, y=-17) or (x=20, y=8).",
+      "alternative_working": [
+        "y=x-12",
+        "5xy=x^2+400",
+        "5x(x-12)=x^2+400",
+        "4x^2-60x-400=0",
+        "x=-5 or x=20",
+        "(x=-5, y=-17) or (x=20, y=8)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+12"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+400"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+12)y=(y+12)^2+400"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+36y-544=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-17 or y=8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-5, y=-17) or (x=20, y=8)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-12"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+400"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-12)=x^2+400"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-60x-400=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-5 or x=20"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-5, y=-17) or (x=20, y=8)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+12 and 5xy=x^2+400.",
+            "5xy=x^2",
+            "x=y+12"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 12,
+        "constant": 400,
+        "x1": -5,
+        "x2": 20,
+        "y1": -17,
+        "y2": 8,
+        "variant_set_id": "2025_P1_Q1_LINKED_03"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_04",
+      "variant_set_id": "2025_P1_Q1_LINKED_04",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+16 and 5xy=x^2+756.",
+      "expected_answer": "(x=-7, y=-23) or (x=27, y=11)",
+      "expected": "(x=-7, y=-23) or (x=27, y=11)",
+      "demonstration": "x=y+16.\n5xy=x^2+756.\nSubstitute: 5(y+16)y=(y+16)^2+756.\nStandard form: 4y^2+48y-1012=0.\ny=-23 or y=11.\nx=-7 or x=27.\n(x=-7, y=-23) or (x=27, y=11).",
+      "alternative_working": [
+        "y=x-16",
+        "5xy=x^2+756",
+        "5x(x-16)=x^2+756",
+        "4x^2-80x-756=0",
+        "x=-7 or x=27",
+        "(x=-7, y=-23) or (x=27, y=11)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+756"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+16)y=(y+16)^2+756"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+48y-1012=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-23 or y=11"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-7, y=-23) or (x=27, y=11)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-16"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+756"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-16)=x^2+756"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-80x-756=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-7 or x=27"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-7, y=-23) or (x=27, y=11)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+16 and 5xy=x^2+756.",
+            "5xy=x^2",
+            "x=y+16"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 16,
+        "constant": 756,
+        "x1": -7,
+        "x2": 27,
+        "y1": -23,
+        "y2": 11,
+        "variant_set_id": "2025_P1_Q1_LINKED_04"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_05",
+      "variant_set_id": "2025_P1_Q1_LINKED_05",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+20 and 5xy=x^2+1224.",
+      "expected_answer": "(x=-9, y=-29) or (x=34, y=14)",
+      "expected": "(x=-9, y=-29) or (x=34, y=14)",
+      "demonstration": "x=y+20.\n5xy=x^2+1224.\nSubstitute: 5(y+20)y=(y+20)^2+1224.\nStandard form: 4y^2+60y-1624=0.\ny=-29 or y=14.\nx=-9 or x=34.\n(x=-9, y=-29) or (x=34, y=14).",
+      "alternative_working": [
+        "y=x-20",
+        "5xy=x^2+1224",
+        "5x(x-20)=x^2+1224",
+        "4x^2-100x-1224=0",
+        "x=-9 or x=34",
+        "(x=-9, y=-29) or (x=34, y=14)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+1224"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+20)y=(y+20)^2+1224"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+60y-1624=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-29 or y=14"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-9, y=-29) or (x=34, y=14)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-20"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+1224"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-20)=x^2+1224"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-100x-1224=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-9 or x=34"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-9, y=-29) or (x=34, y=14)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+20 and 5xy=x^2+1224.",
+            "5xy=x^2",
+            "x=y+20"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 20,
+        "constant": 1224,
+        "x1": -9,
+        "x2": 34,
+        "y1": -29,
+        "y2": 14,
+        "variant_set_id": "2025_P1_Q1_LINKED_05"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_06",
+      "variant_set_id": "2025_P1_Q1_LINKED_06",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+24 and 5xy=x^2+1804.",
+      "expected_answer": "(x=-11, y=-35) or (x=41, y=17)",
+      "expected": "(x=-11, y=-35) or (x=41, y=17)",
+      "demonstration": "x=y+24.\n5xy=x^2+1804.\nSubstitute: 5(y+24)y=(y+24)^2+1804.\nStandard form: 4y^2+72y-2380=0.\ny=-35 or y=17.\nx=-11 or x=41.\n(x=-11, y=-35) or (x=41, y=17).",
+      "alternative_working": [
+        "y=x-24",
+        "5xy=x^2+1804",
+        "5x(x-24)=x^2+1804",
+        "4x^2-120x-1804=0",
+        "x=-11 or x=41",
+        "(x=-11, y=-35) or (x=41, y=17)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+24"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+1804"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+24)y=(y+24)^2+1804"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+72y-2380=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-35 or y=17"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-11, y=-35) or (x=41, y=17)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-24"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+1804"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-24)=x^2+1804"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-120x-1804=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-11 or x=41"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-11, y=-35) or (x=41, y=17)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+24 and 5xy=x^2+1804.",
+            "5xy=x^2",
+            "x=y+24"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 24,
+        "constant": 1804,
+        "x1": -11,
+        "x2": 41,
+        "y1": -35,
+        "y2": 17,
+        "variant_set_id": "2025_P1_Q1_LINKED_06"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_07",
+      "variant_set_id": "2025_P1_Q1_LINKED_07",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+28 and 5xy=x^2+2496.",
+      "expected_answer": "(x=-13, y=-41) or (x=48, y=20)",
+      "expected": "(x=-13, y=-41) or (x=48, y=20)",
+      "demonstration": "x=y+28.\n5xy=x^2+2496.\nSubstitute: 5(y+28)y=(y+28)^2+2496.\nStandard form: 4y^2+84y-3280=0.\ny=-41 or y=20.\nx=-13 or x=48.\n(x=-13, y=-41) or (x=48, y=20).",
+      "alternative_working": [
+        "y=x-28",
+        "5xy=x^2+2496",
+        "5x(x-28)=x^2+2496",
+        "4x^2-140x-2496=0",
+        "x=-13 or x=48",
+        "(x=-13, y=-41) or (x=48, y=20)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+28"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+2496"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+28)y=(y+28)^2+2496"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+84y-3280=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-41 or y=20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-13, y=-41) or (x=48, y=20)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-28"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+2496"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-28)=x^2+2496"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-140x-2496=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-13 or x=48"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-13, y=-41) or (x=48, y=20)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+28 and 5xy=x^2+2496.",
+            "5xy=x^2",
+            "x=y+28"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 28,
+        "constant": 2496,
+        "x1": -13,
+        "x2": 48,
+        "y1": -41,
+        "y2": 20,
+        "variant_set_id": "2025_P1_Q1_LINKED_07"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_08",
+      "variant_set_id": "2025_P1_Q1_LINKED_08",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+32 and 5xy=x^2+3300.",
+      "expected_answer": "(x=-15, y=-47) or (x=55, y=23)",
+      "expected": "(x=-15, y=-47) or (x=55, y=23)",
+      "demonstration": "x=y+32.\n5xy=x^2+3300.\nSubstitute: 5(y+32)y=(y+32)^2+3300.\nStandard form: 4y^2+96y-4324=0.\ny=-47 or y=23.\nx=-15 or x=55.\n(x=-15, y=-47) or (x=55, y=23).",
+      "alternative_working": [
+        "y=x-32",
+        "5xy=x^2+3300",
+        "5x(x-32)=x^2+3300",
+        "4x^2-160x-3300=0",
+        "x=-15 or x=55",
+        "(x=-15, y=-47) or (x=55, y=23)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+32"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+3300"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+32)y=(y+32)^2+3300"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+96y-4324=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-47 or y=23"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-15, y=-47) or (x=55, y=23)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-32"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+3300"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-32)=x^2+3300"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-160x-3300=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-15 or x=55"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-15, y=-47) or (x=55, y=23)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+32 and 5xy=x^2+3300.",
+            "5xy=x^2",
+            "x=y+32"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 32,
+        "constant": 3300,
+        "x1": -15,
+        "x2": 55,
+        "y1": -47,
+        "y2": 23,
+        "variant_set_id": "2025_P1_Q1_LINKED_08"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_09",
+      "variant_set_id": "2025_P1_Q1_LINKED_09",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+36 and 5xy=x^2+4216.",
+      "expected_answer": "(x=-17, y=-53) or (x=62, y=26)",
+      "expected": "(x=-17, y=-53) or (x=62, y=26)",
+      "demonstration": "x=y+36.\n5xy=x^2+4216.\nSubstitute: 5(y+36)y=(y+36)^2+4216.\nStandard form: 4y^2+108y-5512=0.\ny=-53 or y=26.\nx=-17 or x=62.\n(x=-17, y=-53) or (x=62, y=26).",
+      "alternative_working": [
+        "y=x-36",
+        "5xy=x^2+4216",
+        "5x(x-36)=x^2+4216",
+        "4x^2-180x-4216=0",
+        "x=-17 or x=62",
+        "(x=-17, y=-53) or (x=62, y=26)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+36"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+4216"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+36)y=(y+36)^2+4216"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+108y-5512=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-53 or y=26"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-17, y=-53) or (x=62, y=26)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-36"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+4216"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-36)=x^2+4216"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-180x-4216=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-17 or x=62"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-17, y=-53) or (x=62, y=26)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+36 and 5xy=x^2+4216.",
+            "5xy=x^2",
+            "x=y+36"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 36,
+        "constant": 4216,
+        "x1": -17,
+        "x2": 62,
+        "y1": -53,
+        "y2": 26,
+        "variant_set_id": "2025_P1_Q1_LINKED_09"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_10",
+      "variant_set_id": "2025_P1_Q1_LINKED_10",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+40 and 5xy=x^2+5244.",
+      "expected_answer": "(x=-19, y=-59) or (x=69, y=29)",
+      "expected": "(x=-19, y=-59) or (x=69, y=29)",
+      "demonstration": "x=y+40.\n5xy=x^2+5244.\nSubstitute: 5(y+40)y=(y+40)^2+5244.\nStandard form: 4y^2+120y-6844=0.\ny=-59 or y=29.\nx=-19 or x=69.\n(x=-19, y=-59) or (x=69, y=29).",
+      "alternative_working": [
+        "y=x-40",
+        "5xy=x^2+5244",
+        "5x(x-40)=x^2+5244",
+        "4x^2-200x-5244=0",
+        "x=-19 or x=69",
+        "(x=-19, y=-59) or (x=69, y=29)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+40"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+5244"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+40)y=(y+40)^2+5244"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+120y-6844=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-59 or y=29"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-19, y=-59) or (x=69, y=29)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-40"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+5244"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-40)=x^2+5244"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-200x-5244=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-19 or x=69"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-19, y=-59) or (x=69, y=29)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+40 and 5xy=x^2+5244.",
+            "5xy=x^2",
+            "x=y+40"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 40,
+        "constant": 5244,
+        "x1": -19,
+        "x2": 69,
+        "y1": -59,
+        "y2": 29,
+        "variant_set_id": "2025_P1_Q1_LINKED_10"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_11",
+      "variant_set_id": "2025_P1_Q1_LINKED_11",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+44 and 5xy=x^2+6384.",
+      "expected_answer": "(x=-21, y=-65) or (x=76, y=32)",
+      "expected": "(x=-21, y=-65) or (x=76, y=32)",
+      "demonstration": "x=y+44.\n5xy=x^2+6384.\nSubstitute: 5(y+44)y=(y+44)^2+6384.\nStandard form: 4y^2+132y-8320=0.\ny=-65 or y=32.\nx=-21 or x=76.\n(x=-21, y=-65) or (x=76, y=32).",
+      "alternative_working": [
+        "y=x-44",
+        "5xy=x^2+6384",
+        "5x(x-44)=x^2+6384",
+        "4x^2-220x-6384=0",
+        "x=-21 or x=76",
+        "(x=-21, y=-65) or (x=76, y=32)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+44"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+6384"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+44)y=(y+44)^2+6384"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+132y-8320=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-65 or y=32"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-21, y=-65) or (x=76, y=32)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-44"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+6384"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-44)=x^2+6384"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-220x-6384=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-21 or x=76"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-21, y=-65) or (x=76, y=32)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+44 and 5xy=x^2+6384.",
+            "5xy=x^2",
+            "x=y+44"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 44,
+        "constant": 6384,
+        "x1": -21,
+        "x2": 76,
+        "y1": -65,
+        "y2": 32,
+        "variant_set_id": "2025_P1_Q1_LINKED_11"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_12",
+      "variant_set_id": "2025_P1_Q1_LINKED_12",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+48 and 5xy=x^2+7636.",
+      "expected_answer": "(x=-23, y=-71) or (x=83, y=35)",
+      "expected": "(x=-23, y=-71) or (x=83, y=35)",
+      "demonstration": "x=y+48.\n5xy=x^2+7636.\nSubstitute: 5(y+48)y=(y+48)^2+7636.\nStandard form: 4y^2+144y-9940=0.\ny=-71 or y=35.\nx=-23 or x=83.\n(x=-23, y=-71) or (x=83, y=35).",
+      "alternative_working": [
+        "y=x-48",
+        "5xy=x^2+7636",
+        "5x(x-48)=x^2+7636",
+        "4x^2-240x-7636=0",
+        "x=-23 or x=83",
+        "(x=-23, y=-71) or (x=83, y=35)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+48"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+7636"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+48)y=(y+48)^2+7636"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+144y-9940=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-71 or y=35"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-23, y=-71) or (x=83, y=35)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-48"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+7636"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-48)=x^2+7636"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-240x-7636=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-23 or x=83"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-23, y=-71) or (x=83, y=35)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+48 and 5xy=x^2+7636.",
+            "5xy=x^2",
+            "x=y+48"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 48,
+        "constant": 7636,
+        "x1": -23,
+        "x2": 83,
+        "y1": -71,
+        "y2": 35,
+        "variant_set_id": "2025_P1_Q1_LINKED_12"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_13",
+      "variant_set_id": "2025_P1_Q1_LINKED_13",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+52 and 5xy=x^2+9000.",
+      "expected_answer": "(x=-25, y=-77) or (x=90, y=38)",
+      "expected": "(x=-25, y=-77) or (x=90, y=38)",
+      "demonstration": "x=y+52.\n5xy=x^2+9000.\nSubstitute: 5(y+52)y=(y+52)^2+9000.\nStandard form: 4y^2+156y-11704=0.\ny=-77 or y=38.\nx=-25 or x=90.\n(x=-25, y=-77) or (x=90, y=38).",
+      "alternative_working": [
+        "y=x-52",
+        "5xy=x^2+9000",
+        "5x(x-52)=x^2+9000",
+        "4x^2-260x-9000=0",
+        "x=-25 or x=90",
+        "(x=-25, y=-77) or (x=90, y=38)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+52"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+9000"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+52)y=(y+52)^2+9000"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+156y-11704=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-77 or y=38"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-25, y=-77) or (x=90, y=38)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-52"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+9000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-52)=x^2+9000"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-260x-9000=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-25 or x=90"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-25, y=-77) or (x=90, y=38)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+52 and 5xy=x^2+9000.",
+            "5xy=x^2",
+            "x=y+52"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 52,
+        "constant": 9000,
+        "x1": -25,
+        "x2": 90,
+        "y1": -77,
+        "y2": 38,
+        "variant_set_id": "2025_P1_Q1_LINKED_13"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_14",
+      "variant_set_id": "2025_P1_Q1_LINKED_14",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+56 and 5xy=x^2+10476.",
+      "expected_answer": "(x=-27, y=-83) or (x=97, y=41)",
+      "expected": "(x=-27, y=-83) or (x=97, y=41)",
+      "demonstration": "x=y+56.\n5xy=x^2+10476.\nSubstitute: 5(y+56)y=(y+56)^2+10476.\nStandard form: 4y^2+168y-13612=0.\ny=-83 or y=41.\nx=-27 or x=97.\n(x=-27, y=-83) or (x=97, y=41).",
+      "alternative_working": [
+        "y=x-56",
+        "5xy=x^2+10476",
+        "5x(x-56)=x^2+10476",
+        "4x^2-280x-10476=0",
+        "x=-27 or x=97",
+        "(x=-27, y=-83) or (x=97, y=41)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+56"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+10476"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+56)y=(y+56)^2+10476"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+168y-13612=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-83 or y=41"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-27, y=-83) or (x=97, y=41)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-56"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+10476"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-56)=x^2+10476"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-280x-10476=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-27 or x=97"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-27, y=-83) or (x=97, y=41)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+56 and 5xy=x^2+10476.",
+            "5xy=x^2",
+            "x=y+56"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 56,
+        "constant": 10476,
+        "x1": -27,
+        "x2": 97,
+        "y1": -83,
+        "y2": 41,
+        "variant_set_id": "2025_P1_Q1_LINKED_14"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_15",
+      "variant_set_id": "2025_P1_Q1_LINKED_15",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+60 and 5xy=x^2+12064.",
+      "expected_answer": "(x=-29, y=-89) or (x=104, y=44)",
+      "expected": "(x=-29, y=-89) or (x=104, y=44)",
+      "demonstration": "x=y+60.\n5xy=x^2+12064.\nSubstitute: 5(y+60)y=(y+60)^2+12064.\nStandard form: 4y^2+180y-15664=0.\ny=-89 or y=44.\nx=-29 or x=104.\n(x=-29, y=-89) or (x=104, y=44).",
+      "alternative_working": [
+        "y=x-60",
+        "5xy=x^2+12064",
+        "5x(x-60)=x^2+12064",
+        "4x^2-300x-12064=0",
+        "x=-29 or x=104",
+        "(x=-29, y=-89) or (x=104, y=44)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+60"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+12064"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+60)y=(y+60)^2+12064"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+180y-15664=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-89 or y=44"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-29, y=-89) or (x=104, y=44)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-60"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+12064"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-60)=x^2+12064"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-300x-12064=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-29 or x=104"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-29, y=-89) or (x=104, y=44)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+60 and 5xy=x^2+12064.",
+            "5xy=x^2",
+            "x=y+60"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 60,
+        "constant": 12064,
+        "x1": -29,
+        "x2": 104,
+        "y1": -89,
+        "y2": 44,
+        "variant_set_id": "2025_P1_Q1_LINKED_15"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_16",
+      "variant_set_id": "2025_P1_Q1_LINKED_16",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+64 and 5xy=x^2+13764.",
+      "expected_answer": "(x=-31, y=-95) or (x=111, y=47)",
+      "expected": "(x=-31, y=-95) or (x=111, y=47)",
+      "demonstration": "x=y+64.\n5xy=x^2+13764.\nSubstitute: 5(y+64)y=(y+64)^2+13764.\nStandard form: 4y^2+192y-17860=0.\ny=-95 or y=47.\nx=-31 or x=111.\n(x=-31, y=-95) or (x=111, y=47).",
+      "alternative_working": [
+        "y=x-64",
+        "5xy=x^2+13764",
+        "5x(x-64)=x^2+13764",
+        "4x^2-320x-13764=0",
+        "x=-31 or x=111",
+        "(x=-31, y=-95) or (x=111, y=47)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+64"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+13764"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+64)y=(y+64)^2+13764"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+192y-17860=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-95 or y=47"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-31, y=-95) or (x=111, y=47)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-64"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+13764"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-64)=x^2+13764"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-320x-13764=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-31 or x=111"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-31, y=-95) or (x=111, y=47)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+64 and 5xy=x^2+13764.",
+            "5xy=x^2",
+            "x=y+64"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 64,
+        "constant": 13764,
+        "x1": -31,
+        "x2": 111,
+        "y1": -95,
+        "y2": 47,
+        "variant_set_id": "2025_P1_Q1_LINKED_16"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_17",
+      "variant_set_id": "2025_P1_Q1_LINKED_17",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+68 and 5xy=x^2+15576.",
+      "expected_answer": "(x=-33, y=-101) or (x=118, y=50)",
+      "expected": "(x=-33, y=-101) or (x=118, y=50)",
+      "demonstration": "x=y+68.\n5xy=x^2+15576.\nSubstitute: 5(y+68)y=(y+68)^2+15576.\nStandard form: 4y^2+204y-20200=0.\ny=-101 or y=50.\nx=-33 or x=118.\n(x=-33, y=-101) or (x=118, y=50).",
+      "alternative_working": [
+        "y=x-68",
+        "5xy=x^2+15576",
+        "5x(x-68)=x^2+15576",
+        "4x^2-340x-15576=0",
+        "x=-33 or x=118",
+        "(x=-33, y=-101) or (x=118, y=50)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+68"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+15576"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+68)y=(y+68)^2+15576"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+204y-20200=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-101 or y=50"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-33, y=-101) or (x=118, y=50)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-68"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+15576"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-68)=x^2+15576"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-340x-15576=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-33 or x=118"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-33, y=-101) or (x=118, y=50)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+68 and 5xy=x^2+15576.",
+            "5xy=x^2",
+            "x=y+68"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 68,
+        "constant": 15576,
+        "x1": -33,
+        "x2": 118,
+        "y1": -101,
+        "y2": 50,
+        "variant_set_id": "2025_P1_Q1_LINKED_17"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_18",
+      "variant_set_id": "2025_P1_Q1_LINKED_18",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+72 and 5xy=x^2+17500.",
+      "expected_answer": "(x=-35, y=-107) or (x=125, y=53)",
+      "expected": "(x=-35, y=-107) or (x=125, y=53)",
+      "demonstration": "x=y+72.\n5xy=x^2+17500.\nSubstitute: 5(y+72)y=(y+72)^2+17500.\nStandard form: 4y^2+216y-22684=0.\ny=-107 or y=53.\nx=-35 or x=125.\n(x=-35, y=-107) or (x=125, y=53).",
+      "alternative_working": [
+        "y=x-72",
+        "5xy=x^2+17500",
+        "5x(x-72)=x^2+17500",
+        "4x^2-360x-17500=0",
+        "x=-35 or x=125",
+        "(x=-35, y=-107) or (x=125, y=53)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+72"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+17500"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+72)y=(y+72)^2+17500"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+216y-22684=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-107 or y=53"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-35, y=-107) or (x=125, y=53)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-72"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+17500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-72)=x^2+17500"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-360x-17500=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-35 or x=125"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-35, y=-107) or (x=125, y=53)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+72 and 5xy=x^2+17500.",
+            "5xy=x^2",
+            "x=y+72"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 72,
+        "constant": 17500,
+        "x1": -35,
+        "x2": 125,
+        "y1": -107,
+        "y2": 53,
+        "variant_set_id": "2025_P1_Q1_LINKED_18"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_19",
+      "variant_set_id": "2025_P1_Q1_LINKED_19",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+76 and 5xy=x^2+19536.",
+      "expected_answer": "(x=-37, y=-113) or (x=132, y=56)",
+      "expected": "(x=-37, y=-113) or (x=132, y=56)",
+      "demonstration": "x=y+76.\n5xy=x^2+19536.\nSubstitute: 5(y+76)y=(y+76)^2+19536.\nStandard form: 4y^2+228y-25312=0.\ny=-113 or y=56.\nx=-37 or x=132.\n(x=-37, y=-113) or (x=132, y=56).",
+      "alternative_working": [
+        "y=x-76",
+        "5xy=x^2+19536",
+        "5x(x-76)=x^2+19536",
+        "4x^2-380x-19536=0",
+        "x=-37 or x=132",
+        "(x=-37, y=-113) or (x=132, y=56)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+76"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+19536"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+76)y=(y+76)^2+19536"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+228y-25312=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-113 or y=56"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-37, y=-113) or (x=132, y=56)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-76"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+19536"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-76)=x^2+19536"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-380x-19536=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-37 or x=132"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-37, y=-113) or (x=132, y=56)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+76 and 5xy=x^2+19536.",
+            "5xy=x^2",
+            "x=y+76"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 76,
+        "constant": 19536,
+        "x1": -37,
+        "x2": 132,
+        "y1": -113,
+        "y2": 56,
+        "variant_set_id": "2025_P1_Q1_LINKED_19"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_20",
+      "variant_set_id": "2025_P1_Q1_LINKED_20",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+80 and 5xy=x^2+21684.",
+      "expected_answer": "(x=-39, y=-119) or (x=139, y=59)",
+      "expected": "(x=-39, y=-119) or (x=139, y=59)",
+      "demonstration": "x=y+80.\n5xy=x^2+21684.\nSubstitute: 5(y+80)y=(y+80)^2+21684.\nStandard form: 4y^2+240y-28084=0.\ny=-119 or y=59.\nx=-39 or x=139.\n(x=-39, y=-119) or (x=139, y=59).",
+      "alternative_working": [
+        "y=x-80",
+        "5xy=x^2+21684",
+        "5x(x-80)=x^2+21684",
+        "4x^2-400x-21684=0",
+        "x=-39 or x=139",
+        "(x=-39, y=-119) or (x=139, y=59)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+80"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+21684"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+80)y=(y+80)^2+21684"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+240y-28084=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-119 or y=59"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-39, y=-119) or (x=139, y=59)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-80"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+21684"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-80)=x^2+21684"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-400x-21684=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-39 or x=139"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-39, y=-119) or (x=139, y=59)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+80 and 5xy=x^2+21684.",
+            "5xy=x^2",
+            "x=y+80"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 80,
+        "constant": 21684,
+        "x1": -39,
+        "x2": 139,
+        "y1": -119,
+        "y2": 59,
+        "variant_set_id": "2025_P1_Q1_LINKED_20"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_21",
+      "variant_set_id": "2025_P1_Q1_LINKED_21",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+84 and 5xy=x^2+23944.",
+      "expected_answer": "(x=-41, y=-125) or (x=146, y=62)",
+      "expected": "(x=-41, y=-125) or (x=146, y=62)",
+      "demonstration": "x=y+84.\n5xy=x^2+23944.\nSubstitute: 5(y+84)y=(y+84)^2+23944.\nStandard form: 4y^2+252y-31000=0.\ny=-125 or y=62.\nx=-41 or x=146.\n(x=-41, y=-125) or (x=146, y=62).",
+      "alternative_working": [
+        "y=x-84",
+        "5xy=x^2+23944",
+        "5x(x-84)=x^2+23944",
+        "4x^2-420x-23944=0",
+        "x=-41 or x=146",
+        "(x=-41, y=-125) or (x=146, y=62)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+84"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+23944"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+84)y=(y+84)^2+23944"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+252y-31000=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-125 or y=62"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-41, y=-125) or (x=146, y=62)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-84"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+23944"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-84)=x^2+23944"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-420x-23944=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-41 or x=146"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-41, y=-125) or (x=146, y=62)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+84 and 5xy=x^2+23944.",
+            "5xy=x^2",
+            "x=y+84"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 84,
+        "constant": 23944,
+        "x1": -41,
+        "x2": 146,
+        "y1": -125,
+        "y2": 62,
+        "variant_set_id": "2025_P1_Q1_LINKED_21"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_22",
+      "variant_set_id": "2025_P1_Q1_LINKED_22",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+88 and 5xy=x^2+26316.",
+      "expected_answer": "(x=-43, y=-131) or (x=153, y=65)",
+      "expected": "(x=-43, y=-131) or (x=153, y=65)",
+      "demonstration": "x=y+88.\n5xy=x^2+26316.\nSubstitute: 5(y+88)y=(y+88)^2+26316.\nStandard form: 4y^2+264y-34060=0.\ny=-131 or y=65.\nx=-43 or x=153.\n(x=-43, y=-131) or (x=153, y=65).",
+      "alternative_working": [
+        "y=x-88",
+        "5xy=x^2+26316",
+        "5x(x-88)=x^2+26316",
+        "4x^2-440x-26316=0",
+        "x=-43 or x=153",
+        "(x=-43, y=-131) or (x=153, y=65)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+88"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+26316"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+88)y=(y+88)^2+26316"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+264y-34060=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-131 or y=65"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-43, y=-131) or (x=153, y=65)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-88"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+26316"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-88)=x^2+26316"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-440x-26316=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-43 or x=153"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-43, y=-131) or (x=153, y=65)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+88 and 5xy=x^2+26316.",
+            "5xy=x^2",
+            "x=y+88"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 88,
+        "constant": 26316,
+        "x1": -43,
+        "x2": 153,
+        "y1": -131,
+        "y2": 65,
+        "variant_set_id": "2025_P1_Q1_LINKED_22"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_23",
+      "variant_set_id": "2025_P1_Q1_LINKED_23",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+92 and 5xy=x^2+28800.",
+      "expected_answer": "(x=-45, y=-137) or (x=160, y=68)",
+      "expected": "(x=-45, y=-137) or (x=160, y=68)",
+      "demonstration": "x=y+92.\n5xy=x^2+28800.\nSubstitute: 5(y+92)y=(y+92)^2+28800.\nStandard form: 4y^2+276y-37264=0.\ny=-137 or y=68.\nx=-45 or x=160.\n(x=-45, y=-137) or (x=160, y=68).",
+      "alternative_working": [
+        "y=x-92",
+        "5xy=x^2+28800",
+        "5x(x-92)=x^2+28800",
+        "4x^2-460x-28800=0",
+        "x=-45 or x=160",
+        "(x=-45, y=-137) or (x=160, y=68)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+92"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+28800"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+92)y=(y+92)^2+28800"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+276y-37264=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-137 or y=68"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-45, y=-137) or (x=160, y=68)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-92"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+28800"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-92)=x^2+28800"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-460x-28800=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-45 or x=160"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-45, y=-137) or (x=160, y=68)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+92 and 5xy=x^2+28800.",
+            "5xy=x^2",
+            "x=y+92"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 92,
+        "constant": 28800,
+        "x1": -45,
+        "x2": 160,
+        "y1": -137,
+        "y2": 68,
+        "variant_set_id": "2025_P1_Q1_LINKED_23"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_24",
+      "variant_set_id": "2025_P1_Q1_LINKED_24",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+96 and 5xy=x^2+31396.",
+      "expected_answer": "(x=-47, y=-143) or (x=167, y=71)",
+      "expected": "(x=-47, y=-143) or (x=167, y=71)",
+      "demonstration": "x=y+96.\n5xy=x^2+31396.\nSubstitute: 5(y+96)y=(y+96)^2+31396.\nStandard form: 4y^2+288y-40612=0.\ny=-143 or y=71.\nx=-47 or x=167.\n(x=-47, y=-143) or (x=167, y=71).",
+      "alternative_working": [
+        "y=x-96",
+        "5xy=x^2+31396",
+        "5x(x-96)=x^2+31396",
+        "4x^2-480x-31396=0",
+        "x=-47 or x=167",
+        "(x=-47, y=-143) or (x=167, y=71)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+96"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+31396"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+96)y=(y+96)^2+31396"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+288y-40612=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-143 or y=71"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-47, y=-143) or (x=167, y=71)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-96"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+31396"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-96)=x^2+31396"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-480x-31396=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-47 or x=167"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-47, y=-143) or (x=167, y=71)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+96 and 5xy=x^2+31396.",
+            "5xy=x^2",
+            "x=y+96"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 96,
+        "constant": 31396,
+        "x1": -47,
+        "x2": 167,
+        "y1": -143,
+        "y2": 71,
+        "variant_set_id": "2025_P1_Q1_LINKED_24"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_25",
+      "variant_set_id": "2025_P1_Q1_LINKED_25",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+100 and 5xy=x^2+34104.",
+      "expected_answer": "(x=-49, y=-149) or (x=174, y=74)",
+      "expected": "(x=-49, y=-149) or (x=174, y=74)",
+      "demonstration": "x=y+100.\n5xy=x^2+34104.\nSubstitute: 5(y+100)y=(y+100)^2+34104.\nStandard form: 4y^2+300y-44104=0.\ny=-149 or y=74.\nx=-49 or x=174.\n(x=-49, y=-149) or (x=174, y=74).",
+      "alternative_working": [
+        "y=x-100",
+        "5xy=x^2+34104",
+        "5x(x-100)=x^2+34104",
+        "4x^2-500x-34104=0",
+        "x=-49 or x=174",
+        "(x=-49, y=-149) or (x=174, y=74)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+100"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+34104"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+100)y=(y+100)^2+34104"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+300y-44104=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-149 or y=74"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-49, y=-149) or (x=174, y=74)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-100"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+34104"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-100)=x^2+34104"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-500x-34104=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-49 or x=174"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-49, y=-149) or (x=174, y=74)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+100 and 5xy=x^2+34104.",
+            "5xy=x^2",
+            "x=y+100"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 100,
+        "constant": 34104,
+        "x1": -49,
+        "x2": 174,
+        "y1": -149,
+        "y2": 74,
+        "variant_set_id": "2025_P1_Q1_LINKED_25"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_26",
+      "variant_set_id": "2025_P1_Q1_LINKED_26",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+104 and 5xy=x^2+36924.",
+      "expected_answer": "(x=-51, y=-155) or (x=181, y=77)",
+      "expected": "(x=-51, y=-155) or (x=181, y=77)",
+      "demonstration": "x=y+104.\n5xy=x^2+36924.\nSubstitute: 5(y+104)y=(y+104)^2+36924.\nStandard form: 4y^2+312y-47740=0.\ny=-155 or y=77.\nx=-51 or x=181.\n(x=-51, y=-155) or (x=181, y=77).",
+      "alternative_working": [
+        "y=x-104",
+        "5xy=x^2+36924",
+        "5x(x-104)=x^2+36924",
+        "4x^2-520x-36924=0",
+        "x=-51 or x=181",
+        "(x=-51, y=-155) or (x=181, y=77)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+104"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+36924"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+104)y=(y+104)^2+36924"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+312y-47740=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-155 or y=77"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-51, y=-155) or (x=181, y=77)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-104"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+36924"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-104)=x^2+36924"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-520x-36924=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-51 or x=181"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-51, y=-155) or (x=181, y=77)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+104 and 5xy=x^2+36924.",
+            "5xy=x^2",
+            "x=y+104"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 104,
+        "constant": 36924,
+        "x1": -51,
+        "x2": 181,
+        "y1": -155,
+        "y2": 77,
+        "variant_set_id": "2025_P1_Q1_LINKED_26"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_27",
+      "variant_set_id": "2025_P1_Q1_LINKED_27",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+108 and 5xy=x^2+39856.",
+      "expected_answer": "(x=-53, y=-161) or (x=188, y=80)",
+      "expected": "(x=-53, y=-161) or (x=188, y=80)",
+      "demonstration": "x=y+108.\n5xy=x^2+39856.\nSubstitute: 5(y+108)y=(y+108)^2+39856.\nStandard form: 4y^2+324y-51520=0.\ny=-161 or y=80.\nx=-53 or x=188.\n(x=-53, y=-161) or (x=188, y=80).",
+      "alternative_working": [
+        "y=x-108",
+        "5xy=x^2+39856",
+        "5x(x-108)=x^2+39856",
+        "4x^2-540x-39856=0",
+        "x=-53 or x=188",
+        "(x=-53, y=-161) or (x=188, y=80)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+108"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+39856"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+108)y=(y+108)^2+39856"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+324y-51520=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-161 or y=80"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-53, y=-161) or (x=188, y=80)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-108"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+39856"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-108)=x^2+39856"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-540x-39856=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-53 or x=188"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-53, y=-161) or (x=188, y=80)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+108 and 5xy=x^2+39856.",
+            "5xy=x^2",
+            "x=y+108"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 108,
+        "constant": 39856,
+        "x1": -53,
+        "x2": 188,
+        "y1": -161,
+        "y2": 80,
+        "variant_set_id": "2025_P1_Q1_LINKED_27"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_28",
+      "variant_set_id": "2025_P1_Q1_LINKED_28",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+112 and 5xy=x^2+42900.",
+      "expected_answer": "(x=-55, y=-167) or (x=195, y=83)",
+      "expected": "(x=-55, y=-167) or (x=195, y=83)",
+      "demonstration": "x=y+112.\n5xy=x^2+42900.\nSubstitute: 5(y+112)y=(y+112)^2+42900.\nStandard form: 4y^2+336y-55444=0.\ny=-167 or y=83.\nx=-55 or x=195.\n(x=-55, y=-167) or (x=195, y=83).",
+      "alternative_working": [
+        "y=x-112",
+        "5xy=x^2+42900",
+        "5x(x-112)=x^2+42900",
+        "4x^2-560x-42900=0",
+        "x=-55 or x=195",
+        "(x=-55, y=-167) or (x=195, y=83)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+112"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+42900"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+112)y=(y+112)^2+42900"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+336y-55444=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-167 or y=83"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-55, y=-167) or (x=195, y=83)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-112"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+42900"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-112)=x^2+42900"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-560x-42900=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-55 or x=195"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-55, y=-167) or (x=195, y=83)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+112 and 5xy=x^2+42900.",
+            "5xy=x^2",
+            "x=y+112"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 112,
+        "constant": 42900,
+        "x1": -55,
+        "x2": 195,
+        "y1": -167,
+        "y2": 83,
+        "variant_set_id": "2025_P1_Q1_LINKED_28"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_29",
+      "variant_set_id": "2025_P1_Q1_LINKED_29",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+116 and 5xy=x^2+46056.",
+      "expected_answer": "(x=-57, y=-173) or (x=202, y=86)",
+      "expected": "(x=-57, y=-173) or (x=202, y=86)",
+      "demonstration": "x=y+116.\n5xy=x^2+46056.\nSubstitute: 5(y+116)y=(y+116)^2+46056.\nStandard form: 4y^2+348y-59512=0.\ny=-173 or y=86.\nx=-57 or x=202.\n(x=-57, y=-173) or (x=202, y=86).",
+      "alternative_working": [
+        "y=x-116",
+        "5xy=x^2+46056",
+        "5x(x-116)=x^2+46056",
+        "4x^2-580x-46056=0",
+        "x=-57 or x=202",
+        "(x=-57, y=-173) or (x=202, y=86)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+116"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+46056"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+116)y=(y+116)^2+46056"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+348y-59512=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-173 or y=86"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-57, y=-173) or (x=202, y=86)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-116"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+46056"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-116)=x^2+46056"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-580x-46056=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-57 or x=202"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-57, y=-173) or (x=202, y=86)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+116 and 5xy=x^2+46056.",
+            "5xy=x^2",
+            "x=y+116"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 116,
+        "constant": 46056,
+        "x1": -57,
+        "x2": 202,
+        "y1": -173,
+        "y2": 86,
+        "variant_set_id": "2025_P1_Q1_LINKED_29"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2025_P1_Q1.1.2_SET_30",
+      "variant_set_id": "2025_P1_Q1_LINKED_30",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q1",
+      "source_subquestion": "1.2",
+      "skill_id": "algebra.simultaneous.solve",
+      "variant_question": "Find x and y if x=y+120 and 5xy=x^2+49324.",
+      "expected_answer": "(x=-59, y=-179) or (x=209, y=89)",
+      "expected": "(x=-59, y=-179) or (x=209, y=89)",
+      "demonstration": "x=y+120.\n5xy=x^2+49324.\nSubstitute: 5(y+120)y=(y+120)^2+49324.\nStandard form: 4y^2+360y-63724=0.\ny=-179 or y=89.\nx=-59 or x=209.\n(x=-59, y=-179) or (x=209, y=89).",
+      "alternative_working": [
+        "y=x-120",
+        "5xy=x^2+49324",
+        "5x(x-120)=x^2+49324",
+        "4x^2-600x-49324=0",
+        "x=-59 or x=209",
+        "(x=-59, y=-179) or (x=209, y=89)"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Translate the first relation",
+          "marks": 1,
+          "forms": [
+            "x=y+120"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the second relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+49324"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the second relation",
+          "marks": 1,
+          "forms": [
+            "5(y+120)y=(y+120)^2+49324"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4y^2+360y-63724=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both y-values",
+          "marks": 1,
+          "forms": [
+            "y=-179 or y=89"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "(x=-59, y=-179) or (x=209, y=89)"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Isolate y",
+          "marks": 1,
+          "forms": [
+            "y=x-120"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Translate the product relation",
+          "marks": 1,
+          "forms": [
+            "5xy=x^2+49324"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Substitute into the product relation",
+          "marks": 1,
+          "forms": [
+            "5x(x-120)=x^2+49324"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Write standard form",
+          "marks": 1,
+          "forms": [
+            "4x^2-600x-49324=0"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Find both x-values",
+          "marks": 1,
+          "forms": [
+            "x=-59 or x=209"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 6,
+          "desc": "Find both corresponding y-values",
+          "marks": 1,
+          "forms": [
+            "(x=-59, y=-179) or (x=209, y=89)"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "Find x and y if x=y+120 and 5xy=x^2+49324.",
+            "5xy=x^2",
+            "x=y+120"
+          ],
+          "expected_misconception_id": "M_2025_P1_Q1_2_WORD_RELATIONS",
+          "authoring_provenance": "educator_authored_hypothesis_for_2025_P1_Q1.1.2"
+        }
+      ],
+      "parameters": {
+        "offset": 120,
+        "constant": 49324,
+        "x1": -59,
+        "x2": 209,
+        "y1": -179,
+        "y2": 89,
+        "variant_set_id": "2025_P1_Q1_LINKED_30"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    }
+  ]
+}

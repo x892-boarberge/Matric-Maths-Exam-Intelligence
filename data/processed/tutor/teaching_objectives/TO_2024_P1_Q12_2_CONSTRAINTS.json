@@ -1,0 +1,39 @@
+{
+  "objective_id": "TO_2024_P1_Q12_2_CONSTRAINTS_V1",
+  "skill_id": "probability.counting",
+  "question_id": "2024_P1_Q12.2",
+  "trigger_misconception": "M_2024_P1_Q12_COUNTING_CONSTRAINTS",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The diagnosis matches only explicit incorrect products listed in the 2024 DBE diagnostic. It does not infer which restriction the learner misunderstood.",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2024,
+    "paper": "P1",
+    "question_number": "12",
+    "subquestion_ref": "12.2",
+    "source_section": "errors",
+    "error_class": "procedural",
+    "page_reference_status": "not_recorded_in_v9_row",
+    "documented_error_summary": "The report says many candidates struggled with the constraints and records several incorrect products, including 26 x 10 x 19 x 5."
+  },
+  "lesson": {
+    "concept": "A restriction changes only the positions it applies to. Count each position after applying its own restrictions.",
+    "why": "The first letter has both excluded letters and a starting-letter rule. The second letter has the excluded letters and a no-repeat rule, but it may be W or Z. The digit pair must have an odd last digit without repeating a digit.",
+    "example": {
+      "problem": "For the November 2024 code, count the choices for each position.",
+      "work": [
+        "First letter: 26 - 6 - 2 = 18.",
+        "Second letter: 26 - 6 - 1 = 19.",
+        "For each of 5 odd final digits, the other digit has 9 choices: 9 x 5 = 45.",
+        "Total = 18 x 19 x 45 = 15 390."
+      ]
+    },
+    "probe": {
+      "problem": "An 8-letter alphabet is used for a two-letter code. The first letter cannot be A or B, and letters cannot repeat. How many codes are possible?",
+      "hint": "Count the first and second positions separately.",
+      "expected": "6 x 7 = 42"
+    }
+  },
+  "learner_message": "Let's count one position at a time. Apply each restriction only where it applies, then multiply the position counts."
+}

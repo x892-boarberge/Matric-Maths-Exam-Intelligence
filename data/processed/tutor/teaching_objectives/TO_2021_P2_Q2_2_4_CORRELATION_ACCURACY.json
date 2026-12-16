@@ -1,0 +1,50 @@
+{
+    "objective_id":  "TO_2021_P2_Q2_2_4_CORRELATION_ACCURACY_V1",
+    "question_id":  "2021_P2_Q2.4",
+    "skill_id":  "stats.correlation",
+    "source":  {
+                   "exam_page":  4,
+                   "memo_page":  4,
+                   "exam_sha256":  "1054BD93001C333EBE55775F6E8D7F3F19FE2C989E84EA91EA301230C4795ACA",
+                   "memo_sha256":  "3B91FE0382A7388787AAA361E06384ED8C6C4C9AD6AC2C75DA30C4DDC20DE69C"
+               },
+    "trigger_misconception":  null,
+    "authoring_provenance":  "official_question_and_authentic_memo; independent_author_recalculation; diagnostic_evidence_bounded",
+    "authoring_note":  "Draft formative support only. Independent QA pending; Q2.3 response interpretation is unresolved.",
+    "dbe_source":  {
+                       "source_dataset":  "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+                       "source_csv_line":  705,
+                       "year":  2021,
+                       "paper":  "P2",
+                       "question_number":  "2",
+                       "subquestion_ref":  null,
+                       "documented_error_summary":  "Some candidates stated only correlation strength or trend; the expected comment links correlation to accuracy of the prediction.",
+                       "printed_page":  null,
+                       "page_reference_status":  "Processed diagnostic row does not retain printed report page.",
+                       "mapping_note":  "Question-level DBE row has no subquestion_ref; the text specifically addresses prediction accuracy and is mapped to Q2.4 by wording.",
+                       "use_boundary":  "Cohort-level only; use visible response and neutral probe before learner-level attribution."
+                   },
+    "diagnostic_policy":  {
+                              "population_evidence":  "Use report row as cohort context only.",
+                              "learner_evidence":  "Do not infer a cause from a wrong answer or unmarked drawing alone.",
+                              "inference_rule":  "Ask a neutral probe about variable roles, plotting or interpretation before attributing a weakness."
+                          },
+    "lesson":  {
+                   "concept":  "Use correlation strength to comment on accuracy of the specific prediction.",
+                   "why":  "A statement about trend or strength alone does not answer the requested accuracy; connect strong correlation to the chance the prediction is accurate.",
+                   "example":  {
+                                   "problem":  "Use the correlation to comment on the accuracy of the prediction in Q2.3.",
+                                   "work":  [
+                                                "Recomputed r=Sxy/sqrt(Sxx*Syy)=-306/sqrt(172.5*612.4) approximately -0.94. The memo accepts a value for r and a statement that strong relationship implies good chance of accurate prediction."
+                                            ],
+                                   "status":  "Official exam item; author-recalculated, independent QA pending."
+                               },
+                   "probe":  {
+                                 "problem":  "Educator-authored probe, not an official exam item: If a prediction uses a data set with r=-0.95, comment on likely accuracy.",
+                                 "hint":  "State the strength and link it to prediction accuracy.",
+                                 "expected":  "Strong correlation; prediction likely accurate."
+                             }
+               },
+    "diagnostic_boundary":  "Evidence-supported examples are cohort observations only; no active learner-specific misconception trigger.",
+    "learner_message":  "Use correlation strength to comment on accuracy of the specific prediction."
+}

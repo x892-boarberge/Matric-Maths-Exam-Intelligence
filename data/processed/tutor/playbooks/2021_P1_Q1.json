@@ -1,0 +1,191 @@
+{
+  "question_id": "2021_P1_Q1",
+  "question_version": "2021-11-P1-Q1-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "assessment_eligibility": "formative_only",
+  "formal_mastery_eligible": false,
+  "mathematical_verification": "Author independently recomputed each listed answer and checked all per-part marks against the authentic DBE memorandum. Independent mathematical QA and runtime marking are pending.",
+  "source": {
+    "exam_file": "data/raw/exams/2021_nov_p1_exam_maths.pdf",
+    "exam_printed_pages": [3],
+    "memo_file": "data/raw/memos/2021_nov_p1_memo_maths.pdf",
+    "memo_printed_pages": [2, 3],
+    "exam_sha256": "C8ED5E69B594C2FA82A2F2377BA449BDAB55FDB5CC2401BB02C35A7632B330E5",
+    "memo_sha256": "F7200245C6DC0EA0B22489EAC95F2AE7977E55D4877D9788291DA5FF6ECF4610",
+    "official_exam_url": "https://www.education.gov.za/Portals/0/CD/2021NovemberExamPapers/Non-Languages%20Nov%202021%20PDF/Mathematics/Mathematics%20P1%20Nov%202021%20Eng.pdf?ver=2022-01-19-064250-000",
+    "official_memo_url": "https://www.education.gov.za/LinkClick.aspx?fileticket=LJo4MZ4DRZM%3D&forcedownload=true&mid=10135&portalid=0&tabid=2922"
+  },
+  "foundation_text": "Question 1 moves from solving quadratic equations and inequalities to a surd equation, a nonlinear simultaneous system, and a discriminant proof. Attend to what the question asks at each step: valid roots, interval sets, both coordinates, and a general proof.",
+  "acronym_strip": "Quadratic equation: factor or use the quadratic formula and report both roots. Inequality: find critical values, then select the interval where the product has the required sign. Surd equation: square both sides and test candidates in the original equation. Simultaneous equations: substitute one relation into the other and pair every x-value with its y-value. Non-real roots: show the discriminant is negative for all permitted parameters.",
+  "question_marks_source_total": 24,
+  "subquestions": {
+    "1.1.1": {
+      "question_id": "2021_P1_Q1.1.1",
+      "official_question": "Solve for x: x^2 - 2x - 24 = 0.",
+      "skill_id": "algebra.quadratic",
+      "expected": "x = 6 or x = -4",
+      "demonstration": "Set the quadratic equal to zero as given. Factor: x^2 - 2x - 24 = (x - 6)(x + 4) = 0. By the zero-product property, x - 6 = 0 or x + 4 = 0, so x = 6 or x = -4.",
+      "official_memo_methods": ["Factor the quadratic, then solve each linear factor."],
+      "memo_marks": ["1 mark for the correct factors (x - 6)(x + 4)", "1 mark for x = 6", "1 mark for x = -4"],
+      "marks": 3,
+      "valid_alternative_methods": ["The quadratic formula gives x = (2 +/- sqrt(100))/2 = 6 or -4. This is mathematically equivalent; runtime and alternative-route marking are not verified."],
+      "hints": ["Find two numbers whose product is -24 and whose sum is -2.", "Write the quadratic as a product of two linear factors.", "Set each factor equal to zero and retain both roots."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1369,
+        "documented_error": "The DBE diagnostic reports that some candidates factorised Q1.1.1 incorrectly.",
+        "use_boundary": "This is cohort evidence, not an individual diagnosis. Classify a learner's factorisation only from their visible work; missing working does not establish this error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "A factorisation equivalent to (x - 6)(x + 4) = 0 is followed by both roots.",
+        "incorrect_transformation": "A visible incorrect factorisation or sign change is an observed algebra error only when it appears in the submitted working.",
+        "missing_evidence": "Answer-only work may show the roots but does not reveal the method; blank working is missing evidence.",
+        "alternative_method": "A correct quadratic-formula derivation is a valid mathematical method even though factorisation is the displayed memo route.",
+        "possible_foundation_probe": "If the factor pair is wrong, probe integer factor pairs with a product of -24 and sum -2 before attributing a broader factorisation weakness."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q1_111_FACTOR_QUADRATIC_V1"],
+      "diagram_status": "not_required"
+    },
+    "1.1.2": {
+      "question_id": "2021_P1_Q1.1.2",
+      "official_question": "Solve 2x^2 - 3x - 3 = 0, correct to TWO decimal places.",
+      "skill_id": "algebra.quadratic",
+      "expected": "x = 2.19 or x = -0.69",
+      "demonstration": "Here a = 2, b = -3 and c = -3. The discriminant is b^2 - 4ac = 9 + 24 = 33. The quadratic formula gives x = (3 +/- sqrt(33))/4, approximately 2.18614 and -0.68614. Rounded to two decimal places, x = 2.19 or x = -0.69.",
+      "official_memo_methods": ["Substitute the signed coefficients into the quadratic formula; give both roots to two decimal places."],
+      "memo_marks": ["1 mark for substitution into the correct quadratic formula", "1 mark for x = 2.19", "1 mark for x = -0.69"],
+      "marks": 3,
+      "valid_alternative_methods": ["An equivalent exact form (3 +/- sqrt(33))/4 is valid intermediate working, followed by both rounded roots. Factorisation is not available over the integers for this quadratic."],
+      "hints": ["Read a, b and c with their signs from standard form.", "Keep brackets around b = -3 in the discriminant.", "Calculate both roots, then round each to two decimal places."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1370,
+        "documented_error": "The DBE diagnostic reports incorrect two-decimal rounding, including -0.68 instead of -0.69, and calculator-entry errors from missing brackets around negative coefficients or an incorrectly grouped fraction.",
+        "use_boundary": "Use this cohort finding only when the learner's shown substitution, calculator setup, or rounding supports that interpretation. An incorrect final root alone does not identify which step failed."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Use a = 2, b = -3, c = -3, calculate discriminant 33, preserve the full denominator 2a = 4, and report both roots to 2 d.p.",
+        "incorrect_transformation": "A visible missing bracket, wrong discriminant, incomplete denominator, or incorrect rounding is recorded at that step only.",
+        "missing_evidence": "Without working, it is unknown whether an error came from formula substitution, calculator entry, or rounding.",
+        "alternative_method": "Equivalent algebraic simplification before decimal evaluation is valid; both roots and the requested precision remain necessary.",
+        "possible_foundation_probe": "Ask the learner to identify signed coefficients and evaluate a separate negative-number expression with brackets before attributing a sign-entry weakness."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q1_112_QUADRATIC_FORMULA_ROUNDING_V1"],
+      "diagram_status": "not_required"
+    },
+    "1.1.3": {
+      "question_id": "2021_P1_Q1.1.3",
+      "official_question": "Solve x^2 + 5x <= -4.",
+      "skill_id": "algebra.quadratic",
+      "expected": "-4 <= x <= -1; equivalently x is in [-4, -1]",
+      "demonstration": "Bring all terms to the left: x^2 + 5x + 4 <= 0. Factor: (x + 4)(x + 1) <= 0, so the critical values are -4 and -1. Since the parabola opens upward, the product is non-positive between the roots, including both endpoints. Therefore -4 <= x <= -1.",
+      "official_memo_methods": ["Write the inequality in standard form, factor and state the critical values, then give the closed interval between them."],
+      "memo_marks": ["1 mark for standard form", "1 mark for critical values -4 and -1", "2 marks for the complete answer interval -4 <= x <= -1"],
+      "marks": 4,
+      "valid_alternative_methods": ["A correct sign chart or parabola argument yielding the closed interval [-4, -1] is mathematically valid."],
+      "hints": ["Move -4 to the left so the comparison is with zero.", "Factor the resulting trinomial and mark both zeros.", "Test signs on the intervals; <= includes both roots."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1371,
+        "documented_error": "The DBE diagnostic reports that some candidates treated the inequality as an equation, gave only the roots, or selected the wrong interval; some could not interpret a sketch as an interval answer.",
+        "use_boundary": "This describes cohort responses. Diagnose equation/inequality confusion only if the learner's actual response shows it; an omitted interval is missing evidence, not proof of a misconception."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Preserve <= 0, identify both critical values, and choose the between-roots interval with endpoints included.",
+        "incorrect_transformation": "Reporting only x = -4 or x = -1 as the solution is an observed incomplete equation-style response if no interval is supplied.",
+        "missing_evidence": "A correct factorisation with no interval leaves interval selection unobserved.",
+        "alternative_method": "A sign chart, test points, or a correct graph-based sign argument is valid evidence.",
+        "possible_foundation_probe": "Use a simpler factored product inequality and ask the learner to test one value inside and one outside the roots."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q1_113_QUADRATIC_INEQUALITY_V1"],
+      "diagram_status": "number_line_optional"
+    },
+    "1.1.4": {
+      "question_id": "2021_P1_Q1.1.4",
+      "official_question": "Solve sqrt(x + 28) = 2 - x.",
+      "skill_id": "algebra.surd",
+      "expected": "x = -3",
+      "demonstration": "Because the left side is non-negative, require 2 - x >= 0, so x <= 2. Square both sides: x + 28 = (2 - x)^2 = x^2 - 4x + 4. Rearrange: x^2 - 5x - 24 = 0 = (x - 8)(x + 3), giving candidates 8 and -3. The domain condition excludes 8. Check -3 in the original equation: sqrt(25) = 5 = 2 - (-3). Thus x = -3.",
+      "official_memo_methods": ["Square both sides, rearrange to standard form, factor, and select only the root that satisfies the original equation."],
+      "memo_marks": ["1 mark for squaring both sides", "1 mark for standard form", "1 mark for factorisation", "1 mark for candidates with correct selection: x != 8, x = -3"],
+      "marks": 4,
+      "valid_alternative_methods": ["State x <= 2 before squaring and use it to reject 8, or substitute both candidates into the original equation and reject the extraneous root."],
+      "hints": ["The right-hand side must be non-negative whenever it equals a square root.", "Square the complete expression 2 - x, including its middle term.", "Check each quadratic candidate in the original equation."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1372,
+        "documented_error": "The DBE diagnostic reports errors expanding (2 - x)^2 and failures to reject x = 8 after squaring.",
+        "use_boundary": "Record an expansion error or unselected extraneous candidate only if the corresponding work is visible. A final answer alone does not distinguish these causes."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Square both complete sides, expand x^2 - 4x + 4, solve the quadratic, and validate against x <= 2 or the original equation.",
+        "incorrect_transformation": "A visible omission of the middle term or acceptance of x = 8 is an observed error at that stage.",
+        "missing_evidence": "If only a final answer is supplied, the checking method is unknown.",
+        "alternative_method": "Domain restriction before squaring and substitution checking are both valid ways to justify root selection.",
+        "possible_foundation_probe": "Probe expansion of (a - x)^2 and then check a candidate in the original radical equation."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q1_114_SURD_ROOT_SELECTION_V1"],
+      "diagram_status": "not_required"
+    },
+    "1.2": {
+      "question_id": "2021_P1_Q1.2",
+      "official_question": "Solve simultaneously for x and y: 2y = 3 + x and 2xy + 7 = x^2 + 4y^2.",
+      "skill_id": "algebra.simultaneous",
+      "expected": "(x, y) = (-2, 1/2) or (x, y) = (-1, 1)",
+      "demonstration": "Method A, substitute for x: from 2y = 3 + x, x = 2y - 3. Substitute into the second equation: 2y(2y - 3) + 7 = (2y - 3)^2 + 4y^2. Simplifying gives 2y^2 - 3y + 1 = 0 = (2y - 1)(y - 1), so y = 1/2 or 1. Substituting these into x = 2y - 3 gives x = -2 or -1 respectively. The ordered pairs are (-2, 1/2) and (-1, 1). Method B, substitute y = (3 + x)/2 into the second equation: simplification gives x^2 + 3x + 2 = 0 = (x + 2)(x + 1). Thus x = -2 or -1; substitution into y = (3 + x)/2 gives y = 1/2 or 1 respectively.",
+      "official_memo_methods": ["Substitute x = 2y - 3, solve the resulting quadratic in y, then find both x-values.", "Substitute y = (3 + x)/2, solve the resulting quadratic in x, then find both y-values."],
+      "memo_marks": ["Each route: 1 mark equation 1; 1 mark substitution; 1 mark simplification; 1 mark standard-form quadratic; 1 mark for both values of the solved variable; 1 mark for both corresponding values of the other variable."],
+      "marks": 6,
+      "valid_alternative_methods": ["Any equivalent elimination or substitution route that produces both correctly paired ordered pairs is mathematically valid; route-specific runtime marking has not been reviewed."],
+      "hints": ["Rearrange the linear equation for one variable.", "Substitute the whole expression, preserving the factor 2xy in the second equation.", "Solve the resulting quadratic, then substitute each root back to obtain its paired coordinate."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1373,
+        "documented_error": "The DBE diagnostic reports incorrect rearrangement of the linear relation, omission of the y factor in 2xy during substitution, and labelling y-values as x-values.",
+        "use_boundary": "These are cohort observations. Attribute an error only to the corresponding visible rearrangement, substitution, or coordinate labels in the learner's working."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Maintain equivalence in the linear equation, substitute into the full second equation, solve one quadratic, and pair each root with its matching other coordinate.",
+        "incorrect_transformation": "A visible lost factor, sign reversal, or swapped coordinate label is an observed local error.",
+        "missing_evidence": "A list of unlabelled numbers does not show which values are x and y or whether pairs were matched.",
+        "alternative_method": "The official memo explicitly supports both x-in-terms-of-y and y-in-terms-of-x substitutions.",
+        "possible_foundation_probe": "Ask the learner to substitute a simple expression into a product such as 2xy before probing simultaneous-equation solving."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q1_12_SIMULTANEOUS_SUBSTITUTION_V1"],
+      "diagram_status": "not_required"
+    },
+    "1.3": {
+      "question_id": "2021_P1_Q1.3",
+      "official_question": "The roots of an equation are x = (-n +/- sqrt(n^2 - 4mp))/(2m), where m, n and p are positive real numbers. The numbers m, n and p, in that order, form a geometric sequence. Prove that x is non-real.",
+      "skill_id": "algebra.proof",
+      "expected": "Since m, n, p are consecutive terms of a geometric sequence, n^2 = mp. Hence the discriminant is n^2 - 4mp = -3mp < 0, so the square root is non-real and the roots x are non-real.",
+      "demonstration": "For three consecutive terms m, n, p of a geometric sequence, n/m = p/n, so n^2 = mp. The discriminant is Delta = n^2 - 4mp = mp - 4mp = -3mp. Since m > 0 and p > 0, mp > 0 and therefore Delta < 0. A real quadratic with negative discriminant has no real roots; thus the displayed roots are non-real.",
+      "official_memo_methods": ["Use n^2 = mp, then show Delta = -3mp < 0.", "Equivalently show Delta = -3n^2 < 0 using n^2 = mp."],
+      "memo_marks": ["1 mark for the geometric-sequence relation n^2 = mp", "1 mark for obtaining Delta = -3mp or -3n^2", "1 mark for justifying the expression is negative from positivity", "1 mark for concluding Delta < 0 and x is non-real"],
+      "marks": 4,
+      "valid_alternative_methods": ["Either of the memorandum's equivalent discriminant forms is valid. Assigning arbitrary numerical values to m, n and p is not a proof for all permitted values."],
+      "hints": ["Translate three consecutive geometric terms into an equation involving m, n and p.", "Substitute that relation into the discriminant.", "Use m > 0 and p > 0 to justify the sign, then state what a negative discriminant implies."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1374,
+        "documented_error": "The DBE diagnostic reports that some candidates obtained Delta = -3n^2 but did not explain why this proves non-real roots; some tested arbitrary numerical values instead of proving the general claim.",
+        "use_boundary": "This is cohort-level evidence. Do not infer a proof misconception from missing working alone; inspect whether the learner established the geometric relation, negativity, and conclusion."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Derive n^2 = mp from the geometric sequence, substitute into the discriminant, prove negativity using positivity, and conclude non-real roots.",
+        "incorrect_transformation": "A proof using one chosen triple only establishes an example, not the universal statement; record this only if such a substitution is visible.",
+        "missing_evidence": "A bare statement that the discriminant is negative without supporting relation or sign argument leaves those proof steps unevidenced.",
+        "alternative_method": "Both Delta = -3mp and Delta = -3n^2 are in the official memorandum.",
+        "possible_foundation_probe": "Ask the learner to derive the middle-term square relation for three positive consecutive GP terms before revisiting the discriminant argument."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q1_13_DISCRIMINANT_PROOF_V1"],
+      "diagram_status": "not_required"
+    }
+  },
+  "integration_blocker": {
+    "status": "blocked_pending_template_encoding_and_independent_review",
+    "affected_ids": ["2021_P1_Q1.1.1", "2021_P1_Q1.1.2", "2021_P1_Q1.1.3", "2021_P1_Q1.1.4", "2021_P1_Q1.2", "2021_P1_Q1.3"],
+    "note": "The pre-existing tracked template contains visibly corrupted mathematical glyphs in its stored strings (for example superscript and plus/minus notation). It was preserved byte-for-byte per ownership instruction. Playbook content is source-grounded draft material; template rendering, objective joins and runtime scoring require separate review before activation."
+  },
+  "runtime_marking_status": "not_verified_draft_only"
+}

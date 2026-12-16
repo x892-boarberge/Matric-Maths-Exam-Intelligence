@@ -1,0 +1,39 @@
+{
+  "objective_id": "TO_2025_P1_Q7_1_SIMPLE_COMPOUND_V1",
+  "skill_id": "finance.compound",
+  "question_id": "2025_P1_Q7.1",
+  "trigger_misconception": "M_FIN_SIMPLE_VS_COMPOUND",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2025,
+    "paper": "P1",
+    "question_number": "7",
+    "subquestion_ref": "7.1",
+    "source_section": "errors",
+    "error_class": "procedural",
+    "source_page_number": null,
+    "page_reference_status": "not_recorded_in_v9_row",
+    "documented_error_summary": "The row describes using the simple-interest formula instead of compound growth."
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "This lesson addresses the documented formula choice only. The diagnostic reports candidates swapping A and P as a separate pattern; that pattern has its own question-scoped lesson. The DBE row does not establish an individual learner's underlying cause.",
+  "lesson": {
+    "concept": "With annual compound growth, each year's percentage increase is applied to the new balance. Use A = P(1 + r)^n.",
+    "why": "P(1 + rn) adds the same interest amount each year. It is simple interest, so it does not model a cost that grows by a percentage of its current value each year.",
+    "example": {
+      "problem": "A holiday costs R40 000 now and its cost is predicted to rise by 7.8% per year. Find its cost in 5 years.",
+      "work": [
+        "P = 40 000, r = 0.078, n = 5.",
+        "A = 40 000(1 + 0.078)^5.",
+        "A = R58 230.94 (rounded to cents)."
+      ]
+    },
+    "probe": {
+      "problem": "R1 000 grows by 10% per year for 2 years. What is the compound amount?",
+      "hint": "Apply the factor 1.10 twice.",
+      "expected": "R1 210."
+    }
+  },
+  "learner_message": "The wording describes growth on the current cost each year. Use the compound factor once for each year: A = P(1 + r)^n."
+}

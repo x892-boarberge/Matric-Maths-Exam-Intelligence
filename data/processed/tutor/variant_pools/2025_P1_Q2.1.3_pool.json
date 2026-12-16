@@ -1,0 +1,2265 @@
+{
+  "schema_version": 1,
+  "pool_id": "2025_P1_Q2.1.3_S6",
+  "source": {
+    "year": 2025,
+    "paper": "P1",
+    "question_id": "2025_P1_Q2",
+    "exam_document": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+    "marking_source": "data/processed/memo_step_marks/memo_step_marks_2025_P1.csv",
+    "pool_authoring_note": "Convergent infinite-series variants linked to the matching Q2.1.1 series."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_02",
+      "variant_set_id": "2025_P1_Q2_GP_02",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_02 with first term 4 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 8/3",
+      "expected": "S_inf = 8/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 4/(1-(-1/2)) = 8/3.",
+      "alternative_working": [
+        "S_inf = 4/(1 + 1/2)",
+        "S_inf = 8/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 4/(1-(-1/2))",
+            "S_inf = 4/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "8/3",
+            "S_inf = 8/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 4(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 2,
+        "t": -1,
+        "offset_a": 5,
+        "offset_b": 1,
+        "offset_c": 2,
+        "first_term": 4,
+        "second_term": -2,
+        "third_term": 1,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -22,
+        "term_answer": "T_25 = (1/2)^22",
+        "sum_numerator": 8,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 8/3",
+        "series_id": "2025_P1_Q2_GP_02"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_03",
+      "variant_set_id": "2025_P1_Q2_GP_03",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_03 with first term 8 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 16/3",
+      "expected": "S_inf = 16/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 8/(1-(-1/2)) = 16/3.",
+      "alternative_working": [
+        "S_inf = 8/(1 + 1/2)",
+        "S_inf = 16/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 8/(1-(-1/2))",
+            "S_inf = 8/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "16/3",
+            "S_inf = 16/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 8(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 3,
+        "t": -2,
+        "offset_a": 10,
+        "offset_b": 2,
+        "offset_c": 4,
+        "first_term": 8,
+        "second_term": -4,
+        "third_term": 2,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -21,
+        "term_answer": "T_25 = (1/2)^21",
+        "sum_numerator": 16,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 16/3",
+        "series_id": "2025_P1_Q2_GP_03"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_04",
+      "variant_set_id": "2025_P1_Q2_GP_04",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_04 with first term 16 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 32/3",
+      "expected": "S_inf = 32/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 16/(1-(-1/2)) = 32/3.",
+      "alternative_working": [
+        "S_inf = 16/(1 + 1/2)",
+        "S_inf = 32/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 16/(1-(-1/2))",
+            "S_inf = 16/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "32/3",
+            "S_inf = 32/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 16(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 4,
+        "t": -4,
+        "offset_a": 20,
+        "offset_b": 4,
+        "offset_c": 8,
+        "first_term": 16,
+        "second_term": -8,
+        "third_term": 4,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -20,
+        "term_answer": "T_25 = (1/2)^20",
+        "sum_numerator": 32,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 32/3",
+        "series_id": "2025_P1_Q2_GP_04"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_05",
+      "variant_set_id": "2025_P1_Q2_GP_05",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_05 with first term 32 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 64/3",
+      "expected": "S_inf = 64/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 32/(1-(-1/2)) = 64/3.",
+      "alternative_working": [
+        "S_inf = 32/(1 + 1/2)",
+        "S_inf = 64/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 32/(1-(-1/2))",
+            "S_inf = 32/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "64/3",
+            "S_inf = 64/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 32(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 5,
+        "t": -8,
+        "offset_a": 40,
+        "offset_b": 8,
+        "offset_c": 16,
+        "first_term": 32,
+        "second_term": -16,
+        "third_term": 8,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -19,
+        "term_answer": "T_25 = (1/2)^19",
+        "sum_numerator": 64,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 64/3",
+        "series_id": "2025_P1_Q2_GP_05"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_06",
+      "variant_set_id": "2025_P1_Q2_GP_06",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_06 with first term 64 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 128/3",
+      "expected": "S_inf = 128/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 64/(1-(-1/2)) = 128/3.",
+      "alternative_working": [
+        "S_inf = 64/(1 + 1/2)",
+        "S_inf = 128/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 64/(1-(-1/2))",
+            "S_inf = 64/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "128/3",
+            "S_inf = 128/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 64(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 6,
+        "t": -16,
+        "offset_a": 80,
+        "offset_b": 16,
+        "offset_c": 32,
+        "first_term": 64,
+        "second_term": -32,
+        "third_term": 16,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -18,
+        "term_answer": "T_25 = (1/2)^18",
+        "sum_numerator": 128,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 128/3",
+        "series_id": "2025_P1_Q2_GP_06"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_07",
+      "variant_set_id": "2025_P1_Q2_GP_07",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_07 with first term 128 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 256/3",
+      "expected": "S_inf = 256/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 128/(1-(-1/2)) = 256/3.",
+      "alternative_working": [
+        "S_inf = 128/(1 + 1/2)",
+        "S_inf = 256/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 128/(1-(-1/2))",
+            "S_inf = 128/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "256/3",
+            "S_inf = 256/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 128(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 7,
+        "t": -32,
+        "offset_a": 160,
+        "offset_b": 32,
+        "offset_c": 64,
+        "first_term": 128,
+        "second_term": -64,
+        "third_term": 32,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -17,
+        "term_answer": "T_25 = (1/2)^17",
+        "sum_numerator": 256,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 256/3",
+        "series_id": "2025_P1_Q2_GP_07"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_08",
+      "variant_set_id": "2025_P1_Q2_GP_08",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_08 with first term 256 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 512/3",
+      "expected": "S_inf = 512/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 256/(1-(-1/2)) = 512/3.",
+      "alternative_working": [
+        "S_inf = 256/(1 + 1/2)",
+        "S_inf = 512/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 256/(1-(-1/2))",
+            "S_inf = 256/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "512/3",
+            "S_inf = 512/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 256(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 8,
+        "t": -64,
+        "offset_a": 320,
+        "offset_b": 64,
+        "offset_c": 128,
+        "first_term": 256,
+        "second_term": -128,
+        "third_term": 64,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -16,
+        "term_answer": "T_25 = (1/2)^16",
+        "sum_numerator": 512,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 512/3",
+        "series_id": "2025_P1_Q2_GP_08"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_09",
+      "variant_set_id": "2025_P1_Q2_GP_09",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_09 with first term 512 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 1024/3",
+      "expected": "S_inf = 1024/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 512/(1-(-1/2)) = 1024/3.",
+      "alternative_working": [
+        "S_inf = 512/(1 + 1/2)",
+        "S_inf = 1024/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 512/(1-(-1/2))",
+            "S_inf = 512/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "1024/3",
+            "S_inf = 1024/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 512(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 9,
+        "t": -128,
+        "offset_a": 640,
+        "offset_b": 128,
+        "offset_c": 256,
+        "first_term": 512,
+        "second_term": -256,
+        "third_term": 128,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -15,
+        "term_answer": "T_25 = (1/2)^15",
+        "sum_numerator": 1024,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 1024/3",
+        "series_id": "2025_P1_Q2_GP_09"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_10",
+      "variant_set_id": "2025_P1_Q2_GP_10",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_10 with first term 1024 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 2048/3",
+      "expected": "S_inf = 2048/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 1024/(1-(-1/2)) = 2048/3.",
+      "alternative_working": [
+        "S_inf = 1024/(1 + 1/2)",
+        "S_inf = 2048/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 1024/(1-(-1/2))",
+            "S_inf = 1024/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "2048/3",
+            "S_inf = 2048/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 1024(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 10,
+        "t": -256,
+        "offset_a": 1280,
+        "offset_b": 256,
+        "offset_c": 512,
+        "first_term": 1024,
+        "second_term": -512,
+        "third_term": 256,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -14,
+        "term_answer": "T_25 = (1/2)^14",
+        "sum_numerator": 2048,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 2048/3",
+        "series_id": "2025_P1_Q2_GP_10"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_11",
+      "variant_set_id": "2025_P1_Q2_GP_11",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_11 with first term 2048 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 4096/3",
+      "expected": "S_inf = 4096/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 2048/(1-(-1/2)) = 4096/3.",
+      "alternative_working": [
+        "S_inf = 2048/(1 + 1/2)",
+        "S_inf = 4096/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 2048/(1-(-1/2))",
+            "S_inf = 2048/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "4096/3",
+            "S_inf = 4096/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 2048(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 11,
+        "t": -512,
+        "offset_a": 2560,
+        "offset_b": 512,
+        "offset_c": 1024,
+        "first_term": 2048,
+        "second_term": -1024,
+        "third_term": 512,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -13,
+        "term_answer": "T_25 = (1/2)^13",
+        "sum_numerator": 4096,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 4096/3",
+        "series_id": "2025_P1_Q2_GP_11"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_12",
+      "variant_set_id": "2025_P1_Q2_GP_12",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_12 with first term 4096 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 8192/3",
+      "expected": "S_inf = 8192/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 4096/(1-(-1/2)) = 8192/3.",
+      "alternative_working": [
+        "S_inf = 4096/(1 + 1/2)",
+        "S_inf = 8192/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 4096/(1-(-1/2))",
+            "S_inf = 4096/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "8192/3",
+            "S_inf = 8192/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 4096(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 12,
+        "t": -1024,
+        "offset_a": 5120,
+        "offset_b": 1024,
+        "offset_c": 2048,
+        "first_term": 4096,
+        "second_term": -2048,
+        "third_term": 1024,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -12,
+        "term_answer": "T_25 = (1/2)^12",
+        "sum_numerator": 8192,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 8192/3",
+        "series_id": "2025_P1_Q2_GP_12"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_13",
+      "variant_set_id": "2025_P1_Q2_GP_13",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_13 with first term 8192 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 16384/3",
+      "expected": "S_inf = 16384/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 8192/(1-(-1/2)) = 16384/3.",
+      "alternative_working": [
+        "S_inf = 8192/(1 + 1/2)",
+        "S_inf = 16384/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 8192/(1-(-1/2))",
+            "S_inf = 8192/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "16384/3",
+            "S_inf = 16384/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 8192(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 13,
+        "t": -2048,
+        "offset_a": 10240,
+        "offset_b": 2048,
+        "offset_c": 4096,
+        "first_term": 8192,
+        "second_term": -4096,
+        "third_term": 2048,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -11,
+        "term_answer": "T_25 = (1/2)^11",
+        "sum_numerator": 16384,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 16384/3",
+        "series_id": "2025_P1_Q2_GP_13"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_14",
+      "variant_set_id": "2025_P1_Q2_GP_14",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_14 with first term 16384 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 32768/3",
+      "expected": "S_inf = 32768/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 16384/(1-(-1/2)) = 32768/3.",
+      "alternative_working": [
+        "S_inf = 16384/(1 + 1/2)",
+        "S_inf = 32768/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 16384/(1-(-1/2))",
+            "S_inf = 16384/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "32768/3",
+            "S_inf = 32768/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 16384(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 14,
+        "t": -4096,
+        "offset_a": 20480,
+        "offset_b": 4096,
+        "offset_c": 8192,
+        "first_term": 16384,
+        "second_term": -8192,
+        "third_term": 4096,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -10,
+        "term_answer": "T_25 = (1/2)^10",
+        "sum_numerator": 32768,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 32768/3",
+        "series_id": "2025_P1_Q2_GP_14"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_15",
+      "variant_set_id": "2025_P1_Q2_GP_15",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_15 with first term 32768 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 65536/3",
+      "expected": "S_inf = 65536/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 32768/(1-(-1/2)) = 65536/3.",
+      "alternative_working": [
+        "S_inf = 32768/(1 + 1/2)",
+        "S_inf = 65536/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 32768/(1-(-1/2))",
+            "S_inf = 32768/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "65536/3",
+            "S_inf = 65536/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 32768(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 15,
+        "t": -8192,
+        "offset_a": 40960,
+        "offset_b": 8192,
+        "offset_c": 16384,
+        "first_term": 32768,
+        "second_term": -16384,
+        "third_term": 8192,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -9,
+        "term_answer": "T_25 = (1/2)^9",
+        "sum_numerator": 65536,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 65536/3",
+        "series_id": "2025_P1_Q2_GP_15"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_16",
+      "variant_set_id": "2025_P1_Q2_GP_16",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_16 with first term 65536 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 131072/3",
+      "expected": "S_inf = 131072/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 65536/(1-(-1/2)) = 131072/3.",
+      "alternative_working": [
+        "S_inf = 65536/(1 + 1/2)",
+        "S_inf = 131072/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 65536/(1-(-1/2))",
+            "S_inf = 65536/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "131072/3",
+            "S_inf = 131072/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 65536(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 16,
+        "t": -16384,
+        "offset_a": 81920,
+        "offset_b": 16384,
+        "offset_c": 32768,
+        "first_term": 65536,
+        "second_term": -32768,
+        "third_term": 16384,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -8,
+        "term_answer": "T_25 = (1/2)^8",
+        "sum_numerator": 131072,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 131072/3",
+        "series_id": "2025_P1_Q2_GP_16"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_17",
+      "variant_set_id": "2025_P1_Q2_GP_17",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_17 with first term 131072 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 262144/3",
+      "expected": "S_inf = 262144/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 131072/(1-(-1/2)) = 262144/3.",
+      "alternative_working": [
+        "S_inf = 131072/(1 + 1/2)",
+        "S_inf = 262144/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 131072/(1-(-1/2))",
+            "S_inf = 131072/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "262144/3",
+            "S_inf = 262144/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 131072(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 17,
+        "t": -32768,
+        "offset_a": 163840,
+        "offset_b": 32768,
+        "offset_c": 65536,
+        "first_term": 131072,
+        "second_term": -65536,
+        "third_term": 32768,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -7,
+        "term_answer": "T_25 = (1/2)^7",
+        "sum_numerator": 262144,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 262144/3",
+        "series_id": "2025_P1_Q2_GP_17"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_18",
+      "variant_set_id": "2025_P1_Q2_GP_18",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_18 with first term 262144 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 524288/3",
+      "expected": "S_inf = 524288/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 262144/(1-(-1/2)) = 524288/3.",
+      "alternative_working": [
+        "S_inf = 262144/(1 + 1/2)",
+        "S_inf = 524288/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 262144/(1-(-1/2))",
+            "S_inf = 262144/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "524288/3",
+            "S_inf = 524288/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 262144(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 18,
+        "t": -65536,
+        "offset_a": 327680,
+        "offset_b": 65536,
+        "offset_c": 131072,
+        "first_term": 262144,
+        "second_term": -131072,
+        "third_term": 65536,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -6,
+        "term_answer": "T_25 = (1/2)^6",
+        "sum_numerator": 524288,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 524288/3",
+        "series_id": "2025_P1_Q2_GP_18"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_19",
+      "variant_set_id": "2025_P1_Q2_GP_19",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_19 with first term 524288 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 1048576/3",
+      "expected": "S_inf = 1048576/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 524288/(1-(-1/2)) = 1048576/3.",
+      "alternative_working": [
+        "S_inf = 524288/(1 + 1/2)",
+        "S_inf = 1048576/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 524288/(1-(-1/2))",
+            "S_inf = 524288/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "1048576/3",
+            "S_inf = 1048576/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 524288(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 19,
+        "t": -131072,
+        "offset_a": 655360,
+        "offset_b": 131072,
+        "offset_c": 262144,
+        "first_term": 524288,
+        "second_term": -262144,
+        "third_term": 131072,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -5,
+        "term_answer": "T_25 = (1/2)^5",
+        "sum_numerator": 1048576,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 1048576/3",
+        "series_id": "2025_P1_Q2_GP_19"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_20",
+      "variant_set_id": "2025_P1_Q2_GP_20",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_20 with first term 1048576 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 2097152/3",
+      "expected": "S_inf = 2097152/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 1048576/(1-(-1/2)) = 2097152/3.",
+      "alternative_working": [
+        "S_inf = 1048576/(1 + 1/2)",
+        "S_inf = 2097152/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 1048576/(1-(-1/2))",
+            "S_inf = 1048576/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "2097152/3",
+            "S_inf = 2097152/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 1048576(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 20,
+        "t": -262144,
+        "offset_a": 1310720,
+        "offset_b": 262144,
+        "offset_c": 524288,
+        "first_term": 1048576,
+        "second_term": -524288,
+        "third_term": 262144,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -4,
+        "term_answer": "T_25 = (1/2)^4",
+        "sum_numerator": 2097152,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 2097152/3",
+        "series_id": "2025_P1_Q2_GP_20"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_21",
+      "variant_set_id": "2025_P1_Q2_GP_21",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_21 with first term 2097152 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 4194304/3",
+      "expected": "S_inf = 4194304/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 2097152/(1-(-1/2)) = 4194304/3.",
+      "alternative_working": [
+        "S_inf = 2097152/(1 + 1/2)",
+        "S_inf = 4194304/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 2097152/(1-(-1/2))",
+            "S_inf = 2097152/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "4194304/3",
+            "S_inf = 4194304/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 2097152(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 21,
+        "t": -524288,
+        "offset_a": 2621440,
+        "offset_b": 524288,
+        "offset_c": 1048576,
+        "first_term": 2097152,
+        "second_term": -1048576,
+        "third_term": 524288,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -3,
+        "term_answer": "T_25 = (1/2)^3",
+        "sum_numerator": 4194304,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 4194304/3",
+        "series_id": "2025_P1_Q2_GP_21"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_22",
+      "variant_set_id": "2025_P1_Q2_GP_22",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_22 with first term 4194304 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 8388608/3",
+      "expected": "S_inf = 8388608/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 4194304/(1-(-1/2)) = 8388608/3.",
+      "alternative_working": [
+        "S_inf = 4194304/(1 + 1/2)",
+        "S_inf = 8388608/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 4194304/(1-(-1/2))",
+            "S_inf = 4194304/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "8388608/3",
+            "S_inf = 8388608/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 4194304(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 22,
+        "t": -1048576,
+        "offset_a": 5242880,
+        "offset_b": 1048576,
+        "offset_c": 2097152,
+        "first_term": 4194304,
+        "second_term": -2097152,
+        "third_term": 1048576,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -2,
+        "term_answer": "T_25 = (1/2)^2",
+        "sum_numerator": 8388608,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 8388608/3",
+        "series_id": "2025_P1_Q2_GP_22"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_23",
+      "variant_set_id": "2025_P1_Q2_GP_23",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_23 with first term 8388608 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 16777216/3",
+      "expected": "S_inf = 16777216/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 8388608/(1-(-1/2)) = 16777216/3.",
+      "alternative_working": [
+        "S_inf = 8388608/(1 + 1/2)",
+        "S_inf = 16777216/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 8388608/(1-(-1/2))",
+            "S_inf = 8388608/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "16777216/3",
+            "S_inf = 16777216/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 8388608(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 23,
+        "t": -2097152,
+        "offset_a": 10485760,
+        "offset_b": 2097152,
+        "offset_c": 4194304,
+        "first_term": 8388608,
+        "second_term": -4194304,
+        "third_term": 2097152,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": -1,
+        "term_answer": "T_25 = (1/2)^1",
+        "sum_numerator": 16777216,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 16777216/3",
+        "series_id": "2025_P1_Q2_GP_23"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_24",
+      "variant_set_id": "2025_P1_Q2_GP_24",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_24 with first term 16777216 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 33554432/3",
+      "expected": "S_inf = 33554432/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 16777216/(1-(-1/2)) = 33554432/3.",
+      "alternative_working": [
+        "S_inf = 16777216/(1 + 1/2)",
+        "S_inf = 33554432/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 16777216/(1-(-1/2))",
+            "S_inf = 16777216/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "33554432/3",
+            "S_inf = 33554432/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 16777216(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 24,
+        "t": -4194304,
+        "offset_a": 20971520,
+        "offset_b": 4194304,
+        "offset_c": 8388608,
+        "first_term": 16777216,
+        "second_term": -8388608,
+        "third_term": 4194304,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": 0,
+        "term_answer": "T_25 = 2^0",
+        "sum_numerator": 33554432,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 33554432/3",
+        "series_id": "2025_P1_Q2_GP_24"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_25",
+      "variant_set_id": "2025_P1_Q2_GP_25",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_25 with first term 33554432 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 67108864/3",
+      "expected": "S_inf = 67108864/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 33554432/(1-(-1/2)) = 67108864/3.",
+      "alternative_working": [
+        "S_inf = 33554432/(1 + 1/2)",
+        "S_inf = 67108864/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 33554432/(1-(-1/2))",
+            "S_inf = 33554432/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "67108864/3",
+            "S_inf = 67108864/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 33554432(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 25,
+        "t": -8388608,
+        "offset_a": 41943040,
+        "offset_b": 8388608,
+        "offset_c": 16777216,
+        "first_term": 33554432,
+        "second_term": -16777216,
+        "third_term": 8388608,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": 1,
+        "term_answer": "T_25 = 2^1",
+        "sum_numerator": 67108864,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 67108864/3",
+        "series_id": "2025_P1_Q2_GP_25"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_26",
+      "variant_set_id": "2025_P1_Q2_GP_26",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_26 with first term 67108864 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 134217728/3",
+      "expected": "S_inf = 134217728/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 67108864/(1-(-1/2)) = 134217728/3.",
+      "alternative_working": [
+        "S_inf = 67108864/(1 + 1/2)",
+        "S_inf = 134217728/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 67108864/(1-(-1/2))",
+            "S_inf = 67108864/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "134217728/3",
+            "S_inf = 134217728/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 67108864(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 26,
+        "t": -16777216,
+        "offset_a": 83886080,
+        "offset_b": 16777216,
+        "offset_c": 33554432,
+        "first_term": 67108864,
+        "second_term": -33554432,
+        "third_term": 16777216,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": 2,
+        "term_answer": "T_25 = 2^2",
+        "sum_numerator": 134217728,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 134217728/3",
+        "series_id": "2025_P1_Q2_GP_26"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_27",
+      "variant_set_id": "2025_P1_Q2_GP_27",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_27 with first term 134217728 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 268435456/3",
+      "expected": "S_inf = 268435456/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 134217728/(1-(-1/2)) = 268435456/3.",
+      "alternative_working": [
+        "S_inf = 134217728/(1 + 1/2)",
+        "S_inf = 268435456/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 134217728/(1-(-1/2))",
+            "S_inf = 134217728/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "268435456/3",
+            "S_inf = 268435456/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 134217728(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 27,
+        "t": -33554432,
+        "offset_a": 167772160,
+        "offset_b": 33554432,
+        "offset_c": 67108864,
+        "first_term": 134217728,
+        "second_term": -67108864,
+        "third_term": 33554432,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": 3,
+        "term_answer": "T_25 = 2^3",
+        "sum_numerator": 268435456,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 268435456/3",
+        "series_id": "2025_P1_Q2_GP_27"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_28",
+      "variant_set_id": "2025_P1_Q2_GP_28",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_28 with first term 268435456 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 536870912/3",
+      "expected": "S_inf = 536870912/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 268435456/(1-(-1/2)) = 536870912/3.",
+      "alternative_working": [
+        "S_inf = 268435456/(1 + 1/2)",
+        "S_inf = 536870912/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 268435456/(1-(-1/2))",
+            "S_inf = 268435456/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "536870912/3",
+            "S_inf = 536870912/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 268435456(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 28,
+        "t": -67108864,
+        "offset_a": 335544320,
+        "offset_b": 67108864,
+        "offset_c": 134217728,
+        "first_term": 268435456,
+        "second_term": -134217728,
+        "third_term": 67108864,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": 4,
+        "term_answer": "T_25 = 2^4",
+        "sum_numerator": 536870912,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 536870912/3",
+        "series_id": "2025_P1_Q2_GP_28"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_29",
+      "variant_set_id": "2025_P1_Q2_GP_29",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_29 with first term 536870912 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 1073741824/3",
+      "expected": "S_inf = 1073741824/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 536870912/(1-(-1/2)) = 1073741824/3.",
+      "alternative_working": [
+        "S_inf = 536870912/(1 + 1/2)",
+        "S_inf = 1073741824/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 536870912/(1-(-1/2))",
+            "S_inf = 536870912/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "1073741824/3",
+            "S_inf = 1073741824/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 536870912(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 29,
+        "t": -134217728,
+        "offset_a": 671088640,
+        "offset_b": 134217728,
+        "offset_c": 268435456,
+        "first_term": 536870912,
+        "second_term": -268435456,
+        "third_term": 134217728,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": 5,
+        "term_answer": "T_25 = 2^5",
+        "sum_numerator": 1073741824,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 1073741824/3",
+        "series_id": "2025_P1_Q2_GP_29"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_30",
+      "variant_set_id": "2025_P1_Q2_GP_30",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_30 with first term 1073741824 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 2147483648/3",
+      "expected": "S_inf = 2147483648/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 1073741824/(1-(-1/2)) = 2147483648/3.",
+      "alternative_working": [
+        "S_inf = 1073741824/(1 + 1/2)",
+        "S_inf = 2147483648/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 1073741824/(1-(-1/2))",
+            "S_inf = 1073741824/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "2147483648/3",
+            "S_inf = 2147483648/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 1073741824(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 30,
+        "t": -268435456,
+        "offset_a": 1342177280,
+        "offset_b": 268435456,
+        "offset_c": 536870912,
+        "first_term": 1073741824,
+        "second_term": -536870912,
+        "third_term": 268435456,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": 6,
+        "term_answer": "T_25 = 2^6",
+        "sum_numerator": 2147483648,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 2147483648/3",
+        "series_id": "2025_P1_Q2_GP_30"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q2.1.3_GP_31",
+      "variant_set_id": "2025_P1_Q2_GP_31",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q2",
+      "source_subquestion": "2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "variant_question": "For the infinite geometric series in linked set 2025_P1_Q2_GP_31 with first term 2147483648 and common ratio -1/2, calculate the sum to infinity.",
+      "expected_answer": "S_inf = 4294967296/3",
+      "expected": "S_inf = 4294967296/3",
+      "demonstration": "r = -1/2; check -1 < r < 1.\nS_inf = a/(1-r).\nS_inf = 2147483648/(1-(-1/2)) = 4294967296/3.",
+      "alternative_working": [
+        "S_inf = 2147483648/(1 + 1/2)",
+        "S_inf = 4294967296/3"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Use the infinite-sum formula",
+          "marks": 1,
+          "forms": [
+            "S_inf = 2147483648/(1-(-1/2))",
+            "S_inf = 2147483648/(1 + 1/2)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Give the sum to infinity",
+          "marks": 1,
+          "forms": [
+            "4294967296/3",
+            "S_inf = 4294967296/3"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "r = -1/2",
+            "S_n = 2147483648(1 - (-1/2)^n)/(1 - (-1/2))",
+            "I used the finite sum formula for the infinite series."
+          ],
+          "expected_misconception_id": "M_SEQ_INFINITY",
+          "authoring_provenance": "documented_2025_dbe_q2_1_3_error_pattern"
+        }
+      ],
+      "parameters": {
+        "m": 31,
+        "t": -536870912,
+        "offset_a": 2684354560,
+        "offset_b": 536870912,
+        "offset_c": 1073741824,
+        "first_term": 2147483648,
+        "second_term": -1073741824,
+        "third_term": 536870912,
+        "ratio_numerator": -1,
+        "ratio_denominator": 2,
+        "term_index": 25,
+        "expected_power": 7,
+        "term_answer": "T_25 = 2^7",
+        "sum_numerator": 4294967296,
+        "sum_denominator": 3,
+        "sum_answer": "S_inf = 4294967296/3",
+        "series_id": "2025_P1_Q2_GP_31"
+      },
+      "authoring_provenance": "educator_authored_synthetic_variant",
+      "diagram_status": "not_required"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "objective_id": "TO_2025_P1_Q2_211_GP_RATIO_V1",
+  "skill_id": "sequences.gp.ratio",
+  "question_id": "2025_P1_Q2.1.1",
+  "trigger_misconception": "M_SEQ_TYPE_CONFUSION",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2025,
+    "paper": "P1",
+    "question_number": "2",
+    "subquestion_ref": "2.1.1",
+    "source_section": "errors",
+    "error_class": "reading",
+    "source_page_number": 232,
+    "page_reference_status": "embedded_page_marker"
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The lesson teaches the DBE-documented arithmetic-versus-geometric error pattern. Its explanation and examples are educator-authored, not DBE quotations; the observed step does not establish a learner's root cause.",
+  "lesson": {
+    "concept": "This question states that the series is geometric. Its consecutive ratios are equal; its consecutive differences do not have to be equal.",
+    "why": "Equating differences changes the question into an arithmetic-sequence test and cannot establish the required geometric ratio.",
+    "example": {
+      "problem": "Show that t = -2 for (t+10), (t-2), (t+4), ... when the terms form a geometric series.",
+      "work": [
+        "For a geometric series, (t-2)/(t+10) = (t+4)/(t-2).",
+        "Cross-multiply: (t-2)^2 = (t+10)(t+4).",
+        "Expand and simplify: t^2-4t+4 = t^2+14t+40, so -18t=36.",
+        "Therefore t=-2. Check: the terms are 8, -4, 2, with common ratio -1/2."
+      ]
+    },
+    "probe": {
+      "problem": "For 8, -4, 2, which is constant: the adjacent differences or the adjacent ratios?",
+      "hint": "Compare -4/8 and 2/(-4), then compare the two differences.",
+      "expected": "The ratios are constant at -1/2; the differences are not constant."
+    }
+  },
+  "learner_message": "Your written step compares differences. Since this question gives a geometric series, compare consecutive ratios and solve the resulting equation."
+}

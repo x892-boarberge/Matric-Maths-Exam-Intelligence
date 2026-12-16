@@ -17,6 +17,7 @@ Usage:  py scripts\\stress_test_nodes.py
 """
 import sqlite3
 import sys
+import tempfile
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
@@ -28,6 +29,8 @@ from src.tutor.cohort_nodes import (
     ensure_schema, create_node, add_member, rebuild_class_node,
     get_node, list_members,
 )
+from src.tutor.learner_store import open_store
+from src.tutor.schema_migrations import create_fresh_database
 
 NODE_ID = "stress_test_class"
 NODE_NAME = "Stress Test Class"
@@ -38,39 +41,10 @@ def _ts(days_ago=0):
 
 
 def _create_temp_db(path):
-    if path.exists():
-        path.unlink()
-    conn = sqlite3.connect(path)
-    conn.executescript("""
-        CREATE TABLE attempt (
-            attempt_id TEXT PRIMARY KEY, session_id TEXT NOT NULL,
-            learner_id TEXT NOT NULL, skill_id TEXT NOT NULL,
-            timestamp TEXT NOT NULL, response TEXT, diagnosis_rule_id TEXT,
-            misconception_id TEXT, hint_level TEXT, error_type TEXT,
-            evidence_json TEXT, question_id TEXT
-        );
-        CREATE TABLE learner_events (
-            event_id TEXT PRIMARY KEY, learner_id TEXT NOT NULL, skill_id TEXT,
-            question_id TEXT, event_type TEXT NOT NULL, timestamp TEXT NOT NULL,
-            notes TEXT, session_id TEXT
-        );
-        CREATE TABLE mastery_decision (
-            decision_id TEXT PRIMARY KEY, learner_id TEXT NOT NULL,
-            skill_id TEXT NOT NULL, policy_version TEXT NOT NULL,
-            decided_at TEXT NOT NULL, tier_at_decision TEXT NOT NULL,
-            evidence_json TEXT, question_ids TEXT, skill_coverage TEXT,
-            retention_due_at TEXT NOT NULL,
-            retention_status TEXT NOT NULL DEFAULT 'pending',
-            retention_attempted_at TEXT, retention_pass_result INTEGER,
-            retention_question_ids TEXT, retention_evidence_json TEXT, notes TEXT
-        );
-        CREATE TABLE learner (
-            learner_id TEXT PRIMARY KEY,
-            created_at TEXT NOT NULL, last_seen TEXT NOT NULL
-        );
-    """)
-    conn.commit()
-    return conn
+    create_fresh_database(path)
+    store = open_store(path)
+    store.close()
+    return sqlite3.connect(path)
 
 
 def _populate(conn):
@@ -97,22 +71,29 @@ def _populate(conn):
     conn.commit()
 
 
-def main():
-    temp_db = ROOT / "data" / "learner_store" / "learners_stress_nodes.db"
+def _run(temp_db):
     print(f"Creating temp DB: {temp_db}")
     conn = _create_temp_db(temp_db)
-    print("Populating 100 learners ...")
-    _populate(conn)
-
     original_db = cohort_nodes.DB
     cohort_nodes.DB = temp_db
 
     try:
         print("Ensuring schema ...")
-        ensure_schema(conn)
+        ensure_schema(conn, initialize_cohort=True)
+
+        print("Populating 100 learners ...")
+        _populate(conn)
 
         print(f"Creating node '{NODE_ID}' ...")
-        create_node(NODE_ID, "class", NODE_NAME, conn=conn)
+        create_node("stress_test_national", "national", "Stress Test Nation",
+                    conn=conn)
+        create_node("stress_test_province", "province", "Stress Test Province",
+                    "stress_test_national", conn=conn)
+        create_node("stress_test_district", "district", "Stress Test District",
+                    "stress_test_province", conn=conn)
+        create_node("stress_test_school", "school", "Stress Test School",
+                    "stress_test_district", conn=conn)
+        create_node(NODE_ID, "class", NODE_NAME, "stress_test_school", conn=conn)
 
         learners = [r[0] for r in conn.execute(
             "SELECT learner_id FROM learner ORDER BY learner_id"
@@ -151,6 +132,8 @@ def main():
              f"{sum(node['state_distribution'].values())} vs {node['learner_count']}"),
             ("data_version present", bool(node.get("data_version")),
              node.get("data_version", "MISSING")),
+            ("snapshot is fresh", node.get("freshness_status") == "fresh",
+             node.get("freshness_status", "MISSING")),
             ("conversation_summary reserved (null)",
              node.get("questions_asked") is None,
              "null" if node.get("questions_asked") is None else "not null"),
@@ -189,5 +172,12 @@ def main():
             except PermissionError:
                 print(f"\n  (could not remove {temp_db} — close any open handles)")
                 
+def main():
+    with tempfile.TemporaryDirectory(
+        prefix="methodmarker_nodes_stress_"
+    ) as directory:
+        return _run(Path(directory) / "learners.db")
+
+
 if __name__ == "__main__":
     sys.exit(main())

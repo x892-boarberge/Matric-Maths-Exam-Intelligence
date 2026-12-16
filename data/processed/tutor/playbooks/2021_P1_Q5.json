@@ -1,0 +1,108 @@
+{
+  "question_id": "2021_P1_Q5",
+  "question_version": "2021-11-P1-Q5-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "assessment_eligibility": "formative_only",
+  "formal_mastery_eligible": false,
+  "mathematical_verification": "Author recomputed both asymptotes, domain, intercepts and branch orientation for f(x)=-1/(x-3)+2 and checked the official memo mark totals. Independent QA and runtime graph scoring remain pending.",
+  "source": {
+    "exam_file": "data/raw/exams/2021_nov_p1_exam_maths.pdf",
+    "exam_printed_pages": [4],
+    "memo_file": "data/raw/memos/2021_nov_p1_memo_maths.pdf",
+    "memo_printed_pages": [7],
+    "exam_sha256": "C8ED5E69B594C2FA82A2F2377BA449BDAB55FDB5CC2401BB02C35A7632B330E5",
+    "memo_sha256": "F7200245C6DC0EA0B22489EAC95F2AE7977E55D4877D9788291DA5FF6ECF4610",
+    "diagnostic_source": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "official_exam_url": "https://www.education.gov.za/Portals/0/CD/2021NovemberExamPapers/Non-Languages%20Nov%202021%20PDF/Mathematics/Mathematics%20P1%20Nov%202021%20Eng.pdf?ver=2022-01-19-064250-000",
+    "official_memo_url": "https://www.education.gov.za/LinkClick.aspx?fileticket=LJo4MZ4DRZM%3D&forcedownload=true&mid=10135&portalid=0&tabid=2922"
+  },
+  "question_marks_source_total": 10,
+  "foundation_text": "For f(x)=-1/(x-3)+2, the denominator is zero at x=3, so x=3 is excluded from the domain and is the vertical asymptote. The vertical shift gives the horizontal asymptote y=2. The negative reciprocal coefficient places the left branch above y=2 and the right branch below y=2; both branches are increasing.",
+  "acronym_strip": [
+    {"code": "VA", "meaning": "The vertical asymptote occurs where the denominator is zero: x=3."},
+    {"code": "HA", "meaning": "The horizontal asymptote is the vertical translation: y=2."},
+    {"code": "INTERCEPT", "meaning": "At an x-intercept set y=0; at a y-intercept set x=0."}
+  ],
+  "subquestions": {
+    "5.1": {
+      "question_id": "2021_P1_Q5.1",
+      "official_question": "Given f(x)=-1/(x-3)+2, write down the equations of the asymptotes of f.",
+      "skill_id": "functions.hyperbola",
+      "expected": "x=3 and y=2",
+      "demonstration": "The denominator x-3 is zero at x=3, giving the vertical asymptote x=3. As x becomes large in either direction, -1/(x-3) tends to 0, so f(x) tends to 2 and the horizontal asymptote is y=2.",
+      "official_memo_methods": ["State x=3 and y=2 as the asymptote equations."],
+      "memo_marks": ["1 mark: x=3", "1 mark: y=2"],
+      "marks": 2,
+      "hints": ["Which x-value makes the denominator zero?", "Write that value as the vertical asymptote equation.", "What value remains when the reciprocal term approaches zero? Write it as y=..."],
+      "dbe_diagnostic": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1402, "documented_error": "The DBE report describes answers giving p=3 and q=2 instead of asymptote equations, and sign errors in the vertical asymptote.", "use_boundary": "Classify this only when the learner writes parameters instead of equations or uses the wrong sign. Do not infer the reasoning from an unlabelled pair of numbers."},
+      "diagnosis_contract": {"correct_transformation": "Identify the denominator zero and the vertical shift, then express each as a line equation.", "incorrect_transformation": "Writing p=3 instead of x=3, or x=-3, is a visible parameter/equation or sign error respectively.", "missing_evidence": "An unordered answer such as 3,2 may omit the equation forms without showing whether the learner knows the asymptote concepts.", "alternative_method": "Read the asymptotes from the standard form a/(x-p)+q; the result is the same.", "possible_foundation_probe": "Give a/(x-p)+q with simple p and q and ask for the denominator zero and vertical shift separately."},
+      "teaching_objective_ids": ["TO_2021_P1_Q5_5_1_ASYMPTOTE_EQUATIONS_V1"],
+      "diagram_status": "not_required"
+    },
+    "5.2": {
+      "question_id": "2021_P1_Q5.2",
+      "official_question": "Write down the domain of f.",
+      "skill_id": "functions.hyperbola",
+      "expected": "x in R, x!=3; equivalently (-infinity,3) union (3,infinity)",
+      "demonstration": "A rational function is undefined when its denominator is zero. x-3=0 at x=3, so every real x is allowed except 3. The domain is x∈R, x≠3, equivalently (-∞,3)∪(3,∞).",
+      "official_memo_methods": ["State x∈R, x≠3; the memo also accepts interval notation or x<3 or x>3."],
+      "memo_marks": ["1 mark: correct domain"],
+      "marks": 1,
+      "hints": ["Find where the denominator becomes zero.", "A domain restriction is written using x-values.", "Exclude x=3 and retain every other real number."],
+      "dbe_diagnostic": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1403, "documented_error": "The DBE report describes domain/range confusion, including giving y=2 or all real x as the domain.", "use_boundary": "Use this evidence only when the response gives a y-value or omits the excluded denominator value. A bare answer does not establish the learner's concept of domain and range."},
+      "diagnosis_contract": {"correct_transformation": "Use the denominator restriction to state the allowed x-values.", "incorrect_transformation": "Giving y=2 as the domain is a visible domain/range substitution; giving all real x omits the denominator restriction.", "missing_evidence": "A wrong set notation alone does not establish whether the error is domain/range confusion or interval notation.", "alternative_method": "Set notation, a union of intervals and x<3 or x>3 are all explicitly listed by the memo.", "possible_foundation_probe": "Ask which variable describes inputs and have the learner identify one allowed and one excluded input for a simple rational function."},
+      "teaching_objective_ids": ["TO_2021_P1_Q5_5_2_DOMAIN_V1"],
+      "diagram_status": "not_required"
+    },
+    "5.3": {
+      "question_id": "2021_P1_Q5.3",
+      "official_question": "Determine the coordinates of the x-intercept of f.",
+      "skill_id": "functions.hyperbola",
+      "expected": "(7/2,0)",
+      "demonstration": "At the x-intercept y=0: 0=-1/(x-3)+2. Hence 1/(x-3)=2, so x-3=1/2 and x=7/2. The coordinate is (7/2,0).",
+      "official_memo_methods": ["Set y=0 in the function, solve for x=7/2, and state the coordinate (7/2;0)."],
+      "memo_marks": ["1 mark: set y=0 / form the intercept equation", "1 mark: x-intercept (7/2;0)"],
+      "marks": 2,
+      "hints": ["What is the y-coordinate at an x-intercept?", "Set -1/(x-3)+2 equal to zero and isolate the reciprocal term.", "Solve x-3=1/2, then include y=0 in the coordinate."],
+      "dbe_diagnostic": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1404, "documented_error": "The DBE report notes difficulty simplifying the rational equation for the x-intercept.", "use_boundary": "Attribute a simplification error only when the learner's equation or algebra shows it; a wrong coordinate without working is unclassified as to cause."},
+      "diagnosis_contract": {"correct_transformation": "Set f(x)=0, isolate 1/(x-3), solve for x, and report the point with y=0.", "incorrect_transformation": "A visible sign reversal while isolating the reciprocal or an incorrect reciprocal equation is an observed algebraic error.", "missing_evidence": "A final point only does not show whether the learner set y=0 or solved the rational equation correctly.", "alternative_method": "Multiply the original equation by x-3 after noting x≠3; this is equivalent and does not introduce x=3 as a solution.", "possible_foundation_probe": "Ask the learner to solve a simple equation c/(x-p)=q and verify the result by substitution."},
+      "teaching_objective_ids": ["TO_2021_P1_Q5_5_3_X_INTERCEPT_V1"],
+      "diagram_status": "not_required"
+    },
+    "5.4": {
+      "question_id": "2021_P1_Q5.4",
+      "official_question": "Write down the coordinates of the y-intercept of f.",
+      "skill_id": "functions.hyperbola",
+      "expected": "(0,7/3)",
+      "demonstration": "At the y-intercept x=0. f(0)=-1/(0-3)+2=1/3+2=7/3. The coordinate is (0,7/3).",
+      "official_memo_methods": ["Substitute x=0; state y=7/3 and the coordinate (0;7/3)."],
+      "memo_marks": ["1 mark: x=0", "1 mark: y=7/3 in the y-intercept coordinate"],
+      "marks": 2,
+      "hints": ["Which coordinate is zero at a y-intercept?", "Substitute x=0 into f.", "Simplify -1/(-3)+2 and write the ordered pair."],
+      "diagnosis_contract": {"correct_transformation": "Set x=0, evaluate f(0), and report the ordered pair.", "incorrect_transformation": "Using y=0 instead is a visible x/y-intercept swap; a fraction simplification error should be recorded separately.", "missing_evidence": "An incorrect y-value without substitution is not enough to identify which step failed.", "alternative_method": "Read the y-intercept from the constant-coordinate evaluation f(0); no graph estimate replaces the exact value.", "possible_foundation_probe": "Have the learner name the zero coordinate for an x-intercept and a y-intercept before evaluating a simple function."},
+      "teaching_objective_ids": ["TO_2021_P1_Q5_5_4_Y_INTERCEPT_V1"],
+      "diagram_status": "not_required"
+    },
+    "5.5": {
+      "question_id": "2021_P1_Q5.5",
+      "official_question": "Draw the graph of f. Clearly show all asymptotes and intercepts with the axes.",
+      "skill_id": "functions.hyperbola",
+      "expected": "A negative reciprocal graph centered at (3,2), with asymptotes x=3 and y=2; left branch above y=2 through (0,7/3), right branch below y=2 through (7/2,0); both branches increase on their own domain intervals.",
+      "demonstration": "Write f(x)=2-1/(x-3). The asymptotes meet at (3,2). For x<3 the reciprocal denominator is negative, so f(x)>2; as x approaches 3 from the left, f(x) increases without bound, and as x tends to -infinity it approaches 2 from above. For x>3, f(x)<2; it increases from negative infinity just right of 3 toward 2 from below. Mark the intercepts (0,7/3) and (7/2,0), and draw both asymptotes as dashed lines.",
+      "official_memo_methods": ["The memo awards graph marks for the asymptotes, intercepts with the axes, and correct shape."],
+      "memo_marks": ["3 marks total: asymptotes; intercepts with the axes; shape. The memo does not publish a finer scoring subdivision."],
+      "marks": 3,
+      "hints": ["First mark the centre at the intersection of the asymptotes.", "Plot the exact intercepts from 5.3 and 5.4.", "Use the sign of -1/(x-3) to place each branch above or below y=2, then draw both increasing branches."],
+      "dbe_diagnostic": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1405, "documented_error": "The DBE report notes that some candidates drew the correct increasing shape but failed to label asymptotes and intercepts, and so did not earn those marks.", "use_boundary": "Use this only when a learner graph visibly lacks labels or the required intercepts. Do not infer drawing ability from a textual answer."},
+      "diagnosis_contract": {"correct_transformation": "Construct two branches around the asymptotes, plot both exact intercepts, and show the reciprocal branch orientation.", "incorrect_transformation": "A graph missing an asymptote or intercept is an observed omission; placing a branch on the wrong side of y=2 is an observed sign/shape inconsistency.", "missing_evidence": "An absent graph is missing evidence, not proof of a misconception. A rough curve is not automatically incorrect if required features are labelled.", "alternative_method": "A point table may support a correctly drawn graph; the official rubric still requires the asymptotes, intercepts and shape.", "possible_foundation_probe": "Ask the learner to evaluate the sign of -1/(x-3) on one x-value from each side of x=3 before asking them to sketch."},
+      "teaching_objective_ids": ["TO_2021_P1_Q5_5_5_GRAPH_V1"],
+      "diagram_status": "learner_constructed_graph_required; source_question_supplies_function_not_a_completed_graph"
+    }
+  },
+  "integration_blocker": {
+    "status": "blocked_pending_shared_graph_marking_and_independent_review",
+    "affected_ids": ["2021_P1_Q5.1", "2021_P1_Q5.2", "2021_P1_Q5.3", "2021_P1_Q5.4", "2021_P1_Q5.5"],
+    "note": "The existing shared 2021 P1 memo-step CSV contains 7 marks across Q5.1-Q5.4, while the official question totals 10 marks and no Q5.5 scoring rows are present. The template's Q5.5 expected_fn is only 'see memo', with no item-level graph blueprint. No active marking changes were made; Q5.5 remains unscorable for formal assessment until the shared graph contract is reviewed."
+  },
+  "runtime_marking_status": "not_verified_draft_only"
+}

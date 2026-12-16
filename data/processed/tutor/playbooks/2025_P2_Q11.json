@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "playbook_id": "2025_P2_Q11_S7_V1",
+  "question_id": "2025_P2_Q11",
+  "question_version": "2025-11-P2-Q11-v1",
+  "authoring_status": "draft_awaiting_independent_mathematical_QA",
+  "activation_status": "draft_only_formative_practice_not_mastery_eligible",
+  "formal_mastery_eligible": false,
+  "source": {
+    "exam_document": "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+    "exam_printed_pages": [13, 14],
+    "exam_sha256": "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+    "official_memo_document": "data/raw/memos/2025_nov_p2_memo_maths_official_dbe.pdf",
+    "memo_printed_pages": [23, 24, 25, 26],
+    "memo_sha256": "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+    "excluded_misidentified_memo": "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+    "excluded_misidentified_memo_sha256": "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+    "source_review": "Original examination printed pages 13–14 and authentic bilingual DBE P2 marking-guideline printed pages 23–26 visually inspected."
+  },
+  "source_question_text": "11.1 Triangle ABC; BA is produced to E; F,D lie on BC; AD is parallel to EF; AC and EF meet at G; CF/FB=2/5 and CG/GA=3/2. Find FD/CF (2), BA/EA (4), and area GCF/area GFDA (4). 11.2 WVZR is cyclic; RZ is produced to Q; tangent QS touches at S; WV is produced to E on ZQ; RW produced meets ZV produced at P; PQ is parallel to WE; RS and ZS are drawn. Prove PR=PW·QR/QE (2); if ΔPQZ∼ΔRQP, show PQ^2=RQ·QZ (1); prove ΔQSZ∼ΔQRS (3); prove PQ=QS (3); prove PW=QE·PZ/sqrt(RQ·QZ) (4).",
+  "examiner_fingerprint": {
+    "shared_with_official": "Use parallel-line proportionality in a triangle/trapezoid, ratios of lengths, area ratios for triangles with a shared included angle, and a cyclic-quadrilateral/tangent configuration with similarity to derive metric equalities.",
+    "status": "Author-inferred structural fingerprint, not a DBE label.",
+    "diagram": "Use the original page 13 image for 11.1 and original page 14 image for 11.2. Do not use the earlier fabricated coordinate diagram or infer lengths from the drawing."
+  },
+  "teaching_policy": {
+    "missing_working": "missing evidence, not misconception",
+    "diagnosis": "Keep ratio setup, theorem correspondence, algebraic substitution, equal-angle evidence, and area scaling as distinct observations. An unrecognized valid proof is uncertain pending review.",
+    "learner_misconceptions": "No Question 11 learner misconception data is claimed.",
+    "diagram_policy": "The figures are schematic. Use only the stated incidences, parallelism, cyclicity, tangent condition, and ratios. Do not infer lengths or scale from the figure."
+  },
+  "subquestions": [
+    {
+      "n": "11.1.1",
+      "question_id": "2025_P2_Q11.1.1",
+      "skill_id": "geometry.proportion",
+      "marks": 2,
+      "official_prompt": "Calculate FD/CF.",
+      "expected": "FD/CF=GA/CG=2/3.",
+      "worked_solution": [
+        "AD is parallel to EF. The proportionality theorem for the corresponding transversals gives FD/CF=GA/CG.",
+        "The given CG/GA=3/2 means GA/CG=2/3; hence FD/CF=2/3."
+      ],
+      "official_memo_ticks": ["1 mark: proportionality statement FD/CF=GA/CG with AD parallel EF.", "1 mark: FD/CF=2/3."],
+      "teaching_objective_id": "TO_2025_P2_Q11_11_1_1_PARALLEL_RATIO_V1",
+      "hints": ["Use the parallel pair AD and EF to identify corresponding segments on the two intersecting transversals.", "Invert CG/GA to obtain GA/CG."],
+      "diagnosis": "Separate the parallel-line theorem from ratio inversion. Do not infer a ratio from how the drawing looks.",
+      "valid_alternative_methods": ["Use similar triangles formed by the parallel lines and transversals, then take the corresponding segment ratio."],
+      "source_memo_printed_pages": [23],
+      "diagram_status": "Original source page 13 only.",
+      "marking_status": "draft_source_ticks_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "11.1.2",
+      "question_id": "2025_P2_Q11.1.2",
+      "skill_id": "geometry.proportion",
+      "marks": 4,
+      "official_prompt": "Calculate BA/EA.",
+      "expected": "BA/EA=11/4.",
+      "worked_solution": [
+        "Let CF=2x and FB=5x from CF/FB=2/5. From 11.1.1, FD=(2/3)CF=(4/3)x.",
+        "In the source diagram the points occur in order B-D-F-C, so BD=BF-FD=5x-(4/3)x=(11/3)x.",
+        "By the proportionality theorem for AD parallel EF, BA/EA=BD/FD.",
+        "Thus BA/EA=((11/3)x)/((4/3)x)=11/4."
+      ],
+      "official_memo_ticks": [
+        "1 mark: express FD as (4/3)x using CF=2x and FD/CF=2/3.",
+        "1 mark: use BA/EA=BD/FD from AD parallel EF.",
+        "1 mark: substitute BD=BF-FD=5x-(4/3)x.",
+        "1 mark: obtain BA/EA=11/4."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q11_11_1_2_PARALLEL_RATIO_ALGEBRA_V1",
+      "hints": ["Choose x so CF=2x and FB=5x.", "Use FD/CF from 11.1.1; remember B-D-F-C is the order shown, so BD=BF-FD.", "Apply BA/EA=BD/FD for the parallel segments."],
+      "diagnosis": "Record segment order, subtraction, and corresponding ratio separately. A sign/order error is not a general proportionality weakness unless supported by repeated evidence.",
+      "valid_alternative_methods": ["Use a coordinate parameter on BC and the parallel-line ratio to derive the same ratio; the memo's segment method is the source route."],
+      "source_memo_printed_pages": [23],
+      "diagram_status": "Original source page 13 only; the B-D-F-C order is read from the labelled incidence, not from scale.",
+      "marking_status": "draft_source_solution_recalculated_independent_QA_pending"
+    },
+    {
+      "n": "11.1.3",
+      "question_id": "2025_P2_Q11.1.3",
+      "skill_id": "geometry.area_ratio",
+      "marks": 4,
+      "official_prompt": "Calculate area of triangle GCF divided by area of quadrilateral GFDA.",
+      "expected": "Area(ΔGCF)/Area(GFDA)=9/16.",
+      "worked_solution": [
+        "GFDA is the part of triangle ACD left after removing triangle GCF: Area(GFDA)=Area(ACD)-Area(GCF).",
+        "The given CG/GA=3/2 gives CG/CA=3/5.",
+        "From FD/CF=2/3, CD=CF+FD=(5/3)CF, so CF/CD=3/5. Both triangles use the same included angle at C; therefore Area(GCF)/Area(ACD)=(CG/AC)(CF/CD)=9/25.",
+        "Area(GFDA)=(1-9/25)Area(ACD)=(16/25)Area(ACD). Thus Area(GCF)/Area(GFDA)=(9/25)/(16/25)=9/16."
+      ],
+      "official_memo_ticks": [
+        "1 mark: area GFDA=area ΔCDA-area ΔGCF.",
+        "1 mark: use 1/2(GC)(CF)sin C for area ΔGCF.",
+        "1 mark: use 1/2(AC)(CD)sin C minus area ΔGCF for area GFDA.",
+        "1 mark: simplify the requested ratio to 9/16."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q11_11_1_3_AREA_RATIO_V1",
+      "hints": ["Write GFDA as a difference of two triangle areas.", "Express GC/AC and CF/CD using the given ratios and 11.1.1.", "Use the same included angle at C so the sine and one-half factors cancel."],
+      "diagnosis": "Keep region subtraction, triangle-area setup, ratio conversion, and final denominator distinct. Do not infer lengths from the diagram.",
+      "valid_alternative_methods": ["Use the sine-area formula for both triangles and substitute the equivalent side ratios; the exact area decomposition is the official memo route."],
+      "source_memo_printed_pages": [24],
+      "diagram_status": "Original source page 13 only.",
+      "marking_status": "draft_source_ticks_and_ratio_recalculated_independent_QA_pending"
+    },
+    {
+      "n": "11.2.1",
+      "question_id": "2025_P2_Q11.2.1",
+      "skill_id": "geometry.proportion",
+      "marks": 2,
+      "official_prompt": "Prove, with reasons, that PR=PW·QR/QE.",
+      "expected": "PR=PW·QR/QE.",
+      "worked_solution": [
+        "In triangle RQP, W lies on RP and E lies on RQ with WE parallel PQ.",
+        "The proportionality theorem gives QE/QR=PW/PR by taking the complementary segment ratios from the similar triangles RWE and RQP.",
+        "Cross-multiply: PR=PW·QR/QE."
+      ],
+      "official_memo_ticks": ["The memo gives QE/QR=PW/PR using the proportionality theorem and PQ parallel WE, then rearranges to PR=PW·QR/QE; total 2 marks."],
+      "teaching_objective_id": "TO_2025_P2_Q11_11_2_1_PARALLEL_SEGMENT_RATIO_V1",
+      "hints": ["Identify the large triangle RQP and its smaller similar triangle RWE.", "Use the parallel lines to compare corresponding distances from R, then subtract to form PW and QE.", "Rearrange the ratio to isolate PR."],
+      "diagnosis": "Check the correspondence of the similar triangles and the complementary segments independently. A reversed ratio is an observed setup error only if shown.",
+      "valid_alternative_methods": ["State RW/RP=RE/RQ from the similar triangles, subtract each ratio from one, and obtain PW/PR=QE/QR."],
+      "source_memo_printed_pages": [25],
+      "diagram_status": "Original source page 14 only; no measurements inferred.",
+      "marking_status": "draft_source_relation_and_two_mark_total_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "11.2.2",
+      "question_id": "2025_P2_Q11.2.2",
+      "skill_id": "geometry.similarity",
+      "marks": 1,
+      "official_prompt": "If triangle PQZ is similar to triangle RQP, show that PQ^2=RQ·QZ.",
+      "expected": "PQ^2=RQ·QZ.",
+      "worked_solution": [
+        "From ΔPQZ∼ΔRQP, corresponding sides give PQ/RQ=QZ/QP.",
+        "Cross-multiplication gives PQ^2=RQ·QZ."
+      ],
+      "official_memo_ticks": ["1 mark: state the corresponding-side ratio PQ/RQ=QZ/QP from the stated similarity; this yields PQ^2=RQ·QZ."],
+      "teaching_objective_id": "TO_2025_P2_Q11_11_2_2_SIMILARITY_PRODUCT_V1",
+      "hints": ["Use the stated correspondence P↔R, Q↔Q, Z↔P.", "Match PQ with RQ and QZ with QP, then cross-multiply."],
+      "diagnosis": "A correspondence error is supported by the written side ratio. The similarity is supplied in the question; do not require the learner to prove it here.",
+      "valid_alternative_methods": ["Any equivalent corresponding-side ratio followed by valid cross-multiplication."],
+      "source_memo_printed_pages": [25],
+      "diagram_status": "Original source page 14 only.",
+      "marking_status": "draft_one_mark_conditional_similarity_item_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "11.2.3",
+      "question_id": "2025_P2_Q11.2.3",
+      "skill_id": "geometry.similarity",
+      "marks": 3,
+      "official_prompt": "Prove, with reasons, that triangle QSZ is similar to triangle QRS.",
+      "expected": "ΔQSZ∼ΔQRS by AA/AAA angle equality.",
+      "worked_solution": [
+        "At Q, the angle in ΔQSZ equals the angle in ΔQRS because Q,Z,R are collinear; this is the common angle Q2.",
+        "At S, the angle between tangent SQ and chord SZ equals the angle subtended by chord SZ at R, by the tangent-chord theorem.",
+        "The remaining angles are equal by the third-angle theorem; therefore ΔQSZ∼ΔQRS."
+      ],
+      "official_memo_ticks": ["1 mark: common angle at Q.", "1 mark: tangent-chord angle equality at S and R, with reason.", "1 mark: third-angle conclusion and similarity."],
+      "teaching_objective_id": "TO_2025_P2_Q11_11_2_3_TANGENT_CYCLIC_SIMILARITY_V1",
+      "hints": ["Start with the common angle at Q, noting Q,Z,R are collinear.", "Use the tangent-chord theorem for tangent QS and chord SZ.", "Use the third angle to state the triangle correspondence in order."],
+      "diagnosis": "Record the common angle, theorem-backed angle, correspondence order, and conclusion separately. A valid alternate angle naming is uncertain if the parser cannot match it.",
+      "valid_alternative_methods": ["Use the memo's labelled angles Q2=Q2, S1=R2 by the tangent-chord theorem, then the third angle."],
+      "source_memo_printed_pages": [25],
+      "diagram_status": "Original source page 14 only; use the printed tangent/cyclic relations and not apparent scale.",
+      "marking_status": "draft_source_three_mark_proof_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "11.2.4",
+      "question_id": "2025_P2_Q11.2.4",
+      "skill_id": "geometry.similarity",
+      "marks": 3,
+      "official_prompt": "Prove that PQ=QS.",
+      "expected": "PQ=QS.",
+      "worked_solution": [
+        "From ΔQSZ∼ΔQRS, QS/QR=QZ/QS.",
+        "Thus QS^2=QZ·QR.",
+        "From 11.2.2, PQ^2=RQ·QZ. Therefore PQ^2=QS^2; because lengths are positive, PQ=QS."
+      ],
+      "official_memo_ticks": ["1 mark: corresponding-side ratio from ΔQSZ∼ΔQRS.", "1 mark: QS^2=QZ·QR.", "1 mark: use 11.2.2 and positive lengths to conclude PQ=QS."],
+      "teaching_objective_id": "TO_2025_P2_Q11_11_2_4_EQUAL_LENGTHS_FROM_SIMILARITY_V1",
+      "hints": ["Write a corresponding-side ratio from the similarity in 11.2.3.", "Cross-multiply to get a product for QS^2.", "Compare with PQ^2 from 11.2.2, then use positivity of lengths."],
+      "diagnosis": "Separate similarity correspondence, product equality, and positive square-root reasoning. Do not diagnose a proof misconception from omitted steps alone.",
+      "valid_alternative_methods": ["Any equivalent corresponding-side proportion that yields QS^2=QZ·QR, combined with the stated result from 11.2.2."],
+      "source_memo_printed_pages": [25],
+      "diagram_status": "Original source page 14 only.",
+      "marking_status": "draft_source_three_mark_proof_transcribed_independent_QA_pending"
+    },
+    {
+      "n": "11.2.5",
+      "question_id": "2025_P2_Q11.2.5",
+      "skill_id": "geometry.similarity",
+      "marks": 4,
+      "official_prompt": "Prove that PW=QE·PZ/sqrt(RQ·QZ).",
+      "expected": "PW=QE·PZ/sqrt(RQ·QZ).",
+      "worked_solution": [
+        "From ΔPQZ∼ΔRQP, PQ/RQ=PZ/PR, so PR=QR·PZ/PQ.",
+        "From 11.2.1, PR=PW·QR/QE. Equate the expressions and cancel QR to obtain PW=QE·PZ/PQ.",
+        "From 11.2.2 and positivity of lengths, PQ=sqrt(RQ·QZ).",
+        "Substitute to obtain PW=QE·PZ/sqrt(RQ·QZ)."
+      ],
+      "official_memo_ticks": [
+        "1 mark: derive PR=QR·PZ/PQ from the stated triangle similarity.",
+        "1 mark: use the result in 11.2.1 and rearrange to PW=QE·PZ/PQ.",
+        "1 mark: use PQ=sqrt(RQ·QZ) from 11.2.2; lengths are positive.",
+        "1 mark: substitute into the required expression."
+      ],
+      "teaching_objective_id": "TO_2025_P2_Q11_11_2_5_SIMILARITY_CHAIN_V1",
+      "hints": ["Use the correspondence in ΔPQZ∼ΔRQP to express PR.", "Substitute PR from 11.2.1 and solve for PW.", "Replace PQ with the positive square root obtained in 11.2.2."],
+      "diagnosis": "Track the similarity ratio, substitution from 11.2.1, positive square root from 11.2.2, and final substitution. Missing work is missing evidence.",
+      "valid_alternative_methods": ["Algebraically equivalent rearrangements of the two official similarity/proportionality relations are acceptable in principle; independent marking QA must check the exact presentation."],
+      "source_memo_printed_pages": [26],
+      "diagram_status": "Original source page 14 only.",
+      "marking_status": "draft_source_four_mark_chain_transcribed_independent_QA_pending"
+    }
+  ],
+  "variant_pool_status": "No non-anchor variants authored; these multi-step proof families need independently constructed diagram variants before pool work."
+}

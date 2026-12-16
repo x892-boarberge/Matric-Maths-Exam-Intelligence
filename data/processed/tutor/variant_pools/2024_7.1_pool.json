@@ -1,0 +1,2806 @@
+{
+  "pool_id": "2024_P1_Q7.1_FINANCE_COMPOUND_GROWTH_V1",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "question_id": "2024_P1_Q7.1",
+    "exam_document": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "memorandum_document": "data/raw/memos/2024_nov_p1_memo_maths.pdf",
+    "diagnostic_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "diagnostic_subquestion_ref": "7.1",
+    "diagnostic_source_page": null
+  },
+  "variant_authoring_provenance": "educator_authored; parameter variations preserve the cited year's question structure",
+  "variants": [
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_01",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 4000,
+        "annual_rate_percent": "6.8",
+        "years": 8,
+        "compounding_per_year": 4,
+        "periods": 32,
+        "expected_amount": "6860.10"
+      },
+      "variant_question": "A family deposits R4000 into a savings account when a child is born. The account earns 6.8% p.a., compounded quarterly. Calculate the accumulated amount on the child's 8th birthday.",
+      "expected_answer": "A = R6860.10",
+      "expected": "A = R6860.10",
+      "demonstration": "i = 6.8/400 = 0.017; n = 32\nA = 4000(1 + 6.8/400)^32\nA = R6860.10",
+      "alternative_working": [
+        "i = 0.017; n = 32",
+        "A = 4000(1 + 0.017)^32",
+        "A = R6860.10"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=6.8/400=0.017;n=32",
+            "i=0.017;n=32"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 4000(1 + 6.8/400)^32",
+            "A=4000(1+0.017)^32"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=6860.10",
+            "6860.10"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.8/100",
+            "n = 8",
+            "A = 4000(1 + 6.8/100)^8 = R6770.64"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.8/400",
+            "n = 8",
+            "A = 4000(1 + 6.8/400)^8 = R4577.49"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_02",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 4500,
+        "annual_rate_percent": "8.0",
+        "years": 20,
+        "compounding_per_year": 4,
+        "periods": 80,
+        "expected_amount": "21939.48"
+      },
+      "variant_question": "A family deposits R4500 into a savings account when a child is born. The account earns 8.0% p.a., compounded quarterly. Calculate the accumulated amount on the child's 20th birthday.",
+      "expected_answer": "A = R21939.48",
+      "expected": "A = R21939.48",
+      "demonstration": "i = 8.0/400 = 0.02; n = 80\nA = 4500(1 + 8.0/400)^80\nA = R21939.48",
+      "alternative_working": [
+        "i = 0.02; n = 80",
+        "A = 4500(1 + 0.02)^80",
+        "A = R21939.48"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=8.0/400=0.02;n=80",
+            "i=0.02;n=80"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 4500(1 + 8.0/400)^80",
+            "A=4500(1+0.02)^80"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=21939.48",
+            "21939.48"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/100",
+            "n = 20",
+            "A = 4500(1 + 8.0/100)^20 = R20974.31"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/400",
+            "n = 20",
+            "A = 4500(1 + 8.0/400)^20 = R6686.76"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_03",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 4000,
+        "annual_rate_percent": "6.1",
+        "years": 8,
+        "compounding_per_year": 4,
+        "periods": 32,
+        "expected_amount": "6492.26"
+      },
+      "variant_question": "A family deposits R4000 into a savings account when a child is born. The account earns 6.1% p.a., compounded quarterly. Calculate the accumulated amount on the child's 8th birthday.",
+      "expected_answer": "A = R6492.26",
+      "expected": "A = R6492.26",
+      "demonstration": "i = 6.1/400 = 0.01525; n = 32\nA = 4000(1 + 6.1/400)^32\nA = R6492.26",
+      "alternative_working": [
+        "i = 0.01525; n = 32",
+        "A = 4000(1 + 0.01525)^32",
+        "A = R6492.26"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=6.1/400=0.01525;n=32",
+            "i=0.01525;n=32"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 4000(1 + 6.1/400)^32",
+            "A=4000(1+0.01525)^32"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=6492.26",
+            "6492.26"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.1/100",
+            "n = 8",
+            "A = 4000(1 + 6.1/100)^8 = R6423.67"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.1/400",
+            "n = 8",
+            "A = 4000(1 + 6.1/400)^8 = R4514.86"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_04",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 5000,
+        "annual_rate_percent": "5.5",
+        "years": 10,
+        "compounding_per_year": 4,
+        "periods": 40,
+        "expected_amount": "8633.85"
+      },
+      "variant_question": "A family deposits R5000 into a savings account when a child is born. The account earns 5.5% p.a., compounded quarterly. Calculate the accumulated amount on the child's 10th birthday.",
+      "expected_answer": "A = R8633.85",
+      "expected": "A = R8633.85",
+      "demonstration": "i = 5.5/400 = 0.01375; n = 40\nA = 5000(1 + 5.5/400)^40\nA = R8633.85",
+      "alternative_working": [
+        "i = 0.01375; n = 40",
+        "A = 5000(1 + 0.01375)^40",
+        "A = R8633.85"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=5.5/400=0.01375;n=40",
+            "i=0.01375;n=40"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 5000(1 + 5.5/400)^40",
+            "A=5000(1+0.01375)^40"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=8633.85",
+            "8633.85"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/100",
+            "n = 10",
+            "A = 5000(1 + 5.5/100)^10 = R8540.72"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/400",
+            "n = 10",
+            "A = 5000(1 + 5.5/400)^10 = R5731.64"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_05",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 7500,
+        "annual_rate_percent": "8.0",
+        "years": 10,
+        "compounding_per_year": 4,
+        "periods": 40,
+        "expected_amount": "16560.30"
+      },
+      "variant_question": "A family deposits R7500 into a savings account when a child is born. The account earns 8.0% p.a., compounded quarterly. Calculate the accumulated amount on the child's 10th birthday.",
+      "expected_answer": "A = R16560.30",
+      "expected": "A = R16560.30",
+      "demonstration": "i = 8.0/400 = 0.02; n = 40\nA = 7500(1 + 8.0/400)^40\nA = R16560.30",
+      "alternative_working": [
+        "i = 0.02; n = 40",
+        "A = 7500(1 + 0.02)^40",
+        "A = R16560.30"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=8.0/400=0.02;n=40",
+            "i=0.02;n=40"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 7500(1 + 8.0/400)^40",
+            "A=7500(1+0.02)^40"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=16560.30",
+            "16560.30"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/100",
+            "n = 10",
+            "A = 7500(1 + 8.0/100)^10 = R16191.94"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/400",
+            "n = 10",
+            "A = 7500(1 + 8.0/400)^10 = R9142.46"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_06",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 3500,
+        "annual_rate_percent": "5.5",
+        "years": 18,
+        "compounding_per_year": 4,
+        "periods": 72,
+        "expected_amount": "9356.01"
+      },
+      "variant_question": "A family deposits R3500 into a savings account when a child is born. The account earns 5.5% p.a., compounded quarterly. Calculate the accumulated amount on the child's 18th birthday.",
+      "expected_answer": "A = R9356.01",
+      "expected": "A = R9356.01",
+      "demonstration": "i = 5.5/400 = 0.01375; n = 72\nA = 3500(1 + 5.5/400)^72\nA = R9356.01",
+      "alternative_working": [
+        "i = 0.01375; n = 72",
+        "A = 3500(1 + 0.01375)^72",
+        "A = R9356.01"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=5.5/400=0.01375;n=72",
+            "i=0.01375;n=72"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 3500(1 + 5.5/400)^72",
+            "A=3500(1+0.01375)^72"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=9356.01",
+            "9356.01"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/100",
+            "n = 18",
+            "A = 3500(1 + 5.5/100)^18 = R9175.13"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/400",
+            "n = 18",
+            "A = 3500(1 + 5.5/400)^18 = R4475.32"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_07",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 4500,
+        "annual_rate_percent": "8.0",
+        "years": 18,
+        "compounding_per_year": 4,
+        "periods": 72,
+        "expected_amount": "18725.13"
+      },
+      "variant_question": "A family deposits R4500 into a savings account when a child is born. The account earns 8.0% p.a., compounded quarterly. Calculate the accumulated amount on the child's 18th birthday.",
+      "expected_answer": "A = R18725.13",
+      "expected": "A = R18725.13",
+      "demonstration": "i = 8.0/400 = 0.02; n = 72\nA = 4500(1 + 8.0/400)^72\nA = R18725.13",
+      "alternative_working": [
+        "i = 0.02; n = 72",
+        "A = 4500(1 + 0.02)^72",
+        "A = R18725.13"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=8.0/400=0.02;n=72",
+            "i=0.02;n=72"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 4500(1 + 8.0/400)^72",
+            "A=4500(1+0.02)^72"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=18725.13",
+            "18725.13"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/100",
+            "n = 18",
+            "A = 4500(1 + 8.0/100)^18 = R17982.09"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/400",
+            "n = 18",
+            "A = 4500(1 + 8.0/400)^18 = R6427.11"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_08",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 3500,
+        "annual_rate_percent": "5.5",
+        "years": 16,
+        "compounding_per_year": 4,
+        "periods": 64,
+        "expected_amount": "8387.71"
+      },
+      "variant_question": "A family deposits R3500 into a savings account when a child is born. The account earns 5.5% p.a., compounded quarterly. Calculate the accumulated amount on the child's 16th birthday.",
+      "expected_answer": "A = R8387.71",
+      "expected": "A = R8387.71",
+      "demonstration": "i = 5.5/400 = 0.01375; n = 64\nA = 3500(1 + 5.5/400)^64\nA = R8387.71",
+      "alternative_working": [
+        "i = 0.01375; n = 64",
+        "A = 3500(1 + 0.01375)^64",
+        "A = R8387.71"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=5.5/400=0.01375;n=64",
+            "i=0.01375;n=64"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 3500(1 + 5.5/400)^64",
+            "A=3500(1+0.01375)^64"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=8387.71",
+            "8387.71"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/100",
+            "n = 16",
+            "A = 3500(1 + 5.5/100)^16 = R8243.42"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/400",
+            "n = 16",
+            "A = 3500(1 + 5.5/400)^16 = R4354.74"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_09",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 4000,
+        "annual_rate_percent": "5.5",
+        "years": 8,
+        "compounding_per_year": 4,
+        "periods": 32,
+        "expected_amount": "6192.24"
+      },
+      "variant_question": "A family deposits R4000 into a savings account when a child is born. The account earns 5.5% p.a., compounded quarterly. Calculate the accumulated amount on the child's 8th birthday.",
+      "expected_answer": "A = R6192.24",
+      "expected": "A = R6192.24",
+      "demonstration": "i = 5.5/400 = 0.01375; n = 32\nA = 4000(1 + 5.5/400)^32\nA = R6192.24",
+      "alternative_working": [
+        "i = 0.01375; n = 32",
+        "A = 4000(1 + 0.01375)^32",
+        "A = R6192.24"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=5.5/400=0.01375;n=32",
+            "i=0.01375;n=32"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 4000(1 + 5.5/400)^32",
+            "A=4000(1+0.01375)^32"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=6192.24",
+            "6192.24"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/100",
+            "n = 8",
+            "A = 4000(1 + 5.5/100)^8 = R6138.75"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/400",
+            "n = 8",
+            "A = 4000(1 + 5.5/400)^8 = R4461.77"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_10",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 3500,
+        "annual_rate_percent": "7.2",
+        "years": 16,
+        "compounding_per_year": 4,
+        "periods": 64,
+        "expected_amount": "10962.91"
+      },
+      "variant_question": "A family deposits R3500 into a savings account when a child is born. The account earns 7.2% p.a., compounded quarterly. Calculate the accumulated amount on the child's 16th birthday.",
+      "expected_answer": "A = R10962.91",
+      "expected": "A = R10962.91",
+      "demonstration": "i = 7.2/400 = 0.018; n = 64\nA = 3500(1 + 7.2/400)^64\nA = R10962.91",
+      "alternative_working": [
+        "i = 0.018; n = 64",
+        "A = 3500(1 + 0.018)^64",
+        "A = R10962.91"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=7.2/400=0.018;n=64",
+            "i=0.018;n=64"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 3500(1 + 7.2/400)^64",
+            "A=3500(1+0.018)^64"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=10962.91",
+            "10962.91"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 7.2/100",
+            "n = 16",
+            "A = 3500(1 + 7.2/100)^16 = R10645.95"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 7.2/400",
+            "n = 16",
+            "A = 3500(1 + 7.2/400)^16 = R4656.21"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_11",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 6000,
+        "annual_rate_percent": "5.5",
+        "years": 12,
+        "compounding_per_year": 4,
+        "periods": 48,
+        "expected_amount": "11556.67"
+      },
+      "variant_question": "A family deposits R6000 into a savings account when a child is born. The account earns 5.5% p.a., compounded quarterly. Calculate the accumulated amount on the child's 12th birthday.",
+      "expected_answer": "A = R11556.67",
+      "expected": "A = R11556.67",
+      "demonstration": "i = 5.5/400 = 0.01375; n = 48\nA = 6000(1 + 5.5/400)^48\nA = R11556.67",
+      "alternative_working": [
+        "i = 0.01375; n = 48",
+        "A = 6000(1 + 0.01375)^48",
+        "A = R11556.67"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=5.5/400=0.01375;n=48",
+            "i=0.01375;n=48"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 6000(1 + 5.5/400)^48",
+            "A=6000(1+0.01375)^48"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=11556.67",
+            "11556.67"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/100",
+            "n = 12",
+            "A = 6000(1 + 5.5/100)^12 = R11407.24"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/400",
+            "n = 12",
+            "A = 6000(1 + 5.5/400)^12 = R7068.41"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_12",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 3500,
+        "annual_rate_percent": "6.8",
+        "years": 8,
+        "compounding_per_year": 4,
+        "periods": 32,
+        "expected_amount": "6002.59"
+      },
+      "variant_question": "A family deposits R3500 into a savings account when a child is born. The account earns 6.8% p.a., compounded quarterly. Calculate the accumulated amount on the child's 8th birthday.",
+      "expected_answer": "A = R6002.59",
+      "expected": "A = R6002.59",
+      "demonstration": "i = 6.8/400 = 0.017; n = 32\nA = 3500(1 + 6.8/400)^32\nA = R6002.59",
+      "alternative_working": [
+        "i = 0.017; n = 32",
+        "A = 3500(1 + 0.017)^32",
+        "A = R6002.59"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=6.8/400=0.017;n=32",
+            "i=0.017;n=32"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 3500(1 + 6.8/400)^32",
+            "A=3500(1+0.017)^32"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=6002.59",
+            "6002.59"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.8/100",
+            "n = 8",
+            "A = 3500(1 + 6.8/100)^8 = R5924.31"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.8/400",
+            "n = 8",
+            "A = 3500(1 + 6.8/400)^8 = R4005.31"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_13",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 7500,
+        "annual_rate_percent": "8.0",
+        "years": 12,
+        "compounding_per_year": 4,
+        "periods": 48,
+        "expected_amount": "19403.03"
+      },
+      "variant_question": "A family deposits R7500 into a savings account when a child is born. The account earns 8.0% p.a., compounded quarterly. Calculate the accumulated amount on the child's 12th birthday.",
+      "expected_answer": "A = R19403.03",
+      "expected": "A = R19403.03",
+      "demonstration": "i = 8.0/400 = 0.02; n = 48\nA = 7500(1 + 8.0/400)^48\nA = R19403.03",
+      "alternative_working": [
+        "i = 0.02; n = 48",
+        "A = 7500(1 + 0.02)^48",
+        "A = R19403.03"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=8.0/400=0.02;n=48",
+            "i=0.02;n=48"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 7500(1 + 8.0/400)^48",
+            "A=7500(1+0.02)^48"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=19403.03",
+            "19403.03"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/100",
+            "n = 12",
+            "A = 7500(1 + 8.0/100)^12 = R18886.28"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/400",
+            "n = 12",
+            "A = 7500(1 + 8.0/400)^12 = R9511.81"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_14",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 6000,
+        "annual_rate_percent": "6.8",
+        "years": 8,
+        "compounding_per_year": 4,
+        "periods": 32,
+        "expected_amount": "10290.15"
+      },
+      "variant_question": "A family deposits R6000 into a savings account when a child is born. The account earns 6.8% p.a., compounded quarterly. Calculate the accumulated amount on the child's 8th birthday.",
+      "expected_answer": "A = R10290.15",
+      "expected": "A = R10290.15",
+      "demonstration": "i = 6.8/400 = 0.017; n = 32\nA = 6000(1 + 6.8/400)^32\nA = R10290.15",
+      "alternative_working": [
+        "i = 0.017; n = 32",
+        "A = 6000(1 + 0.017)^32",
+        "A = R10290.15"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=6.8/400=0.017;n=32",
+            "i=0.017;n=32"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 6000(1 + 6.8/400)^32",
+            "A=6000(1+0.017)^32"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=10290.15",
+            "10290.15"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.8/100",
+            "n = 8",
+            "A = 6000(1 + 6.8/100)^8 = R10155.97"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.8/400",
+            "n = 8",
+            "A = 6000(1 + 6.8/400)^8 = R6866.24"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_15",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 3500,
+        "annual_rate_percent": "8.0",
+        "years": 18,
+        "compounding_per_year": 4,
+        "periods": 72,
+        "expected_amount": "14563.99"
+      },
+      "variant_question": "A family deposits R3500 into a savings account when a child is born. The account earns 8.0% p.a., compounded quarterly. Calculate the accumulated amount on the child's 18th birthday.",
+      "expected_answer": "A = R14563.99",
+      "expected": "A = R14563.99",
+      "demonstration": "i = 8.0/400 = 0.02; n = 72\nA = 3500(1 + 8.0/400)^72\nA = R14563.99",
+      "alternative_working": [
+        "i = 0.02; n = 72",
+        "A = 3500(1 + 0.02)^72",
+        "A = R14563.99"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=8.0/400=0.02;n=72",
+            "i=0.02;n=72"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 3500(1 + 8.0/400)^72",
+            "A=3500(1+0.02)^72"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=14563.99",
+            "14563.99"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/100",
+            "n = 18",
+            "A = 3500(1 + 8.0/100)^18 = R13986.07"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/400",
+            "n = 18",
+            "A = 3500(1 + 8.0/400)^18 = R4998.86"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_16",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 6000,
+        "annual_rate_percent": "8.0",
+        "years": 14,
+        "compounding_per_year": 4,
+        "periods": 56,
+        "expected_amount": "18186.99"
+      },
+      "variant_question": "A family deposits R6000 into a savings account when a child is born. The account earns 8.0% p.a., compounded quarterly. Calculate the accumulated amount on the child's 14th birthday.",
+      "expected_answer": "A = R18186.99",
+      "expected": "A = R18186.99",
+      "demonstration": "i = 8.0/400 = 0.02; n = 56\nA = 6000(1 + 8.0/400)^56\nA = R18186.99",
+      "alternative_working": [
+        "i = 0.02; n = 56",
+        "A = 6000(1 + 0.02)^56",
+        "A = R18186.99"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=8.0/400=0.02;n=56",
+            "i=0.02;n=56"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 6000(1 + 8.0/400)^56",
+            "A=6000(1+0.02)^56"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=18186.99",
+            "18186.99"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/100",
+            "n = 14",
+            "A = 6000(1 + 8.0/100)^14 = R17623.16"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/400",
+            "n = 14",
+            "A = 6000(1 + 8.0/400)^14 = R7916.87"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_17",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 4000,
+        "annual_rate_percent": "5.5",
+        "years": 10,
+        "compounding_per_year": 4,
+        "periods": 40,
+        "expected_amount": "6907.08"
+      },
+      "variant_question": "A family deposits R4000 into a savings account when a child is born. The account earns 5.5% p.a., compounded quarterly. Calculate the accumulated amount on the child's 10th birthday.",
+      "expected_answer": "A = R6907.08",
+      "expected": "A = R6907.08",
+      "demonstration": "i = 5.5/400 = 0.01375; n = 40\nA = 4000(1 + 5.5/400)^40\nA = R6907.08",
+      "alternative_working": [
+        "i = 0.01375; n = 40",
+        "A = 4000(1 + 0.01375)^40",
+        "A = R6907.08"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=5.5/400=0.01375;n=40",
+            "i=0.01375;n=40"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 4000(1 + 5.5/400)^40",
+            "A=4000(1+0.01375)^40"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=6907.08",
+            "6907.08"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/100",
+            "n = 10",
+            "A = 4000(1 + 5.5/100)^10 = R6832.58"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/400",
+            "n = 10",
+            "A = 4000(1 + 5.5/400)^10 = R4585.31"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_18",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 6000,
+        "annual_rate_percent": "5.5",
+        "years": 18,
+        "compounding_per_year": 4,
+        "periods": 72,
+        "expected_amount": "16038.87"
+      },
+      "variant_question": "A family deposits R6000 into a savings account when a child is born. The account earns 5.5% p.a., compounded quarterly. Calculate the accumulated amount on the child's 18th birthday.",
+      "expected_answer": "A = R16038.87",
+      "expected": "A = R16038.87",
+      "demonstration": "i = 5.5/400 = 0.01375; n = 72\nA = 6000(1 + 5.5/400)^72\nA = R16038.87",
+      "alternative_working": [
+        "i = 0.01375; n = 72",
+        "A = 6000(1 + 0.01375)^72",
+        "A = R16038.87"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=5.5/400=0.01375;n=72",
+            "i=0.01375;n=72"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 6000(1 + 5.5/400)^72",
+            "A=6000(1+0.01375)^72"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=16038.87",
+            "16038.87"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/100",
+            "n = 18",
+            "A = 6000(1 + 5.5/100)^18 = R15728.80"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/400",
+            "n = 18",
+            "A = 6000(1 + 5.5/400)^18 = R7671.97"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_19",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 4000,
+        "annual_rate_percent": "6.1",
+        "years": 12,
+        "compounding_per_year": 4,
+        "periods": 48,
+        "expected_amount": "8271.11"
+      },
+      "variant_question": "A family deposits R4000 into a savings account when a child is born. The account earns 6.1% p.a., compounded quarterly. Calculate the accumulated amount on the child's 12th birthday.",
+      "expected_answer": "A = R8271.11",
+      "expected": "A = R8271.11",
+      "demonstration": "i = 6.1/400 = 0.01525; n = 48\nA = 4000(1 + 6.1/400)^48\nA = R8271.11",
+      "alternative_working": [
+        "i = 0.01525; n = 48",
+        "A = 4000(1 + 0.01525)^48",
+        "A = R8271.11"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=6.1/400=0.01525;n=48",
+            "i=0.01525;n=48"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 4000(1 + 6.1/400)^48",
+            "A=4000(1+0.01525)^48"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=8271.11",
+            "8271.11"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.1/100",
+            "n = 12",
+            "A = 4000(1 + 6.1/100)^12 = R8140.38"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.1/400",
+            "n = 12",
+            "A = 4000(1 + 6.1/400)^12 = R4796.63"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_20",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 6000,
+        "annual_rate_percent": "6.8",
+        "years": 10,
+        "compounding_per_year": 4,
+        "periods": 40,
+        "expected_amount": "11775.77"
+      },
+      "variant_question": "A family deposits R6000 into a savings account when a child is born. The account earns 6.8% p.a., compounded quarterly. Calculate the accumulated amount on the child's 10th birthday.",
+      "expected_answer": "A = R11775.77",
+      "expected": "A = R11775.77",
+      "demonstration": "i = 6.8/400 = 0.017; n = 40\nA = 6000(1 + 6.8/400)^40\nA = R11775.77",
+      "alternative_working": [
+        "i = 0.017; n = 40",
+        "A = 6000(1 + 0.017)^40",
+        "A = R11775.77"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=6.8/400=0.017;n=40",
+            "i=0.017;n=40"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 6000(1 + 6.8/400)^40",
+            "A=6000(1+0.017)^40"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=11775.77",
+            "11775.77"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.8/100",
+            "n = 10",
+            "A = 6000(1 + 6.8/100)^10 = R11584.14"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.8/400",
+            "n = 10",
+            "A = 6000(1 + 6.8/400)^10 = R7101.67"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_21",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 4500,
+        "annual_rate_percent": "7.2",
+        "years": 12,
+        "compounding_per_year": 4,
+        "periods": 48,
+        "expected_amount": "10595.12"
+      },
+      "variant_question": "A family deposits R4500 into a savings account when a child is born. The account earns 7.2% p.a., compounded quarterly. Calculate the accumulated amount on the child's 12th birthday.",
+      "expected_answer": "A = R10595.12",
+      "expected": "A = R10595.12",
+      "demonstration": "i = 7.2/400 = 0.018; n = 48\nA = 4500(1 + 7.2/400)^48\nA = R10595.12",
+      "alternative_working": [
+        "i = 0.018; n = 48",
+        "A = 4500(1 + 0.018)^48",
+        "A = R10595.12"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=7.2/400=0.018;n=48",
+            "i=0.018;n=48"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 4500(1 + 7.2/400)^48",
+            "A=4500(1+0.018)^48"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=10595.12",
+            "10595.12"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 7.2/100",
+            "n = 12",
+            "A = 4500(1 + 7.2/100)^12 = R10364.54"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 7.2/400",
+            "n = 12",
+            "A = 4500(1 + 7.2/400)^12 = R5574.24"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_22",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 5000,
+        "annual_rate_percent": "5.5",
+        "years": 14,
+        "compounding_per_year": 4,
+        "periods": 56,
+        "expected_amount": "10742.33"
+      },
+      "variant_question": "A family deposits R5000 into a savings account when a child is born. The account earns 5.5% p.a., compounded quarterly. Calculate the accumulated amount on the child's 14th birthday.",
+      "expected_answer": "A = R10742.33",
+      "expected": "A = R10742.33",
+      "demonstration": "i = 5.5/400 = 0.01375; n = 56\nA = 5000(1 + 5.5/400)^56\nA = R10742.33",
+      "alternative_working": [
+        "i = 0.01375; n = 56",
+        "A = 5000(1 + 0.01375)^56",
+        "A = R10742.33"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=5.5/400=0.01375;n=56",
+            "i=0.01375;n=56"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 5000(1 + 5.5/400)^56",
+            "A=5000(1+0.01375)^56"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=10742.33",
+            "10742.33"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/100",
+            "n = 14",
+            "A = 5000(1 + 5.5/100)^14 = R10580.46"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/400",
+            "n = 14",
+            "A = 5000(1 + 5.5/400)^14 = R6053.44"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_23",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 6000,
+        "annual_rate_percent": "8.0",
+        "years": 20,
+        "compounding_per_year": 4,
+        "periods": 80,
+        "expected_amount": "29252.63"
+      },
+      "variant_question": "A family deposits R6000 into a savings account when a child is born. The account earns 8.0% p.a., compounded quarterly. Calculate the accumulated amount on the child's 20th birthday.",
+      "expected_answer": "A = R29252.63",
+      "expected": "A = R29252.63",
+      "demonstration": "i = 8.0/400 = 0.02; n = 80\nA = 6000(1 + 8.0/400)^80\nA = R29252.63",
+      "alternative_working": [
+        "i = 0.02; n = 80",
+        "A = 6000(1 + 0.02)^80",
+        "A = R29252.63"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=8.0/400=0.02;n=80",
+            "i=0.02;n=80"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 6000(1 + 8.0/400)^80",
+            "A=6000(1+0.02)^80"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=29252.63",
+            "29252.63"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/100",
+            "n = 20",
+            "A = 6000(1 + 8.0/100)^20 = R27965.74"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/400",
+            "n = 20",
+            "A = 6000(1 + 8.0/400)^20 = R8915.68"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_24",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 7500,
+        "annual_rate_percent": "7.2",
+        "years": 14,
+        "compounding_per_year": 4,
+        "periods": 56,
+        "expected_amount": "20367.46"
+      },
+      "variant_question": "A family deposits R7500 into a savings account when a child is born. The account earns 7.2% p.a., compounded quarterly. Calculate the accumulated amount on the child's 14th birthday.",
+      "expected_answer": "A = R20367.46",
+      "expected": "A = R20367.46",
+      "demonstration": "i = 7.2/400 = 0.018; n = 56\nA = 7500(1 + 7.2/400)^56\nA = R20367.46",
+      "alternative_working": [
+        "i = 0.018; n = 56",
+        "A = 7500(1 + 0.018)^56",
+        "A = R20367.46"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=7.2/400=0.018;n=56",
+            "i=0.018;n=56"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 7500(1 + 7.2/400)^56",
+            "A=7500(1+0.018)^56"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=20367.46",
+            "20367.46"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 7.2/100",
+            "n = 14",
+            "A = 7500(1 + 7.2/100)^14 = R19851.27"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 7.2/400",
+            "n = 14",
+            "A = 7500(1 + 7.2/400)^14 = R9627.87"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_25",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 4000,
+        "annual_rate_percent": "7.2",
+        "years": 14,
+        "compounding_per_year": 4,
+        "periods": 56,
+        "expected_amount": "10862.64"
+      },
+      "variant_question": "A family deposits R4000 into a savings account when a child is born. The account earns 7.2% p.a., compounded quarterly. Calculate the accumulated amount on the child's 14th birthday.",
+      "expected_answer": "A = R10862.64",
+      "expected": "A = R10862.64",
+      "demonstration": "i = 7.2/400 = 0.018; n = 56\nA = 4000(1 + 7.2/400)^56\nA = R10862.64",
+      "alternative_working": [
+        "i = 0.018; n = 56",
+        "A = 4000(1 + 0.018)^56",
+        "A = R10862.64"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=7.2/400=0.018;n=56",
+            "i=0.018;n=56"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 4000(1 + 7.2/400)^56",
+            "A=4000(1+0.018)^56"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=10862.64",
+            "10862.64"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 7.2/100",
+            "n = 14",
+            "A = 4000(1 + 7.2/100)^14 = R10587.34"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 7.2/400",
+            "n = 14",
+            "A = 4000(1 + 7.2/400)^14 = R5134.86"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_26",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 4500,
+        "annual_rate_percent": "5.5",
+        "years": 16,
+        "compounding_per_year": 4,
+        "periods": 64,
+        "expected_amount": "10784.20"
+      },
+      "variant_question": "A family deposits R4500 into a savings account when a child is born. The account earns 5.5% p.a., compounded quarterly. Calculate the accumulated amount on the child's 16th birthday.",
+      "expected_answer": "A = R10784.20",
+      "expected": "A = R10784.20",
+      "demonstration": "i = 5.5/400 = 0.01375; n = 64\nA = 4500(1 + 5.5/400)^64\nA = R10784.20",
+      "alternative_working": [
+        "i = 0.01375; n = 64",
+        "A = 4500(1 + 0.01375)^64",
+        "A = R10784.20"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=5.5/400=0.01375;n=64",
+            "i=0.01375;n=64"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 4500(1 + 5.5/400)^64",
+            "A=4500(1+0.01375)^64"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=10784.20",
+            "10784.20"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/100",
+            "n = 16",
+            "A = 4500(1 + 5.5/100)^16 = R10598.68"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/400",
+            "n = 16",
+            "A = 4500(1 + 5.5/400)^16 = R5598.95"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_27",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 6000,
+        "annual_rate_percent": "6.1",
+        "years": 20,
+        "compounding_per_year": 4,
+        "periods": 80,
+        "expected_amount": "20136.83"
+      },
+      "variant_question": "A family deposits R6000 into a savings account when a child is born. The account earns 6.1% p.a., compounded quarterly. Calculate the accumulated amount on the child's 20th birthday.",
+      "expected_answer": "A = R20136.83",
+      "expected": "A = R20136.83",
+      "demonstration": "i = 6.1/400 = 0.01525; n = 80\nA = 6000(1 + 6.1/400)^80\nA = R20136.83",
+      "alternative_working": [
+        "i = 0.01525; n = 80",
+        "A = 6000(1 + 0.01525)^80",
+        "A = R20136.83"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=6.1/400=0.01525;n=80",
+            "i=0.01525;n=80"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 6000(1 + 6.1/400)^80",
+            "A=6000(1+0.01525)^80"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=20136.83",
+            "20136.83"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.1/100",
+            "n = 20",
+            "A = 6000(1 + 6.1/100)^20 = R19609.16"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 6.1/400",
+            "n = 20",
+            "A = 6000(1 + 6.1/400)^20 = R8121.03"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_28",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 5000,
+        "annual_rate_percent": "8.0",
+        "years": 20,
+        "compounding_per_year": 4,
+        "periods": 80,
+        "expected_amount": "24377.20"
+      },
+      "variant_question": "A family deposits R5000 into a savings account when a child is born. The account earns 8.0% p.a., compounded quarterly. Calculate the accumulated amount on the child's 20th birthday.",
+      "expected_answer": "A = R24377.20",
+      "expected": "A = R24377.20",
+      "demonstration": "i = 8.0/400 = 0.02; n = 80\nA = 5000(1 + 8.0/400)^80\nA = R24377.20",
+      "alternative_working": [
+        "i = 0.02; n = 80",
+        "A = 5000(1 + 0.02)^80",
+        "A = R24377.20"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=8.0/400=0.02;n=80",
+            "i=0.02;n=80"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 5000(1 + 8.0/400)^80",
+            "A=5000(1+0.02)^80"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=24377.20",
+            "24377.20"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/100",
+            "n = 20",
+            "A = 5000(1 + 8.0/100)^20 = R23304.79"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 8.0/400",
+            "n = 20",
+            "A = 5000(1 + 8.0/400)^20 = R7429.74"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_29",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 6000,
+        "annual_rate_percent": "5.5",
+        "years": 20,
+        "compounding_per_year": 4,
+        "periods": 80,
+        "expected_amount": "17890.42"
+      },
+      "variant_question": "A family deposits R6000 into a savings account when a child is born. The account earns 5.5% p.a., compounded quarterly. Calculate the accumulated amount on the child's 20th birthday.",
+      "expected_answer": "A = R17890.42",
+      "expected": "A = R17890.42",
+      "demonstration": "i = 5.5/400 = 0.01375; n = 80\nA = 6000(1 + 5.5/400)^80\nA = R17890.42",
+      "alternative_working": [
+        "i = 0.01375; n = 80",
+        "A = 6000(1 + 0.01375)^80",
+        "A = R17890.42"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=5.5/400=0.01375;n=80",
+            "i=0.01375;n=80"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 6000(1 + 5.5/400)^80",
+            "A=6000(1+0.01375)^80"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=17890.42",
+            "17890.42"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/100",
+            "n = 20",
+            "A = 6000(1 + 5.5/100)^20 = R17506.54"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/400",
+            "n = 20",
+            "A = 6000(1 + 5.5/400)^20 = R7884.40"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    },
+    {
+      "variant_id": "2024_P1_Q7.1_FIN_30",
+      "source_question_id": "2024_P1_Q7",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_subquestion": "7.1",
+      "skill_id": "finance.compound",
+      "parameters": {
+        "principal": 4000,
+        "annual_rate_percent": "5.5",
+        "years": 16,
+        "compounding_per_year": 4,
+        "periods": 64,
+        "expected_amount": "9585.96"
+      },
+      "variant_question": "A family deposits R4000 into a savings account when a child is born. The account earns 5.5% p.a., compounded quarterly. Calculate the accumulated amount on the child's 16th birthday.",
+      "expected_answer": "A = R9585.96",
+      "expected": "A = R9585.96",
+      "demonstration": "i = 5.5/400 = 0.01375; n = 64\nA = 4000(1 + 5.5/400)^64\nA = R9585.96",
+      "alternative_working": [
+        "i = 0.01375; n = 64",
+        "A = 4000(1 + 0.01375)^64",
+        "A = R9585.96"
+      ],
+      "memo_marks": [
+        "1 mark: periodic rate and number of periods",
+        "1 mark: formula substitution",
+        "1 mark: final amount"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State quarterly periodic rate and period count",
+          "marks": 1,
+          "forms": [
+            "i=5.5/400=0.01375;n=64",
+            "i=0.01375;n=64"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 2,
+          "desc": "Substitute into the compound amount formula",
+          "marks": 1,
+          "forms": [
+            "A = 4000(1 + 5.5/400)^64",
+            "A=4000(1+0.01375)^64"
+          ],
+          "match_mode": "keyword",
+          "is_final": false,
+          "method_group": "A"
+        },
+        {
+          "index": 3,
+          "desc": "State the accumulated amount",
+          "marks": 1,
+          "forms": [
+            "A=9585.96",
+            "9585.96"
+          ],
+          "match_mode": "keyword",
+          "is_final": true,
+          "method_group": "A"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/100",
+            "n = 16",
+            "A = 4000(1 + 5.5/100)^16 = R9421.05"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        },
+        {
+          "misconception_id": "M_FIN_COMPOUND_FREQUENCY",
+          "working": [
+            "i = 5.5/400",
+            "n = 16",
+            "A = 4000(1 + 5.5/400)^16 = R4976.84"
+          ],
+          "expected_misconception_id": "M_FIN_COMPOUND_FREQUENCY"
+        }
+      ],
+      "fast_path": "Identify the starting amount, periodic rate and number of compounding periods before evaluating.",
+      "trap": "Do not substitute years for quarterly periods or replace compound growth with simple interest.",
+      "presentation": "Show the formula substitution and round only the final amount to cents.",
+      "diagram_status": "not_required",
+      "authoring_provenance": "educator_authored_parameter_variant_of_exact_year_question"
+    }
+  ]
+}

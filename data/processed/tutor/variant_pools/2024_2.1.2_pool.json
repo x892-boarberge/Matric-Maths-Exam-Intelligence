@@ -1,0 +1,5192 @@
+[
+  {
+    "variant_id": "2024_P1_Q2.1.2:01",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 7,
+      "d": 6,
+      "original_terms": 15,
+      "extended_terms": 39,
+      "added_terms": 24,
+      "original_sum": 735,
+      "extended_sum": 4719
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 7 and common difference 6. Its first 15 terms have sum S_15=735. The series is extended to 39 terms, whose total is S_39=4719. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 7 and common difference 6. Its first 15 terms have sum S_15=735. The series is extended to 39 terms, whose total is S_39=4719. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=16 to 39 (6n+1) = 3984 OR sum from k=1 to 24 (6k+91) = 3984",
+    "expected_answer": "3984",
+    "demonstration": "T_n = 7 + (n-1)(6)\nT_n = 6n+1\nS_39 - S_15 = 4719 - 735 = 3984\nShifted term: T_{m+k} = 6k+91\nMethod A: sum from n=16 to 39 (6n+1) = 3984\nMethod B: sum from k=1 to 24 (6k+91) = 3984\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=6n+1",
+          "T_n=7+(n-1)6"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_39-S_15=4719-735",
+          "4719-735=3984"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=16 to 39 (6n+1) = 3984",
+          "Σ n=16 to 39 (6n+1) = 3984"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3984"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=6k+91",
+          "T_{15+k}=6k+91"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_39-S_15=4719-735",
+          "4719-735=3984"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 24 (6k+91) = 3984",
+          "Σ k=1 to 24 (6k+91) = 3984"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3984"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 7 + (n-1)(6)",
+      "T_n = 6n+1",
+      "S_39 - S_15 = 4719 - 735 = 3984",
+      "Shifted term: T_{m+k} = 6k+91",
+      "Method A: sum from n=16 to 39 (6n+1) = 3984",
+      "Method B: sum from k=1 to 24 (6k+91) = 3984",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 6k + 91",
+      "S_39 - S_15 = 4719 - 735 = 3984",
+      "sum from k=1 to 24 (6k+91) = 3984",
+      "3984"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_39=4719",
+          "T_15=735",
+          "T_39-T_15=3984"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 24 (6k+1)=3984"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=39-15-1=23",
+          "The number added is 23"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:02",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 11,
+      "d": 6,
+      "original_terms": 24,
+      "extended_terms": 44,
+      "added_terms": 20,
+      "original_sum": 1920,
+      "extended_sum": 6160
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 11 and common difference 6. Its first 24 terms have sum S_24=1920. The series is extended to 44 terms, whose total is S_44=6160. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 11 and common difference 6. Its first 24 terms have sum S_24=1920. The series is extended to 44 terms, whose total is S_44=6160. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=25 to 44 (6n+5) = 4240 OR sum from k=1 to 20 (6k+149) = 4240",
+    "expected_answer": "4240",
+    "demonstration": "T_n = 11 + (n-1)(6)\nT_n = 6n+5\nS_44 - S_24 = 6160 - 1920 = 4240\nShifted term: T_{m+k} = 6k+149\nMethod A: sum from n=25 to 44 (6n+5) = 4240\nMethod B: sum from k=1 to 20 (6k+149) = 4240\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=6n+5",
+          "T_n=11+(n-1)6"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_44-S_24=6160-1920",
+          "6160-1920=4240"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=25 to 44 (6n+5) = 4240",
+          "Σ n=25 to 44 (6n+5) = 4240"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "4240"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=6k+149",
+          "T_{24+k}=6k+149"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_44-S_24=6160-1920",
+          "6160-1920=4240"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 20 (6k+149) = 4240",
+          "Σ k=1 to 20 (6k+149) = 4240"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "4240"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 11 + (n-1)(6)",
+      "T_n = 6n+5",
+      "S_44 - S_24 = 6160 - 1920 = 4240",
+      "Shifted term: T_{m+k} = 6k+149",
+      "Method A: sum from n=25 to 44 (6n+5) = 4240",
+      "Method B: sum from k=1 to 20 (6k+149) = 4240",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 6k + 149",
+      "S_44 - S_24 = 6160 - 1920 = 4240",
+      "sum from k=1 to 20 (6k+149) = 4240",
+      "4240"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_44=6160",
+          "T_24=1920",
+          "T_44-T_24=4240"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 20 (6k+5)=4240"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=44-24-1=19",
+          "The number added is 19"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:03",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 8,
+      "d": 3,
+      "original_terms": 17,
+      "extended_terms": 36,
+      "added_terms": 19,
+      "original_sum": 544,
+      "extended_sum": 2178
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 8 and common difference 3. Its first 17 terms have sum S_17=544. The series is extended to 36 terms, whose total is S_36=2178. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 8 and common difference 3. Its first 17 terms have sum S_17=544. The series is extended to 36 terms, whose total is S_36=2178. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=18 to 36 (3n+5) = 1634 OR sum from k=1 to 19 (3k+56) = 1634",
+    "expected_answer": "1634",
+    "demonstration": "T_n = 8 + (n-1)(3)\nT_n = 3n+5\nS_36 - S_17 = 2178 - 544 = 1634\nShifted term: T_{m+k} = 3k+56\nMethod A: sum from n=18 to 36 (3n+5) = 1634\nMethod B: sum from k=1 to 19 (3k+56) = 1634\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=3n+5",
+          "T_n=8+(n-1)3"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_36-S_17=2178-544",
+          "2178-544=1634"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=18 to 36 (3n+5) = 1634",
+          "Σ n=18 to 36 (3n+5) = 1634"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "1634"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=3k+56",
+          "T_{17+k}=3k+56"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_36-S_17=2178-544",
+          "2178-544=1634"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 19 (3k+56) = 1634",
+          "Σ k=1 to 19 (3k+56) = 1634"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "1634"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 8 + (n-1)(3)",
+      "T_n = 3n+5",
+      "S_36 - S_17 = 2178 - 544 = 1634",
+      "Shifted term: T_{m+k} = 3k+56",
+      "Method A: sum from n=18 to 36 (3n+5) = 1634",
+      "Method B: sum from k=1 to 19 (3k+56) = 1634",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 3k + 56",
+      "S_36 - S_17 = 2178 - 544 = 1634",
+      "sum from k=1 to 19 (3k+56) = 1634",
+      "1634"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_36=2178",
+          "T_17=544",
+          "T_36-T_17=1634"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 19 (3k+5)=1634"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=36-17-1=18",
+          "The number added is 18"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:04",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 5,
+      "d": 9,
+      "original_terms": 14,
+      "extended_terms": 57,
+      "added_terms": 43,
+      "original_sum": 889,
+      "extended_sum": 14649
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 5 and common difference 9. Its first 14 terms have sum S_14=889. The series is extended to 57 terms, whose total is S_57=14649. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 5 and common difference 9. Its first 14 terms have sum S_14=889. The series is extended to 57 terms, whose total is S_57=14649. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=15 to 57 (9n-4) = 13760 OR sum from k=1 to 43 (9k+122) = 13760",
+    "expected_answer": "13760",
+    "demonstration": "T_n = 5 + (n-1)(9)\nT_n = 9n-4\nS_57 - S_14 = 14649 - 889 = 13760\nShifted term: T_{m+k} = 9k+122\nMethod A: sum from n=15 to 57 (9n-4) = 13760\nMethod B: sum from k=1 to 43 (9k+122) = 13760\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=9n-4",
+          "T_n=5+(n-1)9"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_57-S_14=14649-889",
+          "14649-889=13760"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=15 to 57 (9n-4) = 13760",
+          "Σ n=15 to 57 (9n-4) = 13760"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "13760"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=9k+122",
+          "T_{14+k}=9k+122"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_57-S_14=14649-889",
+          "14649-889=13760"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 43 (9k+122) = 13760",
+          "Σ k=1 to 43 (9k+122) = 13760"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "13760"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 5 + (n-1)(9)",
+      "T_n = 9n-4",
+      "S_57 - S_14 = 14649 - 889 = 13760",
+      "Shifted term: T_{m+k} = 9k+122",
+      "Method A: sum from n=15 to 57 (9n-4) = 13760",
+      "Method B: sum from k=1 to 43 (9k+122) = 13760",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 9k + 122",
+      "S_57 - S_14 = 14649 - 889 = 13760",
+      "sum from k=1 to 43 (9k+122) = 13760",
+      "13760"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_57=14649",
+          "T_14=889",
+          "T_57-T_14=13760"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 43 (9k-4)=13760"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=57-14-1=42",
+          "The number added is 42"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:05",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 7,
+      "d": 5,
+      "original_terms": 13,
+      "extended_terms": 49,
+      "added_terms": 36,
+      "original_sum": 481,
+      "extended_sum": 6223
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 7 and common difference 5. Its first 13 terms have sum S_13=481. The series is extended to 49 terms, whose total is S_49=6223. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 7 and common difference 5. Its first 13 terms have sum S_13=481. The series is extended to 49 terms, whose total is S_49=6223. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=14 to 49 (5n+2) = 5742 OR sum from k=1 to 36 (5k+67) = 5742",
+    "expected_answer": "5742",
+    "demonstration": "T_n = 7 + (n-1)(5)\nT_n = 5n+2\nS_49 - S_13 = 6223 - 481 = 5742\nShifted term: T_{m+k} = 5k+67\nMethod A: sum from n=14 to 49 (5n+2) = 5742\nMethod B: sum from k=1 to 36 (5k+67) = 5742\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=5n+2",
+          "T_n=7+(n-1)5"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_49-S_13=6223-481",
+          "6223-481=5742"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=14 to 49 (5n+2) = 5742",
+          "Σ n=14 to 49 (5n+2) = 5742"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "5742"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=5k+67",
+          "T_{13+k}=5k+67"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_49-S_13=6223-481",
+          "6223-481=5742"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 36 (5k+67) = 5742",
+          "Σ k=1 to 36 (5k+67) = 5742"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "5742"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 7 + (n-1)(5)",
+      "T_n = 5n+2",
+      "S_49 - S_13 = 6223 - 481 = 5742",
+      "Shifted term: T_{m+k} = 5k+67",
+      "Method A: sum from n=14 to 49 (5n+2) = 5742",
+      "Method B: sum from k=1 to 36 (5k+67) = 5742",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 5k + 67",
+      "S_49 - S_13 = 6223 - 481 = 5742",
+      "sum from k=1 to 36 (5k+67) = 5742",
+      "5742"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_49=6223",
+          "T_13=481",
+          "T_49-T_13=5742"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 36 (5k+2)=5742"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=49-13-1=35",
+          "The number added is 35"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:06",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 6,
+      "d": 5,
+      "original_terms": 15,
+      "extended_terms": 43,
+      "added_terms": 28,
+      "original_sum": 615,
+      "extended_sum": 4773
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 6 and common difference 5. Its first 15 terms have sum S_15=615. The series is extended to 43 terms, whose total is S_43=4773. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 6 and common difference 5. Its first 15 terms have sum S_15=615. The series is extended to 43 terms, whose total is S_43=4773. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=16 to 43 (5n+1) = 4158 OR sum from k=1 to 28 (5k+76) = 4158",
+    "expected_answer": "4158",
+    "demonstration": "T_n = 6 + (n-1)(5)\nT_n = 5n+1\nS_43 - S_15 = 4773 - 615 = 4158\nShifted term: T_{m+k} = 5k+76\nMethod A: sum from n=16 to 43 (5n+1) = 4158\nMethod B: sum from k=1 to 28 (5k+76) = 4158\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=5n+1",
+          "T_n=6+(n-1)5"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_43-S_15=4773-615",
+          "4773-615=4158"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=16 to 43 (5n+1) = 4158",
+          "Σ n=16 to 43 (5n+1) = 4158"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "4158"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=5k+76",
+          "T_{15+k}=5k+76"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_43-S_15=4773-615",
+          "4773-615=4158"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 28 (5k+76) = 4158",
+          "Σ k=1 to 28 (5k+76) = 4158"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "4158"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 6 + (n-1)(5)",
+      "T_n = 5n+1",
+      "S_43 - S_15 = 4773 - 615 = 4158",
+      "Shifted term: T_{m+k} = 5k+76",
+      "Method A: sum from n=16 to 43 (5n+1) = 4158",
+      "Method B: sum from k=1 to 28 (5k+76) = 4158",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 5k + 76",
+      "S_43 - S_15 = 4773 - 615 = 4158",
+      "sum from k=1 to 28 (5k+76) = 4158",
+      "4158"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_43=4773",
+          "T_15=615",
+          "T_43-T_15=4158"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 28 (5k+1)=4158"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=43-15-1=27",
+          "The number added is 27"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:07",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 11,
+      "d": 8,
+      "original_terms": 20,
+      "extended_terms": 37,
+      "added_terms": 17,
+      "original_sum": 1740,
+      "extended_sum": 5735
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 11 and common difference 8. Its first 20 terms have sum S_20=1740. The series is extended to 37 terms, whose total is S_37=5735. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 11 and common difference 8. Its first 20 terms have sum S_20=1740. The series is extended to 37 terms, whose total is S_37=5735. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=21 to 37 (8n+3) = 3995 OR sum from k=1 to 17 (8k+163) = 3995",
+    "expected_answer": "3995",
+    "demonstration": "T_n = 11 + (n-1)(8)\nT_n = 8n+3\nS_37 - S_20 = 5735 - 1740 = 3995\nShifted term: T_{m+k} = 8k+163\nMethod A: sum from n=21 to 37 (8n+3) = 3995\nMethod B: sum from k=1 to 17 (8k+163) = 3995\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=8n+3",
+          "T_n=11+(n-1)8"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_37-S_20=5735-1740",
+          "5735-1740=3995"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=21 to 37 (8n+3) = 3995",
+          "Σ n=21 to 37 (8n+3) = 3995"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3995"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=8k+163",
+          "T_{20+k}=8k+163"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_37-S_20=5735-1740",
+          "5735-1740=3995"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 17 (8k+163) = 3995",
+          "Σ k=1 to 17 (8k+163) = 3995"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3995"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 11 + (n-1)(8)",
+      "T_n = 8n+3",
+      "S_37 - S_20 = 5735 - 1740 = 3995",
+      "Shifted term: T_{m+k} = 8k+163",
+      "Method A: sum from n=21 to 37 (8n+3) = 3995",
+      "Method B: sum from k=1 to 17 (8k+163) = 3995",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 8k + 163",
+      "S_37 - S_20 = 5735 - 1740 = 3995",
+      "sum from k=1 to 17 (8k+163) = 3995",
+      "3995"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_37=5735",
+          "T_20=1740",
+          "T_37-T_20=3995"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 17 (8k+3)=3995"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=37-20-1=16",
+          "The number added is 16"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:08",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 4,
+      "d": 5,
+      "original_terms": 22,
+      "extended_terms": 52,
+      "added_terms": 30,
+      "original_sum": 1243,
+      "extended_sum": 6838
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 4 and common difference 5. Its first 22 terms have sum S_22=1243. The series is extended to 52 terms, whose total is S_52=6838. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 4 and common difference 5. Its first 22 terms have sum S_22=1243. The series is extended to 52 terms, whose total is S_52=6838. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=23 to 52 (5n-1) = 5595 OR sum from k=1 to 30 (5k+109) = 5595",
+    "expected_answer": "5595",
+    "demonstration": "T_n = 4 + (n-1)(5)\nT_n = 5n-1\nS_52 - S_22 = 6838 - 1243 = 5595\nShifted term: T_{m+k} = 5k+109\nMethod A: sum from n=23 to 52 (5n-1) = 5595\nMethod B: sum from k=1 to 30 (5k+109) = 5595\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=5n-1",
+          "T_n=4+(n-1)5"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_52-S_22=6838-1243",
+          "6838-1243=5595"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=23 to 52 (5n-1) = 5595",
+          "Σ n=23 to 52 (5n-1) = 5595"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "5595"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=5k+109",
+          "T_{22+k}=5k+109"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_52-S_22=6838-1243",
+          "6838-1243=5595"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 30 (5k+109) = 5595",
+          "Σ k=1 to 30 (5k+109) = 5595"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "5595"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 4 + (n-1)(5)",
+      "T_n = 5n-1",
+      "S_52 - S_22 = 6838 - 1243 = 5595",
+      "Shifted term: T_{m+k} = 5k+109",
+      "Method A: sum from n=23 to 52 (5n-1) = 5595",
+      "Method B: sum from k=1 to 30 (5k+109) = 5595",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 5k + 109",
+      "S_52 - S_22 = 6838 - 1243 = 5595",
+      "sum from k=1 to 30 (5k+109) = 5595",
+      "5595"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_52=6838",
+          "T_22=1243",
+          "T_52-T_22=5595"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 30 (5k-1)=5595"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=52-22-1=29",
+          "The number added is 29"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:09",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 5,
+      "d": 7,
+      "original_terms": 19,
+      "extended_terms": 37,
+      "added_terms": 18,
+      "original_sum": 1292,
+      "extended_sum": 4847
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 5 and common difference 7. Its first 19 terms have sum S_19=1292. The series is extended to 37 terms, whose total is S_37=4847. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 5 and common difference 7. Its first 19 terms have sum S_19=1292. The series is extended to 37 terms, whose total is S_37=4847. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=20 to 37 (7n-2) = 3555 OR sum from k=1 to 18 (7k+131) = 3555",
+    "expected_answer": "3555",
+    "demonstration": "T_n = 5 + (n-1)(7)\nT_n = 7n-2\nS_37 - S_19 = 4847 - 1292 = 3555\nShifted term: T_{m+k} = 7k+131\nMethod A: sum from n=20 to 37 (7n-2) = 3555\nMethod B: sum from k=1 to 18 (7k+131) = 3555\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=7n-2",
+          "T_n=5+(n-1)7"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_37-S_19=4847-1292",
+          "4847-1292=3555"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=20 to 37 (7n-2) = 3555",
+          "Σ n=20 to 37 (7n-2) = 3555"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3555"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=7k+131",
+          "T_{19+k}=7k+131"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_37-S_19=4847-1292",
+          "4847-1292=3555"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 18 (7k+131) = 3555",
+          "Σ k=1 to 18 (7k+131) = 3555"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3555"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 5 + (n-1)(7)",
+      "T_n = 7n-2",
+      "S_37 - S_19 = 4847 - 1292 = 3555",
+      "Shifted term: T_{m+k} = 7k+131",
+      "Method A: sum from n=20 to 37 (7n-2) = 3555",
+      "Method B: sum from k=1 to 18 (7k+131) = 3555",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 7k + 131",
+      "S_37 - S_19 = 4847 - 1292 = 3555",
+      "sum from k=1 to 18 (7k+131) = 3555",
+      "3555"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_37=4847",
+          "T_19=1292",
+          "T_37-T_19=3555"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 18 (7k-2)=3555"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=37-19-1=17",
+          "The number added is 17"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:10",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 5,
+      "d": 9,
+      "original_terms": 17,
+      "extended_terms": 43,
+      "added_terms": 26,
+      "original_sum": 1309,
+      "extended_sum": 8342
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 5 and common difference 9. Its first 17 terms have sum S_17=1309. The series is extended to 43 terms, whose total is S_43=8342. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 5 and common difference 9. Its first 17 terms have sum S_17=1309. The series is extended to 43 terms, whose total is S_43=8342. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=18 to 43 (9n-4) = 7033 OR sum from k=1 to 26 (9k+149) = 7033",
+    "expected_answer": "7033",
+    "demonstration": "T_n = 5 + (n-1)(9)\nT_n = 9n-4\nS_43 - S_17 = 8342 - 1309 = 7033\nShifted term: T_{m+k} = 9k+149\nMethod A: sum from n=18 to 43 (9n-4) = 7033\nMethod B: sum from k=1 to 26 (9k+149) = 7033\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=9n-4",
+          "T_n=5+(n-1)9"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_43-S_17=8342-1309",
+          "8342-1309=7033"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=18 to 43 (9n-4) = 7033",
+          "Σ n=18 to 43 (9n-4) = 7033"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "7033"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=9k+149",
+          "T_{17+k}=9k+149"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_43-S_17=8342-1309",
+          "8342-1309=7033"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 26 (9k+149) = 7033",
+          "Σ k=1 to 26 (9k+149) = 7033"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "7033"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 5 + (n-1)(9)",
+      "T_n = 9n-4",
+      "S_43 - S_17 = 8342 - 1309 = 7033",
+      "Shifted term: T_{m+k} = 9k+149",
+      "Method A: sum from n=18 to 43 (9n-4) = 7033",
+      "Method B: sum from k=1 to 26 (9k+149) = 7033",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 9k + 149",
+      "S_43 - S_17 = 8342 - 1309 = 7033",
+      "sum from k=1 to 26 (9k+149) = 7033",
+      "7033"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_43=8342",
+          "T_17=1309",
+          "T_43-T_17=7033"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 26 (9k-4)=7033"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=43-17-1=25",
+          "The number added is 25"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:11",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 11,
+      "d": 9,
+      "original_terms": 11,
+      "extended_terms": 29,
+      "added_terms": 18,
+      "original_sum": 616,
+      "extended_sum": 3973
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 11 and common difference 9. Its first 11 terms have sum S_11=616. The series is extended to 29 terms, whose total is S_29=3973. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 11 and common difference 9. Its first 11 terms have sum S_11=616. The series is extended to 29 terms, whose total is S_29=3973. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=12 to 29 (9n+2) = 3357 OR sum from k=1 to 18 (9k+101) = 3357",
+    "expected_answer": "3357",
+    "demonstration": "T_n = 11 + (n-1)(9)\nT_n = 9n+2\nS_29 - S_11 = 3973 - 616 = 3357\nShifted term: T_{m+k} = 9k+101\nMethod A: sum from n=12 to 29 (9n+2) = 3357\nMethod B: sum from k=1 to 18 (9k+101) = 3357\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=9n+2",
+          "T_n=11+(n-1)9"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_29-S_11=3973-616",
+          "3973-616=3357"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=12 to 29 (9n+2) = 3357",
+          "Σ n=12 to 29 (9n+2) = 3357"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3357"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=9k+101",
+          "T_{11+k}=9k+101"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_29-S_11=3973-616",
+          "3973-616=3357"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 18 (9k+101) = 3357",
+          "Σ k=1 to 18 (9k+101) = 3357"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3357"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 11 + (n-1)(9)",
+      "T_n = 9n+2",
+      "S_29 - S_11 = 3973 - 616 = 3357",
+      "Shifted term: T_{m+k} = 9k+101",
+      "Method A: sum from n=12 to 29 (9n+2) = 3357",
+      "Method B: sum from k=1 to 18 (9k+101) = 3357",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 9k + 101",
+      "S_29 - S_11 = 3973 - 616 = 3357",
+      "sum from k=1 to 18 (9k+101) = 3357",
+      "3357"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_29=3973",
+          "T_11=616",
+          "T_29-T_11=3357"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 18 (9k+2)=3357"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=29-11-1=17",
+          "The number added is 17"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:12",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 7,
+      "d": 6,
+      "original_terms": 17,
+      "extended_terms": 41,
+      "added_terms": 24,
+      "original_sum": 935,
+      "extended_sum": 5207
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 7 and common difference 6. Its first 17 terms have sum S_17=935. The series is extended to 41 terms, whose total is S_41=5207. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 7 and common difference 6. Its first 17 terms have sum S_17=935. The series is extended to 41 terms, whose total is S_41=5207. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=18 to 41 (6n+1) = 4272 OR sum from k=1 to 24 (6k+103) = 4272",
+    "expected_answer": "4272",
+    "demonstration": "T_n = 7 + (n-1)(6)\nT_n = 6n+1\nS_41 - S_17 = 5207 - 935 = 4272\nShifted term: T_{m+k} = 6k+103\nMethod A: sum from n=18 to 41 (6n+1) = 4272\nMethod B: sum from k=1 to 24 (6k+103) = 4272\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=6n+1",
+          "T_n=7+(n-1)6"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_41-S_17=5207-935",
+          "5207-935=4272"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=18 to 41 (6n+1) = 4272",
+          "Σ n=18 to 41 (6n+1) = 4272"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "4272"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=6k+103",
+          "T_{17+k}=6k+103"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_41-S_17=5207-935",
+          "5207-935=4272"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 24 (6k+103) = 4272",
+          "Σ k=1 to 24 (6k+103) = 4272"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "4272"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 7 + (n-1)(6)",
+      "T_n = 6n+1",
+      "S_41 - S_17 = 5207 - 935 = 4272",
+      "Shifted term: T_{m+k} = 6k+103",
+      "Method A: sum from n=18 to 41 (6n+1) = 4272",
+      "Method B: sum from k=1 to 24 (6k+103) = 4272",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 6k + 103",
+      "S_41 - S_17 = 5207 - 935 = 4272",
+      "sum from k=1 to 24 (6k+103) = 4272",
+      "4272"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_41=5207",
+          "T_17=935",
+          "T_41-T_17=4272"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 24 (6k+1)=4272"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=41-17-1=23",
+          "The number added is 23"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:13",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 8,
+      "d": 6,
+      "original_terms": 12,
+      "extended_terms": 28,
+      "added_terms": 16,
+      "original_sum": 492,
+      "extended_sum": 2492
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 8 and common difference 6. Its first 12 terms have sum S_12=492. The series is extended to 28 terms, whose total is S_28=2492. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 8 and common difference 6. Its first 12 terms have sum S_12=492. The series is extended to 28 terms, whose total is S_28=2492. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=13 to 28 (6n+2) = 2000 OR sum from k=1 to 16 (6k+74) = 2000",
+    "expected_answer": "2000",
+    "demonstration": "T_n = 8 + (n-1)(6)\nT_n = 6n+2\nS_28 - S_12 = 2492 - 492 = 2000\nShifted term: T_{m+k} = 6k+74\nMethod A: sum from n=13 to 28 (6n+2) = 2000\nMethod B: sum from k=1 to 16 (6k+74) = 2000\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=6n+2",
+          "T_n=8+(n-1)6"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_28-S_12=2492-492",
+          "2492-492=2000"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=13 to 28 (6n+2) = 2000",
+          "Σ n=13 to 28 (6n+2) = 2000"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "2000"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=6k+74",
+          "T_{12+k}=6k+74"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_28-S_12=2492-492",
+          "2492-492=2000"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 16 (6k+74) = 2000",
+          "Σ k=1 to 16 (6k+74) = 2000"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "2000"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 8 + (n-1)(6)",
+      "T_n = 6n+2",
+      "S_28 - S_12 = 2492 - 492 = 2000",
+      "Shifted term: T_{m+k} = 6k+74",
+      "Method A: sum from n=13 to 28 (6n+2) = 2000",
+      "Method B: sum from k=1 to 16 (6k+74) = 2000",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 6k + 74",
+      "S_28 - S_12 = 2492 - 492 = 2000",
+      "sum from k=1 to 16 (6k+74) = 2000",
+      "2000"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_28=2492",
+          "T_12=492",
+          "T_28-T_12=2000"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 16 (6k+2)=2000"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=28-12-1=15",
+          "The number added is 15"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:14",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 12,
+      "d": 4,
+      "original_terms": 23,
+      "extended_terms": 51,
+      "added_terms": 28,
+      "original_sum": 1288,
+      "extended_sum": 5712
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 12 and common difference 4. Its first 23 terms have sum S_23=1288. The series is extended to 51 terms, whose total is S_51=5712. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 12 and common difference 4. Its first 23 terms have sum S_23=1288. The series is extended to 51 terms, whose total is S_51=5712. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=24 to 51 (4n+8) = 4424 OR sum from k=1 to 28 (4k+100) = 4424",
+    "expected_answer": "4424",
+    "demonstration": "T_n = 12 + (n-1)(4)\nT_n = 4n+8\nS_51 - S_23 = 5712 - 1288 = 4424\nShifted term: T_{m+k} = 4k+100\nMethod A: sum from n=24 to 51 (4n+8) = 4424\nMethod B: sum from k=1 to 28 (4k+100) = 4424\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=4n+8",
+          "T_n=12+(n-1)4"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_51-S_23=5712-1288",
+          "5712-1288=4424"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=24 to 51 (4n+8) = 4424",
+          "Σ n=24 to 51 (4n+8) = 4424"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "4424"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=4k+100",
+          "T_{23+k}=4k+100"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_51-S_23=5712-1288",
+          "5712-1288=4424"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 28 (4k+100) = 4424",
+          "Σ k=1 to 28 (4k+100) = 4424"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "4424"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 12 + (n-1)(4)",
+      "T_n = 4n+8",
+      "S_51 - S_23 = 5712 - 1288 = 4424",
+      "Shifted term: T_{m+k} = 4k+100",
+      "Method A: sum from n=24 to 51 (4n+8) = 4424",
+      "Method B: sum from k=1 to 28 (4k+100) = 4424",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 4k + 100",
+      "S_51 - S_23 = 5712 - 1288 = 4424",
+      "sum from k=1 to 28 (4k+100) = 4424",
+      "4424"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_51=5712",
+          "T_23=1288",
+          "T_51-T_23=4424"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 28 (4k+8)=4424"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=51-23-1=27",
+          "The number added is 27"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:15",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 11,
+      "d": 2,
+      "original_terms": 14,
+      "extended_terms": 58,
+      "added_terms": 44,
+      "original_sum": 336,
+      "extended_sum": 3944
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 11 and common difference 2. Its first 14 terms have sum S_14=336. The series is extended to 58 terms, whose total is S_58=3944. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 11 and common difference 2. Its first 14 terms have sum S_14=336. The series is extended to 58 terms, whose total is S_58=3944. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=15 to 58 (2n+9) = 3608 OR sum from k=1 to 44 (2k+37) = 3608",
+    "expected_answer": "3608",
+    "demonstration": "T_n = 11 + (n-1)(2)\nT_n = 2n+9\nS_58 - S_14 = 3944 - 336 = 3608\nShifted term: T_{m+k} = 2k+37\nMethod A: sum from n=15 to 58 (2n+9) = 3608\nMethod B: sum from k=1 to 44 (2k+37) = 3608\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=2n+9",
+          "T_n=11+(n-1)2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_58-S_14=3944-336",
+          "3944-336=3608"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=15 to 58 (2n+9) = 3608",
+          "Σ n=15 to 58 (2n+9) = 3608"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3608"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=2k+37",
+          "T_{14+k}=2k+37"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_58-S_14=3944-336",
+          "3944-336=3608"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 44 (2k+37) = 3608",
+          "Σ k=1 to 44 (2k+37) = 3608"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3608"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 11 + (n-1)(2)",
+      "T_n = 2n+9",
+      "S_58 - S_14 = 3944 - 336 = 3608",
+      "Shifted term: T_{m+k} = 2k+37",
+      "Method A: sum from n=15 to 58 (2n+9) = 3608",
+      "Method B: sum from k=1 to 44 (2k+37) = 3608",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 2k + 37",
+      "S_58 - S_14 = 3944 - 336 = 3608",
+      "sum from k=1 to 44 (2k+37) = 3608",
+      "3608"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_58=3944",
+          "T_14=336",
+          "T_58-T_14=3608"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 44 (2k+9)=3608"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=58-14-1=43",
+          "The number added is 43"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:16",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 5,
+      "d": 4,
+      "original_terms": 17,
+      "extended_terms": 29,
+      "added_terms": 12,
+      "original_sum": 629,
+      "extended_sum": 1769
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 5 and common difference 4. Its first 17 terms have sum S_17=629. The series is extended to 29 terms, whose total is S_29=1769. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 5 and common difference 4. Its first 17 terms have sum S_17=629. The series is extended to 29 terms, whose total is S_29=1769. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=18 to 29 (4n+1) = 1140 OR sum from k=1 to 12 (4k+69) = 1140",
+    "expected_answer": "1140",
+    "demonstration": "T_n = 5 + (n-1)(4)\nT_n = 4n+1\nS_29 - S_17 = 1769 - 629 = 1140\nShifted term: T_{m+k} = 4k+69\nMethod A: sum from n=18 to 29 (4n+1) = 1140\nMethod B: sum from k=1 to 12 (4k+69) = 1140\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=4n+1",
+          "T_n=5+(n-1)4"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_29-S_17=1769-629",
+          "1769-629=1140"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=18 to 29 (4n+1) = 1140",
+          "Σ n=18 to 29 (4n+1) = 1140"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "1140"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=4k+69",
+          "T_{17+k}=4k+69"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_29-S_17=1769-629",
+          "1769-629=1140"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 12 (4k+69) = 1140",
+          "Σ k=1 to 12 (4k+69) = 1140"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "1140"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 5 + (n-1)(4)",
+      "T_n = 4n+1",
+      "S_29 - S_17 = 1769 - 629 = 1140",
+      "Shifted term: T_{m+k} = 4k+69",
+      "Method A: sum from n=18 to 29 (4n+1) = 1140",
+      "Method B: sum from k=1 to 12 (4k+69) = 1140",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 4k + 69",
+      "S_29 - S_17 = 1769 - 629 = 1140",
+      "sum from k=1 to 12 (4k+69) = 1140",
+      "1140"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_29=1769",
+          "T_17=629",
+          "T_29-T_17=1140"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 12 (4k+1)=1140"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=29-17-1=11",
+          "The number added is 11"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:17",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 5,
+      "d": 4,
+      "original_terms": 25,
+      "extended_terms": 62,
+      "added_terms": 37,
+      "original_sum": 1325,
+      "extended_sum": 7874
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 5 and common difference 4. Its first 25 terms have sum S_25=1325. The series is extended to 62 terms, whose total is S_62=7874. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 5 and common difference 4. Its first 25 terms have sum S_25=1325. The series is extended to 62 terms, whose total is S_62=7874. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=26 to 62 (4n+1) = 6549 OR sum from k=1 to 37 (4k+101) = 6549",
+    "expected_answer": "6549",
+    "demonstration": "T_n = 5 + (n-1)(4)\nT_n = 4n+1\nS_62 - S_25 = 7874 - 1325 = 6549\nShifted term: T_{m+k} = 4k+101\nMethod A: sum from n=26 to 62 (4n+1) = 6549\nMethod B: sum from k=1 to 37 (4k+101) = 6549\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=4n+1",
+          "T_n=5+(n-1)4"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_62-S_25=7874-1325",
+          "7874-1325=6549"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=26 to 62 (4n+1) = 6549",
+          "Σ n=26 to 62 (4n+1) = 6549"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "6549"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=4k+101",
+          "T_{25+k}=4k+101"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_62-S_25=7874-1325",
+          "7874-1325=6549"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 37 (4k+101) = 6549",
+          "Σ k=1 to 37 (4k+101) = 6549"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "6549"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 5 + (n-1)(4)",
+      "T_n = 4n+1",
+      "S_62 - S_25 = 7874 - 1325 = 6549",
+      "Shifted term: T_{m+k} = 4k+101",
+      "Method A: sum from n=26 to 62 (4n+1) = 6549",
+      "Method B: sum from k=1 to 37 (4k+101) = 6549",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 4k + 101",
+      "S_62 - S_25 = 7874 - 1325 = 6549",
+      "sum from k=1 to 37 (4k+101) = 6549",
+      "6549"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_62=7874",
+          "T_25=1325",
+          "T_62-T_25=6549"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 37 (4k+1)=6549"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=62-25-1=36",
+          "The number added is 36"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:18",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 11,
+      "d": 5,
+      "original_terms": 17,
+      "extended_terms": 42,
+      "added_terms": 25,
+      "original_sum": 867,
+      "extended_sum": 4767
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 11 and common difference 5. Its first 17 terms have sum S_17=867. The series is extended to 42 terms, whose total is S_42=4767. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 11 and common difference 5. Its first 17 terms have sum S_17=867. The series is extended to 42 terms, whose total is S_42=4767. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=18 to 42 (5n+6) = 3900 OR sum from k=1 to 25 (5k+91) = 3900",
+    "expected_answer": "3900",
+    "demonstration": "T_n = 11 + (n-1)(5)\nT_n = 5n+6\nS_42 - S_17 = 4767 - 867 = 3900\nShifted term: T_{m+k} = 5k+91\nMethod A: sum from n=18 to 42 (5n+6) = 3900\nMethod B: sum from k=1 to 25 (5k+91) = 3900\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=5n+6",
+          "T_n=11+(n-1)5"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_42-S_17=4767-867",
+          "4767-867=3900"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=18 to 42 (5n+6) = 3900",
+          "Σ n=18 to 42 (5n+6) = 3900"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3900"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=5k+91",
+          "T_{17+k}=5k+91"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_42-S_17=4767-867",
+          "4767-867=3900"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 25 (5k+91) = 3900",
+          "Σ k=1 to 25 (5k+91) = 3900"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3900"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 11 + (n-1)(5)",
+      "T_n = 5n+6",
+      "S_42 - S_17 = 4767 - 867 = 3900",
+      "Shifted term: T_{m+k} = 5k+91",
+      "Method A: sum from n=18 to 42 (5n+6) = 3900",
+      "Method B: sum from k=1 to 25 (5k+91) = 3900",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 5k + 91",
+      "S_42 - S_17 = 4767 - 867 = 3900",
+      "sum from k=1 to 25 (5k+91) = 3900",
+      "3900"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_42=4767",
+          "T_17=867",
+          "T_42-T_17=3900"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 25 (5k+6)=3900"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=42-17-1=24",
+          "The number added is 24"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:19",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 10,
+      "d": 4,
+      "original_terms": 22,
+      "extended_terms": 65,
+      "added_terms": 43,
+      "original_sum": 1144,
+      "extended_sum": 8970
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 10 and common difference 4. Its first 22 terms have sum S_22=1144. The series is extended to 65 terms, whose total is S_65=8970. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 10 and common difference 4. Its first 22 terms have sum S_22=1144. The series is extended to 65 terms, whose total is S_65=8970. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=23 to 65 (4n+6) = 7826 OR sum from k=1 to 43 (4k+94) = 7826",
+    "expected_answer": "7826",
+    "demonstration": "T_n = 10 + (n-1)(4)\nT_n = 4n+6\nS_65 - S_22 = 8970 - 1144 = 7826\nShifted term: T_{m+k} = 4k+94\nMethod A: sum from n=23 to 65 (4n+6) = 7826\nMethod B: sum from k=1 to 43 (4k+94) = 7826\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=4n+6",
+          "T_n=10+(n-1)4"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_65-S_22=8970-1144",
+          "8970-1144=7826"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=23 to 65 (4n+6) = 7826",
+          "Σ n=23 to 65 (4n+6) = 7826"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "7826"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=4k+94",
+          "T_{22+k}=4k+94"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_65-S_22=8970-1144",
+          "8970-1144=7826"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 43 (4k+94) = 7826",
+          "Σ k=1 to 43 (4k+94) = 7826"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "7826"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 10 + (n-1)(4)",
+      "T_n = 4n+6",
+      "S_65 - S_22 = 8970 - 1144 = 7826",
+      "Shifted term: T_{m+k} = 4k+94",
+      "Method A: sum from n=23 to 65 (4n+6) = 7826",
+      "Method B: sum from k=1 to 43 (4k+94) = 7826",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 4k + 94",
+      "S_65 - S_22 = 8970 - 1144 = 7826",
+      "sum from k=1 to 43 (4k+94) = 7826",
+      "7826"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_65=8970",
+          "T_22=1144",
+          "T_65-T_22=7826"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 43 (4k+6)=7826"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=65-22-1=42",
+          "The number added is 42"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:20",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 6,
+      "d": 2,
+      "original_terms": 24,
+      "extended_terms": 57,
+      "added_terms": 33,
+      "original_sum": 696,
+      "extended_sum": 3534
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 6 and common difference 2. Its first 24 terms have sum S_24=696. The series is extended to 57 terms, whose total is S_57=3534. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 6 and common difference 2. Its first 24 terms have sum S_24=696. The series is extended to 57 terms, whose total is S_57=3534. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=25 to 57 (2n+4) = 2838 OR sum from k=1 to 33 (2k+52) = 2838",
+    "expected_answer": "2838",
+    "demonstration": "T_n = 6 + (n-1)(2)\nT_n = 2n+4\nS_57 - S_24 = 3534 - 696 = 2838\nShifted term: T_{m+k} = 2k+52\nMethod A: sum from n=25 to 57 (2n+4) = 2838\nMethod B: sum from k=1 to 33 (2k+52) = 2838\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=2n+4",
+          "T_n=6+(n-1)2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_57-S_24=3534-696",
+          "3534-696=2838"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=25 to 57 (2n+4) = 2838",
+          "Σ n=25 to 57 (2n+4) = 2838"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "2838"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=2k+52",
+          "T_{24+k}=2k+52"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_57-S_24=3534-696",
+          "3534-696=2838"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 33 (2k+52) = 2838",
+          "Σ k=1 to 33 (2k+52) = 2838"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "2838"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 6 + (n-1)(2)",
+      "T_n = 2n+4",
+      "S_57 - S_24 = 3534 - 696 = 2838",
+      "Shifted term: T_{m+k} = 2k+52",
+      "Method A: sum from n=25 to 57 (2n+4) = 2838",
+      "Method B: sum from k=1 to 33 (2k+52) = 2838",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 2k + 52",
+      "S_57 - S_24 = 3534 - 696 = 2838",
+      "sum from k=1 to 33 (2k+52) = 2838",
+      "2838"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_57=3534",
+          "T_24=696",
+          "T_57-T_24=2838"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 33 (2k+4)=2838"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=57-24-1=32",
+          "The number added is 32"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:21",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 3,
+      "d": 8,
+      "original_terms": 16,
+      "extended_terms": 45,
+      "added_terms": 29,
+      "original_sum": 1008,
+      "extended_sum": 8055
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 3 and common difference 8. Its first 16 terms have sum S_16=1008. The series is extended to 45 terms, whose total is S_45=8055. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 3 and common difference 8. Its first 16 terms have sum S_16=1008. The series is extended to 45 terms, whose total is S_45=8055. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=17 to 45 (8n-5) = 7047 OR sum from k=1 to 29 (8k+123) = 7047",
+    "expected_answer": "7047",
+    "demonstration": "T_n = 3 + (n-1)(8)\nT_n = 8n-5\nS_45 - S_16 = 8055 - 1008 = 7047\nShifted term: T_{m+k} = 8k+123\nMethod A: sum from n=17 to 45 (8n-5) = 7047\nMethod B: sum from k=1 to 29 (8k+123) = 7047\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=8n-5",
+          "T_n=3+(n-1)8"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_45-S_16=8055-1008",
+          "8055-1008=7047"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=17 to 45 (8n-5) = 7047",
+          "Σ n=17 to 45 (8n-5) = 7047"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "7047"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=8k+123",
+          "T_{16+k}=8k+123"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_45-S_16=8055-1008",
+          "8055-1008=7047"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 29 (8k+123) = 7047",
+          "Σ k=1 to 29 (8k+123) = 7047"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "7047"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 3 + (n-1)(8)",
+      "T_n = 8n-5",
+      "S_45 - S_16 = 8055 - 1008 = 7047",
+      "Shifted term: T_{m+k} = 8k+123",
+      "Method A: sum from n=17 to 45 (8n-5) = 7047",
+      "Method B: sum from k=1 to 29 (8k+123) = 7047",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 8k + 123",
+      "S_45 - S_16 = 8055 - 1008 = 7047",
+      "sum from k=1 to 29 (8k+123) = 7047",
+      "7047"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_45=8055",
+          "T_16=1008",
+          "T_45-T_16=7047"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 29 (8k-5)=7047"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=45-16-1=28",
+          "The number added is 28"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:22",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 4,
+      "d": 5,
+      "original_terms": 22,
+      "extended_terms": 64,
+      "added_terms": 42,
+      "original_sum": 1243,
+      "extended_sum": 10336
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 4 and common difference 5. Its first 22 terms have sum S_22=1243. The series is extended to 64 terms, whose total is S_64=10336. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 4 and common difference 5. Its first 22 terms have sum S_22=1243. The series is extended to 64 terms, whose total is S_64=10336. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=23 to 64 (5n-1) = 9093 OR sum from k=1 to 42 (5k+109) = 9093",
+    "expected_answer": "9093",
+    "demonstration": "T_n = 4 + (n-1)(5)\nT_n = 5n-1\nS_64 - S_22 = 10336 - 1243 = 9093\nShifted term: T_{m+k} = 5k+109\nMethod A: sum from n=23 to 64 (5n-1) = 9093\nMethod B: sum from k=1 to 42 (5k+109) = 9093\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=5n-1",
+          "T_n=4+(n-1)5"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_64-S_22=10336-1243",
+          "10336-1243=9093"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=23 to 64 (5n-1) = 9093",
+          "Σ n=23 to 64 (5n-1) = 9093"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "9093"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=5k+109",
+          "T_{22+k}=5k+109"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_64-S_22=10336-1243",
+          "10336-1243=9093"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 42 (5k+109) = 9093",
+          "Σ k=1 to 42 (5k+109) = 9093"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "9093"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 4 + (n-1)(5)",
+      "T_n = 5n-1",
+      "S_64 - S_22 = 10336 - 1243 = 9093",
+      "Shifted term: T_{m+k} = 5k+109",
+      "Method A: sum from n=23 to 64 (5n-1) = 9093",
+      "Method B: sum from k=1 to 42 (5k+109) = 9093",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 5k + 109",
+      "S_64 - S_22 = 10336 - 1243 = 9093",
+      "sum from k=1 to 42 (5k+109) = 9093",
+      "9093"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_64=10336",
+          "T_22=1243",
+          "T_64-T_22=9093"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 42 (5k-1)=9093"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=64-22-1=41",
+          "The number added is 41"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:23",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 5,
+      "d": 7,
+      "original_terms": 15,
+      "extended_terms": 37,
+      "added_terms": 22,
+      "original_sum": 810,
+      "extended_sum": 4847
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 5 and common difference 7. Its first 15 terms have sum S_15=810. The series is extended to 37 terms, whose total is S_37=4847. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 5 and common difference 7. Its first 15 terms have sum S_15=810. The series is extended to 37 terms, whose total is S_37=4847. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=16 to 37 (7n-2) = 4037 OR sum from k=1 to 22 (7k+103) = 4037",
+    "expected_answer": "4037",
+    "demonstration": "T_n = 5 + (n-1)(7)\nT_n = 7n-2\nS_37 - S_15 = 4847 - 810 = 4037\nShifted term: T_{m+k} = 7k+103\nMethod A: sum from n=16 to 37 (7n-2) = 4037\nMethod B: sum from k=1 to 22 (7k+103) = 4037\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=7n-2",
+          "T_n=5+(n-1)7"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_37-S_15=4847-810",
+          "4847-810=4037"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=16 to 37 (7n-2) = 4037",
+          "Σ n=16 to 37 (7n-2) = 4037"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "4037"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=7k+103",
+          "T_{15+k}=7k+103"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_37-S_15=4847-810",
+          "4847-810=4037"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 22 (7k+103) = 4037",
+          "Σ k=1 to 22 (7k+103) = 4037"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "4037"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 5 + (n-1)(7)",
+      "T_n = 7n-2",
+      "S_37 - S_15 = 4847 - 810 = 4037",
+      "Shifted term: T_{m+k} = 7k+103",
+      "Method A: sum from n=16 to 37 (7n-2) = 4037",
+      "Method B: sum from k=1 to 22 (7k+103) = 4037",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 7k + 103",
+      "S_37 - S_15 = 4847 - 810 = 4037",
+      "sum from k=1 to 22 (7k+103) = 4037",
+      "4037"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_37=4847",
+          "T_15=810",
+          "T_37-T_15=4037"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 22 (7k-2)=4037"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=37-15-1=21",
+          "The number added is 21"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:24",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 12,
+      "d": 7,
+      "original_terms": 23,
+      "extended_terms": 56,
+      "added_terms": 33,
+      "original_sum": 2047,
+      "extended_sum": 11452
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 12 and common difference 7. Its first 23 terms have sum S_23=2047. The series is extended to 56 terms, whose total is S_56=11452. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 12 and common difference 7. Its first 23 terms have sum S_23=2047. The series is extended to 56 terms, whose total is S_56=11452. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=24 to 56 (7n+5) = 9405 OR sum from k=1 to 33 (7k+166) = 9405",
+    "expected_answer": "9405",
+    "demonstration": "T_n = 12 + (n-1)(7)\nT_n = 7n+5\nS_56 - S_23 = 11452 - 2047 = 9405\nShifted term: T_{m+k} = 7k+166\nMethod A: sum from n=24 to 56 (7n+5) = 9405\nMethod B: sum from k=1 to 33 (7k+166) = 9405\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=7n+5",
+          "T_n=12+(n-1)7"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_56-S_23=11452-2047",
+          "11452-2047=9405"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=24 to 56 (7n+5) = 9405",
+          "Σ n=24 to 56 (7n+5) = 9405"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "9405"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=7k+166",
+          "T_{23+k}=7k+166"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_56-S_23=11452-2047",
+          "11452-2047=9405"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 33 (7k+166) = 9405",
+          "Σ k=1 to 33 (7k+166) = 9405"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "9405"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 12 + (n-1)(7)",
+      "T_n = 7n+5",
+      "S_56 - S_23 = 11452 - 2047 = 9405",
+      "Shifted term: T_{m+k} = 7k+166",
+      "Method A: sum from n=24 to 56 (7n+5) = 9405",
+      "Method B: sum from k=1 to 33 (7k+166) = 9405",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 7k + 166",
+      "S_56 - S_23 = 11452 - 2047 = 9405",
+      "sum from k=1 to 33 (7k+166) = 9405",
+      "9405"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_56=11452",
+          "T_23=2047",
+          "T_56-T_23=9405"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 33 (7k+5)=9405"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=56-23-1=32",
+          "The number added is 32"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:25",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 12,
+      "d": 3,
+      "original_terms": 16,
+      "extended_terms": 48,
+      "added_terms": 32,
+      "original_sum": 552,
+      "extended_sum": 3960
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 12 and common difference 3. Its first 16 terms have sum S_16=552. The series is extended to 48 terms, whose total is S_48=3960. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 12 and common difference 3. Its first 16 terms have sum S_16=552. The series is extended to 48 terms, whose total is S_48=3960. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=17 to 48 (3n+9) = 3408 OR sum from k=1 to 32 (3k+57) = 3408",
+    "expected_answer": "3408",
+    "demonstration": "T_n = 12 + (n-1)(3)\nT_n = 3n+9\nS_48 - S_16 = 3960 - 552 = 3408\nShifted term: T_{m+k} = 3k+57\nMethod A: sum from n=17 to 48 (3n+9) = 3408\nMethod B: sum from k=1 to 32 (3k+57) = 3408\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=3n+9",
+          "T_n=12+(n-1)3"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_48-S_16=3960-552",
+          "3960-552=3408"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=17 to 48 (3n+9) = 3408",
+          "Σ n=17 to 48 (3n+9) = 3408"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3408"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=3k+57",
+          "T_{16+k}=3k+57"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_48-S_16=3960-552",
+          "3960-552=3408"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 32 (3k+57) = 3408",
+          "Σ k=1 to 32 (3k+57) = 3408"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3408"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 12 + (n-1)(3)",
+      "T_n = 3n+9",
+      "S_48 - S_16 = 3960 - 552 = 3408",
+      "Shifted term: T_{m+k} = 3k+57",
+      "Method A: sum from n=17 to 48 (3n+9) = 3408",
+      "Method B: sum from k=1 to 32 (3k+57) = 3408",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 3k + 57",
+      "S_48 - S_16 = 3960 - 552 = 3408",
+      "sum from k=1 to 32 (3k+57) = 3408",
+      "3408"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_48=3960",
+          "T_16=552",
+          "T_48-T_16=3408"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 32 (3k+9)=3408"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=48-16-1=31",
+          "The number added is 31"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:26",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 9,
+      "d": 9,
+      "original_terms": 16,
+      "extended_terms": 32,
+      "added_terms": 16,
+      "original_sum": 1224,
+      "extended_sum": 4752
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 9 and common difference 9. Its first 16 terms have sum S_16=1224. The series is extended to 32 terms, whose total is S_32=4752. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 9 and common difference 9. Its first 16 terms have sum S_16=1224. The series is extended to 32 terms, whose total is S_32=4752. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=17 to 32 (9n+0) = 3528 OR sum from k=1 to 16 (9k+144) = 3528",
+    "expected_answer": "3528",
+    "demonstration": "T_n = 9 + (n-1)(9)\nT_n = 9n+0\nS_32 - S_16 = 4752 - 1224 = 3528\nShifted term: T_{m+k} = 9k+144\nMethod A: sum from n=17 to 32 (9n+0) = 3528\nMethod B: sum from k=1 to 16 (9k+144) = 3528\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=9n+0",
+          "T_n=9+(n-1)9"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_32-S_16=4752-1224",
+          "4752-1224=3528"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=17 to 32 (9n+0) = 3528",
+          "Σ n=17 to 32 (9n+0) = 3528"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3528"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=9k+144",
+          "T_{16+k}=9k+144"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_32-S_16=4752-1224",
+          "4752-1224=3528"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 16 (9k+144) = 3528",
+          "Σ k=1 to 16 (9k+144) = 3528"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3528"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 9 + (n-1)(9)",
+      "T_n = 9n+0",
+      "S_32 - S_16 = 4752 - 1224 = 3528",
+      "Shifted term: T_{m+k} = 9k+144",
+      "Method A: sum from n=17 to 32 (9n+0) = 3528",
+      "Method B: sum from k=1 to 16 (9k+144) = 3528",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 9k + 144",
+      "S_32 - S_16 = 4752 - 1224 = 3528",
+      "sum from k=1 to 16 (9k+144) = 3528",
+      "3528"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_32=4752",
+          "T_16=1224",
+          "T_32-T_16=3528"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 16 (9k+0)=3528"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=32-16-1=15",
+          "The number added is 15"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:27",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 4,
+      "d": 7,
+      "original_terms": 18,
+      "extended_terms": 33,
+      "added_terms": 15,
+      "original_sum": 1143,
+      "extended_sum": 3828
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 4 and common difference 7. Its first 18 terms have sum S_18=1143. The series is extended to 33 terms, whose total is S_33=3828. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 4 and common difference 7. Its first 18 terms have sum S_18=1143. The series is extended to 33 terms, whose total is S_33=3828. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=19 to 33 (7n-3) = 2685 OR sum from k=1 to 15 (7k+123) = 2685",
+    "expected_answer": "2685",
+    "demonstration": "T_n = 4 + (n-1)(7)\nT_n = 7n-3\nS_33 - S_18 = 3828 - 1143 = 2685\nShifted term: T_{m+k} = 7k+123\nMethod A: sum from n=19 to 33 (7n-3) = 2685\nMethod B: sum from k=1 to 15 (7k+123) = 2685\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=7n-3",
+          "T_n=4+(n-1)7"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_33-S_18=3828-1143",
+          "3828-1143=2685"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=19 to 33 (7n-3) = 2685",
+          "Σ n=19 to 33 (7n-3) = 2685"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "2685"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=7k+123",
+          "T_{18+k}=7k+123"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_33-S_18=3828-1143",
+          "3828-1143=2685"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 15 (7k+123) = 2685",
+          "Σ k=1 to 15 (7k+123) = 2685"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "2685"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 4 + (n-1)(7)",
+      "T_n = 7n-3",
+      "S_33 - S_18 = 3828 - 1143 = 2685",
+      "Shifted term: T_{m+k} = 7k+123",
+      "Method A: sum from n=19 to 33 (7n-3) = 2685",
+      "Method B: sum from k=1 to 15 (7k+123) = 2685",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 7k + 123",
+      "S_33 - S_18 = 3828 - 1143 = 2685",
+      "sum from k=1 to 15 (7k+123) = 2685",
+      "2685"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_33=3828",
+          "T_18=1143",
+          "T_33-T_18=2685"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 15 (7k-3)=2685"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=33-18-1=14",
+          "The number added is 14"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:28",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 7,
+      "d": 5,
+      "original_terms": 10,
+      "extended_terms": 51,
+      "added_terms": 41,
+      "original_sum": 295,
+      "extended_sum": 6732
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 7 and common difference 5. Its first 10 terms have sum S_10=295. The series is extended to 51 terms, whose total is S_51=6732. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 7 and common difference 5. Its first 10 terms have sum S_10=295. The series is extended to 51 terms, whose total is S_51=6732. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=11 to 51 (5n+2) = 6437 OR sum from k=1 to 41 (5k+52) = 6437",
+    "expected_answer": "6437",
+    "demonstration": "T_n = 7 + (n-1)(5)\nT_n = 5n+2\nS_51 - S_10 = 6732 - 295 = 6437\nShifted term: T_{m+k} = 5k+52\nMethod A: sum from n=11 to 51 (5n+2) = 6437\nMethod B: sum from k=1 to 41 (5k+52) = 6437\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=5n+2",
+          "T_n=7+(n-1)5"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_51-S_10=6732-295",
+          "6732-295=6437"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=11 to 51 (5n+2) = 6437",
+          "Σ n=11 to 51 (5n+2) = 6437"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "6437"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=5k+52",
+          "T_{10+k}=5k+52"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_51-S_10=6732-295",
+          "6732-295=6437"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 41 (5k+52) = 6437",
+          "Σ k=1 to 41 (5k+52) = 6437"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "6437"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 7 + (n-1)(5)",
+      "T_n = 5n+2",
+      "S_51 - S_10 = 6732 - 295 = 6437",
+      "Shifted term: T_{m+k} = 5k+52",
+      "Method A: sum from n=11 to 51 (5n+2) = 6437",
+      "Method B: sum from k=1 to 41 (5k+52) = 6437",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 5k + 52",
+      "S_51 - S_10 = 6732 - 295 = 6437",
+      "sum from k=1 to 41 (5k+52) = 6437",
+      "6437"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_51=6732",
+          "T_10=295",
+          "T_51-T_10=6437"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 41 (5k+2)=6437"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=51-10-1=40",
+          "The number added is 40"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:29",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 7,
+      "d": 8,
+      "original_terms": 24,
+      "extended_terms": 41,
+      "added_terms": 17,
+      "original_sum": 2376,
+      "extended_sum": 6847
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 7 and common difference 8. Its first 24 terms have sum S_24=2376. The series is extended to 41 terms, whose total is S_41=6847. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 7 and common difference 8. Its first 24 terms have sum S_24=2376. The series is extended to 41 terms, whose total is S_41=6847. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=25 to 41 (8n-1) = 4471 OR sum from k=1 to 17 (8k+191) = 4471",
+    "expected_answer": "4471",
+    "demonstration": "T_n = 7 + (n-1)(8)\nT_n = 8n-1\nS_41 - S_24 = 6847 - 2376 = 4471\nShifted term: T_{m+k} = 8k+191\nMethod A: sum from n=25 to 41 (8n-1) = 4471\nMethod B: sum from k=1 to 17 (8k+191) = 4471\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=8n-1",
+          "T_n=7+(n-1)8"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_41-S_24=6847-2376",
+          "6847-2376=4471"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=25 to 41 (8n-1) = 4471",
+          "Σ n=25 to 41 (8n-1) = 4471"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "4471"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=8k+191",
+          "T_{24+k}=8k+191"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_41-S_24=6847-2376",
+          "6847-2376=4471"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 17 (8k+191) = 4471",
+          "Σ k=1 to 17 (8k+191) = 4471"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "4471"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 7 + (n-1)(8)",
+      "T_n = 8n-1",
+      "S_41 - S_24 = 6847 - 2376 = 4471",
+      "Shifted term: T_{m+k} = 8k+191",
+      "Method A: sum from n=25 to 41 (8n-1) = 4471",
+      "Method B: sum from k=1 to 17 (8k+191) = 4471",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 8k + 191",
+      "S_41 - S_24 = 6847 - 2376 = 4471",
+      "sum from k=1 to 17 (8k+191) = 4471",
+      "4471"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_41=6847",
+          "T_24=2376",
+          "T_41-T_24=4471"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 17 (8k-1)=4471"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=41-24-1=16",
+          "The number added is 16"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.1.2:30",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.1.2",
+    "parameters": {
+      "a": 11,
+      "d": 2,
+      "original_terms": 24,
+      "extended_terms": 64,
+      "added_terms": 40,
+      "original_sum": 816,
+      "extended_sum": 4736
+    },
+    "skill_id": "sequences.ap.sum",
+    "shape_id": "2024_P1_Q2.1.2",
+    "variant_question": "An arithmetic series starts with first term 11 and common difference 2. Its first 24 terms have sum S_24=816. The series is extended to 64 terms, whose total is S_64=4736. Using sigma notation, write an equation for the sum of the added terms.",
+    "problem": "An arithmetic series starts with first term 11 and common difference 2. Its first 24 terms have sum S_24=816. The series is extended to 64 terms, whose total is S_64=4736. Using sigma notation, write an equation for the sum of the added terms.",
+    "expected": "sum from n=25 to 64 (2n+9) = 3920 OR sum from k=1 to 40 (2k+57) = 3920",
+    "expected_answer": "3920",
+    "demonstration": "T_n = 11 + (n-1)(2)\nT_n = 2n+9\nS_64 - S_24 = 4736 - 816 = 3920\nShifted term: T_{m+k} = 2k+57\nMethod A: sum from n=25 to 64 (2n+9) = 3920\nMethod B: sum from k=1 to 40 (2k+57) = 3920\nThe second form uses k=1 for the first added term, so its constant is the original term at position m+1.",
+    "memo_marks": [
+      "1 mark: correct general term",
+      "1 mark: subtract the original sum",
+      "1 mark: valid sigma notation",
+      "1 mark: correct sum"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_n=2n+9",
+          "T_n=11+(n-1)2"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_64-S_24=4736-816",
+          "4736-816=3920"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from n=25 to 64 (2n+9) = 3920",
+          "Σ n=25 to 64 (2n+9) = 3920"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3920"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the arithmetic general term",
+        "marks": 1,
+        "forms": [
+          "T_{m+k}=2k+57",
+          "T_{24+k}=2k+57"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract the original sum from the extended sum",
+        "marks": 1,
+        "forms": [
+          "S_64-S_24=4736-816",
+          "4736-816=3920"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "Write the sum of added terms in sigma notation",
+        "marks": 1,
+        "forms": [
+          "sum from k=1 to 40 (2k+57) = 3920",
+          "Σ k=1 to 40 (2k+57) = 3920"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 4,
+        "desc": "State the sum of added terms",
+        "marks": 1,
+        "forms": [
+          "3920"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "Use S_N-S_m and then write either original-index or shifted-index sigma notation.",
+    "fatal_error": "Educator-authored check: repeating the original terms or shifting the index without shifting the term rule.",
+    "hack": "Both sum bounds are inclusive; the number added is N-m.",
+    "trap": "If k starts at 1, substitute the first added position into T_n.",
+    "presentation": "Show the subtraction, sigma limits, summand, and answer.",
+    "answer_book_layout": [
+      "T_n = 11 + (n-1)(2)",
+      "T_n = 2n+9",
+      "S_64 - S_24 = 4736 - 816 = 3920",
+      "Shifted term: T_{m+k} = 2k+57",
+      "Method A: sum from n=25 to 64 (2n+9) = 3920",
+      "Method B: sum from k=1 to 40 (2k+57) = 3920",
+      "The second form uses k=1 for the first added term, so its constant is the original term at position m+1."
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "T_{m+k} = 2k + 57",
+      "S_64 - S_24 = 4736 - 816 = 3920",
+      "sum from k=1 to 40 (2k+57) = 3920",
+      "3920"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "T_64=4736",
+          "T_24=816",
+          "T_64-T_24=3920"
+        ],
+        "expected_misconception_id": "M_SEQ_TERM_VS_SUM",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "Use shifted sigma with k=1",
+          "sum from k=1 to 40 (2k+9)=3920"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_SIGMA_SHIFT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      },
+      {
+        "working": [
+          "added terms=64-24-1=39",
+          "The number added is 39"
+        ],
+        "expected_misconception_id": "M_SEQ_SIGMA_COUNT",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  }
+]

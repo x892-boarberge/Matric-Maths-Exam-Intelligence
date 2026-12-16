@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2021_P1_Q1_114_SURD_ROOT_SELECTION_V1",
+  "skill_id": "algebra.surd",
+  "question_id": "2021_P1_Q1.1.4",
+  "trigger_misconception": "M_2021_P1_Q1_114_SQUARING_OR_EXTRANEOUS_ROOT",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The diagnostic reports errors expanding the squared binomial and checking candidates at cohort level; use only when the learner's working supports it.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1372, "year": 2021, "paper": "P1", "question_number": "1", "subquestion_ref": "1.1.4", "error_class": "procedural", "documented_error_summary": "Some candidates expanded (2-x)^2 incorrectly and some failed to reject x = 8 in the original equation."},
+  "lesson": {
+    "concept": "Squaring a radical equation can introduce extraneous candidates; expand both complete sides and validate solutions.",
+    "why": "The right side 2 - x must be non-negative, and x = 8 fails both that restriction and the original equation.",
+    "example": {"problem": "Solve sqrt(t + 8) = 4 - t. Illustrative probe, not an official examination item.", "work": ["Require t <= 4.", "Square both sides: t + 8 = (4 - t)^2 = t^2 - 8t + 16.", "Solve the resulting quadratic, then test every candidate in the original equation and the restriction."]},
+    "probe": {"problem": "Expand (2-x)^2.", "hint": "Use (a-b)^2 = a^2 - 2ab + b^2.", "expected": "x^2 - 4x + 4."}
+  },
+  "diagnostic_boundary": "A candidate root is not proven extraneous until checked against the original equation or its domain condition. Do not infer failure to check from a final answer alone.",
+  "learner_message": "After squaring, check each candidate in the original radical equation."
+}

@@ -1,0 +1,27 @@
+{
+  "objective_id": "TO_2024_P1_Q2_21_2_SIGMA_SHIFT",
+  "skill_id": "sequences.ap.sum",
+  "question_id": "2024_P1_Q2.1.2",
+  "trigger_misconception": "M_2024_P1_Q2_SIGMA_SHIFT",
+  "dbe_source": null,
+  "authoring_provenance": "educator_authored_hypothetical",
+  "authoring_note": "A possible error pattern for tutoring; this is not represented as a DBE diagnostic finding.",
+  "lesson": {
+    "concept": "When the original index n starts at 21, the term is 5n+2. If you shift to k=1 for the first added term, substitute n=k+20 into the rule.",
+    "why": "Changing the index changes the expression for each term. Keeping 5k+2 would restart at the first term instead of the 21st.",
+    "example": {
+      "problem": "Rewrite the 2024 added-term sum with k starting at 1.",
+      "work": [
+        "The first added term is T_21=5(21)+2=107.",
+        "Let n=k+20. Then T_{k+20}=5(k+20)+2=5k+102.",
+        "So sum from k=1 to 55 of (5k+102) = 13310."
+      ]
+    },
+    "probe": {
+      "problem": "If T_n=2n+1 and k=1 represents original term T_5, what is T_{k+4} as an expression in k?",
+      "hint": "Substitute n=k+4 into 2n+1.",
+      "expected": "2k+9"
+    }
+  },
+  "learner_message": "Your index starts at the first added term, so shift the term rule by the same amount."
+}

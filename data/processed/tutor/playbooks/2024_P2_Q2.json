@@ -1,0 +1,217 @@
+{
+  "question_id": "2024_P2_Q2",
+  "question_version": "2024-11-P2-Q2-v1",
+  "source": {
+    "year": 2024,
+    "paper": "P2",
+    "exam_document": "data/raw/exams/2024_nov_p2_exam_maths.pdf",
+    "exam_printed_page": 4,
+    "memo_document": "data/raw/memos/2024_nov_p2_memo_maths.pdf",
+    "memo_page_reference": "Printed page 4: Question 2.1-2.6 and the official mark allocations; total 10 marks.",
+    "diagnostic_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "diagnostic_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "diagnostic_page_reference_status": "The processed diagnostic rows do not record a precise page. Q2 row references and source text are retained per subquestion."
+  },
+  "foundation_text": "The source is an ogive for 60 employees. Read a cumulative-frequency position from the vertical axis, move horizontally to the curve, then vertically to the time axis. For quartiles use N/4, N/2 and 3N/4 (15, 30 and 45 here); these are cumulative-frequency positions, not travel times. Read Q1=44 minutes, median=65 minutes and Q3=84 minutes. For the box-and-whisker diagram, use those same three values with the given minimum 5 and maximum 120. At one hour the source graph reads about 26 employees; Q2.5's inclusive wording and the lack of a separate exact-60 count mean both memo-approved percentage pairs must be retained without claiming an exact raw-data headcount. In 2.6, 'or part thereof' means round the number of 20-minute intervals upward.",
+  "diagram": {
+    "status": "required",
+    "source_page": 4,
+    "source_image": "data/processed/diagrams/pages/2024_P2_p04.png",
+    "source_document": "data/raw/exams/2024_nov_p2_exam_maths.pdf",
+    "source_printed_page": 4,
+    "source_raster_sha256": "9B079F4FDBBF606F04840E926E5AA9C707EF0246D50CE5D2827425E4DF650FE1",
+    "render_safety": {
+      "authoritative_source_raster": "data/processed/diagrams/pages/2024_P2_p04.png",
+      "unsafe_existing_representations": [
+        {
+          "path": "data/processed/tutor/question_templates/template_2024_P2_Q2.json#/diagram_spec",
+          "status": "unsafe_to_render",
+          "reason": "Its y-values at x=60, 80 and 100 are 25, 45 and 55, while the original page 4 raster reads approximately 26, 42 and 57."
+        },
+        {
+          "path": "data/processed/diagrams/2024_p2_verify/2024_P2_Q2.png",
+          "status": "unsafe_to_render",
+          "reason": "The verification redraw extends the cumulative-frequency scale to 70 and ends at (120,70), unlike the original page 4 raster, whose total is 60."
+        }
+      ]
+    },
+    "accessible_description": "Ogive titled Ogive. Horizontal axis: Time (in minutes), 0 to 140, labelled every 20 minutes. Vertical axis: Cumulative frequency, 0 to 65, labelled every 5 employees. The nondecreasing curve starts at (0,0), rises through approximate plotted markers (20,5), (40,13), (60,26), (80,42), (100,57), and ends at (120,60), flattening near the total of 60. These plotted coordinates are visual readings, not a tabulated data set. Read CF=15 at about 44 minutes, CF=30 at about 65 minutes, and CF=45 at about 84 minutes. At 60 minutes the curve reads about 26; the memo also accepts the adjacent reading 25 for the work-from-home percentage.",
+    "axis_scales": {
+      "time_minutes": {"minimum": 0, "maximum": 140, "label_interval": 20},
+      "cumulative_frequency": {"minimum": 0, "maximum": 65, "label_interval": 5}
+    },
+    "approximate_source_curve_points": [[0, 0], [20, 5], [40, 13], [60, 26], [80, 42], [100, 57], [120, 60]],
+    "point_status": "Approximate visual readings from the original printed graph; use the memo answers and accepted alternatives for marking. Do not treat the visual readings as an exact frequency table.",
+    "note": "The original graph is the evidence for estimates. Its axes and approximate readings are stated here for accessible instruction; no source dimensions or hidden data have been inferred."
+  },
+  "integration_notes": [
+    "Authored skill IDs follow the runtime Problem.skill_id values observed from load_year_questions(2024, paper='P2'): 2.1 stats.median; 2.2 stats.quartile; 2.3 stats.iqr; 2.4 stats.boxplot; 2.5 stats.percentage; 2.6 stats.interval. The shared question-template retains legacy IDs for 2.1, 2.2 and 2.4-2.6; shared question-template and answer/step files are unchanged.",
+    "The official memo accepts both 34/60=56.67% and 35/60=58.33% in Q2.5. The shared answer and step rows contain only the first route; this is recorded as a known integration gap, not a grading change.",
+    "Q2.5 says 'an hour or more', but N-CF(60) is the strict-greater-than complement when CF counts employees up to 60. The ogive cannot isolate employees at exactly 60 minutes. Preserve both memo-approved estimate pairs; do not state either as an independently verified raw-data headcount.",
+    "The existing template diagram_spec and 2024_P2_Q2.png verification redraw are unsafe to render; their plotted values and scale differ materially from the original printed page 4 raster. The original raster is authoritative.",
+    "Variant pools are draft content. No P2 completion-ledger activation or CLI readiness is asserted."
+  ],
+  "subquestions": {
+    "2.1": {
+      "question_id": "2024_P2_Q2.1",
+      "skill_id": "stats.median",
+      "question_text": "Estimate the median travel time.",
+      "expected": "Median = 65 minutes",
+      "demonstration": "There are N=60 employees, so the median cumulative-frequency position is N/2=30. From CF=30, move horizontally to the ogive and vertically down to the time axis: approximately 65 minutes.",
+      "memo_marks_total": 1,
+      "memo_marks": ["1: median travel time 65 minutes (the memo gives the answer mark)."],
+      "official_method": "Read the time corresponding to cumulative frequency 30 on the supplied ogive. The diagnostic report confirms the median position is N/2 for this graph-reading task; it is not an ungrouped-data calculation using (N+1)/2.",
+      "acceptable_alternative_methods": [],
+      "conceptual_explanation": "The median splits the 60 employees into two equal cumulative groups. On an ogive, locate 30 on the cumulative-frequency axis and read the corresponding time; 30 is a count, not a number of minutes.",
+      "hint_ladder": ["How many employees are in the lower half of 60?", "Locate cumulative frequency 30 on the vertical axis, then follow the graph to the time axis.", "The memo's estimate at CF=30 is 65 minutes."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, Q2.1 row in diagnostic_errors_v9.csv",
+        "summary": "The report says candidates gave the median's position instead of its value, misread minor gridlines, used (N+1)/2 rather than N/2, or gave only an interval.",
+        "page_reference_status": "not recorded in processed row",
+        "hypothetical_example": "For N=60, reporting 30 minutes because the median position is 30 confuses the cumulative-frequency count with the time value.",
+        "example_status": "educator-authored hypothetical, not observed learner work",
+        "correction": "Use 30 only as the cumulative-frequency coordinate; finish by reading the x-coordinate, about 65 minutes."
+      },
+      "answer_book_layout": ["N=60, so median position=N/2=30", "CF=30 -> ogive -> time axis", "Median ≈ 65 minutes"],
+      "teaching_objective_ids": ["TO_2024_P2_Q2_2_1_MEDIAN_V1"],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2024_P2_p04.png",
+      "variant_pool_file": "data/processed/tutor/variant_pools/2024_P2_Q2.1_pool.json"
+    },
+    "2.2": {
+      "question_id": "2024_P2_Q2.2",
+      "skill_id": "stats.quartile",
+      "question_text": "Estimate the lower quartile.",
+      "expected": "Q1 = 44 minutes",
+      "demonstration": "The lower-quartile cumulative-frequency position is N/4=60/4=15. Read from CF=15 across to the ogive and down to the time axis: approximately 44 minutes.",
+      "memo_marks_total": 1,
+      "memo_marks": ["1: Q1=44 minutes (the memo gives the answer mark)."],
+      "official_method": "Read Q1 from the ogive at cumulative frequency N/4=15. The answer is the time coordinate, not the position 15.",
+      "acceptable_alternative_methods": [],
+      "conceptual_explanation": "The lower quartile is the time by which about one quarter of the 60 employees have travelled. One quarter is 15 employees; the graph gives the corresponding time, about 44 minutes.",
+      "hint_ladder": ["What is one quarter of the total 60 employees?", "Use cumulative frequency 15 on the vertical axis, then read the horizontal coordinate.", "The memo's estimate for Q1 is 44 minutes."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, Q2.2-Q2.3 row in diagnostic_errors_v9.csv",
+        "summary": "The report records errors in determining Q1 and IQR; in Q2.3 candidates subtracted positions rather than quartile values or gave the range or semi-IQR.",
+        "page_reference_status": "not recorded in processed row",
+        "hypothetical_example": "Writing 15 minutes gives the cumulative-frequency position, not the lower-quartile time.",
+        "example_status": "educator-authored hypothetical, not observed learner work",
+        "correction": "After locating CF=15, read across to the time axis; the graph estimate is 44 minutes."
+      },
+      "answer_book_layout": ["Q1 position=N/4=15 employees", "CF=15 -> ogive -> time axis", "Q1 ≈ 44 minutes"],
+      "teaching_objective_ids": ["TO_2024_P2_Q2_2_2_LOWER_QUARTILE_V1"],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2024_P2_p04.png",
+      "variant_pool_file": "data/processed/tutor/variant_pools/2024_P2_Q2.2_pool.json"
+    },
+    "2.3": {
+      "question_id": "2024_P2_Q2.3",
+      "skill_id": "stats.iqr",
+      "question_text": "Estimate the interquartile range.",
+      "expected": "IQR = 40 minutes",
+      "demonstration": "At CF=45=3N/4, the upper quartile is Q3≈84 minutes. From 2.2, Q1≈44 minutes. Therefore IQR=Q3−Q1=84−44=40 minutes.",
+      "memo_marks_total": 2,
+      "memo_marks": ["1: Q3=84 minutes", "1: IQR=84−44=40 minutes"],
+      "official_method": "Read the upper-quartile value from the ogive and subtract the lower-quartile value. The memo allocates one mark for Q3 and one for the IQR calculation/answer.",
+      "acceptable_alternative_methods": [],
+      "conceptual_explanation": "The interquartile range is the width of the middle half of the data. It is the difference between quartile values, not the difference between their cumulative-frequency positions.",
+      "hint_ladder": ["What is the upper quartile's cumulative-frequency position, 3N/4?", "Read Q3 at CF=45, then use Q1=44 from 2.2.", "IQR=Q3−Q1=84−44=40 minutes."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, Q2.2-Q2.3 row in diagnostic_errors_v9.csv",
+        "summary": "The report says some candidates subtracted quartile positions rather than the values of Q3 and Q1, or calculated the range or semi-interquartile range.",
+        "page_reference_status": "not recorded in processed row",
+        "hypothetical_example": "Subtracting 45−15=30 uses cumulative-frequency positions and is not the IQR in minutes.",
+        "example_status": "educator-authored hypothetical, not observed learner work",
+        "correction": "Read Q3≈84 and Q1≈44 minutes from the graph, then calculate 84−44."
+      },
+      "answer_book_layout": ["Q3 position=3N/4=45 employees", "Q3 ≈ 84 minutes; Q1 ≈ 44 minutes", "IQR=Q3−Q1=84−44=40 minutes"],
+      "teaching_objective_ids": ["TO_2024_P2_Q2_2_3_IQR_V1"],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2024_P2_p04.png",
+      "variant_pool_file": "data/processed/tutor/variant_pools/2024_P2_Q2.3_pool.json"
+    },
+    "2.4": {
+      "question_id": "2024_P2_Q2.4",
+      "skill_id": "stats.boxplot",
+      "question_text": "The minimum and maximum travel times are 5 and 120 minutes respectively. On the scaled line in the answer book, draw a box-and-whisker diagram for the distribution represented by the ogive.",
+      "expected": "Five-number summary: 5, 44, 65, 84, 120 minutes; box from Q1=44 to Q3=84 with median at 65; whiskers at 5 and 120.",
+      "demonstration": "Use min=5 and max=120 from the question, Q1=44 from 2.2, median=65 from 2.1, and Q3=84 from 2.3. Draw the box from 44 to 84, place its median line at 65, and extend whiskers to 5 and 120 on the supplied scale.",
+      "memo_marks_total": 2,
+      "memo_marks": ["1: box correctly indicates Q1=44, median=65 and Q3=84", "1: whiskers end at the given minimum 5 and maximum 120"],
+      "official_method": "Transfer the quartile and median values read in 2.1-2.3, then add the stated minimum and maximum. The memo separately marks the box and the whisker endpoints.",
+      "acceptable_alternative_methods": [],
+      "conceptual_explanation": "The box covers the middle 50% from Q1 to Q3 and its internal line shows the median. Whiskers extend from the box to the minimum and maximum. The five numbers must remain in the same order and use the same values as the preceding graph readings.",
+      "hint_ladder": ["List min, Q1, median, Q3 and max in that order.", "Use 5, 44, 65, 84 and 120 minutes; put the median inside the box.", "Draw the box 44-84 with a median line at 65, then whiskers to 5 and 120."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, Q2.1-Q2.4 row in diagnostic_errors_v9.csv",
+        "summary": "The report says some candidates used median or quartile values in the box plot that differed from their own readings in 2.1-2.3, and received no marks.",
+        "page_reference_status": "not recorded in processed row",
+        "hypothetical_example": "Using a median or quartile from a separate estimate rather than carrying 65, 44 and 84 into the diagram breaks consistency with the graph work.",
+        "example_status": "educator-authored hypothetical, not observed learner work",
+        "correction": "Carry forward the three values already read, and use the question's stated endpoints 5 and 120."
+      },
+      "answer_book_layout": ["Minimum 5", "Q1 44 | median 65 | Q3 84", "Maximum 120", "Box 44-84; median mark at 65; whiskers at 5 and 120"],
+      "teaching_objective_ids": ["TO_2024_P2_Q2_2_4_BOXPLOT_V1"],
+      "diagram_status": "required; draw on the original answer-book scale",
+      "diagram_reference": "data/processed/diagrams/pages/2024_P2_p04.png",
+      "answer_representation": {
+        "five_number_summary_minutes": [5, 44, 65, 84, 120],
+        "box": {"left_q1": 44, "median": 65, "right_q3": 84},
+        "whiskers": {"minimum": 5, "maximum": 120},
+        "alt_text": "On a minutes axis, a box extends from 44 to 84. A vertical median mark is at 65 inside the box. The left whisker reaches 5 and the right whisker reaches 120."
+      },
+      "variant_pool_file": "data/processed/tutor/variant_pools/2024_P2_Q2.4_pool.json"
+    },
+    "2.5": {
+      "question_id": "2024_P2_Q2.5",
+      "skill_id": "stats.percentage",
+      "question_text": "The company manager decided that all employees who travel for an hour or more will be allowed to work from home for part of the day. What percentage of employees will be allowed to work from home for part of the day?",
+      "expected": "The official memo accepts two estimate pairs: 34 employees and 56.67%, or 35 employees and 58.33%. These are memo-approved graph estimates, not independently verified raw-data headcounts.",
+      "demonstration": "The original page 4 raster reads CF(60)≈26. If CF counts employees up to 60 minutes, 60−26=34 is the strict-greater-than-60 complement; the wording 'an hour or more' also includes any employees at exactly 60, which this ogive cannot isolate. The official memo accepts 34/60×100≈56.67% and also 35/60×100≈58.33% as alternative graph-estimate routes. Preserve both pairs without asserting an exact count at the boundary.",
+      "memo_marks_total": 2,
+      "memo_marks": ["1: qualifying employee count 34, or the accepted alternative count 35", "1: corresponding percentage 56.67%, or the corresponding accepted alternative 58.33%"],
+      "official_method": "The memo prints two accepted graph-estimate routes: 34/60=56.67% and 35/60=58.33%. Since N−CF(60) is the strict-above complement under the cumulative convention and the graph does not separately identify exact-60 observations, do not infer an exact raw-data count for the inclusive wording. Mark either memo-approved pair consistently.",
+      "acceptable_alternative_methods": ["The official memo explicitly accepts 34 employees and 56.67%.", "The official memo also explicitly accepts 35 employees and 58.33%.", "The count and percentage must be a consistent pair; do not combine 34 with 58.33% or 35 with 56.67%."],
+      "conceptual_explanation": "An ogive's cumulative frequency at 60 minutes counts employees up to the threshold; its complement is strictly above 60. The question includes exactly 60 minutes, but the graph does not reveal a separate exact-boundary count. For this estimated graph question, retain the two pairs explicitly accepted by the memo rather than inferring an underlying raw-data count.",
+      "hint_ladder": ["At x=60 minutes, what cumulative count is shown on the original raster?", "Check the boundary wording: N−CF(60) is the strict-above complement, and the ogive cannot isolate exact-60 cases.", "The memo accepts either 34/60=56.67% or 35/60=58.33%; keep each count paired with its percentage."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, Question 2 row in diagnostic_errors_v9.csv; the processed row's subquestion_ref is blank, but its wording names the one-hour ogive reading.",
+        "summary": "The report says candidates could read 26 at one hour but did not subtract it from the total 60; some instead treated 65 as the total. A separate suggestion explains that 26 is the number taking up to 60 minutes, not the number taking exactly 60 minutes. Separately, the original wording 'an hour or more' includes exact-60 cases, while the ogive does not isolate them; the official memo resolves marking by accepting two estimate pairs.",
+        "page_reference_status": "not recorded in processed row",
+        "hypothetical_example": "Using 65−26 or reporting 26% confuses the vertical scale with the total number of employees.",
+        "example_status": "educator-authored hypothetical, not observed learner work",
+        "correction": "Use only the two count-percentage pairs accepted by the memo. Explain that 60−CF(60) is a strict-above complement; do not claim that the graph determines the exact number at or above 60 or invent an exact-boundary count."
+      },
+      "answer_book_layout": ["At 60 minutes, source raster reads CF≈26", "Memo-approved pair: 34 employees; 34/60×100=56.67%", "Memo-approved alternative pair: 35 employees; 35/60×100=58.33%", "The graph does not establish the number of employees exactly at 60 minutes; do not combine the pairs or claim exact underlying counts."],
+      "teaching_objective_ids": ["TO_2024_P2_Q2_2_5_PERCENTAGE_V1"],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2024_P2_p04.png",
+      "variant_pool_file": "data/processed/tutor/variant_pools/2024_P2_Q2.5_pool.json"
+    },
+    "2.6": {
+      "question_id": "2024_P2_Q2.6",
+      "skill_id": "stats.interval",
+      "question_text": "For each 20-minute interval, or part of one, above 60 minutes of travel, an employee may work 30 minutes from home. If travel takes 110 minutes, calculate the work-from-home time allowed.",
+      "expected": "3 intervals; 90 minutes (1.5 hours).",
+      "demonstration": "Time above one hour=110−60=50 minutes. Number of 20-minute intervals or parts=ceil(50/20)=ceil(2.5)=3. Work-from-home time=3×30=90 minutes=1.5 hours.",
+      "memo_marks_total": 2,
+      "memo_marks": ["1: number of intervals=3", "1: 3×30=90 minutes or 1.5 hours"],
+      "official_method": "Subtract 60 minutes, count each complete 20-minute interval and any remaining part as another interval, then multiply the interval count by 30 minutes. The memo accepts 90 minutes or 1.5 hours.",
+      "acceptable_alternative_methods": ["Use the ceiling function: ceil((110−60)/20)=3, then multiply by 30 minutes.", "State 90 minutes or the equivalent 1.5 hours."],
+      "conceptual_explanation": "'Or part thereof' means a remainder still counts as a whole interval for this rule. Fifty minutes above an hour contains two full 20-minute intervals and part of a third, so the count is three, not 2.5.",
+      "hint_ladder": ["How many minutes are above 60?", "Divide by 20 and round up because any part of an interval counts.", "50/20=2.5, so count 3 intervals; 3×30=90 minutes."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, Q2.6 row in diagnostic_errors_v9.csv",
+        "summary": "The report identifies 2.5×30=75 minutes as a common error from ignoring 'part thereof'. It also says some wrote 110−20=90 without understanding the rule; the report says that unsupported route did not receive marks.",
+        "page_reference_status": "not recorded in processed row",
+        "hypothetical_example": "2.5×30=75 minutes fails to count the partial third 20-minute interval.",
+        "example_status": "The incorrect 75-minute response is reported by the diagnostic; the displayed arithmetic is an explanatory reconstruction of that reported error.",
+        "correction": "Subtract the one-hour threshold, round the interval count up, and show that count before multiplying by 30."
+      },
+      "answer_book_layout": ["110−60=50 minutes above one hour", "Number of intervals=ceil(50/20)=3", "Time allowed=3×30=90 minutes=1.5 hours"],
+      "teaching_objective_ids": ["TO_2024_P2_Q2_2_6_INTERVAL_APPLICATION_V1"],
+      "diagram_status": "not required; use the written interval rule",
+      "variant_pool_file": "data/processed/tutor/variant_pools/2024_P2_Q2.6_pool.json"
+    }
+  }
+}

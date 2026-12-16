@@ -1,0 +1,35 @@
+{
+  "objective_id": "TO_2024_P2_Q9_9_2_CYCLIC_PROOF_V1",
+  "skill_id": "euclidean.cyclic_quad",
+  "question_id": "2024_P2_Q9.2",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "9",
+    "subquestion_ref": "9.2",
+    "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "Candidates reportedly asserted C2=A1 without proving it, reversed A1=(1/2)B, or assumed AC was a diameter and D=90 degrees."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "DBE evidence is aggregate qualitative reporting. Any response example or probe is hypothetical educator-authored practice, not an observed individual response. No active misconception trigger is asserted.",
+  "lesson": {
+    "concept": "Build a Euclidean proof by deriving equal angles before concluding equal opposite sides.",
+    "why": "A side equality follows only after the angles opposite those sides in triangle ACD have been shown equal.",
+    "example": {
+      "problem": "Suppose A1=33 degrees, A2=50 degrees and C1=83 degrees, with A1=(1/2)B.",
+      "work": ["B=2A1=66 degrees.", "D=180-66=114 degrees because opposite angles of the cyclic quadrilateral are supplementary.", "In triangle ACD, C2=180-33-114=33 degrees.", "Thus C2=A1, so AD=DC because equal angles have equal opposite sides."],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "If A1=35 degrees and A1=(1/2)B, what is B? What further result is needed before concluding AD=DC?",
+      "hint": "Double A1 to find B. Then derive C2 and compare it with A1.",
+      "expected": "B=70 degrees; derive C2=35 degrees, then equal opposite angles in triangle ACD imply AD=DC."
+    }
+  },
+  "learner_message": "Show how C2 becomes equal to A1. Only then use equal angles and opposite sides in triangle ACD."
+}

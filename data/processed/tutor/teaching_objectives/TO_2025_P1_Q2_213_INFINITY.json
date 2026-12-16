@@ -1,0 +1,38 @@
+{
+  "objective_id": "TO_2025_P1_Q2_213_INFINITY_V1",
+  "skill_id": "sequences.gp.sum_infinity",
+  "question_id": "2025_P1_Q2.1.3",
+  "trigger_misconception": "M_SEQ_INFINITY",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2025,
+    "paper": "P1",
+    "question_number": "2",
+    "subquestion_ref": "2.1.3",
+    "source_section": "errors",
+    "error_class": "procedural",
+    "source_page_number": null,
+    "page_reference_status": "not_recorded_in_v9_row"
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The lesson addresses the documented convergence-condition and finite-versus-infinite-sum errors. The v9 row does not record an exact source page, so no page is inferred. Root causes remain hypotheses.",
+  "lesson": {
+    "concept": "A geometric series has a sum to infinity only when -1 < r < 1. Then S∞ = a/(1-r).",
+    "why": "A finite-sum formula includes a last term and an exponent n. It does not give the sum of an infinite series.",
+    "example": {
+      "problem": "Find the sum to infinity of 8 - 4 + 2 - 1 + ... .",
+      "work": [
+        "a=8 and r=-4/8=-1/2.",
+        "Check convergence: |r|=1/2<1.",
+        "S∞=8/(1-(-1/2))=8/(3/2)=16/3."
+      ]
+    },
+    "probe": {
+      "problem": "Can 6 + 12 + 24 + ... have a sum to infinity? State the ratio and condition.",
+      "hint": "Check whether the absolute value of the common ratio is less than 1.",
+      "expected": "No. r=2, so |r| is not less than 1."
+    }
+  },
+  "learner_message": "First check whether |r|<1. If it is, use S∞=a/(1-r); do not use the finite-sum formula for an infinite series."
+}

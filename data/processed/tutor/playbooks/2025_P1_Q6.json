@@ -1,67 +1,106 @@
 {
   "question_id": "2025_P1_Q6",
-  "foundation_text": "Walls vs Symmetry. Asymptotes are walls. Symmetry lines cut through the centre.",
+  "foundation_text": "Keep p's sign consistent with the vertical asymptote x=-p. The hyperbola centre is (-p;q); its symmetry axes pass through that centre.",
   "acronym_strip": [],
   "subquestions": {
     "6.1": {
-      "variant_question": "x-intercept of g in terms of p.",
-      "demonstration": "Set g(x)=0. Solve for x.",
+      "variant_question": "Write the coordinates of the x-intercept of g in terms of p, given that g and the vertical asymptote x=-p meet at the x-axis.",
+      "demonstration": "At the x-axis, y=0. The vertical asymptote is x=-p, so their intersection is (-p;0). Since g passes through that point, its x-intercept is (-p;0).",
       "memo_marks": [
-        "1 mark for x = ..."
+        "1 mark for (-p;0)"
       ],
-      "fast_path": "Just set y=0 and solve.",
-      "fatal_error": "DBE says: Candidates give the y-intercept or forget 'in terms of p'.",
+      "fast_path": "The vertical asymptote is x=-p and its intersection with g lies on y=0.",
+      "fatal_error": "The DBE diagnostic reports candidates writing (p;0) instead of (-p;0).",
       "answer_book_layout": [
-        "0 = x + c",
-        "x = -c",
-        "_________________________",
-        "Final Answer: (-c ; 0)"
+        "Vertical asymptote x=-p",
+        "At the x-axis y=0",
+        "Final Answer: (-p;0)"
       ],
-      "hack": "Set y=0.",
-      "trap": "Forgetting 'in terms of p'.",
-      "presentation": "Give coordinates."
+      "hack": "Keep the negative sign in x=-p.",
+      "trap": "Changing -p to p when writing coordinates.",
+      "presentation": "Write x first, then zero.",
+      "question_id": "2025_P1_Q6.1",
+      "skill_id": "functions.hyperbola.intercept",
+      "expected_answer": "(-p;0)",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q6_1_X_INTERCEPT_SIGN"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p07.png",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "6",
+        "subquestion_ref": "6.1",
+        "source_section": "errors"
+      }
     },
     "6.2": {
-      "variant_question": "Equation of f.",
-      "demonstration": "Walls: x=-3 -> p=-3, y=2 -> q=2. Point (1;4) -> a=8.",
+      "variant_question": "Given g(x)=x+c and f(x)=a/(x+p)+q, use the stated asymptote intersections and the intersections at x=0 and x=3 to determine a, q and f.",
+      "demonstration": "The vertical asymptote is x=-p. Since it meets g on the x-axis, g(-p)=0, so c=p. At x=1, g meets the horizontal asymptote: q=g(1)=1+c. At x=0, f=g gives a/p+q=c, hence a=-p. At x=3, f=g gives p=-2. Therefore c=-2, a=2, q=-1 and f(x)=2/(x-2)-1.",
       "memo_marks": [
-        "1 mark p",
-        "1 mark q",
-        "1 mark a"
+        "1 mark for q=1+c",
+        "1 mark for f(x)=a/(x+c)+1+c",
+        "1 mark for solving a=2 and c=-2",
+        "1 mark for q=-1",
+        "1 mark for f(x)=2/(x-2)-1"
       ],
-      "fast_path": "Walls give p and q. Point gives a.",
-      "fatal_error": "DBE says: Candidates mix up the sign of p. If wall is x=-3, bracket is (x+3).",
+      "fast_path": "Translate each graph condition into an equation before solving; do not assume unknown point coordinates.",
+      "fatal_error": "The DBE diagnostic reports assuming the x-coordinate of another point on g is 1, and difficulty forming and solving the equations.",
       "answer_book_layout": [
-        "Vertical asymptote: x = -3 => p = -3",
-        "Horizontal asymptote: y = 2 => q = 2",
-        "y = a/(x + 3) + 2",
-        "4 = a/(1 + 3) + 2",
-        "a = 8",
-        "_________________________",
-        "Final Answer: f(x) = 8/(x + 3) + 2"
+        "From the x-axis/asymptote condition c=p",
+        "q=g(1)=1+c",
+        "At x=0, a/p+q=c",
+        "At x=3, a/(3+p)+q=3+c",
+        "Solve a=2 and c=-2; q=-1",
+        "Final Answer: f(x)=2/(x-2)-1"
       ],
-      "hack": "Walls give p and q.",
-      "trap": "Sign error in (x+p).",
-      "presentation": "State p and q first."
+      "hack": "Convert every stated intersection into an equation at its actual x-coordinate.",
+      "trap": "Reusing x=1 for another point or switching p's sign.",
+      "presentation": "Show the coordinate conditions and solve them simultaneously.",
+      "question_id": "2025_P1_Q6.2",
+      "skill_id": "functions.hyperbola.equation",
+      "expected_answer": "a=2; q=-1; f(x)=2/(x-2)-1",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q6_2_INTERSECTION_EQUATIONS"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p07.png",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "6",
+        "subquestion_ref": "6.2",
+        "source_section": "errors"
+      }
     },
     "6.3": {
-      "variant_question": "Transformation to symmetry.",
-      "demonstration": "Identify centre (p;q), identify symmetry line, describe translation.",
+      "variant_question": "Describe a translation of g that makes it an axis of symmetry of f and causes it to intersect f at two points.",
+      "demonstration": "For f(x)=2/(x-2)-1, the centre is (2;-1). The slope-1 axis of symmetry is y=x-3. Since g(x)=x-2, translating g down 1 unit gives y=x-3; translating it right 1 unit gives the same line. It intersects the hyperbola twice.",
       "memo_marks": [
-        "1 mark for translation description"
+        "2 marks for translating g 1 unit down or 1 unit right"
       ],
-      "fast_path": "It's always a translation onto the line y = x + c.",
-      "fatal_error": "DBE says: Candidates use vague language like 'shift it' or move it onto an asymptote instead of a symmetry line.",
+      "fast_path": "Find the hyperbola centre, write the slope-1 symmetry axis, then compare its intercept with g.",
+      "fatal_error": "Do not move g onto an asymptote; the target is a symmetry axis that cuts the hyperbola twice.",
       "answer_book_layout": [
-        "Centre is (p; q)",
-        "Symmetry line passes through centre",
-        "Translate g by ... units to lie on the symmetry line",
-        "_________________________",
-        "Final Answer: Translate g by ..."
+        "Centre of f is (2;-1)",
+        "Relevant symmetry axis is y=x-3",
+        "Translate g(x)=x-2 down 1 or right 1",
+        "Final Answer: 1 unit down or 1 unit right"
       ],
-      "hack": "Name the move so g lands on the symmetry line.",
-      "trap": "Using vague language.",
-      "presentation": "Say exactly how g moves."
+      "hack": "A horizontal line move and an equal vertical move can produce the same parallel line.",
+      "trap": "Vague 'shift it' wording or selecting an asymptote instead of an axis of symmetry.",
+      "presentation": "Name the direction and exact distance.",
+      "question_id": "2025_P1_Q6.3",
+      "skill_id": "functions.hyperbola.translation",
+      "expected_answer": "Translate g 1 unit down or 1 unit right.",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q6_3_SYMMETRY_TRANSLATION"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p07.png"
     }
   }
 }

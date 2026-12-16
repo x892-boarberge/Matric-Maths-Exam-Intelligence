@@ -1,98 +1,6 @@
 {
-  "stem": "ABC with BA produced to E. AD || EF. CF/FB = 2/5, CG/GA = 3/2. Second part: two circles.",
+  "stem": "11.1: In triangle ABC, BA is produced to E; F and D lie on BC; AD is parallel to EF; AC and EF intersect at G; CF/FB=2/5 and CG/GA=3/2. 11.2: WVZR is cyclic; RZ is produced to Q; QS is tangent to the circle at S; WV is produced to E on ZQ; RW produced meets ZV produced at P; PQ is parallel to WE; RS and ZS are drawn.",
   "diagram": "triangle_proportion",
-  "diagram_spec": {
-    "points": {
-      "A": [
-        0,
-        3
-      ],
-      "B": [
-        4,
-        0
-      ],
-      "C": [
-        -2,
-        -1
-      ],
-      "E": [
-        -2,
-        4.5
-      ],
-      "D": [
-        1.143,
-        -0.476
-      ],
-      "F": [
-        -0.286,
-        -0.714
-      ],
-      "G": [
-        -0.91,
-        1.18
-      ]
-    },
-    "segments": [
-      [
-        "A",
-        "B"
-      ],
-      [
-        "A",
-        "C"
-      ],
-      [
-        "B",
-        "C"
-      ],
-      [
-        "E",
-        "A"
-      ],
-      [
-        "A",
-        "D"
-      ],
-      [
-        "E",
-        "F"
-      ],
-      [
-        "G",
-        "C"
-      ]
-    ],
-    "parallel_marks": [
-      [
-        "A",
-        "D"
-      ],
-      [
-        "E",
-        "F"
-      ]
-    ],
-    "ticks": [
-      [
-        "C",
-        "F",
-        1
-      ],
-      [
-        "F",
-        "B",
-        1
-      ]
-    ],
-    "xlim": [
-      -3,
-      5
-    ],
-    "ylim": [
-      -2,
-      5.5
-    ]
-  },
   "subquestions": [
     {
       "n": "11.1.1",
@@ -104,9 +12,9 @@
       "expected_fn": "2/3",
       "steps": [
         {
-          "s": "FD/CF = GA/CA",
-          "r": "prop theorem; AD || EF",
-          "mark": "S/R"
+          "s": "FD/CF = GA/CG",
+          "r": null,
+          "mark": "S"
         },
         {
           "s": "FD/CF = 2/3",
@@ -122,25 +30,25 @@
       "marks": 4,
       "skill_id": "geometry.proportion",
       "type": "proof",
-      "expected_fn": "BA/EA = 7/5",
+      "expected_fn": "BA/EA = 11/4",
       "steps": [
         {
-          "s": "FD = 2/3 CF",
+          "s": "FD = (4/3)x",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "FD = 4/3 x",
+          "s": "BA/EA = BD/FD",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "BA/EA = 7/5",
-          "r": "prop theorem; AD || EF",
-          "mark": "S/R"
+          "s": "BA/EA = (BF - FD)/FD = (5x - (4/3)x)/((4/3)x)",
+          "r": "substitution",
+          "mark": "S"
         },
         {
-          "s": "Answer",
+          "s": "BA/EA = 11/4",
           "r": null,
           "mark": "S"
         }
@@ -162,29 +70,28 @@
       "expected_fn": "9/16",
       "steps": [
         {
-          "s": "GFDA = ACD - GCF",
+          "s": "Area(GFDA) = Area(ACD) - Area(GCF)",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "Area GCF = (1/2)(GC)(CF)sin C",
+          "s": "Area(GCF) = (1/2)(GC)(CF)sin C",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "Area ACD = (1/2)(AC)(CD)sin C",
+          "s": "Area(GFDA) = (1/2)(AC)(CD)sin C - (1/2)(GC)(CF)sin C",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "Ratio = 9/16",
-          "r": null,
+          "s": "Area(GCF)/Area(GFDA) = 9/16",
+          "r": "substitute the proportional side lengths and simplify",
           "mark": "S"
         }
       ],
       "given_from": [
-        "11.1.1",
-        "11.1.2"
+        "11.1.1"
       ],
       "requires_skills": [
         "geometry.proportion"
@@ -192,60 +99,43 @@
     },
     {
       "n": "11.2.1",
-      "prompt_template": "Prove PQ/QR = QZ/QR (or related).",
+      "prompt_template": "Prove, with reasons, that PR = PW x QR / QE.",
       "ranges": {},
-      "marks": 1,
-      "skill_id": "geometry.similarity",
+      "marks": 2,
+      "skill_id": "geometry.proportion",
       "type": "proof",
-      "expected_fn": "see memo",
+      "expected_fn": "PR = PW x QR / QE",
       "steps": [
         {
-          "s": "QE/PR = QW/PR",
-          "r": "prop theorem; PQ || WE",
-          "mark": "S/R"
+          "s": "QE/QR = PW/PR",
+          "r": null,
+          "mark": "S"
+        },
+        {
+          "s": "QE/QR = PW/PR, which rearranges to PR = PW x QR / QE",
+          "r": "proportionality theorem; PQ || WE",
+          "mark": "R"
         }
       ],
-      "given_from": [
-        "11.1.1",
-        "11.1.2",
-        "11.1.3"
-      ],
-      "requires_skills": [
-        "geometry.proportion",
-        "geometry.area_ratio"
-      ]
+      "given_from": [],
+      "requires_skills": []
     },
     {
       "n": "11.2.2",
-      "prompt_template": "Prove PQ^2 = RQ.QZ.",
+      "prompt_template": "If triangle PQZ is similar to triangle RQP, then show that PQ^2 = RQ x QZ.",
       "ranges": {},
-      "marks": 3,
+      "marks": 1,
       "skill_id": "geometry.similarity",
       "type": "proof",
       "expected_fn": "PQ^2 = RQ.QZ",
       "steps": [
         {
-          "s": "PQ/QR = QZ/QR",
+          "s": "PQ/RQ = QZ/QP; therefore PQ^2 = RQ x QZ",
           "r": "triangle PQZ ||| triangle RQP",
-          "mark": "S/R"
-        },
-        {
-          "s": "QS^2 = QZ.QR",
-          "r": null,
-          "mark": "S"
-        },
-        {
-          "s": "PQ^2 = RQ.QZ",
-          "r": null,
           "mark": "S"
         }
       ],
-      "given_from": [
-        "11.1.1",
-        "11.1.2",
-        "11.1.3",
-        "11.2.1"
-      ],
+      "given_from": [],
       "requires_skills": [
         "geometry.proportion",
         "geometry.area_ratio",
@@ -268,22 +158,16 @@
         },
         {
           "s": "S1 = R2",
-          "r": "tan-chord theorem",
+          "r": "tangent-chord theorem",
           "mark": "S/R"
         },
         {
-          "s": "Z1 = QSR",
-          "r": "third angle of triangle",
-          "mark": "S"
+          "s": "Z1 = QSR; therefore triangle QSZ is similar to triangle QRS",
+          "r": "third angle of a triangle; AAA similarity criterion",
+          "mark": "S OR R"
         }
       ],
-      "given_from": [
-        "11.1.1",
-        "11.1.2",
-        "11.1.3",
-        "11.2.1",
-        "11.2.2"
-      ],
+      "given_from": [],
       "requires_skills": [
         "geometry.proportion",
         "geometry.area_ratio",
@@ -310,16 +194,12 @@
           "mark": "S"
         },
         {
-          "s": "PQ^2 = RQ.QZ -> PQ = QS",
+          "s": "PQ^2 = RQ.QZ = QS^2; since PQ and QS are positive lengths, PQ = QS",
           "r": null,
           "mark": "S"
         }
       ],
       "given_from": [
-        "11.1.1",
-        "11.1.2",
-        "11.1.3",
-        "11.2.1",
         "11.2.2",
         "11.2.3"
       ],
@@ -333,51 +213,42 @@
       "n": "11.2.5",
       "prompt_template": "Prove PW = QE.PZ / sqrt(RQ.QZ).",
       "ranges": {},
-      "marks": 5,
+      "marks": 4,
       "skill_id": "geometry.similarity",
       "type": "proof",
       "expected_fn": "PW = QE.PZ/sqrt(RQ.QZ)",
       "steps": [
         {
-          "s": "PQ/RQ = PZ/PR",
-          "r": "triangle PQZ ||| triangle RQP",
-          "mark": "S/R"
-        },
-        {
-          "s": "PR = QR.PZ/PQ",
-          "r": null,
+          "s": "PR = QR x PZ / PQ",
+          "r": "similar triangles PQZ and RQP",
           "mark": "S"
         },
         {
-          "s": "PR = PW.QR/QE",
-          "r": "proved earlier",
+          "s": "PR = PW x QR / QE",
+          "r": "use result 11.2.1",
           "mark": "S"
         },
         {
-          "s": "PW = QE.PZ/PQ",
-          "r": null,
+          "s": "PW = QE x PZ / PQ",
+          "r": "equate the expressions for PR and simplify",
           "mark": "S"
         },
         {
-          "s": "Substitute PQ = sqrt(RQ.QZ)",
+          "s": "PQ = sqrt(RQ x QZ) from 11.2.2",
           "r": null,
           "mark": "S"
         }
       ],
       "given_from": [
-        "11.1.1",
-        "11.1.2",
-        "11.1.3",
         "11.2.1",
-        "11.2.2",
-        "11.2.3",
-        "11.2.4"
+        "11.2.2"
       ],
       "requires_skills": [
         "geometry.proportion",
         "geometry.area_ratio",
         "geometry.similarity"
-      ]
+      ],
+      "source_note": "The authentic P2 memorandum (printed p. 26) allocates its fourth tick to PQ = sqrt(RQ x QZ), using 11.2.2. Substitution gives the requested final expression, but that final expression has no separate official tick."
     }
   ],
   "source": {
@@ -385,7 +256,17 @@
     "paper": "P2",
     "qnum": "11"
   },
-  "diagram_page": "2025_P2_p14.png",
-  "diagram_image": "data/processed/diagrams/pages/2025_P2_p14.png",
-  "diagram_crop": null
+  "diagram_page": "2025 Mathematics P2 original exam, printed pages 13-14.",
+  "diagram_image": "data/processed/ocr/pages/2025_nov_p2_exam_maths/page_13.png",
+  "diagram_crop": null,
+  "diagram_images_by_subquestion": {
+    "11.1.1": "data/processed/ocr/pages/2025_nov_p2_exam_maths/page_13.png",
+    "11.1.2": "data/processed/ocr/pages/2025_nov_p2_exam_maths/page_13.png",
+    "11.1.3": "data/processed/ocr/pages/2025_nov_p2_exam_maths/page_13.png",
+    "11.2.1": "data/processed/ocr/pages/2025_nov_p2_exam_maths/page_14.png",
+    "11.2.2": "data/processed/ocr/pages/2025_nov_p2_exam_maths/page_14.png",
+    "11.2.3": "data/processed/ocr/pages/2025_nov_p2_exam_maths/page_14.png",
+    "11.2.4": "data/processed/ocr/pages/2025_nov_p2_exam_maths/page_14.png",
+    "11.2.5": "data/processed/ocr/pages/2025_nov_p2_exam_maths/page_14.png"
+  }
 }

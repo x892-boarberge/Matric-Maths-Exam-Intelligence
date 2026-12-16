@@ -9,10 +9,13 @@
       "skill_id": "calculus.first_principles",
       "expected_fn": "f'(x) = 2x + 1",
       "steps": [
-        "f(x+h) = (x+h)^2 + (x+h) = x^2 + 2xh + h^2 + x + h",
-        "f(x+h) - f(x) = 2xh + h^2 + h",
-        "[f(x+h) - f(x)]/h = 2x + h + 1",
-        "As h -> 0: f'(x) = 2x + 1."
+        "f(x+h)=(x+h)^2+(x+h)=x^2+2xh+h^2+x+h.",
+        "f(x+h)-f(x)=(x^2+2xh+h^2+x+h)-(x^2+x)=2xh+h^2+h.",
+        "[f(x+h)-f(x)]/h=2x+h+1 for h!=0.",
+        "As h->0, f'(x)=2x+1."
+      ],
+      "teaching_objective_ids": [
+        "TO_2022_P1_Q7_1_FIRST_PRINCIPLES"
       ]
     },
     {
@@ -23,13 +26,17 @@
       "skill_id": "calculus.derivative",
       "expected_fn": "f'(x) = 10x^4 - 12x^3 + 8",
       "steps": [
-        "Differentiate term by term."
+        "Differentiate termwise: 2x^5->10x^4, -3x^4->-12x^3, and 8x->8.",
+        "Therefore f'(x)=10x^4-12x^3+8."
       ],
       "given_from": [
         "7.1"
       ],
       "requires_skills": [
         "calculus.first_principles"
+      ],
+      "teaching_objective_ids": [
+        "TO_2022_P1_Q7_2_POWER_RULE"
       ]
     },
     {
@@ -38,12 +45,12 @@
       "ranges": {},
       "marks": 4,
       "skill_id": "calculus.cubic",
-      "expected_fn": "x > -1",
+      "expected_fn": "g is concave up for x > -1",
       "steps": [
-        "g'(x) = 3ax^2 + 6x + b",
-        "g''(x) = 6ax + 6",
-        "Minimum gradient at x = -1 means g''(-1) = 0: -6a + 6 = 0, a = 1.",
-        "Concave up when g''(x) > 0: 6x + 6 > 0, x > -1."
+        "g'(x)=3ax^2+6x+b and g''(x)=6ax+6.",
+        "The gradient g' has a minimum at x=-1, so g''(-1)=0: -6a+6=0 and a=1.",
+        "Then g''(x)=6x+6; concavity is up where g''(x)>0.",
+        "6x+6>0, so x>-1."
       ],
       "given_from": [
         "7.1",
@@ -52,12 +59,27 @@
       "requires_skills": [
         "calculus.first_principles",
         "calculus.derivative"
+      ],
+      "teaching_objective_ids": [
+        "TO_2022_P1_Q7_3_GRADIENT_AND_CONCAVITY"
       ]
     }
   ],
   "source": {
     "year": 2022,
     "paper": "P1",
-    "qnum": "7"
-  }
+    "qnum": "7",
+    "exam_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "exam_pages": [
+      7
+    ],
+    "memo_pages": [
+      15
+    ],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A",
+    "content_status": "draft_formative_only"
+  },
+  "content_state": "draft_formative_only"
 }

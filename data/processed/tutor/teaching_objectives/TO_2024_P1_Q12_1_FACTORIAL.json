@@ -1,0 +1,34 @@
+{
+  "objective_id": "TO_2024_P1_Q12_1_FACTORIAL_V1",
+  "skill_id": "probability.counting",
+  "question_id": "2024_P1_Q12.1",
+  "trigger_misconception": "M_2024_P1_Q12_FACTORIAL_FOR_CHOICES",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The rule fires only when factorial notation is visible in the learner's code-counting working. The DBE row documents factorial use; it does not establish an individual learner's underlying cause.",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2024,
+    "paper": "P1",
+    "question_number": "12",
+    "subquestion_ref": "12.1",
+    "source_section": "errors",
+    "error_class": "procedural",
+    "page_reference_status": "not_recorded_in_v9_row",
+    "documented_error_summary": "Some responses applied factorials to the number of choices for each code position."
+  },
+  "lesson": {
+    "concept": "For a code, count the allowed choices in each position and multiply the counts.",
+    "why": "A factorial counts arrangements of a group of distinct objects. Here each slot has a choice count; the code is built one slot at a time.",
+    "example": {
+      "problem": "A three-character code is letter-digit-letter, with repetition allowed.",
+      "work": ["26 choices, then 10, then 26.", "26 x 10 x 26 = 6 760."]
+    },
+    "probe": {
+      "problem": "An alphabet has 8 letters. How many two-letter codes are possible if letters cannot repeat?",
+      "hint": "Count choices for the first position, then the second.",
+      "expected": "8 x 7 = 56"
+    }
+  },
+  "learner_message": "For this code, count choices in each position and multiply them. Factorials are not used for a slot's number of choices."
+}

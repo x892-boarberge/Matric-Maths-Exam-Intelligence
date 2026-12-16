@@ -337,6 +337,9 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
   var kbEl = document.getElementById("kb");
   var actsEl = document.getElementById("acts");
   var resultEl = document.getElementById("result");
+  var pendingAttemptId = null;
+  var pendingSubmissionFingerprint = null;
+  var gradeRequestInFlight = false;
   var sbcEl = document.getElementById("sbc");
   var sbcWrap = document.getElementById("sbcWrap");
   var targetHint = document.getElementById("targetHint");
@@ -540,7 +543,18 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
     }
   }
 
+  function newAttemptId() {
+    if (!window.crypto || !window.crypto.getRandomValues) return null;
+    if (window.crypto.randomUUID) return window.crypto.randomUUID();
+    var bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    return Array.prototype.map.call(bytes, function (value) {
+      return value.toString(16).padStart(2, "0");
+    }).join("");
+  }
+
   function submit() {
+  if (gradeRequestInFlight) return;
   var steps = [];
   state.fields.forEach(function (item) {
     var lx = item.field.latex();
@@ -551,6 +565,18 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
     sbc_message: sbcEl.value.trim(),
     tab_used: state.tab
   };
+  var fingerprint = JSON.stringify([payload.learner_lines_latex, payload.sbc_message]);
+  if (fingerprint !== pendingSubmissionFingerprint) {
+    pendingSubmissionFingerprint = fingerprint;
+    pendingAttemptId = newAttemptId();
+  }
+  if (!pendingAttemptId) {
+    resultEl.classList.add("shown");
+    resultEl.innerHTML = "<div class='label'>submission unavailable</div>";
+    return;
+  }
+  payload.attempt_id = pendingAttemptId;
+  gradeRequestInFlight = true;
 
   resultEl.classList.add("shown");
   resultEl.innerHTML = "<div class='label'>grading…</div>";
@@ -564,6 +590,10 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
   .then(function (wrapped) {
     var res = wrapped.body;
     var out = [];
+    if (wrapped.ok && !res.error) {
+      pendingAttemptId = null;
+      pendingSubmissionFingerprint = null;
+    }
 
     // If the server returned an error, show it clearly and stop.
     if (!wrapped.ok || res.error) {
@@ -707,6 +737,9 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
   .catch(function (err) {
     resultEl.innerHTML = "<div class='label'>server error</div><pre>" +
                          String(err) + "</pre>";
+  })
+  .finally(function () {
+    gradeRequestInFlight = false;
   });
 }
 

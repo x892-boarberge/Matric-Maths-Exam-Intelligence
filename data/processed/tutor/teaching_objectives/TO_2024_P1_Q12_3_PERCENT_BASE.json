@@ -1,0 +1,34 @@
+{
+  "objective_id": "TO_2024_P1_Q12_3_PERCENT_BASE_V1",
+  "skill_id": "probability.counting",
+  "question_id": "2024_P1_Q12.3",
+  "trigger_misconception": "M_2024_P1_Q12_PERCENT_DENOMINATOR",
+  "authoring_provenance": "educator_hypothesis_informed_by_dbe_diagnostic",
+  "authoring_note": "The DBE report notes percentage-increase difficulty but does not specify this denominator error. This lesson is an educator-authored hypothesis selected only from the visible formula (new-old)/new.",
+  "dbe_source": {
+    "source_label": "DBE diagnostic context",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2024,
+    "paper": "P1",
+    "question_number": "12",
+    "subquestion_ref": "12.3",
+    "source_section": "errors",
+    "error_class": "conceptual",
+    "page_reference_status": "not_recorded_in_v9_row",
+    "documented_error_summary": "The report notes difficulty calculating the percentage increase; it does not identify the denominator used by an individual learner."
+  },
+  "lesson": {
+    "concept": "Percentage increase is measured relative to the old count: (new - old) / old x 100%.",
+    "why": "The old count is the starting amount. Dividing by the new count answers a different question and understates the increase.",
+    "example": {
+      "problem": "A count rises from 40 to 60.",
+      "work": ["Increase = 60 - 40 = 20.", "Percentage increase = 20 / 40 x 100 = 50%."]
+    },
+    "probe": {
+      "problem": "A count rises from 80 to 100. What is the percentage increase?",
+      "hint": "Use the old count, 80, as the denominator.",
+      "expected": "25%"
+    }
+  },
+  "learner_message": "Your formula divides by the new count. For percentage increase, divide the increase by the old count."
+}

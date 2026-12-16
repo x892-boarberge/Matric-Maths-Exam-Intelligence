@@ -1,0 +1,97 @@
+{
+  "question_id": "2021_P1_Q4",
+  "question_version": "2021-11-P1-Q4-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "assessment_eligibility": "formative_only",
+  "formal_mastery_eligible": false,
+  "mathematical_verification": "Author recomputed the arithmetic-sequence terms and sums, both sigma expansions, the cancellation result, and each official mark subtotal against the original DBE paper and memo. Independent QA and runtime scoring remain pending.",
+  "source": {
+    "exam_file": "data/raw/exams/2021_nov_p1_exam_maths.pdf",
+    "exam_printed_pages": [4],
+    "memo_file": "data/raw/memos/2021_nov_p1_memo_maths.pdf",
+    "memo_printed_pages": [6],
+    "exam_sha256": "C8ED5E69B594C2FA82A2F2377BA449BDAB55FDB5CC2401BB02C35A7632B330E5",
+    "memo_sha256": "F7200245C6DC0EA0B22489EAC95F2AE7977E55D4877D9788291DA5FF6ECF4610",
+    "diagnostic_source": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "official_exam_url": "https://www.education.gov.za/Portals/0/CD/2021NovemberExamPapers/Non-Languages%20Nov%202021%20PDF/Mathematics/Mathematics%20P1%20Nov%202021%20Eng.pdf?ver=2022-01-19-064250-000",
+    "official_memo_url": "https://www.education.gov.za/LinkClick.aspx?fileticket=LJo4MZ4DRZM%3D&forcedownload=true&mid=10135&portalid=0&tabid=2922"
+  },
+  "question_marks_source_total": 10,
+  "foundation_text": "The pattern 5; 7; 9; ... is arithmetic with first term a=5 and constant difference d=2. Distinguish a term T_n from the sum S_n. Sigma notation denotes addition of its terms, and the bounds determine the first and last terms.",
+  "acronym_strip": [
+    {"code": "TERM", "meaning": "T_n is one term at position n: a+(n-1)d."},
+    {"code": "SUM", "meaning": "S_n adds n terms: n/2[2a+(n-1)d]."},
+    {"code": "SIGMA", "meaning": "Expand the expression at each integer index from the lower bound through the upper bound, and join terms with plus signs."}
+  ],
+  "subquestions": {
+    "4.1": {
+      "question_id": "2021_P1_Q4.1",
+      "official_question": "Consider the linear pattern 5; 7; 9; ... Determine T_51.",
+      "skill_id": "sequences.ap",
+      "expected": "T_51=105",
+      "demonstration": "The first term is a=5 and the common difference is d=7-5=2. Use T_n=a+(n-1)d: T_51=5+(51-1)(2)=5+100=105.",
+      "official_memo_methods": ["Identify a=5 and d=2; substitute into T_n=a+(n-1)d; state T_51=105."],
+      "memo_marks": ["1 mark: a=5 and d=2", "1 mark: correct formula/substitution for T_51", "1 mark: T_51=105"],
+      "marks": 3,
+      "mathematically_valid_routes_not_explicitly_shown_in_memo": ["A correctly justified direct pattern calculation reaching the 51st term is mathematically valid; the memo's displayed route is the arithmetic-term formula."],
+      "hints": ["What is added each time to move from one term to the next?", "Use the first term and common difference in T_n=a+(n-1)d.", "Substitute n=51, a=5 and d=2, then simplify."],
+      "dbe_diagnostic": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1397, "documented_error": "The DBE report says a small minority used incorrect formulas in Q4.1 and Q4.2.", "use_boundary": "This report does not identify a particular wrong formula. Diagnose formula selection only when the learner's written formula or substitution is visible; an incorrect number alone is insufficient."},
+      "diagnosis_contract": {"correct_transformation": "Read a=5 and d=2, distinguish a single term from a sum, and use T_51=a+50d.", "incorrect_transformation": "A visible use of the sum formula for a single term, or using 51d without accounting for the first term, is an observed procedural error.", "missing_evidence": "A value without working is correct or incorrect evidence about the answer only; it does not show which formula was used.", "alternative_method": "A direct calculation using the same repeated difference is mathematically valid; do not claim an unlisted method has an approved runtime marking route.", "possible_foundation_probe": "Ask the learner to identify a, d and n in a short arithmetic sequence, then say whether the task asks for T_n or S_n."},
+      "teaching_objective_ids": ["TO_2021_P1_Q4_4_1_AP_TERM_V1"],
+      "diagram_status": "not_required"
+    },
+    "4.2": {
+      "question_id": "2021_P1_Q4.2",
+      "official_question": "Calculate the sum of the first 51 terms of 5; 7; 9; ...",
+      "skill_id": "sequences.ap",
+      "expected": "S_51=2805",
+      "demonstration": "Here a=5, d=2 and n=51. Use S_n=n/2[2a+(n-1)d]: S_51=51/2[2(5)+(51-1)(2)]=51/2(10+100)=51/2(110)=2805.",
+      "official_memo_methods": ["Substitute a=5, d=2 and n=51 into the arithmetic-series sum formula and evaluate."],
+      "memo_marks": ["1 mark: correct substitution into the sum formula", "1 mark: S_51=2805"],
+      "marks": 2,
+      "mathematically_valid_routes_not_explicitly_shown_in_memo": ["Using S_n=n/2(a+T_n) with the correctly established T_51=105 gives the same sum. This equivalent route is mathematically valid; runtime marking is not certified here."],
+      "hints": ["This asks for a sum, not one term.", "Use S_n=n/2[2a+(n-1)d] with n=51.", "Check the bracket is 110 before multiplying by 51/2."],
+      "dbe_diagnostic": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1397, "documented_error": "The DBE report says a small minority used incorrect formulas in Q4.1 and Q4.2.", "use_boundary": "No specific formula error is named. Attribute a term-versus-sum confusion only when the visible setup supports it."},
+      "diagnosis_contract": {"correct_transformation": "Select the arithmetic-series sum formula and use 51 terms, a=5 and d=2.", "incorrect_transformation": "A visible substitution into T_n when S_51 is requested is a term-versus-sum error; a wrong sum alone does not establish it.", "missing_evidence": "A final total without working cannot identify the chosen formula or parameter substitution.", "alternative_method": "The endpoint formula n(a+T_n)/2 is mathematically equivalent when T_51 is correctly obtained; its marking treatment is not activated.", "possible_foundation_probe": "Give a short sequence and ask for both T_5 and S_5, requiring the learner to explain the difference."},
+      "teaching_objective_ids": ["TO_2021_P1_Q4_4_2_AP_SUM_V1"],
+      "diagram_status": "not_required"
+    },
+    "4.3": {
+      "question_id": "2021_P1_Q4.3",
+      "official_question": "Write the expansion of sum from n=1 to 5000 of (2n+3), showing only the first three terms and the last term.",
+      "skill_id": "sequences.ap",
+      "expected": "5+7+9+...+10003",
+      "demonstration": "Substitute n=1, 2 and 3 to get 5, 7 and 9. For the last term substitute n=5000: 2(5000)+3=10003. The expansion is 5+7+9+...+10003; it is a sum, so use plus signs rather than sequence separators.",
+      "official_memo_methods": ["Expand the sigma notation as 5+7+9+...+10003."],
+      "memo_marks": ["1 mark: correct expansion with the first three terms, plus signs, ellipsis and last term"],
+      "marks": 1,
+      "hints": ["Evaluate 2n+3 at n=1, n=2 and n=3.", "Evaluate it again at the upper index n=5000.", "Sigma means add the listed terms; use + between terms."],
+      "dbe_diagnostic": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1398, "documented_error": "The DBE report notes that some candidates omitted the last term and many wrote the expansion with semicolons rather than plus signs, treating it as a sequence instead of a sum.", "use_boundary": "Use these as observed notation/endpoint errors only when the learner's written expansion shows the omission or separators."},
+      "diagnosis_contract": {"correct_transformation": "Substitute the requested index values into the summand, preserve the first three terms and calculate the final included term.", "incorrect_transformation": "Writing 5; 7; 9; ...; 10003 instead of a sum is an observed representation error; omitting 10003 is an observed upper-bound omission.", "missing_evidence": "A partially written expansion does not establish whether the learner understands sigma notation or simply stopped early.", "alternative_method": "Equivalent notation such as 5+7+9+...+10 003 is acceptable mathematically; the official answer shows the same terms.", "possible_foundation_probe": "Use a short sigma sum with three terms and ask the learner to expand it as an addition, then identify the upper-index term."},
+      "teaching_objective_ids": ["TO_2021_P1_Q4_4_3_SIGMA_EXPANSION_V1"],
+      "diagram_status": "not_required"
+    },
+    "4.4": {
+      "question_id": "2021_P1_Q4.4",
+      "official_question": "Calculate sum n=1 to 5000 of (2n+3) plus sum n=1 to 4999 of (-2n-1). Show all working details.",
+      "skill_id": "sequences.ap",
+      "expected": "20001",
+      "demonstration": "Cancellation route shown by the memo: the first sum is 5+7+9+...+9999+10001+10003. The second is -3-5-7-...-9999. The terms from 5 through 9999 cancel, leaving -3+10001+10003=20001. The memo also shows the separate-sums route: S_5000=5000/2[2(5)+(5000-1)(2)]=25020000 and S_4999=4999/2[2(-3)+(4999-1)(-2)]=-24999999; their sum is 20001.",
+      "official_memo_methods": ["Expand both sums and cancel the common terms, leaving -3+10001+10003=20001.", "Alternatively calculate the two arithmetic-series sums separately and combine 25020000+(-24999999)=20001."],
+      "memo_marks": ["4 marks total in the official memo. The cancellation route credits the identified endpoints, the matching expansions/cancellation, and the final answer. The alternate route calculates both arithmetic sums and the final result; the exact per-step runtime allocation is not certified by this content package."],
+      "marks": 4,
+      "hints": ["Expand the first few terms of each summation, including the n=1 terms.", "Compare the terms in the two expanded sums and identify which values cancel.", "The first sum has two positive terms left after cancellation; remember the second sum begins with -3."],
+      "dbe_diagnostic": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1399, "documented_error": "The DBE report says many candidates misread sigma notation, missed the cancellation, or failed to see that the expression could be evaluated as two separate sums.", "use_boundary": "These are cohort-level findings. Attribute a cancellation or separate-sum difficulty only if the learner's expansion or stated method shows it."},
+      "diagnosis_contract": {"correct_transformation": "Either align the two expansions and cancel like terms, or compute each arithmetic sum with its own first term, common difference and term count.", "incorrect_transformation": "A visible unmatched cancellation, wrong starting index, or wrong second-sum term is an observed mathematical error. Do not infer the source of a wrong final total without working.", "missing_evidence": "An answer of 20001 alone gives no evidence which of the two official routes was used.", "alternative_method": "Both expansion/cancellation and separate arithmetic sums are explicitly shown in the official memo. Other equivalent derivations remain mathematically valid but need separate marking review.", "possible_foundation_probe": "Ask the learner to expand a small pair of overlapping finite sums and mark the common terms before evaluating either sum."},
+      "teaching_objective_ids": ["TO_2021_P1_Q4_4_4_SIGMA_CANCELLATION_V1"],
+      "diagram_status": "not_required"
+    }
+  },
+  "variant_pool_references": ["data/processed/tutor/variant_pools/2021_P1_Q4.1_pool.json"],
+  "integration_blocker": {
+    "status": "blocked_pending_independent_review_and_shared_skill_identity_reconciliation",
+    "affected_ids": ["2021_P1_Q4.1", "2021_P1_Q4.2", "2021_P1_Q4.3", "2021_P1_Q4.4"],
+    "note": "The existing Q4 template uses skill_id sequences.ap, while the active 2021 P1 shared memo-step rows use sequences.arithmetic. This playbook preserves the existing template skill and source answers. The shared scoring file and template were not changed; runtime identity/scoring must be reconciled by the Integrator before assessment use. Q4.4's existing template also has an unresolved {ans} placeholder and no item-level values."
+  },
+  "runtime_marking_status": "not_verified_draft_only"
+}

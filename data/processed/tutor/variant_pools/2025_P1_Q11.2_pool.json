@@ -1,0 +1,2776 @@
+{
+  "schema_version": 1,
+  "pool_id": "2025_P1_Q11.2_S7",
+  "source": {
+    "year": 2025,
+    "paper": "P1",
+    "question_id": "2025_P1_Q11",
+    "subquestion": "11.2",
+    "exam_document": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+    "marking_source": "data/raw/memos/2025_nov_p1_memo_maths.pdf",
+    "pool_authoring_note": "Thirty exact-scope table, conditional-probability and race-order variants independently verified."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2025_P1_Q11.2_SET_01",
+      "variant_set_id": "2025_P1_Q11_RAIN_01",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=1/2. P(coffee|rain) is 2 times P(coffee|no rain), and P(coffee)=7/20. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=2x.\nTotal probability: 1/2(2x)+1/2x=7/20.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=2x",
+        "1/2(2x)+1/2x=7/20",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=2x",
+            "rainy coffee=2x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "1/2(2x)+1/2x=7/20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/2(2x)+1/2x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 1,
+        "rain_den": 2,
+        "coffee_multiplier": 2,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 7,
+        "overall_den": 20,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_01"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_02",
+      "variant_set_id": "2025_P1_Q11_RAIN_02",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=1/2. P(coffee|rain) is 3 times P(coffee|no rain), and P(coffee)=7/15. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=3x.\nTotal probability: 1/2(3x)+1/2x=7/15.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=3x",
+        "1/2(3x)+1/2x=7/15",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=3x",
+            "rainy coffee=3x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "1/2(3x)+1/2x=7/15"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/2(3x)+1/2x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 1,
+        "rain_den": 2,
+        "coffee_multiplier": 3,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 7,
+        "overall_den": 15,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_02"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_03",
+      "variant_set_id": "2025_P1_Q11_RAIN_03",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=1/2. P(coffee|rain) is 4 times P(coffee|no rain), and P(coffee)=7/12. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=4x.\nTotal probability: 1/2(4x)+1/2x=7/12.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=4x",
+        "1/2(4x)+1/2x=7/12",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=4x",
+            "rainy coffee=4x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "1/2(4x)+1/2x=7/12"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/2(4x)+1/2x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 1,
+        "rain_den": 2,
+        "coffee_multiplier": 4,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 7,
+        "overall_den": 12,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_03"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_04",
+      "variant_set_id": "2025_P1_Q11_RAIN_04",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=3/5. P(coffee|rain) is 2 times P(coffee|no rain), and P(coffee)=28/75. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=2x.\nTotal probability: 3/5(2x)+2/5x=28/75.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=2x",
+        "3/5(2x)+2/5x=28/75",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=2x",
+            "rainy coffee=2x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "3/5(2x)+2/5x=28/75"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=2/5(2x)+3/5x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 3,
+        "rain_den": 5,
+        "coffee_multiplier": 2,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 28,
+        "overall_den": 75,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_04"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_05",
+      "variant_set_id": "2025_P1_Q11_RAIN_05",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=3/5. P(coffee|rain) is 3 times P(coffee|no rain), and P(coffee)=77/150. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=3x.\nTotal probability: 3/5(3x)+2/5x=77/150.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=3x",
+        "3/5(3x)+2/5x=77/150",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=3x",
+            "rainy coffee=3x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "3/5(3x)+2/5x=77/150"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=2/5(3x)+3/5x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 3,
+        "rain_den": 5,
+        "coffee_multiplier": 3,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 77,
+        "overall_den": 150,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_05"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_06",
+      "variant_set_id": "2025_P1_Q11_RAIN_06",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=3/5. P(coffee|rain) is 4 times P(coffee|no rain), and P(coffee)=49/75. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=4x.\nTotal probability: 3/5(4x)+2/5x=49/75.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=4x",
+        "3/5(4x)+2/5x=49/75",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=4x",
+            "rainy coffee=4x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "3/5(4x)+2/5x=49/75"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=2/5(4x)+3/5x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 3,
+        "rain_den": 5,
+        "coffee_multiplier": 4,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 49,
+        "overall_den": 75,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_06"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_07",
+      "variant_set_id": "2025_P1_Q11_RAIN_07",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=3/4. P(coffee|rain) is 2 times P(coffee|no rain), and P(coffee)=49/120. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=2x.\nTotal probability: 3/4(2x)+1/4x=49/120.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=2x",
+        "3/4(2x)+1/4x=49/120",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=2x",
+            "rainy coffee=2x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "3/4(2x)+1/4x=49/120"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/4(2x)+3/4x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 3,
+        "rain_den": 4,
+        "coffee_multiplier": 2,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 49,
+        "overall_den": 120,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_07"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_08",
+      "variant_set_id": "2025_P1_Q11_RAIN_08",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=3/4. P(coffee|rain) is 3 times P(coffee|no rain), and P(coffee)=7/12. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=3x.\nTotal probability: 3/4(3x)+1/4x=7/12.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=3x",
+        "3/4(3x)+1/4x=7/12",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=3x",
+            "rainy coffee=3x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "3/4(3x)+1/4x=7/12"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/4(3x)+3/4x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 3,
+        "rain_den": 4,
+        "coffee_multiplier": 3,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 7,
+        "overall_den": 12,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_08"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_09",
+      "variant_set_id": "2025_P1_Q11_RAIN_09",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=3/4. P(coffee|rain) is 4 times P(coffee|no rain), and P(coffee)=91/120. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=4x.\nTotal probability: 3/4(4x)+1/4x=91/120.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=4x",
+        "3/4(4x)+1/4x=91/120",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=4x",
+            "rainy coffee=4x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "3/4(4x)+1/4x=91/120"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/4(4x)+3/4x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 3,
+        "rain_den": 4,
+        "coffee_multiplier": 4,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 91,
+        "overall_den": 120,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_09"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_10",
+      "variant_set_id": "2025_P1_Q11_RAIN_10",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=4/5. P(coffee|rain) is 2 times P(coffee|no rain), and P(coffee)=21/50. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=2x.\nTotal probability: 4/5(2x)+1/5x=21/50.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=2x",
+        "4/5(2x)+1/5x=21/50",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=2x",
+            "rainy coffee=2x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "4/5(2x)+1/5x=21/50"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/5(2x)+4/5x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 4,
+        "rain_den": 5,
+        "coffee_multiplier": 2,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 21,
+        "overall_den": 50,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_10"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_11",
+      "variant_set_id": "2025_P1_Q11_RAIN_11",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=4/5. P(coffee|rain) is 3 times P(coffee|no rain), and P(coffee)=91/150. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=3x.\nTotal probability: 4/5(3x)+1/5x=91/150.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=3x",
+        "4/5(3x)+1/5x=91/150",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=3x",
+            "rainy coffee=3x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "4/5(3x)+1/5x=91/150"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/5(3x)+4/5x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 4,
+        "rain_den": 5,
+        "coffee_multiplier": 3,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 91,
+        "overall_den": 150,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_11"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_12",
+      "variant_set_id": "2025_P1_Q11_RAIN_12",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=4/5. P(coffee|rain) is 4 times P(coffee|no rain), and P(coffee)=119/150. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=4x.\nTotal probability: 4/5(4x)+1/5x=119/150.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=4x",
+        "4/5(4x)+1/5x=119/150",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=4x",
+            "rainy coffee=4x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "4/5(4x)+1/5x=119/150"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/5(4x)+4/5x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 4,
+        "rain_den": 5,
+        "coffee_multiplier": 4,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 119,
+        "overall_den": 150,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_12"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_13",
+      "variant_set_id": "2025_P1_Q11_RAIN_13",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=9/10. P(coffee|rain) is 2 times P(coffee|no rain), and P(coffee)=133/300. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=2x.\nTotal probability: 9/10(2x)+1/10x=133/300.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=2x",
+        "9/10(2x)+1/10x=133/300",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=2x",
+            "rainy coffee=2x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "9/10(2x)+1/10x=133/300"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/10(2x)+9/10x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 9,
+        "rain_den": 10,
+        "coffee_multiplier": 2,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 133,
+        "overall_den": 300,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_13"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_14",
+      "variant_set_id": "2025_P1_Q11_RAIN_14",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=9/10. P(coffee|rain) is 3 times P(coffee|no rain), and P(coffee)=49/75. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=3x.\nTotal probability: 9/10(3x)+1/10x=49/75.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=3x",
+        "9/10(3x)+1/10x=49/75",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=3x",
+            "rainy coffee=3x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "9/10(3x)+1/10x=49/75"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/10(3x)+9/10x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 9,
+        "rain_den": 10,
+        "coffee_multiplier": 3,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 49,
+        "overall_den": 75,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_14"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_15",
+      "variant_set_id": "2025_P1_Q11_RAIN_15",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=9/10. P(coffee|rain) is 4 times P(coffee|no rain), and P(coffee)=259/300. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "28 cups",
+      "expected": "28 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=4x.\nTotal probability: 9/10(4x)+1/10x=259/300.\nSolve x=7/30.\nNumber of cups=120x=28.\n28 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=4x",
+        "9/10(4x)+1/10x=259/300",
+        "x=7/30",
+        "28 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=4x",
+            "rainy coffee=4x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "9/10(4x)+1/10x=259/300"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=7/30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "28 cups",
+            "120x=28 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/10(4x)+9/10x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 9,
+        "rain_den": 10,
+        "coffee_multiplier": 4,
+        "nonrain_num": 7,
+        "nonrain_den": 30,
+        "overall_num": 259,
+        "overall_den": 300,
+        "total_people": 120,
+        "coffee_cups": 28,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_15"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_16",
+      "variant_set_id": "2025_P1_Q11_RAIN_16",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=1/2. P(coffee|rain) is 2 times P(coffee|no rain), and P(coffee)=3/8. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=2x.\nTotal probability: 1/2(2x)+1/2x=3/8.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=2x",
+        "1/2(2x)+1/2x=3/8",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=2x",
+            "rainy coffee=2x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "1/2(2x)+1/2x=3/8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/2(2x)+1/2x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 1,
+        "rain_den": 2,
+        "coffee_multiplier": 2,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 3,
+        "overall_den": 8,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_16"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_17",
+      "variant_set_id": "2025_P1_Q11_RAIN_17",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=1/2. P(coffee|rain) is 3 times P(coffee|no rain), and P(coffee)=1/2. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=3x.\nTotal probability: 1/2(3x)+1/2x=1/2.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=3x",
+        "1/2(3x)+1/2x=1/2",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=3x",
+            "rainy coffee=3x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "1/2(3x)+1/2x=1/2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/2(3x)+1/2x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 1,
+        "rain_den": 2,
+        "coffee_multiplier": 3,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 1,
+        "overall_den": 2,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_17"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_18",
+      "variant_set_id": "2025_P1_Q11_RAIN_18",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=1/2. P(coffee|rain) is 4 times P(coffee|no rain), and P(coffee)=5/8. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=4x.\nTotal probability: 1/2(4x)+1/2x=5/8.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=4x",
+        "1/2(4x)+1/2x=5/8",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=4x",
+            "rainy coffee=4x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "1/2(4x)+1/2x=5/8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/2(4x)+1/2x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 1,
+        "rain_den": 2,
+        "coffee_multiplier": 4,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 5,
+        "overall_den": 8,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_18"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_19",
+      "variant_set_id": "2025_P1_Q11_RAIN_19",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=3/5. P(coffee|rain) is 2 times P(coffee|no rain), and P(coffee)=2/5. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=2x.\nTotal probability: 3/5(2x)+2/5x=2/5.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=2x",
+        "3/5(2x)+2/5x=2/5",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=2x",
+            "rainy coffee=2x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "3/5(2x)+2/5x=2/5"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=2/5(2x)+3/5x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 3,
+        "rain_den": 5,
+        "coffee_multiplier": 2,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 2,
+        "overall_den": 5,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_19"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_20",
+      "variant_set_id": "2025_P1_Q11_RAIN_20",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=3/5. P(coffee|rain) is 3 times P(coffee|no rain), and P(coffee)=11/20. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=3x.\nTotal probability: 3/5(3x)+2/5x=11/20.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=3x",
+        "3/5(3x)+2/5x=11/20",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=3x",
+            "rainy coffee=3x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "3/5(3x)+2/5x=11/20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=2/5(3x)+3/5x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 3,
+        "rain_den": 5,
+        "coffee_multiplier": 3,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 11,
+        "overall_den": 20,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_20"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_21",
+      "variant_set_id": "2025_P1_Q11_RAIN_21",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=3/5. P(coffee|rain) is 4 times P(coffee|no rain), and P(coffee)=7/10. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=4x.\nTotal probability: 3/5(4x)+2/5x=7/10.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=4x",
+        "3/5(4x)+2/5x=7/10",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=4x",
+            "rainy coffee=4x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "3/5(4x)+2/5x=7/10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=2/5(4x)+3/5x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 3,
+        "rain_den": 5,
+        "coffee_multiplier": 4,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 7,
+        "overall_den": 10,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_21"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_22",
+      "variant_set_id": "2025_P1_Q11_RAIN_22",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=3/4. P(coffee|rain) is 2 times P(coffee|no rain), and P(coffee)=7/16. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=2x.\nTotal probability: 3/4(2x)+1/4x=7/16.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=2x",
+        "3/4(2x)+1/4x=7/16",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=2x",
+            "rainy coffee=2x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "3/4(2x)+1/4x=7/16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/4(2x)+3/4x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 3,
+        "rain_den": 4,
+        "coffee_multiplier": 2,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 7,
+        "overall_den": 16,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_22"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_23",
+      "variant_set_id": "2025_P1_Q11_RAIN_23",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=3/4. P(coffee|rain) is 3 times P(coffee|no rain), and P(coffee)=5/8. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=3x.\nTotal probability: 3/4(3x)+1/4x=5/8.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=3x",
+        "3/4(3x)+1/4x=5/8",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=3x",
+            "rainy coffee=3x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "3/4(3x)+1/4x=5/8"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/4(3x)+3/4x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 3,
+        "rain_den": 4,
+        "coffee_multiplier": 3,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 5,
+        "overall_den": 8,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_23"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_24",
+      "variant_set_id": "2025_P1_Q11_RAIN_24",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=3/4. P(coffee|rain) is 4 times P(coffee|no rain), and P(coffee)=13/16. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=4x.\nTotal probability: 3/4(4x)+1/4x=13/16.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=4x",
+        "3/4(4x)+1/4x=13/16",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=4x",
+            "rainy coffee=4x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "3/4(4x)+1/4x=13/16"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/4(4x)+3/4x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 3,
+        "rain_den": 4,
+        "coffee_multiplier": 4,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 13,
+        "overall_den": 16,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_24"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_25",
+      "variant_set_id": "2025_P1_Q11_RAIN_25",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=4/5. P(coffee|rain) is 2 times P(coffee|no rain), and P(coffee)=9/20. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=2x.\nTotal probability: 4/5(2x)+1/5x=9/20.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=2x",
+        "4/5(2x)+1/5x=9/20",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=2x",
+            "rainy coffee=2x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "4/5(2x)+1/5x=9/20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/5(2x)+4/5x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 4,
+        "rain_den": 5,
+        "coffee_multiplier": 2,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 9,
+        "overall_den": 20,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_25"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_26",
+      "variant_set_id": "2025_P1_Q11_RAIN_26",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=4/5. P(coffee|rain) is 3 times P(coffee|no rain), and P(coffee)=13/20. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=3x.\nTotal probability: 4/5(3x)+1/5x=13/20.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=3x",
+        "4/5(3x)+1/5x=13/20",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=3x",
+            "rainy coffee=3x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "4/5(3x)+1/5x=13/20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/5(3x)+4/5x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 4,
+        "rain_den": 5,
+        "coffee_multiplier": 3,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 13,
+        "overall_den": 20,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_26"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_27",
+      "variant_set_id": "2025_P1_Q11_RAIN_27",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=4/5. P(coffee|rain) is 4 times P(coffee|no rain), and P(coffee)=17/20. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=4x.\nTotal probability: 4/5(4x)+1/5x=17/20.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=4x",
+        "4/5(4x)+1/5x=17/20",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=4x",
+            "rainy coffee=4x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "4/5(4x)+1/5x=17/20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/5(4x)+4/5x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 4,
+        "rain_den": 5,
+        "coffee_multiplier": 4,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 17,
+        "overall_den": 20,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_27"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_28",
+      "variant_set_id": "2025_P1_Q11_RAIN_28",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=9/10. P(coffee|rain) is 2 times P(coffee|no rain), and P(coffee)=19/40. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=2x.\nTotal probability: 9/10(2x)+1/10x=19/40.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=2x",
+        "9/10(2x)+1/10x=19/40",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=2x",
+            "rainy coffee=2x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "9/10(2x)+1/10x=19/40"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/10(2x)+9/10x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 9,
+        "rain_den": 10,
+        "coffee_multiplier": 2,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 19,
+        "overall_den": 40,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_28"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_29",
+      "variant_set_id": "2025_P1_Q11_RAIN_29",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=9/10. P(coffee|rain) is 3 times P(coffee|no rain), and P(coffee)=7/10. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=3x.\nTotal probability: 9/10(3x)+1/10x=7/10.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=3x",
+        "9/10(3x)+1/10x=7/10",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=3x",
+            "rainy coffee=3x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "9/10(3x)+1/10x=7/10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/10(3x)+9/10x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 9,
+        "rain_den": 10,
+        "coffee_multiplier": 3,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 7,
+        "overall_den": 10,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_29"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q11.2_SET_30",
+      "variant_set_id": "2025_P1_Q11_RAIN_30",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q11",
+      "source_subquestion": "11.2",
+      "skill_id": "probability.tree",
+      "variant_question": "At a kiosk, 120 customers buy either coffee or water. P(rain)=9/10. P(coffee|rain) is 4 times P(coffee|no rain), and P(coffee)=37/40. Calculate the number of coffee cups sold on a non-rainy day.",
+      "expected_answer": "30 cups",
+      "expected": "30 cups",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=4x.\nTotal probability: 9/10(4x)+1/10x=37/40.\nSolve x=1/4.\nNumber of cups=120x=30.\n30 cups.",
+      "alternative_working": [
+        "P(coffee|rain)=4x",
+        "9/10(4x)+1/10x=37/40",
+        "x=1/4",
+        "30 cups"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Relate conditional coffee probabilities",
+          "marks": 1,
+          "forms": [
+            "P(coffee|rain)=4x",
+            "rainy coffee=4x"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Weight by rain and no-rain probabilities",
+          "marks": 1,
+          "forms": [
+            "9/10(4x)+1/10x=37/40"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Solve for the no-rain coffee probability",
+          "marks": 1,
+          "forms": [
+            "x=1/4"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Convert probability to number of cups",
+          "marks": 1,
+          "forms": [
+            "30 cups",
+            "120x=30 cups"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "P(coffee)=1/10(4x)+9/10x",
+            "I reversed the rainy and non-rainy branch weights."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS",
+          "authoring_provenance": "educator_authored_with_dbe_source_where_applicable"
+        }
+      ],
+      "parameters": {
+        "rain_num": 9,
+        "rain_den": 10,
+        "coffee_multiplier": 4,
+        "nonrain_num": 1,
+        "nonrain_den": 4,
+        "overall_num": 37,
+        "overall_den": 40,
+        "total_people": 120,
+        "coffee_cups": 30,
+        "question_kind": "weather_conditional_probability",
+        "variant_set_id": "2025_P1_Q11_RAIN_30"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+      "diagram_status": "not_required"
+    }
+  ]
+}

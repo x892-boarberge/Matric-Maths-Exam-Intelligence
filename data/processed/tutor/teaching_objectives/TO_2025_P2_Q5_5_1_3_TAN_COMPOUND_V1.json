@@ -1,0 +1,52 @@
+{
+    "objective_id":  "TO_2025_P2_Q5_5_1_3_TAN_COMPOUND_V1",
+    "skill_id":  "trig.identities",
+    "question_id":  "2025_P2_Q5.1.3",
+    "authoring_provenance":  "Educator-authored from the official 2025 P2 examination and authentic DBE memorandum; solution recalculated by author; independent QA pending.",
+    "source":  {
+                   "exam_document":  "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+                   "exam_printed_page":  7,
+                   "exam_sha256":  "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+                   "official_memo_url":  "https://www.education.gov.za/LinkClick.aspx?fileticket=0Hh6qly8lfU%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742",
+                   "memo_printed_pages":  [
+                                              13,
+                                              14
+                                          ],
+                   "memo_sha256":  "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+                   "excluded_local_memo_path":  "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+                   "excluded_local_memo_sha256":  "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+                   "official_exam_url":  "https://www.education.gov.za/LinkClick.aspx?fileticket=8t-92qfBEV0%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742"
+               },
+    "lesson":  {
+                   "title":  "Express a related sine value using tangent",
+                   "concept":  "For acute displayed theta with tan(theta)=k, rewrite sin(2theta-90 degrees) as sin(theta-(90 degrees-theta)) or cos(2(90 degrees-theta)), then substitute tangent-derived sine and cosine values.",
+                   "why":  "For acute displayed theta with tan(theta)=k, rewrite sin(2theta-90 degrees) as sin(theta-(90 degrees-theta)) or cos(2(90 degrees-theta)), then substitute tangent-derived sine and cosine values.",
+                   "evidence_summary":  "No Q5-specific misconception data used. Diagnosis must be grounded in observed learner work.",
+                   "worked_example":  {
+                                          "problem":  "Given tan 50 degrees = k, express sin 10 degrees in terms of k.",
+                                          "work":  [
+                                                       "Method 1: sin10=sin(50-40); expand to sin50 cos40-cos50 sin40 and use co-ratios to obtain sin^2(50)-cos^2(50)=(k^2-1)/(k^2+1).",
+                                                       "Method 2: sin10=cos80=cos(2 times 40); use 2cos^2(40)-1 and cos40=k/sqrt(k^2+1), giving (k^2-1)/(k^2+1).",
+                                                       "Anchor-only official method 3 for theta=50 degrees: sin(10 degrees)=sin(60 degrees-50 degrees), expanded with exact 30 degrees/60 degrees ratios. Do not reuse this exact-angle route for theta variants."
+                                                   ],
+                                          "status":  "Official theta=50 degrees anchor example; the exact 60 degrees-50 degrees method applies only to theta=50 degrees. The two general methods are parameterized for the theta variants."
+                                      },
+                   "diagnosis_rule":  "Look for an observed compound-angle, co-ratio or substitution error. Do not infer a misconception from omitted work.",
+                   "hints":  [
+                                 "Keep the displayed angle theta symbolic and rewrite sin(2theta-90 degrees) with a complementary angle or as -cos(2theta).",
+                                 "Use sin(2theta-90 degrees)=sin(theta-(90 degrees-theta)) or cos(2(90 degrees-theta)); these routes apply to every displayed theta variant.",
+                                 "Substitute sin(theta)=k/sqrt(1+k^2) and cos(theta)=1/sqrt(1+k^2), valid for the acute theta values in this pool."
+                             ],
+                   "prerequisite_probe":  {
+                                              "prompt":  "Ask the learner to expand a sine difference or state cos(2a)=2cos^2(a)-1, depending on the shown method.",
+                                              "purpose":  "Probe a prerequisite directly before describing a foundational weakness; omission or unfamiliarity alone is not evidence."
+                                          }
+               },
+    "evidence_limits":  {
+                            "no_2025_learner_misconception_claim":  true,
+                            "missing_working":  "missing evidence",
+                            "unrecognized_alternative":  "uncertain, not a misconception",
+                            "formal_mastery":  "Draft only; independent mathematical and marking QA pending."
+                        },
+    "anchor_only_official_method":  "The exact-angle sin(60 degrees-50 degrees) route is valid for the official theta=50 degrees question only; it is not a generic variant method."
+}

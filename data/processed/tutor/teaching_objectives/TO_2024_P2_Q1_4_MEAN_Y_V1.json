@@ -1,0 +1,31 @@
+{
+  "objective_id": "TO_2024_P2_Q1_4_MEAN_Y_V1",
+  "skill_id": "stats.mean",
+  "question_id": "2024_P2_Q1.4",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024, "paper": "P2", "question_number": "1", "subquestion_ref": "1.4", "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "The report says candidates often calculated the mean of x instead of the mean of y."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "DBE evidence is aggregate reporting. The example and probe are hypothetical educator-authored practice, not observed responses. No active misconception trigger is asserted.",
+  "lesson": {
+    "concept": "Select and average the variable named in the prompt.",
+    "why": "A bivariate table stores two distinct variables; the requested mean of push-ups is the mean of y, not of weight x.",
+    "example": {
+      "problem": "For y-values 4, 7, 10, find the mean number of outcomes.",
+      "work": ["Add the requested y-values: 4+7+10=21.", "Divide by 3: 21/3=7."],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "The 2024 Q1 push-up y-values sum to 275 for 15 players. Find their mean.",
+      "hint": "Use the y-values because the prompt asks for number of push-ups.",
+      "expected": "275/15=18.33 to two decimal places"
+    }
+  },
+  "learner_message": "Push-ups are y in the table. Average those 15 values, not the weights."
+}

@@ -1,0 +1,16 @@
+{
+  "objective_id": "TO_2024_P1_Q1_3_TELESCOPING_PRODUCT_V1",
+  "skill_id": "algebra.proof.integer",
+  "question_id": "2024_P1_Q1.3",
+  "trigger_misconception": "M_2024_P1_Q1_3_TELESCOPING_CONCLUSION",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The 2024 DBE diagnostic row says candidates struggled to establish and articulate the pattern in Q1.3; the rule responds only to visible incorrect parity reasoning.",
+  "dbe_source": {"source_label": "DBE diagnostic", "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "year": 2024, "paper": "P1", "question_number": "1", "subquestion_ref": "1.3", "source_section": "errors", "error_class": "general", "page_reference_status": "not_recorded_in_v9_row", "documented_error_summary": "The source reports difficulty establishing the telescoping pattern and stating its conclusion."},
+  "lesson": {
+    "concept": "For a product from k=m through n, rewrite each factor 1+1/k as (k+1)/k. Adjacent terms cancel, leaving (n+1)/m; in the original question m=2.",
+    "why": "The integer condition applies to the simplified product, not to the individual factors.",
+    "example": {"problem": "For (1+1/3)(1+1/4)...(1+1/n), find the condition for an integer product.", "work": ["The product is (4/3)(5/4)...((n+1)/n).", "Cancel adjacent factors to get (n+1)/3.", "It is an integer exactly when n+1 is divisible by 3, so n=3k-1 for an integer k>=2."]},
+    "probe": {"problem": "The product simplifies to (n+1)/5. What divisibility condition makes it an integer?", "hint": "The numerator must be divisible by the denominator.", "expected": "n+1 is divisible by 5, so n=5k-1 for an integer k>=2."}
+  },
+  "learner_message": "Show the cancellation, then state the exact divisibility condition and allowed n-values."
+}

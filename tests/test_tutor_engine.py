@@ -1,3 +1,4 @@
+import json
 import sys
 import pathlib
 
@@ -102,12 +103,32 @@ def test_r10_provenance_always_set():
     assert a.intervention.provenance is not None
 
 
-def test_five_case_sign_error():
+def test_final_only_sign_mismatch_remains_uncertain():
     engine = TutorEngine()
     p = _problem("algebra.quadratic.solve", "Solve", "x = 2 or x = 3")
     s = LearnerState(learner_id="L", skill_id=p.skill_id)
     a = engine.step(s, p, "x = 2 or x = -3")
-    assert a.diagnosis.misconception_id == "M_SIGN_ERROR_FACTORISATION"
+    assert a.diagnosis.error_type == ErrorType.UNKNOWN
+    assert a.diagnosis.misconception_id is None
+
+
+def test_engine_diagnoses_sign_error_when_factor_work_is_visible():
+    from src.tutor.schemas import WorkingStep, WorkingSubmission
+
+    engine = TutorEngine(use_llm_phraser=False)
+    p = _problem("algebra.quadratic.solve", "Solve for x: x(x+7)=0", "x=0 or x=-7")
+    s = LearnerState(learner_id="L", skill_id=p.skill_id)
+    response = WorkingSubmission(
+        steps=[
+            WorkingStep(index=1, raw_text="x+7=0", source="synthetic"),
+            WorkingStep(index=2, raw_text="x=7", source="synthetic"),
+            WorkingStep(index=3, raw_text="x=0 or x=7", source="synthetic"),
+        ],
+        source="synthetic",
+        final_answer="x=0 or x=7",
+    )
+    action = engine.step(s, p, response)
+    assert action.diagnosis.misconception_id == "M_SIGN_ERROR_READING_ROOT"
 
 
 def test_disengage_no_full_solution():
@@ -116,3 +137,63 @@ def test_disengage_no_full_solution():
     s = LearnerState(learner_id="L", skill_id=p.skill_id)
     a = engine.step(s, p, "just give me the answer")
     assert "x = 2 or x = 3" not in a.tutor_message.lower()
+
+
+def test_engine_capture_keeps_policy_and_separates_selection_from_delivery(tmp_path):
+    from src.tutor.learner_store import open_store
+
+    problem = _problem("algebra.quadratic.solve", "Solve", "x = 2 or x = 3")
+    response = "x = 2 or x = -3"
+    baseline = TutorEngine(use_llm_phraser=False).step(
+        LearnerState(learner_id="L", skill_id=problem.skill_id),
+        problem,
+        response,
+    )
+
+    store = open_store(tmp_path / "engine-evidence.db")
+    store.start_session("L", problem.skill_id, session_id="engine-session")
+    engine = TutorEngine(
+        use_llm_phraser=False, learner_store=store, session_id="engine-session"
+    )
+    action = engine.step(
+        LearnerState(learner_id="L", skill_id=problem.skill_id), problem, response
+    )
+    assert action.attempt_id
+    assert (
+        action.action, action.hint_level, action.diagnosis.error_type,
+        action.diagnosis.misconception_id, action.tutor_message,
+    ) == (
+        baseline.action, baseline.hint_level, baseline.diagnosis.error_type,
+        baseline.diagnosis.misconception_id, baseline.tutor_message,
+    )
+    assert store.get_attempt_provenance(action.attempt_id) == "unknown"
+    assert store.conn.execute("SELECT COUNT(*) FROM intervention").fetchone()[0] == 0
+
+    intervention_id = engine.record_delivered_action(action)
+    assert intervention_id
+    context = json.loads(store.interventions.get(intervention_id)["context"])
+    assert context["attempt_id"] == action.attempt_id
+    assert context["source_provenance"] == "unknown"
+    assert context["version"].startswith("sha256:")
+    assert store.conn.execute("SELECT COUNT(*) FROM intervention").fetchone()[0] == 1
+    store.close()
+
+
+def test_session_log_does_not_write_learner_answer_or_echoed_message(tmp_path):
+    from src.tutor.event_log import SessionLogger
+
+    private_answer = "PRIVATE_LEARNER_ANSWER_MARKER_49"
+    log_path = tmp_path / "session.jsonl"
+    logger = SessionLogger("session-private", log_path)
+    problem = _problem("algebra.quadratic.solve", "Solve", "x = 2 or x = 3")
+    engine = TutorEngine(session_logger=logger, use_llm_phraser=False)
+    engine.step(
+        LearnerState(learner_id="L-private", skill_id=problem.skill_id),
+        problem,
+        private_answer,
+    )
+    logger.close()
+    log_text = log_path.read_text(encoding="utf-8")
+    assert private_answer not in log_text
+    assert '"response"' not in log_text
+    assert '"message"' not in log_text

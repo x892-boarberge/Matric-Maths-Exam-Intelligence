@@ -1,0 +1,45 @@
+{
+  "objective_id": "TO_2022_P1_Q8_1_QUADRATIC_FROM_POINTS",
+  "question_id": "2022_P1_Q8.1",
+  "skill_id": "calculus.derivative",
+  "source": {
+    "exam_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "exam_page": 8,
+    "memo_page": 18,
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A",
+    "diagnostic_source": "data/raw/diagnostic_reports/2022_maths_diagnostic_part1.pdf",
+    "diagnostic_sha256": "1236F2BE498F82CB0FD1D2DD8056191EAF343CA20CB8071C6684690C7940E296",
+    "diagnostic_reference": "Printed p. 206; processed diagnostic row year=2022, question_number=8.0."
+  },
+  "trigger_misconception": null,
+  "diagnostic_policy": {
+    "population_evidence": "The DBE report describes assuming the leading coefficient is -1 from the maximum shape or using the separate cubic in Q8.2 to find m,n,k.",
+    "observations": [
+      "The work sets m=-1 only because the parabola opens down.",
+      "The work substitutes the cubic from Q8.2 into the coefficient calculation."
+    ],
+    "inference_rule": "Use these labels only when the assumption or substitution is visible; an incorrect coefficient triple alone is insufficient.",
+    "missing_work": "unclassified"
+  },
+  "authoring_provenance": "official_exam_and_authentic_memo; answers independently recomputed; diagnostic evidence is bounded population context",
+  "lesson": {
+    "concept": "A quadratic with roots r1,r2 has form a(x-r1)(x-r2); a separate point determines a.",
+    "why": "The intercepts determine factors, while the third point fixes the vertical scale.",
+    "example": {
+      "problem": "Find the quadratic with roots -2 and 3 through (0,6).",
+      "work": [
+        "Write y=a(x+2)(x-3).",
+        "6=a(2)(-3), so a=-1.",
+        "y=-x^2+x+6."
+      ]
+    },
+    "probe": {
+      "problem": "Find the quadratic with roots -2 and 3 through (0,6).",
+      "hint": "Start with y=a(x+2)(x-3), then substitute the point.",
+      "expected": "y=-x^2+x+6"
+    }
+  },
+  "learner_message": "Start with y=a(x+2)(x-3), then substitute the point."
+}

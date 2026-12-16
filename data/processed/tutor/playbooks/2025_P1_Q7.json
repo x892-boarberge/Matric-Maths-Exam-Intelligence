@@ -1,114 +1,183 @@
 {
-  "question_id": "2025_P1_Q7",
-  "foundation_text": "Timeline! Focal point! Match the compounding periods.",
-  "acronym_strip": [
-    {
-      "code": "TIMELINE",
-      "meaning": "Draw it."
-    },
-    {
-      "code": "FOCAL",
-      "meaning": "Move to same date."
-    },
-    {
-      "code": "MATCH",
-      "meaning": "Divide rate by 4 if quarterly."
-    },
-    {
-      "code": "DUE",
-      "meaning": "Beginning of period = multiply by (1+i)."
-    }
-  ],
-  "subquestions": {
-    "7.1": {
-      "variant_question": "Cost in 4 years at 8.2% p.a.",
-      "demonstration": "A = P(1+i)^n = 50000(1.082)^4 = 68522.24.",
-      "memo_marks": [
-        "1 mark formula",
-        "1 mark i/n",
-        "1 mark answer"
-      ],
-      "fast_path": "Type the whole calculation in one go.",
-      "fatal_error": "DBE says: Candidates use simple interest when compound is implied.",
-      "answer_book_layout": [
-        "A = P(1 + i)^n",
-        "A = 50 000(1 + 0.082)^4",
-        "A = R68 522.24",
-        "_________________________",
-        "Final Answer: R68 522.24"
-      ],
-      "hack": "Use compound growth formula.",
-      "trap": "Simple interest.",
-      "presentation": "Formula first."
-    },
-    "7.2": {
-      "variant_question": "Annuity due for John.",
-      "demonstration": "i=0.016, n=20. Fv = 500[...]*(1.016). Add 1500 growth. Multiply by (1.016).",
-      "memo_marks": [
-        "1 mark i/n",
-        "1 mark Fv formula",
-        "1 mark due adjustment",
-        "1 mark final date",
-        "1 mark answer"
-      ],
-      "fast_path": "TVM: N=20, I/Y=1.6, PV=-1500, PMT=-500, BGN. Then multiply by (1.016).",
-      "fatal_error": "DBE says: Candidates use END mode instead of BGN, losing the first deposit's interest.",
-      "answer_book_layout": [
-        "i = 0.064 / 4 = 0.016",
-        "n = 20 quarters",
-        "Fv = 500 [((1.016)^20 - 1) / 0.016] * (1.016) = R11 843.90",
-        "Balance = [1500(1.016)^20 + 11843.90] * (1.016)",
-        "_________________________",
-        "Final Answer: R14 116.36"
-      ],
-      "hack": "Multiply by (1+i) for beginning of period.",
-      "trap": "Using END mode.",
-      "presentation": "Timeline."
-    },
-    "7.3.1": {
-      "variant_question": "Time for Sipho's loan.",
-      "demonstration": "Loan grows 4 months. Equate to Pv.",
-      "memo_marks": [
-        "1 mark grow loan",
-        "1 mark Pv setup",
-        "1 mark i",
-        "1 mark logs",
-        "1 mark answer"
-      ],
-      "fast_path": "Grow loan. Then TVM solver for N.",
-      "fatal_error": "DBE says: Candidates forget the months of interest on the loan before the first payment.",
-      "answer_book_layout": [
-        "i = 0.072/12 = 0.006",
-        "Loan = 750000(1.006)^4 = R769 576.80",
-        "769576.80 = 12000[(1 - (1.006)^-n)/0.006]",
-        "n = 74.8 months",
-        "_________________________",
-        "Final Answer: 75 months"
-      ],
-      "hack": "Grow the loan to focal point.",
-      "trap": "Starting annuity from month 1.",
-      "presentation": "Show the 4 months growth."
-    },
-    "7.3.2": {
-      "variant_question": "Final payment.",
-      "demonstration": "Balance after 74 months. Multiply by (1.006).",
-      "memo_marks": [
-        "1 mark balance",
-        "1 mark growth",
-        "1 mark answer"
-      ],
-      "fast_path": "Find balance at 74 months, add one month interest.",
-      "fatal_error": "DBE says: Candidates write the regular payment amount instead of the final exact payment.",
-      "answer_book_layout": [
-        "Balance = 750000(1.006)^4 - 12000[((1-1.006^-74)/0.006)]",
-        "Balance = R38 968.80",
-        "Final = 38968.80 * 1.006",
-        "_________________________",
-        "Final Answer: R39 202.61"
-      ],
-      "hack": "Find balance before final.",
-      "trap": "Writing regular payment.",
-      "presentation": "Show balance."
-    }
-  }
+    "question_id":  "2025_P1_Q7",
+    "source":  {
+                   "official_exam_pdf":  "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+                   "official_exam_sha256":  "48f257790ca4400cb9fab5bbaaf9955deeb1dff268f72da80e8e339cd8e95684",
+                   "official_exam_printed_page":  8,
+                   "official_memo_pdf":  "data/raw/memos/2025_nov_p1_memo_maths.pdf",
+                   "official_memo_sha256":  "3ce14ca7f0866f4033906d5a569ff9e039859f020c69a5adfbc66d5b18110e39",
+                   "official_memo_printed_pages":  {
+                                                       "7.1":  13,
+                                                       "7.2":  13,
+                                                       "7.3.1":  13,
+                                                       "7.3.2":  14
+                                                   }
+               },
+    "foundation_text":  "Timeline! Focal point! Match the compounding periods.",
+    "acronym_strip":  [
+                          {
+                              "code":  "TIMELINE",
+                              "meaning":  "Draw it."
+                          },
+                          {
+                              "code":  "FOCAL",
+                              "meaning":  "Move to same date."
+                          },
+                          {
+                              "code":  "MATCH",
+                              "meaning":  "Divide rate by 4 if quarterly."
+                          },
+                          {
+                              "code":  "DUE",
+                              "meaning":  "Beginning of period = multiply by (1+i)."
+                          }
+                      ],
+    "subquestions":  {
+                         "7.1":  {
+                                     "skill_id":  "finance.compound",
+                                     "variant_question":  "A travel company informs Robert that a holiday to a certain destination costs R40 000 now. The company predicts that the cost will increase by 7.8% per annum. What will this holiday cost in 5 years\u0027 time?",
+                                     "expected_answer":  "A = R58 230.94",
+                                     "demonstration":  "P = R40 000, r = 0.078, n = 5\nA = 40 000(1 + 0.078)^5\nA = R58 230.94",
+                                     "memo_marks":  [
+                                                        "1 mark: substitute into the compound-growth formula",
+                                                        "1 mark: accumulated cost R58 230.94"
+                                                    ],
+                                     "fast_path":  "Use A = P(1+r)^n with P = 40 000, r = 0.078 and n = 5.",
+                                     "fatal_error":  "The 2025 DBE diagnostic row documents simple-interest use and swapping A and P. Diagnose either only when the learner\u0027s written working shows that step.",
+                                     "answer_book_layout":  [
+                                                                "P = R40 000, r = 0.078, n = 5",
+                                                                "A = 40 000(1 + 0.078)^5",
+                                                                "A = R58 230.94"
+                                                            ],
+                                     "hack":  "Each year\u0027s percentage increase is applied to that year\u0027s starting balance.",
+                                     "trap":  "Do not use P(1+rn), or assign today\u0027s amount to A and the future amount to P.",
+                                     "presentation":  "Name P, r and n, substitute, then round only the final result.",
+                                     "teaching_objective_ids":  [
+                                                                    "TO_2025_P1_Q7_1_SIMPLE_COMPOUND_V1",
+                                                                    "TO_2025_P1_Q7_1_AMOUNT_ROLE_SWAP_V1"
+                                                                ],
+                                     "diagram_status":  "not_required"
+                                 },
+                         "7.2":  {
+                                     "variant_question":  "Sarah deposits R2 300 at the beginning of each quarter from 1 January 2020 through 1 October 2025. The account earns 5.8% p.a. compounded quarterly. Calculate the accumulated amount on 1 January 2026.",
+                                     "demonstration":  "There are 24 deposits. i=0.058/4=0.0145. The final deposit is made one quarter before withdrawal, so F=2300[((1+0.0145)^24-1)/0.0145](1+0.0145)=R66 411.60.",
+                                     "memo_marks":  [
+                                                        "1 mark for i=0.058/4",
+                                                        "1 mark for n=24 and substitution into the future-value annuity formula",
+                                                        "1 mark for the beginning-of-quarter adjustment (1+i)",
+                                                        "1 mark for R66 411.60"
+                                                    ],
+                                     "fast_path":  "Count 24 deposits, use the quarterly rate, then multiply the ordinary future-value annuity by (1+i) because deposits are at the beginning of each quarter.",
+                                     "fatal_error":  "The DBE diagnostic reports wrong period/deposit counts, omitting the extra quarter after the last deposit, and using present value instead of future value.",
+                                     "answer_book_layout":  [
+                                                                "i=0.058/4=0.0145",
+                                                                "n=24 deposits",
+                                                                "F=2300[((1+i)^24-1)/i](1+i)",
+                                                                "F=R66 411.60"
+                                                            ],
+                                     "hack":  "Timeline: first deposit grows 24 quarters; last deposit grows one quarter.",
+                                     "trap":  "Using 23 deposits, omitting the final quarter\u0027s interest, or using a present-value formula.",
+                                     "presentation":  "Show the deposit count and the final one-quarter growth explicitly.",
+                                     "acceptable_alternative_methods":  [
+                                                                            "The memorandum\u0027s second route treats the deposits as an ordinary annuity over 25 quarterly periods and subtracts the initial deposit: F=2300[((1+0.058/4)^25-1)/(0.058/4)]-2300=R66 411.60."
+                                                                        ],
+                                     "question_id":  "2025_P1_Q7.2",
+                                     "skill_id":  "finance.annuity.future",
+                                     "expected_answer":  "F=R66 411.60",
+                                     "teaching_objective_ids":  [
+                                                                    "TO_2025_P1_Q7_2_DEPOSIT_COUNT",
+                                                                    "TO_2025_P1_Q7_2_EXTRA_QUARTER",
+                                                                    "TO_2025_P1_Q7_2_FUTURE_NOT_PRESENT_VALUE"
+                                                                ],
+                                     "diagram_status":  "not_required",
+                                     "dbe_source":  {
+                                                        "source_dataset":  "data/processed/diagnostics/diagnostic_errors_v9.csv",
+                                                        "year":  2025,
+                                                        "paper":  "P1",
+                                                        "question_number":  "7",
+                                                        "subquestion_ref":  "7.2",
+                                                        "source_section":  "errors"
+                                                    }
+                                 },
+                         "7.3.1":  {
+                                       "variant_question":  "A R900 000 loan is granted on 28 February 2024 at 6.8% p.a. compounded monthly. The first three monthly payments are missed. Repayments of R10 000 begin on 30 June 2024 and continue monthly. How many completed months from the loan date are needed to settle the loan?",
+                                       "demonstration":  "i=0.068/12. After the three missed months (three monthly periods), B=900000(1+i)^3=R915 386.86. Set this focal-date balance equal to the present value of the monthly repayments: 915386.86=10000[1-(1+i)^(-n)]/i. Taking logarithms gives n=129.419... repayment periods. Elapsed time from the loan date is 3+n=132.419... months, so 133 completed months are needed (equivalently 130 payment periods after the three missed periods).",
+                                       "memo_marks":  [
+                                                          "1 mark for the balance after the three missed periods: 900000(1+0.068/12)^3=R915 386.86",
+                                                          "1 mark for substitution into the present-value annuity formula",
+                                                          "1 mark for correct use of logarithms",
+                                                          "1 mark for n=129.419... repayment periods",
+                                                          "1 mark for the elapsed completed-month answer: 3+129.419...=132.419... months, hence 133"
+                                                      ],
+                                       "fast_path":  "Grow the loan for the three missed periods, solve the present-value annuity equation, then add the missed periods to n and round the elapsed duration up to a completed month.",
+                                       "fatal_error":  "The DBE diagnostic reports omitting interest during missed payments, using future value instead of present value, and omitting the missed months from total elapsed time.",
+                                       "answer_book_layout":  [
+                                                                  "i=0.068/12",
+                                                                  "B=900000(1+i)^3=R915 386.86",
+                                                                  "915386.86=10000[1-(1+i)^(-n)]/i",
+                                                                  "n=129.419... repayment periods",
+                                                                  "Elapsed=3+n=132.419... months; therefore 133 completed months"
+                                                              ],
+                                       "hack":  "Separate the loan\u0027s 3-month growth from the number of repayment months.",
+                                       "trap":  "Answering 130 months from the grant date or using a future-value annuity formula.",
+                                       "presentation":  "Label missed-month balance, continuous n, whole payments, and elapsed months separately.",
+                                       "question_id":  "2025_P1_Q7.3.1",
+                                       "skill_id":  "finance.loan.n",
+                                       "expected_answer":  "133 months",
+                                       "teaching_objective_ids":  [
+                                                                      "TO_2025_P1_Q7_3_1_MISSED_MONTHS",
+                                                                      "TO_2025_P1_Q7_3_1_PRESENT_VALUE",
+                                                                      "TO_2025_P1_Q7_3_1_ELAPSED_TIME"
+                                                                  ],
+                                       "diagram_status":  "not_required",
+                                       "dbe_source":  {
+                                                          "source_dataset":  "data/processed/diagnostics/diagnostic_errors_v9.csv",
+                                                          "year":  2025,
+                                                          "paper":  "P1",
+                                                          "question_number":  "7",
+                                                          "subquestion_ref":  "7.3.1",
+                                                          "source_section":  "errors"
+                                                      }
+                                   },
+                         "7.3.2":  {
+                                       "variant_question":  "Using the repayment schedule from 7.3.1, calculate the final payment after 129 regular R10 000 payments. The remaining balance is paid one month later.",
+                                       "demonstration":  "i=0.068/12. From 7.3.1, n=129.419..., so 0.419... payment periods remain after 129 regular payments. The outstanding balance is P=10000[1-(1+i)^(-0.419...)]/i=R4 173.55... . The final payment is one month later: 4173.55...(1+i)=R4 197.21.",
+                                       "memo_marks":  [
+                                                          "1 mark for substituting the correct number of prior payments into the balance formula",
+                                                          "1 mark for the outstanding balance R4 173.55...",
+                                                          "1 mark for adding one month\u0027s interest",
+                                                          "1 mark for R4 197.21"
+                                                      ],
+                                       "fast_path":  "Find the balance after the 129th regular payment, then grow that balance by one monthly interest period.",
+                                       "fatal_error":  "The DBE diagnostic reports using the wrong n in the outstanding-balance formula and failing to add one month\u0027s interest to the final payment.",
+                                       "answer_book_layout":  [
+                                                                  "i=0.068/12; remaining fraction after 129 payments=0.419...",
+                                                                  "P=10000[1-(1+i)^(-0.419...)]/i=R4 173.55...",
+                                                                  "Final payment=4173.55...(1+i)",
+                                                                  "Final Answer: R4 197.21"
+                                                              ],
+                                       "hack":  "The last payment is one month after the balance date.",
+                                       "trap":  "Using 133 total loan months as the number of regular payments, or paying the balance without one month\u0027s interest.",
+                                       "presentation":  "Separate the balance date from the final-payment date.",
+                                       "question_id":  "2025_P1_Q7.3.2",
+                                       "skill_id":  "finance.loan.final",
+                                       "expected_answer":  "R4 197.21",
+                                       "teaching_objective_ids":  [
+                                                                      "TO_2025_P1_Q7_3_2_BALANCE_PERIODS",
+                                                                      "TO_2025_P1_Q7_3_2_FINAL_INTEREST"
+                                                                  ],
+                                       "diagram_status":  "not_required",
+                                       "dbe_source":  {
+                                                          "source_dataset":  "data/processed/diagnostics/diagnostic_errors_v9.csv",
+                                                          "year":  2025,
+                                                          "paper":  "P1",
+                                                          "question_number":  "7",
+                                                          "subquestion_ref":  "7.3.2",
+                                                          "source_section":  "errors"
+                                                      },
+                                       "acceptable_alternative_methods":  [
+                                                                              "The memorandum OR route accumulates the loan balance and subtracts the accumulated 129 regular repayments: 915386.86(1+i)^129-10000[((1+i)^129-1)/i]=R4 173.552...; then multiply by (1+i) for the final month to obtain R4 197.21."
+                                                                          ]
+                                   }
+                     }
 }

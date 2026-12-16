@@ -1,0 +1,3782 @@
+[
+  {
+    "variant_id": "2024_P1_Q2.2.1:01",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 22,
+      "constant": 1399,
+      "given_term": 1839,
+      "target_index": 21,
+      "difference": 41,
+      "target_term": 1798
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_22=1839, calculate T_21.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_22=1839, calculate T_21.",
+    "expected": "T_21 = 1798",
+    "expected_answer": "T_21 = 1798",
+    "demonstration": "The difference from T_21 to T_22 is the (21)th first difference.\nD_21=2(21)-1=41\nT_22=T_21+41, so T_21=1839-41=1798",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(21)-1=41",
+          "D_21=41"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "1839-41=1798",
+          "T_21=1839-41"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_21=1798",
+          "1798"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_21=41"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_21=1839-41=1798"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_21=1798",
+          "1798"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_21 to T_22 is the (21)th first difference.",
+      "D_21=2(21)-1=41",
+      "T_22=T_21+41, so T_21=1839-41=1798"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_21 = 2(21) - 1 = 41",
+      "T_21 = T_n - D_21 = 1839 - 41 = 1798",
+      "T_21 = 1798",
+      "1798"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_22=2(22)-1=43",
+          "T_21=T_22-43"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:02",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 89,
+      "constant": 366,
+      "given_term": 8109,
+      "target_index": 88,
+      "difference": 175,
+      "target_term": 7934
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_89=8109, calculate T_88.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_89=8109, calculate T_88.",
+    "expected": "T_88 = 7934",
+    "expected_answer": "T_88 = 7934",
+    "demonstration": "The difference from T_88 to T_89 is the (88)th first difference.\nD_88=2(88)-1=175\nT_89=T_88+175, so T_88=8109-175=7934",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(88)-1=175",
+          "D_88=175"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "8109-175=7934",
+          "T_88=8109-175"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_88=7934",
+          "7934"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_88=175"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_88=8109-175=7934"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_88=7934",
+          "7934"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_88 to T_89 is the (88)th first difference.",
+      "D_88=2(88)-1=175",
+      "T_89=T_88+175, so T_88=8109-175=7934"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_88 = 2(88) - 1 = 175",
+      "T_88 = T_n - D_88 = 8109 - 175 = 7934",
+      "T_88 = 7934",
+      "7934"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_89=2(89)-1=177",
+          "T_88=T_89-177"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:03",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 74,
+      "constant": 386,
+      "given_term": 5714,
+      "target_index": 73,
+      "difference": 145,
+      "target_term": 5569
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_74=5714, calculate T_73.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_74=5714, calculate T_73.",
+    "expected": "T_73 = 5569",
+    "expected_answer": "T_73 = 5569",
+    "demonstration": "The difference from T_73 to T_74 is the (73)th first difference.\nD_73=2(73)-1=145\nT_74=T_73+145, so T_73=5714-145=5569",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(73)-1=145",
+          "D_73=145"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "5714-145=5569",
+          "T_73=5714-145"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_73=5569",
+          "5569"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_73=145"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_73=5714-145=5569"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_73=5569",
+          "5569"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_73 to T_74 is the (73)th first difference.",
+      "D_73=2(73)-1=145",
+      "T_74=T_73+145, so T_73=5714-145=5569"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_73 = 2(73) - 1 = 145",
+      "T_73 = T_n - D_73 = 5714 - 145 = 5569",
+      "T_73 = 5569",
+      "5569"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_74=2(74)-1=147",
+          "T_73=T_74-147"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:04",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 57,
+      "constant": 1353,
+      "given_term": 4488,
+      "target_index": 56,
+      "difference": 111,
+      "target_term": 4377
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_57=4488, calculate T_56.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_57=4488, calculate T_56.",
+    "expected": "T_56 = 4377",
+    "expected_answer": "T_56 = 4377",
+    "demonstration": "The difference from T_56 to T_57 is the (56)th first difference.\nD_56=2(56)-1=111\nT_57=T_56+111, so T_56=4488-111=4377",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(56)-1=111",
+          "D_56=111"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "4488-111=4377",
+          "T_56=4488-111"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_56=4377",
+          "4377"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_56=111"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_56=4488-111=4377"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_56=4377",
+          "4377"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_56 to T_57 is the (56)th first difference.",
+      "D_56=2(56)-1=111",
+      "T_57=T_56+111, so T_56=4488-111=4377"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_56 = 2(56) - 1 = 111",
+      "T_56 = T_n - D_56 = 4488 - 111 = 4377",
+      "T_56 = 4377",
+      "4377"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_57=2(57)-1=113",
+          "T_56=T_57-113"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:05",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 15,
+      "constant": 272,
+      "given_term": 467,
+      "target_index": 14,
+      "difference": 27,
+      "target_term": 440
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_15=467, calculate T_14.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_15=467, calculate T_14.",
+    "expected": "T_14 = 440",
+    "expected_answer": "T_14 = 440",
+    "demonstration": "The difference from T_14 to T_15 is the (14)th first difference.\nD_14=2(14)-1=27\nT_15=T_14+27, so T_14=467-27=440",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(14)-1=27",
+          "D_14=27"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "467-27=440",
+          "T_14=467-27"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_14=440",
+          "440"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_14=27"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_14=467-27=440"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_14=440",
+          "440"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_14 to T_15 is the (14)th first difference.",
+      "D_14=2(14)-1=27",
+      "T_15=T_14+27, so T_14=467-27=440"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_14 = 2(14) - 1 = 27",
+      "T_14 = T_n - D_14 = 467 - 27 = 440",
+      "T_14 = 440",
+      "440"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_15=2(15)-1=29",
+          "T_14=T_15-29"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:06",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 12,
+      "constant": 303,
+      "given_term": 423,
+      "target_index": 11,
+      "difference": 21,
+      "target_term": 402
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_12=423, calculate T_11.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_12=423, calculate T_11.",
+    "expected": "T_11 = 402",
+    "expected_answer": "T_11 = 402",
+    "demonstration": "The difference from T_11 to T_12 is the (11)th first difference.\nD_11=2(11)-1=21\nT_12=T_11+21, so T_11=423-21=402",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(11)-1=21",
+          "D_11=21"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "423-21=402",
+          "T_11=423-21"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_11=402",
+          "402"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_11=21"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_11=423-21=402"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_11=402",
+          "402"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_11 to T_12 is the (11)th first difference.",
+      "D_11=2(11)-1=21",
+      "T_12=T_11+21, so T_11=423-21=402"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_11 = 2(11) - 1 = 21",
+      "T_11 = T_n - D_11 = 423 - 21 = 402",
+      "T_11 = 402",
+      "402"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_12=2(12)-1=23",
+          "T_11=T_12-23"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:07",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 78,
+      "constant": 1291,
+      "given_term": 7219,
+      "target_index": 77,
+      "difference": 153,
+      "target_term": 7066
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_78=7219, calculate T_77.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_78=7219, calculate T_77.",
+    "expected": "T_77 = 7066",
+    "expected_answer": "T_77 = 7066",
+    "demonstration": "The difference from T_77 to T_78 is the (77)th first difference.\nD_77=2(77)-1=153\nT_78=T_77+153, so T_77=7219-153=7066",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(77)-1=153",
+          "D_77=153"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "7219-153=7066",
+          "T_77=7219-153"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_77=7066",
+          "7066"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_77=153"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_77=7219-153=7066"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_77=7066",
+          "7066"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_77 to T_78 is the (77)th first difference.",
+      "D_77=2(77)-1=153",
+      "T_78=T_77+153, so T_77=7219-153=7066"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_77 = 2(77) - 1 = 153",
+      "T_77 = T_n - D_77 = 7219 - 153 = 7066",
+      "T_77 = 7066",
+      "7066"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_78=2(78)-1=155",
+          "T_77=T_78-155"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:08",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 73,
+      "constant": 24,
+      "given_term": 5207,
+      "target_index": 72,
+      "difference": 143,
+      "target_term": 5064
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_73=5207, calculate T_72.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_73=5207, calculate T_72.",
+    "expected": "T_72 = 5064",
+    "expected_answer": "T_72 = 5064",
+    "demonstration": "The difference from T_72 to T_73 is the (72)th first difference.\nD_72=2(72)-1=143\nT_73=T_72+143, so T_72=5207-143=5064",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(72)-1=143",
+          "D_72=143"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "5207-143=5064",
+          "T_72=5207-143"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_72=5064",
+          "5064"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_72=143"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_72=5207-143=5064"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_72=5064",
+          "5064"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_72 to T_73 is the (72)th first difference.",
+      "D_72=2(72)-1=143",
+      "T_73=T_72+143, so T_72=5207-143=5064"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_72 = 2(72) - 1 = 143",
+      "T_72 = T_n - D_72 = 5207 - 143 = 5064",
+      "T_72 = 5064",
+      "5064"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_73=2(73)-1=145",
+          "T_72=T_73-145"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:09",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 15,
+      "constant": 88,
+      "given_term": 283,
+      "target_index": 14,
+      "difference": 27,
+      "target_term": 256
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_15=283, calculate T_14.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_15=283, calculate T_14.",
+    "expected": "T_14 = 256",
+    "expected_answer": "T_14 = 256",
+    "demonstration": "The difference from T_14 to T_15 is the (14)th first difference.\nD_14=2(14)-1=27\nT_15=T_14+27, so T_14=283-27=256",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(14)-1=27",
+          "D_14=27"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "283-27=256",
+          "T_14=283-27"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_14=256",
+          "256"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_14=27"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_14=283-27=256"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_14=256",
+          "256"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_14 to T_15 is the (14)th first difference.",
+      "D_14=2(14)-1=27",
+      "T_15=T_14+27, so T_14=283-27=256"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_14 = 2(14) - 1 = 27",
+      "T_14 = T_n - D_14 = 283 - 27 = 256",
+      "T_14 = 256",
+      "256"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_15=2(15)-1=29",
+          "T_14=T_15-29"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:10",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 84,
+      "constant": 755,
+      "given_term": 7643,
+      "target_index": 83,
+      "difference": 165,
+      "target_term": 7478
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_84=7643, calculate T_83.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_84=7643, calculate T_83.",
+    "expected": "T_83 = 7478",
+    "expected_answer": "T_83 = 7478",
+    "demonstration": "The difference from T_83 to T_84 is the (83)th first difference.\nD_83=2(83)-1=165\nT_84=T_83+165, so T_83=7643-165=7478",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(83)-1=165",
+          "D_83=165"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "7643-165=7478",
+          "T_83=7643-165"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_83=7478",
+          "7478"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_83=165"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_83=7643-165=7478"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_83=7478",
+          "7478"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_83 to T_84 is the (83)th first difference.",
+      "D_83=2(83)-1=165",
+      "T_84=T_83+165, so T_83=7643-165=7478"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_83 = 2(83) - 1 = 165",
+      "T_83 = T_n - D_83 = 7643 - 165 = 7478",
+      "T_83 = 7478",
+      "7478"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_84=2(84)-1=167",
+          "T_83=T_84-167"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:11",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 72,
+      "constant": 973,
+      "given_term": 6013,
+      "target_index": 71,
+      "difference": 141,
+      "target_term": 5872
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_72=6013, calculate T_71.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_72=6013, calculate T_71.",
+    "expected": "T_71 = 5872",
+    "expected_answer": "T_71 = 5872",
+    "demonstration": "The difference from T_71 to T_72 is the (71)th first difference.\nD_71=2(71)-1=141\nT_72=T_71+141, so T_71=6013-141=5872",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(71)-1=141",
+          "D_71=141"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "6013-141=5872",
+          "T_71=6013-141"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_71=5872",
+          "5872"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_71=141"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_71=6013-141=5872"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_71=5872",
+          "5872"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_71 to T_72 is the (71)th first difference.",
+      "D_71=2(71)-1=141",
+      "T_72=T_71+141, so T_71=6013-141=5872"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_71 = 2(71) - 1 = 141",
+      "T_71 = T_n - D_71 = 6013 - 141 = 5872",
+      "T_71 = 5872",
+      "5872"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_72=2(72)-1=143",
+          "T_71=T_72-143"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:12",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 58,
+      "constant": 565,
+      "given_term": 3813,
+      "target_index": 57,
+      "difference": 113,
+      "target_term": 3700
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_58=3813, calculate T_57.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_58=3813, calculate T_57.",
+    "expected": "T_57 = 3700",
+    "expected_answer": "T_57 = 3700",
+    "demonstration": "The difference from T_57 to T_58 is the (57)th first difference.\nD_57=2(57)-1=113\nT_58=T_57+113, so T_57=3813-113=3700",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(57)-1=113",
+          "D_57=113"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "3813-113=3700",
+          "T_57=3813-113"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_57=3700",
+          "3700"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_57=113"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_57=3813-113=3700"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_57=3700",
+          "3700"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_57 to T_58 is the (57)th first difference.",
+      "D_57=2(57)-1=113",
+      "T_58=T_57+113, so T_57=3813-113=3700"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_57 = 2(57) - 1 = 113",
+      "T_57 = T_n - D_57 = 3813 - 113 = 3700",
+      "T_57 = 3700",
+      "3700"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_58=2(58)-1=115",
+          "T_57=T_58-115"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:13",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 80,
+      "constant": 1474,
+      "given_term": 7714,
+      "target_index": 79,
+      "difference": 157,
+      "target_term": 7557
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_80=7714, calculate T_79.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_80=7714, calculate T_79.",
+    "expected": "T_79 = 7557",
+    "expected_answer": "T_79 = 7557",
+    "demonstration": "The difference from T_79 to T_80 is the (79)th first difference.\nD_79=2(79)-1=157\nT_80=T_79+157, so T_79=7714-157=7557",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(79)-1=157",
+          "D_79=157"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "7714-157=7557",
+          "T_79=7714-157"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_79=7557",
+          "7557"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_79=157"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_79=7714-157=7557"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_79=7557",
+          "7557"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_79 to T_80 is the (79)th first difference.",
+      "D_79=2(79)-1=157",
+      "T_80=T_79+157, so T_79=7714-157=7557"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_79 = 2(79) - 1 = 157",
+      "T_79 = T_n - D_79 = 7714 - 157 = 7557",
+      "T_79 = 7557",
+      "7557"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_80=2(80)-1=159",
+          "T_79=T_80-159"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:14",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 96,
+      "constant": 1487,
+      "given_term": 10511,
+      "target_index": 95,
+      "difference": 189,
+      "target_term": 10322
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_96=10511, calculate T_95.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_96=10511, calculate T_95.",
+    "expected": "T_95 = 10322",
+    "expected_answer": "T_95 = 10322",
+    "demonstration": "The difference from T_95 to T_96 is the (95)th first difference.\nD_95=2(95)-1=189\nT_96=T_95+189, so T_95=10511-189=10322",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(95)-1=189",
+          "D_95=189"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "10511-189=10322",
+          "T_95=10511-189"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_95=10322",
+          "10322"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_95=189"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_95=10511-189=10322"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_95=10322",
+          "10322"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_95 to T_96 is the (95)th first difference.",
+      "D_95=2(95)-1=189",
+      "T_96=T_95+189, so T_95=10511-189=10322"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_95 = 2(95) - 1 = 189",
+      "T_95 = T_n - D_95 = 10511 - 189 = 10322",
+      "T_95 = 10322",
+      "10322"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_96=2(96)-1=191",
+          "T_95=T_96-191"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:15",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 43,
+      "constant": 1340,
+      "given_term": 3103,
+      "target_index": 42,
+      "difference": 83,
+      "target_term": 3020
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_43=3103, calculate T_42.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_43=3103, calculate T_42.",
+    "expected": "T_42 = 3020",
+    "expected_answer": "T_42 = 3020",
+    "demonstration": "The difference from T_42 to T_43 is the (42)th first difference.\nD_42=2(42)-1=83\nT_43=T_42+83, so T_42=3103-83=3020",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(42)-1=83",
+          "D_42=83"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "3103-83=3020",
+          "T_42=3103-83"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_42=3020",
+          "3020"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_42=83"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_42=3103-83=3020"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_42=3020",
+          "3020"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_42 to T_43 is the (42)th first difference.",
+      "D_42=2(42)-1=83",
+      "T_43=T_42+83, so T_42=3103-83=3020"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_42 = 2(42) - 1 = 83",
+      "T_42 = T_n - D_42 = 3103 - 83 = 3020",
+      "T_42 = 3020",
+      "3020"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_43=2(43)-1=85",
+          "T_42=T_43-85"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:16",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 87,
+      "constant": 395,
+      "given_term": 7790,
+      "target_index": 86,
+      "difference": 171,
+      "target_term": 7619
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_87=7790, calculate T_86.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_87=7790, calculate T_86.",
+    "expected": "T_86 = 7619",
+    "expected_answer": "T_86 = 7619",
+    "demonstration": "The difference from T_86 to T_87 is the (86)th first difference.\nD_86=2(86)-1=171\nT_87=T_86+171, so T_86=7790-171=7619",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(86)-1=171",
+          "D_86=171"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "7790-171=7619",
+          "T_86=7790-171"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_86=7619",
+          "7619"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_86=171"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_86=7790-171=7619"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_86=7619",
+          "7619"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_86 to T_87 is the (86)th first difference.",
+      "D_86=2(86)-1=171",
+      "T_87=T_86+171, so T_86=7790-171=7619"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_86 = 2(86) - 1 = 171",
+      "T_86 = T_n - D_86 = 7790 - 171 = 7619",
+      "T_86 = 7619",
+      "7619"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_87=2(87)-1=173",
+          "T_86=T_87-173"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:17",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 49,
+      "constant": 838,
+      "given_term": 3141,
+      "target_index": 48,
+      "difference": 95,
+      "target_term": 3046
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_49=3141, calculate T_48.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_49=3141, calculate T_48.",
+    "expected": "T_48 = 3046",
+    "expected_answer": "T_48 = 3046",
+    "demonstration": "The difference from T_48 to T_49 is the (48)th first difference.\nD_48=2(48)-1=95\nT_49=T_48+95, so T_48=3141-95=3046",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(48)-1=95",
+          "D_48=95"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "3141-95=3046",
+          "T_48=3141-95"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_48=3046",
+          "3046"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_48=95"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_48=3141-95=3046"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_48=3046",
+          "3046"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_48 to T_49 is the (48)th first difference.",
+      "D_48=2(48)-1=95",
+      "T_49=T_48+95, so T_48=3141-95=3046"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_48 = 2(48) - 1 = 95",
+      "T_48 = T_n - D_48 = 3141 - 95 = 3046",
+      "T_48 = 3046",
+      "3046"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_49=2(49)-1=97",
+          "T_48=T_49-97"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:18",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 69,
+      "constant": 550,
+      "given_term": 5173,
+      "target_index": 68,
+      "difference": 135,
+      "target_term": 5038
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_69=5173, calculate T_68.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_69=5173, calculate T_68.",
+    "expected": "T_68 = 5038",
+    "expected_answer": "T_68 = 5038",
+    "demonstration": "The difference from T_68 to T_69 is the (68)th first difference.\nD_68=2(68)-1=135\nT_69=T_68+135, so T_68=5173-135=5038",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(68)-1=135",
+          "D_68=135"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "5173-135=5038",
+          "T_68=5173-135"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_68=5038",
+          "5038"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_68=135"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_68=5173-135=5038"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_68=5038",
+          "5038"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_68 to T_69 is the (68)th first difference.",
+      "D_68=2(68)-1=135",
+      "T_69=T_68+135, so T_68=5173-135=5038"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_68 = 2(68) - 1 = 135",
+      "T_68 = T_n - D_68 = 5173 - 135 = 5038",
+      "T_68 = 5038",
+      "5038"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_69=2(69)-1=137",
+          "T_68=T_69-137"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:19",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 66,
+      "constant": 524,
+      "given_term": 4748,
+      "target_index": 65,
+      "difference": 129,
+      "target_term": 4619
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_66=4748, calculate T_65.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_66=4748, calculate T_65.",
+    "expected": "T_65 = 4619",
+    "expected_answer": "T_65 = 4619",
+    "demonstration": "The difference from T_65 to T_66 is the (65)th first difference.\nD_65=2(65)-1=129\nT_66=T_65+129, so T_65=4748-129=4619",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(65)-1=129",
+          "D_65=129"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "4748-129=4619",
+          "T_65=4748-129"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_65=4619",
+          "4619"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_65=129"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_65=4748-129=4619"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_65=4619",
+          "4619"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_65 to T_66 is the (65)th first difference.",
+      "D_65=2(65)-1=129",
+      "T_66=T_65+129, so T_65=4748-129=4619"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_65 = 2(65) - 1 = 129",
+      "T_65 = T_n - D_65 = 4748 - 129 = 4619",
+      "T_65 = 4619",
+      "4619"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_66=2(66)-1=131",
+          "T_65=T_66-131"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:20",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 46,
+      "constant": 1416,
+      "given_term": 3440,
+      "target_index": 45,
+      "difference": 89,
+      "target_term": 3351
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_46=3440, calculate T_45.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_46=3440, calculate T_45.",
+    "expected": "T_45 = 3351",
+    "expected_answer": "T_45 = 3351",
+    "demonstration": "The difference from T_45 to T_46 is the (45)th first difference.\nD_45=2(45)-1=89\nT_46=T_45+89, so T_45=3440-89=3351",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(45)-1=89",
+          "D_45=89"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "3440-89=3351",
+          "T_45=3440-89"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_45=3351",
+          "3351"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_45=89"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_45=3440-89=3351"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_45=3351",
+          "3351"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_45 to T_46 is the (45)th first difference.",
+      "D_45=2(45)-1=89",
+      "T_46=T_45+89, so T_45=3440-89=3351"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_45 = 2(45) - 1 = 89",
+      "T_45 = T_n - D_45 = 3440 - 89 = 3351",
+      "T_45 = 3351",
+      "3351"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_46=2(46)-1=91",
+          "T_45=T_46-91"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:21",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 31,
+      "constant": 479,
+      "given_term": 1378,
+      "target_index": 30,
+      "difference": 59,
+      "target_term": 1319
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_31=1378, calculate T_30.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_31=1378, calculate T_30.",
+    "expected": "T_30 = 1319",
+    "expected_answer": "T_30 = 1319",
+    "demonstration": "The difference from T_30 to T_31 is the (30)th first difference.\nD_30=2(30)-1=59\nT_31=T_30+59, so T_30=1378-59=1319",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(30)-1=59",
+          "D_30=59"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "1378-59=1319",
+          "T_30=1378-59"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_30=1319",
+          "1319"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_30=59"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_30=1378-59=1319"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_30=1319",
+          "1319"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_30 to T_31 is the (30)th first difference.",
+      "D_30=2(30)-1=59",
+      "T_31=T_30+59, so T_30=1378-59=1319"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_30 = 2(30) - 1 = 59",
+      "T_30 = T_n - D_30 = 1378 - 59 = 1319",
+      "T_30 = 1319",
+      "1319"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_31=2(31)-1=61",
+          "T_30=T_31-61"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:22",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 19,
+      "constant": 776,
+      "given_term": 1099,
+      "target_index": 18,
+      "difference": 35,
+      "target_term": 1064
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_19=1099, calculate T_18.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_19=1099, calculate T_18.",
+    "expected": "T_18 = 1064",
+    "expected_answer": "T_18 = 1064",
+    "demonstration": "The difference from T_18 to T_19 is the (18)th first difference.\nD_18=2(18)-1=35\nT_19=T_18+35, so T_18=1099-35=1064",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(18)-1=35",
+          "D_18=35"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "1099-35=1064",
+          "T_18=1099-35"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_18=1064",
+          "1064"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_18=35"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_18=1099-35=1064"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_18=1064",
+          "1064"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_18 to T_19 is the (18)th first difference.",
+      "D_18=2(18)-1=35",
+      "T_19=T_18+35, so T_18=1099-35=1064"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_18 = 2(18) - 1 = 35",
+      "T_18 = T_n - D_18 = 1099 - 35 = 1064",
+      "T_18 = 1064",
+      "1064"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_19=2(19)-1=37",
+          "T_18=T_19-37"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:23",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 13,
+      "constant": 863,
+      "given_term": 1006,
+      "target_index": 12,
+      "difference": 23,
+      "target_term": 983
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_13=1006, calculate T_12.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_13=1006, calculate T_12.",
+    "expected": "T_12 = 983",
+    "expected_answer": "T_12 = 983",
+    "demonstration": "The difference from T_12 to T_13 is the (12)th first difference.\nD_12=2(12)-1=23\nT_13=T_12+23, so T_12=1006-23=983",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(12)-1=23",
+          "D_12=23"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "1006-23=983",
+          "T_12=1006-23"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_12=983",
+          "983"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_12=23"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_12=1006-23=983"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_12=983",
+          "983"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_12 to T_13 is the (12)th first difference.",
+      "D_12=2(12)-1=23",
+      "T_13=T_12+23, so T_12=1006-23=983"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_12 = 2(12) - 1 = 23",
+      "T_12 = T_n - D_12 = 1006 - 23 = 983",
+      "T_12 = 983",
+      "983"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_13=2(13)-1=25",
+          "T_12=T_13-25"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:24",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 29,
+      "constant": 1497,
+      "given_term": 2280,
+      "target_index": 28,
+      "difference": 55,
+      "target_term": 2225
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_29=2280, calculate T_28.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_29=2280, calculate T_28.",
+    "expected": "T_28 = 2225",
+    "expected_answer": "T_28 = 2225",
+    "demonstration": "The difference from T_28 to T_29 is the (28)th first difference.\nD_28=2(28)-1=55\nT_29=T_28+55, so T_28=2280-55=2225",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(28)-1=55",
+          "D_28=55"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "2280-55=2225",
+          "T_28=2280-55"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_28=2225",
+          "2225"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_28=55"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_28=2280-55=2225"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_28=2225",
+          "2225"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_28 to T_29 is the (28)th first difference.",
+      "D_28=2(28)-1=55",
+      "T_29=T_28+55, so T_28=2280-55=2225"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_28 = 2(28) - 1 = 55",
+      "T_28 = T_n - D_28 = 2280 - 55 = 2225",
+      "T_28 = 2225",
+      "2225"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_29=2(29)-1=57",
+          "T_28=T_29-57"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:25",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 89,
+      "constant": 223,
+      "given_term": 7966,
+      "target_index": 88,
+      "difference": 175,
+      "target_term": 7791
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_89=7966, calculate T_88.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_89=7966, calculate T_88.",
+    "expected": "T_88 = 7791",
+    "expected_answer": "T_88 = 7791",
+    "demonstration": "The difference from T_88 to T_89 is the (88)th first difference.\nD_88=2(88)-1=175\nT_89=T_88+175, so T_88=7966-175=7791",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(88)-1=175",
+          "D_88=175"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "7966-175=7791",
+          "T_88=7966-175"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_88=7791",
+          "7791"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_88=175"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_88=7966-175=7791"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_88=7791",
+          "7791"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_88 to T_89 is the (88)th first difference.",
+      "D_88=2(88)-1=175",
+      "T_89=T_88+175, so T_88=7966-175=7791"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_88 = 2(88) - 1 = 175",
+      "T_88 = T_n - D_88 = 7966 - 175 = 7791",
+      "T_88 = 7791",
+      "7791"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_89=2(89)-1=177",
+          "T_88=T_89-177"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:26",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 95,
+      "constant": 958,
+      "given_term": 9793,
+      "target_index": 94,
+      "difference": 187,
+      "target_term": 9606
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_95=9793, calculate T_94.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_95=9793, calculate T_94.",
+    "expected": "T_94 = 9606",
+    "expected_answer": "T_94 = 9606",
+    "demonstration": "The difference from T_94 to T_95 is the (94)th first difference.\nD_94=2(94)-1=187\nT_95=T_94+187, so T_94=9793-187=9606",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(94)-1=187",
+          "D_94=187"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "9793-187=9606",
+          "T_94=9793-187"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_94=9606",
+          "9606"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_94=187"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_94=9793-187=9606"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_94=9606",
+          "9606"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_94 to T_95 is the (94)th first difference.",
+      "D_94=2(94)-1=187",
+      "T_95=T_94+187, so T_94=9793-187=9606"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_94 = 2(94) - 1 = 187",
+      "T_94 = T_n - D_94 = 9793 - 187 = 9606",
+      "T_94 = 9606",
+      "9606"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_95=2(95)-1=189",
+          "T_94=T_95-189"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:27",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 49,
+      "constant": 690,
+      "given_term": 2993,
+      "target_index": 48,
+      "difference": 95,
+      "target_term": 2898
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_49=2993, calculate T_48.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_49=2993, calculate T_48.",
+    "expected": "T_48 = 2898",
+    "expected_answer": "T_48 = 2898",
+    "demonstration": "The difference from T_48 to T_49 is the (48)th first difference.\nD_48=2(48)-1=95\nT_49=T_48+95, so T_48=2993-95=2898",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(48)-1=95",
+          "D_48=95"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "2993-95=2898",
+          "T_48=2993-95"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_48=2898",
+          "2898"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_48=95"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_48=2993-95=2898"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_48=2898",
+          "2898"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_48 to T_49 is the (48)th first difference.",
+      "D_48=2(48)-1=95",
+      "T_49=T_48+95, so T_48=2993-95=2898"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_48 = 2(48) - 1 = 95",
+      "T_48 = T_n - D_48 = 2993 - 95 = 2898",
+      "T_48 = 2898",
+      "2898"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_49=2(49)-1=97",
+          "T_48=T_49-97"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:28",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 43,
+      "constant": 1140,
+      "given_term": 2903,
+      "target_index": 42,
+      "difference": 83,
+      "target_term": 2820
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_43=2903, calculate T_42.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_43=2903, calculate T_42.",
+    "expected": "T_42 = 2820",
+    "expected_answer": "T_42 = 2820",
+    "demonstration": "The difference from T_42 to T_43 is the (42)th first difference.\nD_42=2(42)-1=83\nT_43=T_42+83, so T_42=2903-83=2820",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(42)-1=83",
+          "D_42=83"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "2903-83=2820",
+          "T_42=2903-83"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_42=2820",
+          "2820"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_42=83"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_42=2903-83=2820"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_42=2820",
+          "2820"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_42 to T_43 is the (42)th first difference.",
+      "D_42=2(42)-1=83",
+      "T_43=T_42+83, so T_42=2903-83=2820"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_42 = 2(42) - 1 = 83",
+      "T_42 = T_n - D_42 = 2903 - 83 = 2820",
+      "T_42 = 2820",
+      "2820"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_43=2(43)-1=85",
+          "T_42=T_43-85"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:29",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 69,
+      "constant": 427,
+      "given_term": 5050,
+      "target_index": 68,
+      "difference": 135,
+      "target_term": 4915
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_69=5050, calculate T_68.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_69=5050, calculate T_68.",
+    "expected": "T_68 = 4915",
+    "expected_answer": "T_68 = 4915",
+    "demonstration": "The difference from T_68 to T_69 is the (68)th first difference.\nD_68=2(68)-1=135\nT_69=T_68+135, so T_68=5050-135=4915",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(68)-1=135",
+          "D_68=135"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "5050-135=4915",
+          "T_68=5050-135"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_68=4915",
+          "4915"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_68=135"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_68=5050-135=4915"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_68=4915",
+          "4915"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_68 to T_69 is the (68)th first difference.",
+      "D_68=2(68)-1=135",
+      "T_69=T_68+135, so T_68=5050-135=4915"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_68 = 2(68) - 1 = 135",
+      "T_68 = T_n - D_68 = 5050 - 135 = 4915",
+      "T_68 = 4915",
+      "4915"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_69=2(69)-1=137",
+          "T_68=T_69-137"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  },
+  {
+    "variant_id": "2024_P1_Q2.2.1:30",
+    "source_question_id": "2024_P1_Q2",
+    "source_year": 2024,
+    "source_paper": "P1",
+    "source_subquestion": "2.2.1",
+    "parameters": {
+      "term_index": 50,
+      "constant": 1210,
+      "given_term": 3610,
+      "target_index": 49,
+      "difference": 97,
+      "target_term": 3513
+    },
+    "skill_id": "sequences.quadratic.difference",
+    "shape_id": "2024_P1_Q2.2.1",
+    "variant_question": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_50=3610, calculate T_49.",
+    "problem": "The first differences of a quadratic pattern are 1; 3; 5; ... . If T_50=3610, calculate T_49.",
+    "expected": "T_49 = 3513",
+    "expected_answer": "T_49 = 3513",
+    "demonstration": "The difference from T_49 to T_50 is the (49)th first difference.\nD_49=2(49)-1=97\nT_50=T_49+97, so T_49=3610-97=3513",
+    "memo_marks": [
+      "1 mark: correct first difference at position n-1",
+      "1 mark: correct relationship to T_n",
+      "1 mark: correct value"
+    ],
+    "step_scheme": [
+      {
+        "index": 1,
+        "desc": "Find the first difference between T_(n-1) and T_n",
+        "marks": 1,
+        "forms": [
+          "2(49)-1=97",
+          "D_49=97"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 2,
+        "desc": "Subtract that difference from T_n",
+        "marks": 1,
+        "forms": [
+          "3610-97=3513",
+          "T_49=3610-97"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "A"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_49=3513",
+          "3513"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "A"
+      },
+      {
+        "index": 1,
+        "desc": "State the indexed first difference",
+        "marks": 1,
+        "forms": [
+          "D_49=97"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 2,
+        "desc": "Rearrange T_n = T_(n-1) + D_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_49=3610-97=3513"
+        ],
+        "match_mode": "keyword",
+        "is_final": false,
+        "method_group": "B"
+      },
+      {
+        "index": 3,
+        "desc": "State T_(n-1)",
+        "marks": 1,
+        "forms": [
+          "T_49=3513",
+          "3513"
+        ],
+        "match_mode": "keyword",
+        "is_final": true,
+        "method_group": "B"
+      }
+    ],
+    "fast_path": "The difference between T_(n-1) and T_n is D_(n-1).",
+    "fatal_error": "Educator-authored check: using the difference at position n rather than the difference joining these two terms.",
+    "hack": "The first-difference index names the earlier term in the pair.",
+    "trap": "Subtract D_(n-1) from T_n to recover T_(n-1).",
+    "presentation": "Write the indexed difference before subtracting.",
+    "answer_book_layout": [
+      "The difference from T_49 to T_50 is the (49)th first difference.",
+      "D_49=2(49)-1=97",
+      "T_50=T_49+97, so T_49=3610-97=3513"
+    ],
+    "diagram_status": "not_required",
+    "alternative_working": [
+      "D_49 = 2(49) - 1 = 97",
+      "T_49 = T_n - D_49 = 3610 - 97 = 3513",
+      "T_49 = 3513",
+      "3513"
+    ],
+    "misconception_examples": [
+      {
+        "working": [
+          "D_50=2(50)-1=99",
+          "T_49=T_50-99"
+        ],
+        "expected_misconception_id": "M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX",
+        "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q2"
+      }
+    ]
+  }
+]

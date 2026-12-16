@@ -1,0 +1,147 @@
+{
+  "proposal_id": "2022_P2_Q8_Q9_inactive_mark_rows_v1",
+  "artifact_type": "proposed_memo_step_mark_rows",
+  "active": false,
+  "proposal_only": true,
+  "activation_authorized": false,
+  "loader_ingest": false,
+  "status": "inactive_pending_independent_integration_review",
+  "source_authority": "Original DBE 2022 Mathematics Paper 2 examination and authentic marking guidelines",
+  "sources": {
+    "exam_file": "data/raw/exams/2022_nov_p2_exam_maths.pdf",
+    "exam_sha256": "2AB6C4C7D1C8F202B20041BFCF46A1D5D390B8CA22D53EE80D75701EB851F000",
+    "memo_file": "data/raw/memos/2022_nov_p2_memo_maths.pdf",
+    "memo_sha256": "683ADC90ABBDAB1804B14FF1015819FA3A732B707663138FCFE6EDDEBCAB7549"
+  },
+  "proposal_safety": [
+    "This JSON file is outside data/processed/memo_step_marks and must not be ingested by loaders.",
+    "No active scoring, grader, policy, or question content is enabled by this proposal.",
+    "Rows preserve one mark per visible memo tick; group totals preserve the printed mark allocation."
+  ],
+  "q8_dependency_review": {
+    "active": false,
+    "exam_file": "data/raw/exams/2022_nov_p2_exam_maths.pdf",
+    "exam_printed_page": 11,
+    "memo_file": "data/raw/memos/2022_nov_p2_memo_maths.pdf",
+    "memo_printed_pages": [19, 20],
+    "source_interpretation": "The exam asks 8.2.1 for a reason why DE is parallel to BH, then says for 8.2.2 that it is further given FC/BF=1/4, DE=3x-1 and GH=x+1. It does not instruct the learner to use the answer to 8.2.1. The p19 route derives BG=2DE from the midpoint theorem and then uses the parallel-line proportion; the p20 route derives BF/FC=BG/GH and AE/AG=DE/BG from the diagram and similar triangles. Both routes establish the needed relations directly from the shared diagram and stated givens.",
+    "dependency_decision": "Do not gate Q8.2.1 or Q8.2.2 on Q8.1 circle-angle answers. Do not gate Q8.2.2 on the Q8.2.1 response; the exam wording and both memo routes derive the relations independently from the shared diagram and stated givens.",
+    "retained_skill_prerequisites": {
+      "8.2.1": [],
+      "8.2.2": ["geometry.midpoint"]
+    }
+  },
+  "questions": {
+    "2022_P2_Q8.2.2": {
+      "official_marks": 6,
+      "exam_printed_pages": [11],
+      "memo_printed_pages": [19, 20],
+      "memo_mark_groups": [2, 2, 1, 1],
+      "routes": [
+        {
+          "method_group": "P19_midpoint_and_inverse_ratio",
+          "source_page": 19,
+          "route_status": "complete",
+          "unresolved_substeps": [],
+          "rows": [
+            {"question_id": "2022_P2_Q8.2.2", "step_index": 1, "step_description": "State BG=2DE (or BG=6x-2) using the midpoint placement.", "marks": 1, "memo_tick": "S", "memo_line": "BG = 2DE or 6x - 2", "acceptable_forms": "BG=2DE|BG=6x-2", "skill_id": "geometry.proportion", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 19, "mark_group": 1},
+            {"question_id": "2022_P2_Q8.2.2", "step_index": 2, "step_description": "Give the midpoint theorem reason.", "marks": 1, "memo_tick": "R", "memo_line": "Midpoint theorem", "acceptable_forms": "midpoint theorem|mid-point theorem", "skill_id": "geometry.proportion", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 19, "mark_group": 1},
+            {"question_id": "2022_P2_Q8.2.2", "step_index": 3, "step_description": "State the matching segment ratio GH/BG=FC/BF.", "marks": 1, "memo_tick": "S", "memo_line": "GH/BG = FC/BF", "acceptable_forms": "GH/BG=FC/BF|BG/GH=BF/FC", "skill_id": "geometry.proportion", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 19, "mark_group": 2},
+            {"question_id": "2022_P2_Q8.2.2", "step_index": 4, "step_description": "Give the proportionality reason from FG parallel to CH.", "marks": 1, "memo_tick": "R", "memo_line": "Line parallel to one side of a triangle or proportionality theorem; FG || CH", "acceptable_forms": "FG||CH|FG parallel CH|proportionality theorem", "skill_id": "geometry.proportion", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 19, "mark_group": 2},
+            {"question_id": "2022_P2_Q8.2.2", "step_index": 5, "step_description": "Substitute the given lengths and ratio to form the equation in x.", "marks": 1, "memo_tick": "equation into x", "memo_line": "(x+1)/(6x-2) = 1/4", "acceptable_forms": "(x+1)/(6x-2)=1/4|(6x-2)/(x+1)=4", "skill_id": "geometry.proportion", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 19, "mark_group": 3},
+            {"question_id": "2022_P2_Q8.2.2", "step_index": 6, "step_description": "State the solved value.", "marks": 1, "memo_tick": "answer", "memo_line": "x = 3", "acceptable_forms": "x=3", "skill_id": "geometry.proportion", "method_tag": "euclid", "is_final": true, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 19, "mark_group": 4}
+          ]
+        },
+        {
+          "method_group": "P20_two_proportions_and_similarity",
+          "source_page": 20,
+          "route_status": "complete",
+          "unresolved_substeps": [],
+          "rows": [
+            {"question_id": "2022_P2_Q8.2.2", "step_index": 1, "step_description": "State BF/FC=BG/GH.", "marks": 1, "memo_tick": "S", "memo_line": "BF/FC = BG/GH", "acceptable_forms": "BF/FC=BG/GH|FC/BF=GH/BG", "skill_id": "geometry.proportion", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 20, "mark_group": 1},
+            {"question_id": "2022_P2_Q8.2.2", "step_index": 2, "step_description": "Give the proportionality reason from FG parallel to CH.", "marks": 1, "memo_tick": "R", "memo_line": "Line parallel to one side of a triangle or proportionality theorem; FG || CH", "acceptable_forms": "FG||CH|FG parallel CH|proportionality theorem", "skill_id": "geometry.proportion", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 20, "mark_group": 1},
+            {"question_id": "2022_P2_Q8.2.2", "step_index": 3, "step_description": "State AE/AG=DE/BG.", "marks": 1, "memo_tick": "S", "memo_line": "AE/AG = DE/BG", "acceptable_forms": "AE/AG=DE/BG|AG/AE=BG/DE", "skill_id": "geometry.proportion", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 20, "mark_group": 2},
+            {"question_id": "2022_P2_Q8.2.2", "step_index": 4, "step_description": "Give the similar-triangles reason for the proportion.", "marks": 1, "memo_tick": "R", "memo_line": "Triangle ADE is similar to triangle ABG", "acceptable_forms": "triangle ADE similar triangle ABG|ΔADE similar ΔABG", "skill_id": "geometry.proportion", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 20, "mark_group": 2},
+            {"question_id": "2022_P2_Q8.2.2", "step_index": 5, "step_description": "Substitute to form the equation in x.", "marks": 1, "memo_tick": "equation into x", "memo_line": "1/2 = (3x-1)/(4x+4)", "acceptable_forms": "1/2=(3x-1)/(4x+4)", "skill_id": "geometry.proportion", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 20, "mark_group": 3},
+            {"question_id": "2022_P2_Q8.2.2", "step_index": 6, "step_description": "Solve and state x=3.", "marks": 1, "memo_tick": "answer", "memo_line": "x = 3", "acceptable_forms": "x=3", "skill_id": "geometry.proportion", "method_tag": "euclid", "is_final": true, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 20, "mark_group": 4}
+          ]
+        }
+      ]
+    },
+    "2022_P2_Q9.1": {
+      "official_marks": 5,
+      "exam_printed_pages": [12],
+      "memo_printed_pages": [21],
+      "memo_method_label": "9.1.1 (nested method label in the memo; the official exam question is 9.1)",
+      "routes": [
+        {
+          "method_group": "SSS",
+          "source_page": 21,
+          "route_status": "complete",
+          "unresolved_substeps": [],
+          "rows": [
+            {"question_id": "2022_P2_Q9.1", "step_index": 1, "step_description": "Construction: draw OA and OB.", "marks": 1, "memo_tick": "construction", "memo_line": "Draw OA and OB", "acceptable_forms": "draw OA and OB|construct radii OA and OB", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 21, "mark_group": 1},
+            {"question_id": "2022_P2_Q9.1", "step_index": 2, "step_description": "First pair of sides: OA=OB because they are radii.", "marks": 1, "memo_tick": "first pair of sides", "memo_line": "OA = OB [radii]", "acceptable_forms": "OA=OB|radii", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 21, "mark_group": 2},
+            {"question_id": "2022_P2_Q9.1", "step_index": 3, "step_description": "Other two pairs of sides: OD=OD and AD=DB.", "marks": 1, "memo_tick": "other 2 pairs", "memo_line": "OD = OD [common side]; AD = DB [given]", "acceptable_forms": "OD=OD|AD=DB", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 21, "mark_group": 3},
+            {"question_id": "2022_P2_Q9.1", "step_index": 4, "step_description": "Conclude triangle ADO is congruent to triangle BDO by SSS.", "marks": 1, "memo_tick": "R", "memo_line": "Triangle ADO congruent to triangle BDO [S;S;S]", "acceptable_forms": "triangle ADO congruent triangle BDO|SSS", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 21, "mark_group": 4},
+            {"question_id": "2022_P2_Q9.1", "step_index": 5, "step_description": "Use equal adjacent angles on straight line ADB to conclude OD is perpendicular to AB.", "marks": 1, "memo_tick": "R", "memo_line": "D1 = D2 from congruent triangles; ADB is straight; OD perpendicular AB [angles on a straight line]", "acceptable_forms": "OD perpendicular AB|OD⊥AB", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": true, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 21, "mark_group": 5}
+          ]
+        },
+        {
+          "method_group": "SAS",
+          "source_page": 21,
+          "route_status": "complete",
+          "unresolved_substeps": [],
+          "rows": [
+            {"question_id": "2022_P2_Q9.1", "step_index": 1, "step_description": "Construction: draw OA and OB.", "marks": 1, "memo_tick": "construction", "memo_line": "Draw OA and OB", "acceptable_forms": "draw OA and OB|construct radii OA and OB", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 21, "mark_group": 1},
+            {"question_id": "2022_P2_Q9.1", "step_index": 2, "step_description": "First pair of sides: AD=DB because D bisects AB.", "marks": 1, "memo_tick": "first pair of sides", "memo_line": "AD = DB [given]", "acceptable_forms": "AD=DB|D bisects AB", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 21, "mark_group": 2},
+            {"question_id": "2022_P2_Q9.1", "step_index": 3, "step_description": "Other two pairs: angle A=angle B and OA=OB.", "marks": 1, "memo_tick": "other 2 pairs", "memo_line": "A = B [angles opposite equal sides]; OA = OB [radii]", "acceptable_forms": "angle A=angle B|OA=OB|radii", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 21, "mark_group": 3},
+            {"question_id": "2022_P2_Q9.1", "step_index": 4, "step_description": "Conclude triangle ADO is congruent to triangle BDO by SAS.", "marks": 1, "memo_tick": "R", "memo_line": "Triangle ADO congruent to triangle BDO [S; angle; S]", "acceptable_forms": "triangle ADO congruent triangle BDO|SAS", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 21, "mark_group": 4},
+            {"question_id": "2022_P2_Q9.1", "step_index": 5, "step_description": "Use equal adjacent angles on straight line ADB to conclude OD is perpendicular to AB.", "marks": 1, "memo_tick": "R", "memo_line": "D1 = D2 from congruent triangles; ADB is straight; OD perpendicular AB [angles on a straight line]", "acceptable_forms": "OD perpendicular AB|OD⊥AB", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": true, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 21, "mark_group": 5}
+          ]
+        }
+      ]
+    },
+    "2022_P2_Q9.2.1": {
+      "official_marks": 5,
+      "exam_printed_pages": [12],
+      "memo_printed_pages": [22],
+      "routes": [
+        {
+          "method_group": "A",
+          "source_page": 22,
+          "route_status": "complete",
+          "unresolved_substeps": [],
+          "memo_mark_groups": [2, 2, 1],
+          "rows": [
+            {"question_id": "2022_P2_Q9.2.1", "step_index": 1, "step_description": "State angle OTG=90 degrees.", "marks": 1, "memo_tick": "S", "memo_line": "OTG = 90 degrees", "acceptable_forms": "OTG=90|angle OTG=90", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 22, "mark_group": 1},
+            {"question_id": "2022_P2_Q9.2.1", "step_index": 2, "step_description": "Give the centre-to-chord-midpoint reason.", "marks": 1, "memo_tick": "R", "memo_line": "Line from centre to midpoint of chord", "acceptable_forms": "line from centre to midpoint of chord|radius perpendicular to chord at midpoint", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 22, "mark_group": 1},
+            {"question_id": "2022_P2_Q9.2.1", "step_index": 3, "step_description": "State angle OBG=90 degrees.", "marks": 1, "memo_tick": "S", "memo_line": "OBG = 90 degrees", "acceptable_forms": "OBG=90|angle OBG=90", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 22, "mark_group": 2},
+            {"question_id": "2022_P2_Q9.2.1", "step_index": 4, "step_description": "Give the tangent-radius reason.", "marks": 1, "memo_tick": "R", "memo_line": "Tangent perpendicular to radius", "acceptable_forms": "tangent perpendicular radius|radius perpendicular tangent", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 22, "mark_group": 2},
+            {"question_id": "2022_P2_Q9.2.1", "step_index": 5, "step_description": "Conclude OTBG is cyclic by the converse equal-angle theorem.", "marks": 1, "memo_tick": "R", "memo_line": "OTBG is cyclic [line subtends equal angles or converse angles in same segment]", "acceptable_forms": "OTBG cyclic|converse angles in same segment|line subtends equal angles", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": true, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 22, "mark_group": 3}
+          ]
+        }
+      ]
+    },
+    "2022_P2_Q9.2.2": {
+      "official_marks": 4,
+      "exam_printed_pages": [12],
+      "memo_printed_pages": [22],
+      "routes": [
+        {
+          "method_group": "A",
+          "source_page": 22,
+          "route_status": "complete",
+          "unresolved_substeps": [],
+          "memo_mark_groups": [2, 2],
+          "rows": [
+            {"question_id": "2022_P2_Q9.2.2", "step_index": 1, "step_description": "State angle S=angle BTG.", "marks": 1, "memo_tick": "S", "memo_line": "Angle S = angle BTG", "acceptable_forms": "angle S=BTG|angle PSB=BTG", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 22, "mark_group": 1},
+            {"question_id": "2022_P2_Q9.2.2", "step_index": 2, "step_description": "Give the corresponding-angle reason using GF parallel to PS.", "marks": 1, "memo_tick": "R", "memo_line": "Corresponding angles; GF || PS", "acceptable_forms": "corresponding angles|GF||PS|GF parallel PS", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 22, "mark_group": 1},
+            {"question_id": "2022_P2_Q9.2.2", "step_index": 3, "step_description": "State angle BTG=angle GOB.", "marks": 1, "memo_tick": "S", "memo_line": "Angle BTG = angle GOB", "acceptable_forms": "angle BTG=GOB", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": false, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 22, "mark_group": 2},
+            {"question_id": "2022_P2_Q9.2.2", "step_index": 4, "step_description": "Give the same-segment reason and conclude angle GOB=angle S.", "marks": 1, "memo_tick": "R", "memo_line": "Angles in the same segment; therefore GOB = S", "acceptable_forms": "angles in same segment|GOB=S", "skill_id": "geometry.circle", "method_tag": "euclid", "is_final": true, "match_mode": "keyword", "active": false, "proposal_only": true, "source_page": 22, "mark_group": 2}
+          ]
+        }
+      ]
+    }
+  }
+}

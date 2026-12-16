@@ -1,4 +1,6 @@
 {
+  "content_state": "draft_formative_only",
+  "assessment_status": "blocked_shared_marking_identity_mismatch",
   "stem": "The graph of h(x) = 1/(x + p) + q with asymptotes meeting at (1; 2) is drawn. Also f(x) = x^2 - 4x - 5 and g(x) = a*2^x + q.",
   "diagram": "hyperbola_solo",
   "subquestions": [
@@ -16,26 +18,28 @@
         ]
       },
       "marks": 2,
-      "skill_id": "functions.hyperbola",
+      "skill_id": "functions.hyperbola.asymptotes",
       "expected_fn": "p = -1, q = 2",
       "steps": [
         "Asymptotes meet at (-p; q) = (1; 2).",
         "So p = -1 and q = 2."
-      ]
+      ],
+      "teaching_objective_ids": ["TO_2022_P1_Q4_1_1_ASYMPTOTES"]
     },
     {
       "n": "4.1.2",
       "prompt_template": "Calculate the x-intercept of h.",
       "ranges": {},
       "marks": 2,
-      "skill_id": "functions.hyperbola",
-      "expected_fn": "x = 1/2",
+      "skill_id": "functions.hyperbola.intercept",
+      "expected_fn": "(1/2; 0)",
       "steps": [
         "Set h(x) = 0: 1/(x - 1) + 2 = 0",
         "1/(x - 1) = -2",
         "1 = -2(x - 1)",
-        "x = 1/2."
+        "x = 1/2, so the x-intercept is (1/2; 0)."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q4_1_2_X_INTERCEPT"],
       "given_from": [
         "4.1.1"
       ],
@@ -59,8 +63,9 @@
       "steps": [
         "g(x) = h(x + 3) shifts h 3 units left.",
         "Original x-intercept was at 1/2.",
-        "New x-intercept at 1/2 - 3 = -5/2."
+        "Set x + 3 = 1/2, so x = -5/2."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q4_1_3_HORIZONTAL_SHIFT"],
       "given_from": [
         "4.1.1",
         "4.1.2"
@@ -89,12 +94,13 @@
         ]
       },
       "marks": 2,
-      "skill_id": "functions.hyperbola",
+      "skill_id": "functions.hyperbola.asymptotes",
       "expected_fn": "t = 1",
       "steps": [
         "Axis of symmetry passes through asymptote intersection (1; 2).",
         "y = x + t: 2 = 1 + t, t = 1."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q4_1_4_AXIS_SYMMETRY"],
       "given_from": [
         "4.1.1",
         "4.1.2",
@@ -123,8 +129,10 @@
         "Combine: (1 + 2(x-1))/(x-1) >= 0",
         "(2x - 1)/(x - 1) >= 0",
         "Critical values x = 1/2, x = 1.",
-        "x <= 1/2 or x > 1."
+        "The critical values are x = 1/2 (zero) and x = 1 (undefined).",
+        "Sign analysis gives x <= 1/2 or x > 1; exclude x = 1."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q4_1_5_RATIONAL_INEQUALITY"],
       "given_from": [
         "4.1.1",
         "4.1.2",
@@ -141,13 +149,14 @@
       "prompt_template": "y-coordinate of C, the y-intercept of f and asymptote of g.",
       "ranges": {},
       "marks": 1,
-      "skill_id": "functions.parabola",
+      "skill_id": "functions.parabola.intercept",
       "expected_fn": "y = -5",
       "steps": [
         "C is the y-intercept of f(x) = x^2 - 4x - 5.",
         "f(0) = -5.",
         "C is also on g's asymptote: q = -5."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q4_2_1_Y_INTERCEPT"],
       "given_from": [
         "4.1.1",
         "4.1.2",
@@ -175,13 +184,14 @@
         ]
       },
       "marks": 2,
-      "skill_id": "functions.parabola",
+      "skill_id": "functions.parabola.turning",
       "expected_fn": "D(2; -9)",
       "steps": [
         "x = -b/(2a) = 4/2 = 2.",
         "f(2) = 4 - 8 - 5 = -9.",
         "D(2; -9)."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q4_2_2_VERTEX"],
       "given_from": [
         "4.1.1",
         "4.1.2",
@@ -202,13 +212,14 @@
       "prompt_template": "Determine a and q of g(x) = a*2^x + q.",
       "ranges": {},
       "marks": 3,
-      "skill_id": "functions.exponential",
+      "skill_id": "functions.exponential.value",
       "expected_fn": "a = -1, q = -5",
       "steps": [
         "q = -5 (from C).",
         "D(2; -9) on g: -9 = a*4 - 5",
         "a = -1."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q4_2_3_EXPONENTIAL_PARAMETERS"],
       "given_from": [
         "4.1.1",
         "4.1.2",
@@ -249,12 +260,13 @@
         ]
       },
       "marks": 1,
-      "skill_id": "functions.exponential",
+      "skill_id": "functions.exponential.range",
       "expected_fn": "y < -5",
       "steps": [
         "g(x) = -2^x - 5 has horizontal asymptote y = -5.",
         "Since a < 0, g decreases: range y < -5."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q4_2_4_EXPONENTIAL_RANGE"],
       "given_from": [
         "4.1.1",
         "4.1.2",
@@ -291,6 +303,7 @@
         "Minimum of f is -9 (at the turning point).",
         "So k < -9."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q4_2_5_STRICT_POSITIVITY"],
       "given_from": [
         "4.1.1",
         "4.1.2",
@@ -314,8 +327,15 @@
   "source": {
     "year": 2022,
     "paper": "P1",
-    "qnum": "4"
+    "qnum": "4",
+    "exam_page": 4,
+    "exam_pages": [4, 5],
+    "memo_pages": [10, 11],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A"
   },
+  "diagram_pages": ["2022_P1_p04.png", "2022_P1_p05.png"],
+  "diagram_page_map": {"4.1": "2022_P1_p04.png", "4.2": "2022_P1_p05.png"},
   "diagram_page": "2022_P1_p05.png",
   "diagram_image": "data/processed/diagrams/pages/2022_P1_p05.png",
   "diagram_crop": null

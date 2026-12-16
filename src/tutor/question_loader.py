@@ -1,6 +1,7 @@
 """
 Load real NSC questions from mapped corpus + memo answers.
 """
+from copy import deepcopy
 from pathlib import Path
 from typing import List, Optional, Tuple
 import re
@@ -531,7 +532,12 @@ def subquestion_info(problem_id):
                 "n":              sq.get("n"),
                 "skill_id":       sq.get("skill_id"),
                 "prompt_template": sq.get("prompt_template"),
+                "marks":          sq.get("marks"),
                 "expected_fn":    sq.get("expected_fn"),
+                "official_acceptable_answers": deepcopy(
+                    sq.get("official_acceptable_answers") or []
+                ),
+                "provided_data":  deepcopy(sq.get("provided_data")),
                 "given_from":     list(sq.get("given_from") or []),
                 "requires_skills": list(sq.get("requires_skills") or []),
             }
@@ -549,7 +555,7 @@ PROMPT_OVERRIDES = {
     ("2025", "1", "1", "1.1.1"): "Solve for x: (x+5)(x-2) = 0",
     ("2025", "1", "1", "1.1.2"): "Solve for x: 5x^2 + 2 = -9x (correct to TWO decimal places)",
     ("2025", "1", "1", "1.1.3"): "Solve for x: 8x^2 > 2x",
-    ("2025", "1", "1", "1.1.4"): "Solve for x: 2 · 2^(2x) - 9 · 2^x + 4 = 0",
+    ("2025", "1", "1", "1.1.4"): "Solve for x: 2*2^(2x) - 9*2^x + 4 = 0",
     ("2025", "1", "1", "1.1.5"): "Solve for x: sqrt(1/sqrt(x) + 2) = 1/sqrt(x)",
     ("2025", "1", "1", "1.2"): "Solve for x and y simultaneously: 2x + y = 3 and y^2 + xy = 2",
     ("2025", "1", "1", "1.3"): "Consider the product (1 + 1/2)(1 + 1/3)(1 + 1/4)... Determine all values of n for which the product is an integer.",
@@ -560,6 +566,53 @@ PROMPT_OVERRIDES = {
     ("2024", "1", "1", "1.1.5"): "Solve for x: sqrt(-2x + 4) - x = 2",
     ("2024", "1", "1", "1.2"): "Solve for x and y simultaneously: x + y = -8 and xy = 15",
     ("2024", "1", "1", "1.3"): "Consider the product (1 + 1/2)(1 + 1/3)(1 + 1/4)... Determine all values of n for which the product is an integer.",
+    ("2024", "1", "2", "2.1.1"): "The first term of an arithmetic series is 7. The common difference is 5 and the series contains 20 terms. Calculate the sum of this series.",
+    ("2024", "1", "2", "2.1.2"): "The first term of an arithmetic series is 7. The common difference is 5 and the original series contains 20 terms. The original series is extended to 75 terms. The sum of these 75 terms is 14 400. Using sigma notation, write down an equation for the sum of the terms added to the original series.",
+    ("2024", "1", "2", "2.2.1"): "The sequence of the first differences of a quadratic pattern is 1; 3; 5; ... . If T_99 of this quadratic pattern is 9 632, calculate T_98.",
+    ("2024", "1", "2", "2.2.2"): "The sequence of the first differences of a quadratic pattern is 1; 3; 5; ... . Given that the third term is 32, determine the general term T_n.",
+    ("2025", "1", "3", "3.1"): "The torpedo depths at the ends of the first 1, 2 and 3 seconds are 36 m, 71 m and 104 m. The first differences form a quadratic pattern. Calculate the depth at the end of 5 seconds.",
+    ("2025", "1", "3", "3.2"): "The torpedo depths for the first three seconds are 36 m, 71 m and 104 m. Show that the depth after n seconds is T_n=-n^2+38n-1.",
+    ("2025", "1", "3", "3.3"): "Given T_n=-n^2+38n-1 for the torpedo depth after n seconds, calculate the maximum depth reached.",
+    ("2025", "1", "3", "3.4"): "Given T_n=-n^2+38n-1, after how many seconds is the torpedo at 104 m below sea level for the second time?",
+    ("2024", "1", "3", "3.1"): "A circle with radius 6 cm is drawn. A second, smaller circle is drawn through the centre of the first circle and touches it internally. A third, smaller circle is drawn through the centre of the second circle and touches it internally. Write down the radius of the third circle.",
+    ("2024", "1", "3", "3.2"): "A circle with radius 6 cm is drawn. Each next circle passes through the centre of the preceding circle and touches it internally. Calculate the sum of the areas of the first 10 circles.",
+    ("2024", "1", "3", "3.3"): "For the nested circles, the first circle has radius 6 cm and each next radius is half the previous radius. Which circle has a diameter of 3/128 cm?",
+    ("2024", "1", "4", "4.1"): "Given f(x)=a^x-1 for a>0 and B(2; -5/9) lies on f, calculate the value of a.",
+    ("2024", "1", "4", "4.2"): "For f(x)=(2/3)^x-1, write down the range of f.",
+    ("2024", "1", "4", "4.3"): "Sketch f(x)=(2/3)^x-1. Clearly show the intercepts with the axes and any asymptotes.",
+    ("2024", "1", "4", "4.4"): "For f(x)=(2/3)^x-1, C lies on f at y=19/8. Determine C', the image of C when C is reflected about y=x.",
+    ("2024", "1", "5", "5.1"): "The graph f(x)=a/(x+p)+q has domain x≠1. Write down p.",
+    ("2024", "1", "5", "5.2"): "The graph f(x)=a/(x+p)+q has vertical asymptote x=1 and a line of symmetry g(x)=x-3. Determine the horizontal asymptote of f.",
+    ("2024", "1", "5", "5.3"): "Given f(x)=a/(x-1)-2 and y-intercept (0;1), calculate a.",
+    ("2024", "1", "5", "5.4"): "Given f(x)=-3/(x-1)-2, for which values of x is f(x)≥0?",
+    ("2024", "1", "5", "5.5"): "The graph f(x)=-3/(x-1)-2 is transformed to h, whose domain and range are unchanged and whose derivative is negative on its domain. Describe one possible transformation.",
+    ("2024", "1", "6", "6.1"): "For f(x)=-x^2+4x+5, calculate the coordinates of B, the turning point of f.",
+    ("2024", "1", "6", "6.2"): "For f(x)=-x^2+4x+5, C(3;8) is an intersection with line g. Find A, the other x-intersection, and show line AC is y=2x+2.",
+    ("2024", "1", "6", "6.3"): "EH is vertical, E lies on f(x)=-x^2+4x+5 and H lies on g(x)=2x+2. Calculate the maximum length of EH for f>g.",
+    ("2024", "1", "6", "6.4"): "Given k(x)=f(x+m)=-x^2-2mx-m^2+4x+4m+5, determine m such that g(x)=2x+2 is tangent to k.",
+    ("2024", "1", "7", "7.2"): "After 4 years, the value of a printer was half of its original value. Determine the rate at which the value of the printer depreciated over this period, if depreciation was calculated according to a straight-line method.",
+    ("2024", "1", "7", "7.3.1"): "Tshepo borrowed R100 000 at 13.5% p.a. compounded monthly and will repay it over 5 years in monthly instalments of R2 300.98. Calculate the total interest paid over the 5 years.",
+    ("2024", "1", "7", "7.3.2"): "Tshepo borrowed R100 000 at 13.5% p.a. compounded monthly over 5 years in monthly instalments of R2 300.98. On 1 March 2024, after 2 years, he paid an additional R20 000 with his instalment. He continued the original instalment. How many months earlier will he repay the loan?",
+    ("2024", "1", "8", "8.1.1"): "Determine the derivative d/dx[3x-5x^2].",
+    ("2024", "1", "8", "8.1.2"): "Determine g'(x) if g(x)=2/x^2-cube_root(x^7).",
+    ("2024", "1", "8", "8.2"): "Determine the equation of the tangent to f(x)=x^3-4x^2+2x+3 at x=2.",
+    ("2024", "1", "8", "8.3.1"): "Given f(x)=-6x^2, determine f'(x) from first principles.",
+    ("2024", "1", "8", "8.3.2"): "Given f(x)=-6x^2, state how to restrict its domain so that f inverse is a function.",
+    ("2024", "1", "8", "8.3.3"): "For f(x)=-6x^2, determine f inverse for f inverse(x)<=0. Give the equation y=... and its domain.",
+    ("2024", "1", "9", "9.1"): "A cubic graph has turning points A(1;9) and B(5/2;8). For which values of x is f decreasing?",
+    ("2024", "1", "9", "9.2"): "Given the turning points A(1;9) and B(5/2;8), write down the x-intercepts of f', the derivative of f.",
+    ("2024", "1", "9", "9.3"): "The turning points of f are (1;9) and (5/2;8). For which values of x is f concave up?",
+    ("2024", "1", "9", "9.4"): "The cubic f has turning points (1;9), (5/2;8), and y-intercept (0;7). Determine k such that y=f(x)+k has three positive x-intercepts.",
+    ("2024", "1", "10", "10.1"): "A cyclist's speed in km/h is s'(t)=-3t^2+18t, where t is time in hours. Calculate the maximum speed reached on the ride.",
+    ("2024", "1", "10", "10.2"): "A cyclist's speed in km/h is s'(t)=-3t^2+18t, where t is time in hours, and s(0)=0 at town P. The cyclist stops at town T when the speed next becomes zero. Calculate the distance from P to T.",
+    ("2024", "1", "11", "11.1"): "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals: M=22, T=16, G=18. Pair-only counts: M and T but not G=5; M and G but not T=4; T and G but not M=3. Only T=6. Draw a Venn diagram representing all learners.",
+    ("2024", "1", "11", "11.2"): "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals: M=22, T=16, G=18. Pair-only counts: MT only=5, MG only=4, TG only=3. Only T=6. Calculate the probability that a randomly chosen learner sits at least two subjects.",
+    ("2024", "1", "11", "11.3"): "All learners sit at least one of Mathematics (M), Tourism (T) and Geography (G). Totals: M=22, T=16, G=18. Pair-only counts: MT only=5, MG only=4, TG only=3. Only T=6. Determine whether M and T are independent, supporting the answer with calculations.",
+    ("2025", "1", "2", "2.1.1"): "The first three terms of an infinite geometric series are (t + 10), (t - 2), (t + 4), ... . Show that t = -2.",
+    ("2025", "1", "2", "2.1.2"): "For the geometric series in Question 2.1.1, calculate T_25 and write your answer in the form b^x.",
+    ("2025", "1", "2", "2.1.3"): "For the infinite geometric series in Question 2.1.1, calculate the sum to infinity.",
+    ("2025", "1", "2", "2.2.1"): "Given that the sum from p = k to 117 of (4p - 1) is 26 675, write down the difference between T_14 and T_6.",
+    ("2025", "1", "2", "2.2.2"): "Given that the sum from p = k to 117 of (4p - 1) is 26 675, calculate k.",
 }
 
 

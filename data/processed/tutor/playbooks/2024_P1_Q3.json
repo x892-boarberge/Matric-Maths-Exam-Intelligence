@@ -1,0 +1,88 @@
+{
+  "question_id": "2024_P1_Q3",
+  "question_version": "2024-11-P1-Q3-v1",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "paper_file": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2024_nov_p1_memo_maths.pdf",
+    "page": 4,
+    "paper_page": 4,
+    "memo_pages": [5]
+  },
+  "foundation_text": "Each internally tangent inner circle passes through the centre of the previous circle. Its radius is half the previous radius. Areas scale by the square of the radius ratio, so their ratio is one quarter.",
+  "acronym_strip": [
+    {"code": "R", "meaning": "A radius is half the diameter."},
+    {"code": "T_n", "meaning": "For a geometric sequence, T_n = a r^(n-1); the first term has exponent zero."},
+    {"code": "AREA", "meaning": "If radii are multiplied by 1/2, areas are multiplied by (1/2)^2 = 1/4."}
+  ],
+  "subquestions": {
+    "3.1": {
+      "question_id": "2024_P1_Q3.1",
+      "skill_id": "sequences.gp.term",
+      "question_text": "A circle of radius 6 cm is drawn. Each smaller circle passes through the centre of the preceding circle and touches it internally. Write down the radius of the third circle.",
+      "paper_reads": "Write down the radius of the 3rd circle.",
+      "variant_question": "The second circle has half the radius of the first. Continue the same construction for the third circle.",
+      "expected": "r_3 = 1.5 cm",
+      "demonstration": "r_1 = 6 cm\nr_2 = 6(1/2) = 3 cm\nr_3 = 3(1/2) = 1.5 cm",
+      "memo_marks": [
+        "1 mark for using the radius-halving relation from one circle to the next",
+        "1 mark for r_3 = 1.5 cm"
+      ],
+      "fast_path": "The first radius is 6 cm; halve twice to reach the third circle: 6/2/2 = 1.5 cm.",
+      "hack": "Count the transitions after circle 1; to reach circle 3, halve twice.",
+      "fatal_error": "Do not use exponent 3 for the third term. The first term is indexed 1, so T_3 = 6(1/2)^(3-1).",
+      "trap": "The second circle has radius 3 cm; the question asks for the third, whose radius is 1.5 cm.",
+      "presentation": "Show the first, second and third radii in order.",
+      "answer_book_layout": ["r_1=6", "r_2=6/2=3", "r_3=3/2=1.5 cm"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q3_1_RADIUS_INDEX"]
+    },
+    "3.2": {
+      "question_id": "2024_P1_Q3.2",
+      "skill_id": "sequences.gp.sum",
+      "question_text": "Calculate the sum of the areas of the first 10 circles in the nested-circle pattern. The first circle has radius 6 cm and each new radius is half the preceding radius.",
+      "paper_reads": "Calculate the sum of the areas of the first 10 circles.",
+      "variant_question": "The first circle has radius 6 cm. Each following circle has half the preceding radius. Calculate the sum of the areas of the first 10 circles.",
+      "expected": "S_10 = 150.80 cm^2",
+      "demonstration": "A_1 = pi(6)^2 = 36pi\nThe area ratio is q = (1/2)^2 = 1/4\nS_10 = 36pi(1-(1/4)^10)/(1-1/4)\nS_10 = 150.80 cm^2 (to 2 decimal places)",
+      "memo_marks": [
+        "1 mark for first area 36pi",
+        "1 mark for area ratio 1/4",
+        "1 mark for substituting into the finite geometric-sum formula",
+        "1 mark for 150.80 cm^2"
+      ],
+      "fast_path": "Sum the areas as a geometric series with first area 36pi and ratio 1/4.",
+      "hack": "Square the radius ratio before using the geometric-sum formula for areas.",
+      "fatal_error": "Do not use radius ratio 1/2 as the area ratio; square it to get 1/4.",
+      "trap": "Use the finite sum of the first 10 areas, not the infinite sum.",
+      "presentation": "Label the first area and area ratio before substituting n=10.",
+      "answer_book_layout": ["A_1=36pi", "q_A=1/4", "S_10=36pi(1-(1/4)^10)/(1-1/4)", "S_10=150.80 cm^2"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q3_2_AREA_RATIO"]
+    },
+    "3.3": {
+      "question_id": "2024_P1_Q3.3",
+      "skill_id": "sequences.gp.term",
+      "question_text": "Which circle has a diameter of 3/128 cm? The first circle has radius 6 cm and each later radius is half the preceding radius.",
+      "paper_reads": "Which circle has a diameter of 3/128 cm?",
+      "variant_question": "For the nested circles, determine the circle number whose diameter is 3/128 cm.",
+      "expected": "n = 10",
+      "demonstration": "The radius sequence is r_n = 6(1/2)^(n-1).\nThe target radius is half the target diameter: (3/128)/2 = 3/256.\n6(1/2)^(n-1) = 3/256, so (1/2)^(n-1) = 1/512 = (1/2)^9.\nn-1=9, hence n=10.",
+      "memo_marks": [
+        "1 mark for converting diameter 3/128 to radius 3/256",
+        "1 mark for the geometric general term with first-term index n-1",
+        "1 mark for solving the equal powers",
+        "1 mark for circle 10"
+      ],
+      "fast_path": "Use r_n=6(1/2)^(n-1) and set r_n equal to half the given diameter.",
+      "hack": "Convert diameter to radius first, then use r_n=6(1/2)^(n-1).",
+      "fatal_error": "The target is a diameter. Halve it before equating it to the radius term.",
+      "trap": "The radius sequence starts at n=1, so its exponent is n-1.",
+      "presentation": "Write the diameter-to-radius conversion before solving for n.",
+      "answer_book_layout": ["r_target=(3/128)/2=3/256", "6(1/2)^(n-1)=3/256", "(1/2)^(n-1)=(1/2)^9", "n=10"],
+      "diagram_status": "required",
+      "teaching_objective_ids": ["TO_2024_P1_Q3_3_DIAMETER_RADIUS"]
+    }
+  }
+}

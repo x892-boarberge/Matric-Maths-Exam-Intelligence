@@ -1,0 +1,27 @@
+{
+  "objective_id": "TO_2024_P1_Q2_21_2_SIGMA_COUNT",
+  "skill_id": "sequences.ap.sum",
+  "question_id": "2024_P1_Q2.1.2",
+  "trigger_misconception": "M_SEQ_SIGMA_COUNT",
+  "dbe_source": null,
+  "authoring_provenance": "educator_authored_hypothetical",
+  "authoring_note": "A possible error pattern for tutoring; this is not represented as a DBE diagnostic finding.",
+  "lesson": {
+    "concept": "The added terms begin after term 20, so they are terms 21 through 75. Their count is 75-20=55.",
+    "why": "The original term 20 is excluded, while both new endpoints, 21 and 75, are included.",
+    "example": {
+      "problem": "Count the terms from 21 through 75 inclusive.",
+      "work": [
+        "Number of terms = 75-21+1 = 55.",
+        "Equivalently, the added block after the first 20 has 75-20 = 55 terms.",
+        "The shifted index therefore runs from k=1 to k=55."
+      ]
+    },
+    "probe": {
+      "problem": "How many integers are included from 21 to 75, inclusive?",
+      "hint": "Use upper bound minus lower bound plus one.",
+      "expected": "55"
+    }
+  },
+  "learner_message": "Count the added terms from 21 through 75; there are 55, not 54."
+}

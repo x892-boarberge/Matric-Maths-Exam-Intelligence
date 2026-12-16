@@ -1,0 +1,2566 @@
+{
+  "schema_version": 1,
+  "pool_id": "2025_P1_Q10.2_S7",
+  "source": {
+    "year": 2025,
+    "paper": "P1",
+    "question_id": "2025_P1_Q10",
+    "subquestion": "10.2",
+    "exam_document": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+    "marking_source": "data/raw/memos/2025_nov_p1_memo_maths.pdf",
+    "pool_authoring_note": "Thirty perimeter-linked open-cylinder problems with independently checked volume and in-domain maximum."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+  "variants": [
+    {
+      "variant_id": "2025_P1_Q10.2_SET_01",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_01",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=30*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=30.",
+      "expected_answer": "x=10",
+      "expected": "x=10",
+      "demonstration": "V'(x)=(30x-3x^2)/(4*pi)=0.\nSolve x(30-3x)=0: x=0 or x=10.\nThe sheet constraints give 15/2<x<15; discard 0.\nSelect x=10 as the maximum since V''(10)<0.",
+      "alternative_working": [
+        "V'(x)=x(30-3x)/(4*pi)=0",
+        "x=0 or x=10",
+        "x=10 is in (15/2;15)",
+        "select x=10 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(30x-3x^2)/(4*pi)=0",
+            "V'(x)=x(30-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=10",
+            "x=10 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=10 as the maximum",
+            "x=10 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=30*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=10",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 30,
+        "optimum_x_numerator": 10,
+        "optimum_x_denominator": 1,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_01"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_02",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_02",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=31*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=31.",
+      "expected_answer": "x=31/3",
+      "expected": "x=31/3",
+      "demonstration": "V'(x)=(31x-3x^2)/(4*pi)=0.\nSolve x(31-3x)=0: x=0 or x=31/3.\nThe sheet constraints give 31/4<x<31/2; discard 0.\nSelect x=31/3 as the maximum since V''(31/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(31-3x)/(4*pi)=0",
+        "x=0 or x=31/3",
+        "x=31/3 is in (31/4;31/2)",
+        "select x=31/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(31x-3x^2)/(4*pi)=0",
+            "V'(x)=x(31-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=31/3",
+            "x=31/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=31/3 as the maximum",
+            "x=31/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=31*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=31/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 31,
+        "optimum_x_numerator": 31,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_02"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_03",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_03",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=32*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=32.",
+      "expected_answer": "x=32/3",
+      "expected": "x=32/3",
+      "demonstration": "V'(x)=(32x-3x^2)/(4*pi)=0.\nSolve x(32-3x)=0: x=0 or x=32/3.\nThe sheet constraints give 8<x<16; discard 0.\nSelect x=32/3 as the maximum since V''(32/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(32-3x)/(4*pi)=0",
+        "x=0 or x=32/3",
+        "x=32/3 is in (8;16)",
+        "select x=32/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(32x-3x^2)/(4*pi)=0",
+            "V'(x)=x(32-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=32/3",
+            "x=32/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=32/3 as the maximum",
+            "x=32/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=32*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=32/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 32,
+        "optimum_x_numerator": 32,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_03"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_04",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_04",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=33*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=33.",
+      "expected_answer": "x=11",
+      "expected": "x=11",
+      "demonstration": "V'(x)=(33x-3x^2)/(4*pi)=0.\nSolve x(33-3x)=0: x=0 or x=11.\nThe sheet constraints give 33/4<x<33/2; discard 0.\nSelect x=11 as the maximum since V''(11)<0.",
+      "alternative_working": [
+        "V'(x)=x(33-3x)/(4*pi)=0",
+        "x=0 or x=11",
+        "x=11 is in (33/4;33/2)",
+        "select x=11 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(33x-3x^2)/(4*pi)=0",
+            "V'(x)=x(33-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=11",
+            "x=11 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=11 as the maximum",
+            "x=11 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=33*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=11",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 33,
+        "optimum_x_numerator": 11,
+        "optimum_x_denominator": 1,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_04"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_05",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_05",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=34*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=34.",
+      "expected_answer": "x=34/3",
+      "expected": "x=34/3",
+      "demonstration": "V'(x)=(34x-3x^2)/(4*pi)=0.\nSolve x(34-3x)=0: x=0 or x=34/3.\nThe sheet constraints give 17/2<x<17; discard 0.\nSelect x=34/3 as the maximum since V''(34/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(34-3x)/(4*pi)=0",
+        "x=0 or x=34/3",
+        "x=34/3 is in (17/2;17)",
+        "select x=34/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(34x-3x^2)/(4*pi)=0",
+            "V'(x)=x(34-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=34/3",
+            "x=34/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=34/3 as the maximum",
+            "x=34/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=34*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=34/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 34,
+        "optimum_x_numerator": 34,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_05"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_06",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_06",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=35*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=35.",
+      "expected_answer": "x=35/3",
+      "expected": "x=35/3",
+      "demonstration": "V'(x)=(35x-3x^2)/(4*pi)=0.\nSolve x(35-3x)=0: x=0 or x=35/3.\nThe sheet constraints give 35/4<x<35/2; discard 0.\nSelect x=35/3 as the maximum since V''(35/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(35-3x)/(4*pi)=0",
+        "x=0 or x=35/3",
+        "x=35/3 is in (35/4;35/2)",
+        "select x=35/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(35x-3x^2)/(4*pi)=0",
+            "V'(x)=x(35-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=35/3",
+            "x=35/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=35/3 as the maximum",
+            "x=35/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=35*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=35/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 35,
+        "optimum_x_numerator": 35,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_06"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_07",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_07",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=36*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=36.",
+      "expected_answer": "x=12",
+      "expected": "x=12",
+      "demonstration": "V'(x)=(36x-3x^2)/(4*pi)=0.\nSolve x(36-3x)=0: x=0 or x=12.\nThe sheet constraints give 9<x<18; discard 0.\nSelect x=12 as the maximum since V''(12)<0.",
+      "alternative_working": [
+        "V'(x)=x(36-3x)/(4*pi)=0",
+        "x=0 or x=12",
+        "x=12 is in (9;18)",
+        "select x=12 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(36x-3x^2)/(4*pi)=0",
+            "V'(x)=x(36-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=12",
+            "x=12 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=12 as the maximum",
+            "x=12 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=36*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=12",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 36,
+        "optimum_x_numerator": 12,
+        "optimum_x_denominator": 1,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_07"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_08",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_08",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=37*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=37.",
+      "expected_answer": "x=37/3",
+      "expected": "x=37/3",
+      "demonstration": "V'(x)=(37x-3x^2)/(4*pi)=0.\nSolve x(37-3x)=0: x=0 or x=37/3.\nThe sheet constraints give 37/4<x<37/2; discard 0.\nSelect x=37/3 as the maximum since V''(37/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(37-3x)/(4*pi)=0",
+        "x=0 or x=37/3",
+        "x=37/3 is in (37/4;37/2)",
+        "select x=37/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(37x-3x^2)/(4*pi)=0",
+            "V'(x)=x(37-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=37/3",
+            "x=37/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=37/3 as the maximum",
+            "x=37/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=37*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=37/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 37,
+        "optimum_x_numerator": 37,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_08"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_09",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_09",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=38*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=38.",
+      "expected_answer": "x=38/3",
+      "expected": "x=38/3",
+      "demonstration": "V'(x)=(38x-3x^2)/(4*pi)=0.\nSolve x(38-3x)=0: x=0 or x=38/3.\nThe sheet constraints give 19/2<x<19; discard 0.\nSelect x=38/3 as the maximum since V''(38/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(38-3x)/(4*pi)=0",
+        "x=0 or x=38/3",
+        "x=38/3 is in (19/2;19)",
+        "select x=38/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(38x-3x^2)/(4*pi)=0",
+            "V'(x)=x(38-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=38/3",
+            "x=38/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=38/3 as the maximum",
+            "x=38/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=38*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=38/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 38,
+        "optimum_x_numerator": 38,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_09"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_10",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_10",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=39*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=39.",
+      "expected_answer": "x=13",
+      "expected": "x=13",
+      "demonstration": "V'(x)=(39x-3x^2)/(4*pi)=0.\nSolve x(39-3x)=0: x=0 or x=13.\nThe sheet constraints give 39/4<x<39/2; discard 0.\nSelect x=13 as the maximum since V''(13)<0.",
+      "alternative_working": [
+        "V'(x)=x(39-3x)/(4*pi)=0",
+        "x=0 or x=13",
+        "x=13 is in (39/4;39/2)",
+        "select x=13 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(39x-3x^2)/(4*pi)=0",
+            "V'(x)=x(39-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=13",
+            "x=13 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=13 as the maximum",
+            "x=13 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=39*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=13",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 39,
+        "optimum_x_numerator": 13,
+        "optimum_x_denominator": 1,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_10"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_11",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_11",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=40*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=40.",
+      "expected_answer": "x=40/3",
+      "expected": "x=40/3",
+      "demonstration": "V'(x)=(40x-3x^2)/(4*pi)=0.\nSolve x(40-3x)=0: x=0 or x=40/3.\nThe sheet constraints give 10<x<20; discard 0.\nSelect x=40/3 as the maximum since V''(40/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(40-3x)/(4*pi)=0",
+        "x=0 or x=40/3",
+        "x=40/3 is in (10;20)",
+        "select x=40/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(40x-3x^2)/(4*pi)=0",
+            "V'(x)=x(40-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=40/3",
+            "x=40/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=40/3 as the maximum",
+            "x=40/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=40*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=40/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 40,
+        "optimum_x_numerator": 40,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_11"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_12",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_12",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=41*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=41.",
+      "expected_answer": "x=41/3",
+      "expected": "x=41/3",
+      "demonstration": "V'(x)=(41x-3x^2)/(4*pi)=0.\nSolve x(41-3x)=0: x=0 or x=41/3.\nThe sheet constraints give 41/4<x<41/2; discard 0.\nSelect x=41/3 as the maximum since V''(41/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(41-3x)/(4*pi)=0",
+        "x=0 or x=41/3",
+        "x=41/3 is in (41/4;41/2)",
+        "select x=41/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(41x-3x^2)/(4*pi)=0",
+            "V'(x)=x(41-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=41/3",
+            "x=41/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=41/3 as the maximum",
+            "x=41/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=41*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=41/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 41,
+        "optimum_x_numerator": 41,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_12"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_13",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_13",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=42*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=42.",
+      "expected_answer": "x=14",
+      "expected": "x=14",
+      "demonstration": "V'(x)=(42x-3x^2)/(4*pi)=0.\nSolve x(42-3x)=0: x=0 or x=14.\nThe sheet constraints give 21/2<x<21; discard 0.\nSelect x=14 as the maximum since V''(14)<0.",
+      "alternative_working": [
+        "V'(x)=x(42-3x)/(4*pi)=0",
+        "x=0 or x=14",
+        "x=14 is in (21/2;21)",
+        "select x=14 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(42x-3x^2)/(4*pi)=0",
+            "V'(x)=x(42-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=14",
+            "x=14 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=14 as the maximum",
+            "x=14 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=42*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=14",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 42,
+        "optimum_x_numerator": 14,
+        "optimum_x_denominator": 1,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_13"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_14",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_14",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=43*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=43.",
+      "expected_answer": "x=43/3",
+      "expected": "x=43/3",
+      "demonstration": "V'(x)=(43x-3x^2)/(4*pi)=0.\nSolve x(43-3x)=0: x=0 or x=43/3.\nThe sheet constraints give 43/4<x<43/2; discard 0.\nSelect x=43/3 as the maximum since V''(43/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(43-3x)/(4*pi)=0",
+        "x=0 or x=43/3",
+        "x=43/3 is in (43/4;43/2)",
+        "select x=43/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(43x-3x^2)/(4*pi)=0",
+            "V'(x)=x(43-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=43/3",
+            "x=43/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=43/3 as the maximum",
+            "x=43/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=43*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=43/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 43,
+        "optimum_x_numerator": 43,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_14"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_15",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_15",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=44*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=44.",
+      "expected_answer": "x=44/3",
+      "expected": "x=44/3",
+      "demonstration": "V'(x)=(44x-3x^2)/(4*pi)=0.\nSolve x(44-3x)=0: x=0 or x=44/3.\nThe sheet constraints give 11<x<22; discard 0.\nSelect x=44/3 as the maximum since V''(44/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(44-3x)/(4*pi)=0",
+        "x=0 or x=44/3",
+        "x=44/3 is in (11;22)",
+        "select x=44/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(44x-3x^2)/(4*pi)=0",
+            "V'(x)=x(44-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=44/3",
+            "x=44/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=44/3 as the maximum",
+            "x=44/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=44*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=44/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 44,
+        "optimum_x_numerator": 44,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_15"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_16",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_16",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=45*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=45.",
+      "expected_answer": "x=15",
+      "expected": "x=15",
+      "demonstration": "V'(x)=(45x-3x^2)/(4*pi)=0.\nSolve x(45-3x)=0: x=0 or x=15.\nThe sheet constraints give 45/4<x<45/2; discard 0.\nSelect x=15 as the maximum since V''(15)<0.",
+      "alternative_working": [
+        "V'(x)=x(45-3x)/(4*pi)=0",
+        "x=0 or x=15",
+        "x=15 is in (45/4;45/2)",
+        "select x=15 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(45x-3x^2)/(4*pi)=0",
+            "V'(x)=x(45-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=15",
+            "x=15 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=15 as the maximum",
+            "x=15 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=45*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=15",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 45,
+        "optimum_x_numerator": 15,
+        "optimum_x_denominator": 1,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_16"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_17",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_17",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=46*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=46.",
+      "expected_answer": "x=46/3",
+      "expected": "x=46/3",
+      "demonstration": "V'(x)=(46x-3x^2)/(4*pi)=0.\nSolve x(46-3x)=0: x=0 or x=46/3.\nThe sheet constraints give 23/2<x<23; discard 0.\nSelect x=46/3 as the maximum since V''(46/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(46-3x)/(4*pi)=0",
+        "x=0 or x=46/3",
+        "x=46/3 is in (23/2;23)",
+        "select x=46/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(46x-3x^2)/(4*pi)=0",
+            "V'(x)=x(46-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=46/3",
+            "x=46/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=46/3 as the maximum",
+            "x=46/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=46*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=46/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 46,
+        "optimum_x_numerator": 46,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_17"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_18",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_18",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=47*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=47.",
+      "expected_answer": "x=47/3",
+      "expected": "x=47/3",
+      "demonstration": "V'(x)=(47x-3x^2)/(4*pi)=0.\nSolve x(47-3x)=0: x=0 or x=47/3.\nThe sheet constraints give 47/4<x<47/2; discard 0.\nSelect x=47/3 as the maximum since V''(47/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(47-3x)/(4*pi)=0",
+        "x=0 or x=47/3",
+        "x=47/3 is in (47/4;47/2)",
+        "select x=47/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(47x-3x^2)/(4*pi)=0",
+            "V'(x)=x(47-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=47/3",
+            "x=47/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=47/3 as the maximum",
+            "x=47/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=47*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=47/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 47,
+        "optimum_x_numerator": 47,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_18"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_19",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_19",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=48*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=48.",
+      "expected_answer": "x=16",
+      "expected": "x=16",
+      "demonstration": "V'(x)=(48x-3x^2)/(4*pi)=0.\nSolve x(48-3x)=0: x=0 or x=16.\nThe sheet constraints give 12<x<24; discard 0.\nSelect x=16 as the maximum since V''(16)<0.",
+      "alternative_working": [
+        "V'(x)=x(48-3x)/(4*pi)=0",
+        "x=0 or x=16",
+        "x=16 is in (12;24)",
+        "select x=16 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(48x-3x^2)/(4*pi)=0",
+            "V'(x)=x(48-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=16",
+            "x=16 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=16 as the maximum",
+            "x=16 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=48*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=16",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 48,
+        "optimum_x_numerator": 16,
+        "optimum_x_denominator": 1,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_19"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_20",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_20",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=49*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=49.",
+      "expected_answer": "x=49/3",
+      "expected": "x=49/3",
+      "demonstration": "V'(x)=(49x-3x^2)/(4*pi)=0.\nSolve x(49-3x)=0: x=0 or x=49/3.\nThe sheet constraints give 49/4<x<49/2; discard 0.\nSelect x=49/3 as the maximum since V''(49/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(49-3x)/(4*pi)=0",
+        "x=0 or x=49/3",
+        "x=49/3 is in (49/4;49/2)",
+        "select x=49/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(49x-3x^2)/(4*pi)=0",
+            "V'(x)=x(49-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=49/3",
+            "x=49/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=49/3 as the maximum",
+            "x=49/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=49*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=49/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 49,
+        "optimum_x_numerator": 49,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_20"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_21",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_21",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=50*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=50.",
+      "expected_answer": "x=50/3",
+      "expected": "x=50/3",
+      "demonstration": "V'(x)=(50x-3x^2)/(4*pi)=0.\nSolve x(50-3x)=0: x=0 or x=50/3.\nThe sheet constraints give 25/2<x<25; discard 0.\nSelect x=50/3 as the maximum since V''(50/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(50-3x)/(4*pi)=0",
+        "x=0 or x=50/3",
+        "x=50/3 is in (25/2;25)",
+        "select x=50/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(50x-3x^2)/(4*pi)=0",
+            "V'(x)=x(50-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=50/3",
+            "x=50/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=50/3 as the maximum",
+            "x=50/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=50*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=50/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 50,
+        "optimum_x_numerator": 50,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_21"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_22",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_22",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=51*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=51.",
+      "expected_answer": "x=17",
+      "expected": "x=17",
+      "demonstration": "V'(x)=(51x-3x^2)/(4*pi)=0.\nSolve x(51-3x)=0: x=0 or x=17.\nThe sheet constraints give 51/4<x<51/2; discard 0.\nSelect x=17 as the maximum since V''(17)<0.",
+      "alternative_working": [
+        "V'(x)=x(51-3x)/(4*pi)=0",
+        "x=0 or x=17",
+        "x=17 is in (51/4;51/2)",
+        "select x=17 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(51x-3x^2)/(4*pi)=0",
+            "V'(x)=x(51-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=17",
+            "x=17 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=17 as the maximum",
+            "x=17 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=51*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=17",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 51,
+        "optimum_x_numerator": 17,
+        "optimum_x_denominator": 1,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_22"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_23",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_23",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=52*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=52.",
+      "expected_answer": "x=52/3",
+      "expected": "x=52/3",
+      "demonstration": "V'(x)=(52x-3x^2)/(4*pi)=0.\nSolve x(52-3x)=0: x=0 or x=52/3.\nThe sheet constraints give 13<x<26; discard 0.\nSelect x=52/3 as the maximum since V''(52/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(52-3x)/(4*pi)=0",
+        "x=0 or x=52/3",
+        "x=52/3 is in (13;26)",
+        "select x=52/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(52x-3x^2)/(4*pi)=0",
+            "V'(x)=x(52-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=52/3",
+            "x=52/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=52/3 as the maximum",
+            "x=52/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=52*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=52/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 52,
+        "optimum_x_numerator": 52,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_23"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_24",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_24",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=53*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=53.",
+      "expected_answer": "x=53/3",
+      "expected": "x=53/3",
+      "demonstration": "V'(x)=(53x-3x^2)/(4*pi)=0.\nSolve x(53-3x)=0: x=0 or x=53/3.\nThe sheet constraints give 53/4<x<53/2; discard 0.\nSelect x=53/3 as the maximum since V''(53/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(53-3x)/(4*pi)=0",
+        "x=0 or x=53/3",
+        "x=53/3 is in (53/4;53/2)",
+        "select x=53/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(53x-3x^2)/(4*pi)=0",
+            "V'(x)=x(53-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=53/3",
+            "x=53/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=53/3 as the maximum",
+            "x=53/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=53*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=53/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 53,
+        "optimum_x_numerator": 53,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_24"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_25",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_25",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=54*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=54.",
+      "expected_answer": "x=18",
+      "expected": "x=18",
+      "demonstration": "V'(x)=(54x-3x^2)/(4*pi)=0.\nSolve x(54-3x)=0: x=0 or x=18.\nThe sheet constraints give 27/2<x<27; discard 0.\nSelect x=18 as the maximum since V''(18)<0.",
+      "alternative_working": [
+        "V'(x)=x(54-3x)/(4*pi)=0",
+        "x=0 or x=18",
+        "x=18 is in (27/2;27)",
+        "select x=18 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(54x-3x^2)/(4*pi)=0",
+            "V'(x)=x(54-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=18",
+            "x=18 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=18 as the maximum",
+            "x=18 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=54*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=18",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 54,
+        "optimum_x_numerator": 18,
+        "optimum_x_denominator": 1,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_25"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_26",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_26",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=55*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=55.",
+      "expected_answer": "x=55/3",
+      "expected": "x=55/3",
+      "demonstration": "V'(x)=(55x-3x^2)/(4*pi)=0.\nSolve x(55-3x)=0: x=0 or x=55/3.\nThe sheet constraints give 55/4<x<55/2; discard 0.\nSelect x=55/3 as the maximum since V''(55/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(55-3x)/(4*pi)=0",
+        "x=0 or x=55/3",
+        "x=55/3 is in (55/4;55/2)",
+        "select x=55/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(55x-3x^2)/(4*pi)=0",
+            "V'(x)=x(55-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=55/3",
+            "x=55/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=55/3 as the maximum",
+            "x=55/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=55*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=55/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 55,
+        "optimum_x_numerator": 55,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_26"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_27",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_27",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=56*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=56.",
+      "expected_answer": "x=56/3",
+      "expected": "x=56/3",
+      "demonstration": "V'(x)=(56x-3x^2)/(4*pi)=0.\nSolve x(56-3x)=0: x=0 or x=56/3.\nThe sheet constraints give 14<x<28; discard 0.\nSelect x=56/3 as the maximum since V''(56/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(56-3x)/(4*pi)=0",
+        "x=0 or x=56/3",
+        "x=56/3 is in (14;28)",
+        "select x=56/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(56x-3x^2)/(4*pi)=0",
+            "V'(x)=x(56-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=56/3",
+            "x=56/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=56/3 as the maximum",
+            "x=56/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=56*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=56/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 56,
+        "optimum_x_numerator": 56,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_27"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_28",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_28",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=57*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=57.",
+      "expected_answer": "x=19",
+      "expected": "x=19",
+      "demonstration": "V'(x)=(57x-3x^2)/(4*pi)=0.\nSolve x(57-3x)=0: x=0 or x=19.\nThe sheet constraints give 57/4<x<57/2; discard 0.\nSelect x=19 as the maximum since V''(19)<0.",
+      "alternative_working": [
+        "V'(x)=x(57-3x)/(4*pi)=0",
+        "x=0 or x=19",
+        "x=19 is in (57/4;57/2)",
+        "select x=19 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(57x-3x^2)/(4*pi)=0",
+            "V'(x)=x(57-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=19",
+            "x=19 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=19 as the maximum",
+            "x=19 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=57*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=19",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 57,
+        "optimum_x_numerator": 19,
+        "optimum_x_denominator": 1,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_28"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_29",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_29",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=58*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=58.",
+      "expected_answer": "x=58/3",
+      "expected": "x=58/3",
+      "demonstration": "V'(x)=(58x-3x^2)/(4*pi)=0.\nSolve x(58-3x)=0: x=0 or x=58/3.\nThe sheet constraints give 29/2<x<29; discard 0.\nSelect x=58/3 as the maximum since V''(58/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(58-3x)/(4*pi)=0",
+        "x=0 or x=58/3",
+        "x=58/3 is in (29/2;29)",
+        "select x=58/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(58x-3x^2)/(4*pi)=0",
+            "V'(x)=x(58-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=58/3",
+            "x=58/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=58/3 as the maximum",
+            "x=58/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=58*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=58/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 58,
+        "optimum_x_numerator": 58,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_29"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    },
+    {
+      "variant_id": "2025_P1_Q10.2_SET_30",
+      "variant_set_id": "2025_P1_Q10_CYLINDER_30",
+      "source_year": 2025,
+      "source_paper": "P1",
+      "source_question_id": "2025_P1_Q10",
+      "source_subquestion": "10.2",
+      "skill_id": "calculus.optimisation.max",
+      "variant_question": "For V(x)=59*x^2/(8*pi)-x^3/(4*pi), find x that maximises cylinder volume, given x>h and 2x+2h=59.",
+      "expected_answer": "x=59/3",
+      "expected": "x=59/3",
+      "demonstration": "V'(x)=(59x-3x^2)/(4*pi)=0.\nSolve x(59-3x)=0: x=0 or x=59/3.\nThe sheet constraints give 59/4<x<59/2; discard 0.\nSelect x=59/3 as the maximum since V''(59/3)<0.",
+      "alternative_working": [
+        "V'(x)=x(59-3x)/(4*pi)=0",
+        "x=0 or x=59/3",
+        "x=59/3 is in (59/4;59/2)",
+        "select x=59/3 as the maximum"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Differentiate V and set V' equal to zero",
+          "marks": 1,
+          "forms": [
+            "V'(x)=(59x-3x^2)/(4*pi)=0",
+            "V'(x)=x(59-3x)/(4*pi)=0",
+            "V'(x)=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Solve for both critical values",
+          "marks": 1,
+          "forms": [
+            "x=0 or x=59/3",
+            "x=59/3 or x=0"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Reject x=0 and select the domain-valid maximum",
+          "marks": 1,
+          "forms": [
+            "select x=59/3 as the maximum",
+            "x=59/3 is the maximum"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "V(x)=59*x^2/(8*pi)-x^3/(4*pi)",
+            "I solve V(x)=0 to find the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        },
+        {
+          "working": [
+            "V'(x)=0 gives x=0 or x=59/3",
+            "I select x=0 as the maximum volume."
+          ],
+          "expected_misconception_id": "M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT",
+          "authoring_provenance": "educator_authored_from_dbe_diagnostic_2025_P1_Q10"
+        }
+      ],
+      "parameters": {
+        "perimeter": 59,
+        "optimum_x_numerator": 59,
+        "optimum_x_denominator": 3,
+        "question_kind": "maximum_open_cylinder_volume",
+        "set_id": "2025_P1_Q10_CYLINDER_30"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_optimization_variation",
+      "diagram_status": "not_required"
+    }
+  ]
+}

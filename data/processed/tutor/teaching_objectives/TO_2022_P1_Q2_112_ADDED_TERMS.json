@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2022_P1_Q2_112_ADDED_TERMS_V1",
+  "skill_id": "sequences.gp.term",
+  "question_id": "2022_P1_Q2.1.2",
+  "trigger_misconception": "M_2022_P1_Q2_112_TOTAL_TERMS_VS_ADDITIONAL",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The DBE diagnostic reports that candidates found 13 total terms but did not subtract the six already present. Use only where the learner's written interpretation supports this pattern.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1586, "year": 2022, "paper": "P1", "question_number": "2", "subquestion_ref": "2.1.2", "error_class": "general", "documented_error_summary": "Candidates calculated the sum of the first 13 terms but failed to subtract the first 6 when reporting additional terms."},
+  "lesson": {
+    "concept": "Separate the total number of terms from the number that must still be added.",
+    "why": "The sum 114674 is the whole series through term 13; the first six terms are already included, so seven more are needed.",
+    "example": {"problem": "Given a=14, r=2 and S_total=114674 with the first six already present, find additional terms. Official anchor demonstration.", "work": ["S_6=14(2^6-1)/(2-1)=882.", "The remaining sum is 114674-882=113792.", "The next m terms total 896(2^m-1)=113792, so 2^m=128 and m=7."]},
+    "probe": {"problem": "If a calculation gives 13 terms in total and 6 are already present, how many are added?", "hint": "Subtract the existing six.", "expected": "13-6=7 additional terms."}
+  },
+  "diagnostic_boundary": "A response of 13 may be a total/added distinction or another step. Ask what the number counts before assigning the misconception.",
+  "learner_message": "Count the total terms first, then subtract the six terms already in the series."
+}

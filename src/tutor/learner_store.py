@@ -27,6 +27,32 @@ from pathlib import Path
 from typing import Optional
 
 
+LEARNING_PROVENANCE = frozenset({
+    "real_learner", "development", "synthetic", "unknown",
+})
+_ATTEMPT_METADATA_KEY = "_methodmarker"
+
+
+def provenance_from_evidence_json(evidence_json: Optional[str]) -> str:
+    """Return an established source tier, defaulting historical rows to unknown.
+
+    This is deliberately read-only: old attempts are never reclassified based
+    on which entrypoint happened to read them.
+    """
+    try:
+        evidence = json.loads(evidence_json or "{}")
+        provenance = evidence.get(_ATTEMPT_METADATA_KEY, {}).get(
+            "source_provenance"
+        )
+    except (TypeError, ValueError, AttributeError):
+        provenance = None
+    return (
+        provenance
+        if isinstance(provenance, str) and provenance in LEARNING_PROVENANCE
+        else "unknown"
+    )
+
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS learner (
     learner_id TEXT PRIMARY KEY,
@@ -134,32 +160,51 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+class LearnerStoreStorageError(RuntimeError):
+    """A learner-store write failed and must not be reported as successful."""
+
+
 class LearnerStore:
-    def __init__(self, db_path: Path):
+    def __init__(self, db_path: Path, *, initialize_schema: bool = True):
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        if initialize_schema:
+            self.conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        else:
+            if not self.db_path.is_file():
+                raise LearnerStoreStorageError(
+                    f"Production LearnerStore database does not exist: {self.db_path}"
+                )
+            uri = self.db_path.resolve().as_uri() + "?mode=rw"
+            try:
+                self.conn = sqlite3.connect(
+                    uri, uri=True, check_same_thread=False
+                )
+            except sqlite3.Error as exc:
+                raise LearnerStoreStorageError(
+                    f"Cannot open production LearnerStore database: {exc}"
+                ) from exc
         self.conn.row_factory = sqlite3.Row
-        self.conn.executescript(SCHEMA)
-        self.conn.commit()
-        # Idempotent migration: existing databases lack evidence_json
-        cols = {r["name"] for r in self.conn.execute(
-            "PRAGMA table_info(attempt)"
-        ).fetchall()}
-        if "evidence_json" not in cols:
-            self.conn.execute(
-                "ALTER TABLE attempt ADD COLUMN evidence_json TEXT"
-            )
+        if initialize_schema:
+            self.conn.executescript(SCHEMA)
             self.conn.commit()
-            print("[migration] added attempt.evidence_json")
-        if "question_id" not in cols:
-            self.conn.execute(
-                "ALTER TABLE attempt ADD COLUMN question_id TEXT"
-            )
-            self.conn.commit()
-            print("[migration] added attempt.question_id")
+            cols = {r["name"] for r in self.conn.execute(
+                "PRAGMA table_info(attempt)"
+            ).fetchall()}
+            if "evidence_json" not in cols:
+                self.conn.execute(
+                    "ALTER TABLE attempt ADD COLUMN evidence_json TEXT"
+                )
+                self.conn.commit()
+                print("[migration] added attempt.evidence_json")
+            if "question_id" not in cols:
+                self.conn.execute(
+                    "ALTER TABLE attempt ADD COLUMN question_id TEXT"
+                )
+                self.conn.commit()
+                print("[migration] added attempt.question_id")
         self.discoveries = DiscoveryStore(self.conn)
-        self.interventions = InterventionStore(self.conn)
+        self.interventions = InterventionStore(self.conn, lock=_SQLITE_LOCK)
 
     # ---------- learner ----------
 
@@ -206,20 +251,45 @@ class LearnerStore:
 
     # ---------- attempt ----------
 
-    def log_event(self, learner_id, skill_id, question_id, event_type, notes="", session_id=None):
+    def log_event(self, learner_id, skill_id, question_id, event_type, notes="",
+                  session_id=None, event_id=None):
         """Log a behavioral event (manual variant, skip, quit, homework, etc.)."""
         import uuid as _uuid
         from datetime import datetime as _dt, timezone as _tz
-        try:
-            self.conn.execute(
-                "INSERT INTO learner_events (event_id, learner_id, skill_id, question_id, event_type, timestamp, notes, session_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                (f"evt_{_uuid.uuid4().hex[:12]}", learner_id, skill_id, question_id,
-                 event_type, _dt.now(_tz.utc).isoformat(), notes, session_id)
-            )
-            self.conn.commit()
-            return True
-        except Exception:
+        if event_id is None:
+            event_id = f"evt_{_uuid.uuid4().hex[:12]}"
+        if not isinstance(event_id, str) or not event_id.strip():
             return False
+        expected = (learner_id, skill_id, question_id, event_type, notes, session_id)
+        with _SQLITE_LOCK:
+            if self.conn.in_transaction:
+                return False
+            try:
+                self.conn.execute("BEGIN IMMEDIATE")
+                existing = self.conn.execute(
+                    "SELECT learner_id, skill_id, question_id, event_type, notes, "
+                    "session_id FROM learner_events WHERE event_id = ?",
+                    (event_id,),
+                ).fetchone()
+                if existing is not None:
+                    same_event = tuple(existing) == expected
+                    self.conn.rollback()
+                    return same_event
+                self.conn.execute(
+                    "INSERT INTO learner_events "
+                    "(event_id, learner_id, skill_id, question_id, event_type, "
+                    "timestamp, notes, session_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (event_id, learner_id, skill_id, question_id, event_type,
+                     _dt.now(_tz.utc).isoformat(), notes, session_id),
+                )
+                self.conn.commit()
+                return True
+            except Exception:
+                if self.conn.in_transaction:
+                    self.conn.rollback()
+                raise LearnerStoreStorageError(
+                    f"Could not persist learner event {event_id}"
+                ) from None
 
     def save_attempt(self, session_id: str, learner_id: str, skill_id: str,
                      response: str, diagnosis_rule_id: str,
@@ -227,25 +297,84 @@ class LearnerStore:
                      hint_level: Optional[str],
                      error_type: str,
                      evidence: Optional[dict] = None,
-                     question_id: Optional[str] = None) -> str:
-        attempt_id = "att_" + uuid.uuid4().hex[:12]
-        evidence_json = (
-            json.dumps(evidence, default=str, ensure_ascii=False)
-            if evidence else None
+                     question_id: Optional[str] = None,
+                     provenance: str = "unknown",
+                     attempt_id: Optional[str] = None) -> str:
+        """Persist an immutable attempt, idempotently when an ID is supplied.
+
+        Provenance is explicit and defaults to unknown. The CLI does not
+        attest that a learner is real. A retry using the same persisted ID and
+        identical facts returns that ID; reusing it for different facts fails.
+        """
+        if not isinstance(provenance, str) or provenance not in LEARNING_PROVENANCE:
+            raise ValueError("provenance must be one of the supported tiers")
+        if evidence is not None and not isinstance(evidence, dict):
+            raise TypeError("evidence must be a dictionary or None")
+
+        if attempt_id is None:
+            attempt_id = "att_" + uuid.uuid4().hex
+        elif not isinstance(attempt_id, str) or not attempt_id.strip():
+            raise ValueError("attempt_id must be a non-empty string")
+        payload = dict(evidence or {})
+        metadata = payload.get(_ATTEMPT_METADATA_KEY)
+        if not isinstance(metadata, dict):
+            metadata = {}
+        payload[_ATTEMPT_METADATA_KEY] = {
+            **metadata,
+            "schema_version": 1,
+            "source_provenance": provenance,
+        }
+        evidence_json = json.dumps(
+            payload, default=str, ensure_ascii=False, sort_keys=True
+        )
+        values = (
+            session_id, learner_id, skill_id, response, diagnosis_rule_id,
+            misconception_id, hint_level, error_type, evidence_json,
+            question_id,
         )
         with _SQLITE_LOCK:
-            self.conn.execute(
-                        "INSERT INTO attempt "
-                        "(attempt_id, session_id, learner_id, skill_id, timestamp, "
-                        " response, diagnosis_rule_id, misconception_id, hint_level, "
-                        " error_type, evidence_json, question_id) "
-                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                        (attempt_id, session_id, learner_id, skill_id, _now(),
-                         response, diagnosis_rule_id, misconception_id, hint_level,
-                         error_type, evidence_json, question_id)
-                    )
-        self.conn.commit()
+            if self.conn.in_transaction:
+                raise RuntimeError("cannot save an attempt inside another transaction")
+            self.conn.execute("BEGIN IMMEDIATE")
+            try:
+                existing = self.conn.execute(
+                    "SELECT session_id, learner_id, skill_id, response, "
+                    "diagnosis_rule_id, misconception_id, hint_level, "
+                    "error_type, evidence_json, question_id "
+                    "FROM attempt WHERE attempt_id = ?",
+                    (attempt_id,),
+                ).fetchone()
+                if existing is not None:
+                    if tuple(existing) != values:
+                        raise ValueError(
+                            "attempt_id already records different learning evidence"
+                        )
+                    self.conn.rollback()
+                    return attempt_id
+
+                self.conn.execute(
+                    "INSERT INTO attempt "
+                    "(attempt_id, session_id, learner_id, skill_id, timestamp, "
+                    " response, diagnosis_rule_id, misconception_id, hint_level, "
+                    " error_type, evidence_json, question_id) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (attempt_id, *values[:3], _now(), *values[3:]),
+                )
+                self.conn.commit()
+            except BaseException:
+                if self.conn.in_transaction:
+                    self.conn.rollback()
+                raise
         return attempt_id
+
+    def get_attempt_provenance(self, attempt_id: str) -> str:
+        row = self.conn.execute(
+            "SELECT evidence_json FROM attempt WHERE attempt_id = ?",
+            (attempt_id,),
+        ).fetchone()
+        if row is None:
+            raise ValueError("no such attempt")
+        return provenance_from_evidence_json(row[0])
 
     # ---------- mastery ----------
 
@@ -341,9 +470,11 @@ class LearnerStore:
                 "AND error_type = 'none'",
                 (learner_id, question_id),
             ).fetchone()
-            return bool(row and row["n"] > 0)
-        except Exception:
-            return False
+        except sqlite3.Error as exc:
+            raise LearnerStoreStorageError(
+                "Could not query completed learner attempts"
+            ) from exc
+        return bool(row and row["n"] > 0)
 
     def last_correct_answer(self, learner_id: str, question_id: str):
         """Return the learner's own answer to this question, or None."""
@@ -355,9 +486,11 @@ class LearnerStore:
                 "ORDER BY timestamp DESC LIMIT 1",
                 (learner_id, question_id),
             ).fetchone()
-            return row["response"] if row else None
-        except Exception:
-            return None
+        except sqlite3.Error as exc:
+            raise LearnerStoreStorageError(
+                "Could not query the learner's last correct answer"
+            ) from exc
+        return row["response"] if row else None
 
     def close(self):
         self.conn.close()
@@ -370,4 +503,23 @@ from .intervention_store import InterventionStore
 
 
 def open_store(path: Path) -> LearnerStore:
+    """Open the low-level/test LearnerStore fixture.
+
+    This constructor remains available for isolated tests and synthetic fixtures.
+    Production entrypoints must use open_production_store(), which verifies the
+    central versioned schema before opening the SQLite store.
+    """
     return LearnerStore(path)
+
+
+def open_test_store(path: Path) -> LearnerStore:
+    """Explicit alias for temporary or synthetic low-level store fixtures."""
+    return open_store(path)
+
+
+def open_production_store(path: Path) -> LearnerStore:
+    """Open a supported production store only after schema verification."""
+    from .schema_migrations import require_tutor_schema
+
+    require_tutor_schema(path)
+    return LearnerStore(path, initialize_schema=False)

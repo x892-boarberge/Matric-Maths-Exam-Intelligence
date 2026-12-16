@@ -1,0 +1,11 @@
+{
+  "objective_id": "TO_2022_P1_Q6_3_2_DEFERRED_REPAYMENT",
+  "question_id": "2022_P1_Q6.3.2",
+  "skill_id": "finance.loan.n",
+  "source": {"exam_page": 7, "memo_page": 15, "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC", "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A", "diagnostic_source": "data/processed/diagnostics/diagnostic_errors_2014_2022.csv", "diagnostic_reference": "2022, question_number 6.0, FINANCE, Q6.3.2"},
+  "trigger_misconception": null,
+  "diagnostic_policy": {"population_evidence": "The 2022 DBE diagnostic report states many candidates failed to account for deferred payment and did not add interest to the loan before calculating repayments.", "observations": ["The solution uses the original R212 500 directly as the ordinary-annuity value.", "The work omits the five-month accumulation to the point one month before the first payment."], "inference_rule": "Only use these labels when the calculation is visible. The report is evidence about reported candidates, not an individual learner. Answer-only or missing working remains unclassified."},
+  "authoring_provenance": "official_exam_and_authentic_memo_plus_DBEspecific_diagnostic_report; five-month deferred balance and 67 payments recalculated",
+  "lesson": {"concept": "A present-value ordinary annuity is valued one period before its first payment. With the first repayment at month 6, the loan grows for five months to month 5 before the annuity equation is applied.", "why": "Using six months would value the principal at the payment date and then apply an ordinary-annuity formula whose value date is one month earlier.", "example": {"problem": "A loan starts at month 0, first payment at month 6, and final payment at month 72.", "work": ["There are 67 payments at months 6 through 72 inclusive.", "Move the loan to month 5: L(1+i)^5.", "Set that value equal to x[1-(1+i)^(-67)]/i."]}, "probe": {"problem": "If the first payment is at month 6, at what month is an ordinary-annuity present value measured?", "hint": "It is one payment period before the first payment.", "expected": "Month 5"}},
+  "learner_message": "Place the annuity value one month before the first payment; then count the payments through the six-year end date."
+}

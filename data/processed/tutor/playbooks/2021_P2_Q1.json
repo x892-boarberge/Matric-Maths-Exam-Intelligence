@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "question_id": "2021_P2_Q1",
+  "question_version": "2021-11-P2-Q1-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "independent_review_status": "pending",
+  "operational_grading_status": "not_assessed; draft formative content only",
+  "mathematical_verification": "Author independently recalculated the statistics and checked source methods and marks. Independent review has not been performed.",
+  "source": {
+    "exam_file": "data/raw/exams/2021_nov_p2_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2021_nov_p2_memo_maths.pdf",
+    "exam_printed_pages": [
+      3
+    ],
+    "memo_printed_pages": [
+      3
+    ],
+    "exam_sha256": "1054BD93001C333EBE55775F6E8D7F3F19FE2C989E84EA91EA301230C4795ACA",
+    "memo_sha256": "3B91FE0382A7388787AAA361E06384ED8C6C4C9AD6AC2C75DA30C4DDC20DE69C",
+    "content_status": "draft_formative_only"
+  },
+  "question_source_summary": "Paper page 3 gives all 18 daily order observations and two candidate boxplots; the question asks for descriptive statistics, total unsold loaves and interpretation.",
+  "question_marks_source_total": 10,
+  "source_visuals": [
+    "data/processed/diagrams/pages/2021_P2_p03.png"
+  ],
+  "source_interpretation_notes": [
+    "Use printed observations and labels; do not estimate data by measuring diagram pixels.",
+    "Only Q1.1.1 is explicitly marked answer-only full marks.",
+    "For 1.3.1 select B and give any one memo reason: median 18.5, Q1=14, IQR=21, or mean>median.",
+    "Diagnostic rows are cohort-level evidence; no learner-specific inference is activated."
+  ],
+  "subquestions": {
+    "1.1.1": {
+      "question_id": "2021_P2_Q1.1.1",
+      "official_question": "Calculate the mean number of loaves ordered daily.",
+      "skill_id": "stats.mean",
+      "expected": "22 loaves per day.",
+      "demonstration": "Sum of all 18 values=396; 396/18=22.",
+      "official_memo_methods": [
+        "Memo shows sum 396 and xbar=22.",
+        "Answer-only full marks is explicitly stated."
+      ],
+      "memo_marks": [
+        "1: sum 396",
+        "1: mean 22"
+      ],
+      "marks": 2,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "Use all 18 values.",
+        "Find the total and divide by 18.",
+        "396/18=22."
+      ],
+      "common_observable_errors": [
+        "Some candidates calculated the median instead of the mean, added only the top row as if the values were bivariate, or used an incorrect n."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+        "source_csv_line": 696,
+        "year": 2021,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.1.1",
+          "error_class": "procedural",
+        "documented_error_summary": "Some candidates calculated the median instead of the mean, added only the top row as if the values were bivariate, or used an incorrect n.",
+        "printed_page": null,
+        "page_reference_status": "Processed row does not retain a printed page.",
+        "use_boundary": "Cohort-level evidence only; use visible work and a neutral probe before learner attribution."
+      },
+      "teaching_objective_ids": [
+        "TO_2021_P2_Q1_1_1_1_MEAN_BREAD_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2021_P2_p03.png"
+      ],
+      "diagnosis_contract": {
+        "correct_transformation": "Follow the requested statistic and preserve the units and scope.",
+        "incorrect_transformation": "Some candidates calculated the median instead of the mean, added only the top row as if the values were bivariate, or used an incorrect n.",
+        "missing_evidence": "A wrong or blank answer alone does not reveal the learner's method.",
+        "alternative_method": "Equivalent mathematics from the given data is valid.",
+        "possible_foundation_probe": "Mean of 4, 6, 8.",
+        "diagnostic_boundary": "Cohort-level DBE evidence is context only; ask a neutral probe before learner-level attribution."
+      }
+    },
+    "1.1.2": {
+      "question_id": "2021_P2_Q1.1.2",
+      "official_question": "Calculate the standard deviation of the data.",
+      "skill_id": "stats.std_dev",
+      "expected": "Population sigma=sqrt(931)/3=10.170765..., approximately 10.17.",
+      "demonstration": "Sum(x^2)=10,574; mean=22. Variance=10,574/18-22^2=931/9. Sigma=sqrt(931)/3=10.170765..., approximately 10.17.",
+      "official_memo_methods": [
+        "Memo reports sigma=10.1707, rounded to 10.17."
+      ],
+      "memo_marks": [
+        "1: standard deviation 10.17"
+      ],
+      "marks": 1,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": false,
+      "hint_ladder": [
+        "Use the full 18-day group.",
+        "Choose population SD.",
+        "Round to 10.17."
+      ],
+      "common_observable_errors": [
+        "Some candidates calculated mean/correlation instead of SD, or selected x_s instead of x_sigma."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+        "source_csv_line": 697,
+        "year": 2021,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.1.2",
+          "error_class": "procedural",
+        "documented_error_summary": "Some candidates calculated mean/correlation instead of SD, or selected x_s instead of x_sigma.",
+        "printed_page": null,
+        "page_reference_status": "Processed row does not retain a printed page.",
+        "use_boundary": "Cohort-level evidence only; use visible work and a neutral probe before learner attribution."
+      },
+      "teaching_objective_ids": [
+        "TO_2021_P2_Q1_1_1_2_POPULATION_SD_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2021_P2_p03.png"
+      ],
+      "diagnosis_contract": {
+        "correct_transformation": "Follow the requested statistic and preserve the units and scope.",
+        "incorrect_transformation": "Some candidates calculated mean/correlation instead of SD, or selected x_s instead of x_sigma.",
+        "missing_evidence": "A wrong or blank answer alone does not reveal the learner's method.",
+        "alternative_method": "Equivalent mathematics from the given data is valid.",
+        "possible_foundation_probe": "Population SD of 2, 4, 6.",
+        "diagnostic_boundary": "Cohort-level DBE evidence is context only; ask a neutral probe before learner-level attribution."
+      }
+    },
+    "1.1.3": {
+      "question_id": "2021_P2_Q1.1.3",
+      "official_question": "Find the number of days with more than one standard deviation above the mean.",
+      "skill_id": "stats.std_dev",
+      "expected": "5 days.",
+      "demonstration": "22+10.17=32.17. Values strictly above are 35, 35, 37, 40, 41: five days.",
+      "official_memo_methods": [
+        "Find xbar+sigma=32.17, then count days above it."
+      ],
+      "memo_marks": [
+        "1: threshold 32.17",
+        "1: count 5"
+      ],
+      "marks": 2,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": false,
+      "hint_ladder": [
+        "Above means add one SD.",
+        "22+10.17=32.17.",
+        "Count values strictly greater than 32.17."
+      ],
+      "common_observable_errors": [
+        "Some counted values within one SD rather than above mean+SD; some found the threshold but did not count."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+        "source_csv_line": 698,
+        "year": 2021,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.1.3",
+        "error_class": "reading",
+        "documented_error_summary": "Some counted values within one SD rather than above mean+SD; some found the threshold but did not count.",
+        "printed_page": null,
+        "page_reference_status": "Processed row does not retain a printed page.",
+        "use_boundary": "Cohort-level evidence only; use visible work and a neutral probe before learner attribution."
+      },
+      "teaching_objective_ids": [
+        "TO_2021_P2_Q1_1_1_3_THRESHOLD_COUNT_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2021_P2_p03.png"
+      ],
+      "diagnosis_contract": {
+        "correct_transformation": "Follow the requested statistic and preserve the units and scope.",
+        "incorrect_transformation": "Some counted values within one SD rather than above mean+SD; some found the threshold but did not count.",
+        "missing_evidence": "A wrong or blank answer alone does not reveal the learner's method.",
+        "alternative_method": "Equivalent mathematics from the given data is valid.",
+        "possible_foundation_probe": "If mean=10 and SD=2, count values above that threshold in 8, 10, 13.",
+        "diagnostic_boundary": "Cohort-level DBE evidence is context only; ask a neutral probe before learner-level attribution."
+      }
+    },
+    "1.2": {
+      "question_id": "2021_P2_Q1.2",
+      "official_question": "Given mean sales of 20 loaves daily, calculate loaves not sold over 18 days.",
+      "skill_id": "stats.application",
+      "expected": "36 loaves.",
+      "demonstration": "Ordered total=22*18=396; sold total=20*18=360; difference=36. Equivalent: (22-20)*18=36.",
+      "official_memo_methods": [
+        "Find total ordered and sold, then subtract.",
+        "Or find 2 not sold per day and multiply by 18."
+      ],
+      "memo_marks": [
+        "2: total not sold over the 18 days"
+      ],
+      "marks": 2,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": false,
+      "hint_ladder": [
+        "Mean 20 is per day.",
+        "Find the per-day difference.",
+        "Multiply by 18."
+      ],
+      "common_observable_errors": [
+        "Some candidates calculated average unsold loaves per day instead of the total over 18 days."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+        "source_csv_line": 699,
+        "year": 2021,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.2",
+        "error_class": "general",
+        "documented_error_summary": "Some candidates calculated average unsold loaves per day instead of the total over 18 days.",
+        "printed_page": null,
+        "page_reference_status": "Processed row does not retain a printed page.",
+        "use_boundary": "Cohort-level evidence only; use visible work and a neutral probe before learner attribution."
+      },
+      "teaching_objective_ids": [
+        "TO_2021_P2_Q1_1_2_UNSOLD_TOTAL_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2021_P2_p03.png"
+      ],
+      "diagnosis_contract": {
+        "correct_transformation": "Follow the requested statistic and preserve the units and scope.",
+        "incorrect_transformation": "Some candidates calculated average unsold loaves per day instead of the total over 18 days.",
+        "missing_evidence": "A wrong or blank answer alone does not reveal the learner's method.",
+        "alternative_method": "Both memo methods (totals or daily difference) are valid.",
+        "possible_foundation_probe": "Receive 12 and sell 9 items daily for 5 days; find total unsold.",
+        "diagnostic_boundary": "Cohort-level DBE evidence is context only; ask a neutral probe before learner-level attribution."
+      }
+    },
+    "1.3.1": {
+      "question_id": "2021_P2_Q1.3.1",
+      "official_question": "Choose which box-and-whisker diagram represents the data and give a reason.",
+      "skill_id": "stats.box_whisker",
+      "expected": "Graph B; any one reason: median=18.5, Q1=14, IQR=21, or mean>median.",
+      "demonstration": "Five-number summary=(10,14,18.5,35,41); IQR=35-14=21. These features match Graph B.",
+      "official_memo_methods": [
+        "Select B and give any one listed reason; do not require all reasons."
+      ],
+      "memo_marks": [
+        "1: Graph B",
+        "1: one valid reason (median 18.5 OR Q1 14 OR IQR 21 OR mean>median)"
+      ],
+      "marks": 2,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": false,
+      "hint_ladder": [
+        "Calculate the five-number summary.",
+        "Compare quartiles and median with labels.",
+        "State one matching feature."
+      ],
+      "common_observable_errors": [
+        "Many candidates selected the correct boxplot but could not give a reason linked to the five-number summary."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+        "source_csv_line": 700,
+        "year": 2021,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.3.1",
+        "error_class": "general",
+        "documented_error_summary": "Many candidates selected the correct boxplot but could not give a reason linked to the five-number summary.",
+        "printed_page": null,
+        "page_reference_status": "Processed row does not retain a printed page.",
+        "use_boundary": "Cohort-level evidence only; use visible work and a neutral probe before learner attribution."
+      },
+      "teaching_objective_ids": [
+        "TO_2021_P2_Q1_1_3_1_BOXPLOT_CHOICE_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2021_P2_p03.png"
+      ],
+      "diagnosis_contract": {
+        "correct_transformation": "Follow the requested statistic and preserve the units and scope.",
+        "incorrect_transformation": "Many candidates selected the correct boxplot but could not give a reason linked to the five-number summary.",
+        "missing_evidence": "A wrong or blank answer alone does not reveal the learner's method.",
+        "alternative_method": "Any one memo-listed feature is sufficient.",
+        "possible_foundation_probe": "For 2, 3, 4, 8, 9, find median and match a labelled boxplot.",
+        "diagnostic_boundary": "Cohort-level DBE evidence is context only; ask a neutral probe before learner-level attribution."
+      }
+    },
+    "1.3.2": {
+      "question_id": "2021_P2_Q1.3.2",
+      "official_question": "Describe the skewness of the data.",
+      "skill_id": "stats.skewness",
+      "expected": "Positively skewed (skewed to the right).",
+      "demonstration": "The memo accepts positive/right skew; the longer tail points toward larger values, and mean 22 exceeds median 18.5.",
+      "official_memo_methods": [
+        "State positively skewed or skewed to the right."
+      ],
+      "memo_marks": [
+        "1: positive/right skew"
+      ],
+      "marks": 1,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": false,
+      "hint_ladder": [
+        "Find the longer tail.",
+        "It extends toward larger values.",
+        "Name positive/right skew."
+      ],
+      "common_observable_errors": [
+        "Candidates lacked knowledge of skewness and could not describe skew of the selected boxplot."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_enriched.csv",
+        "source_csv_line": 701,
+        "year": 2021,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.3.1;1.3.2",
+        "error_class": "general",
+        "documented_error_summary": "Candidates lacked knowledge of skewness and could not describe skew of the selected boxplot.",
+        "printed_page": null,
+        "page_reference_status": "Processed row does not retain a printed page.",
+        "use_boundary": "Cohort-level evidence only; use visible work and a neutral probe before learner attribution."
+      },
+      "teaching_objective_ids": [
+        "TO_2021_P2_Q1_1_3_2_SKEWNESS_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2021_P2_p03.png"
+      ],
+      "diagnosis_contract": {
+        "correct_transformation": "Follow the requested statistic and preserve the units and scope.",
+        "incorrect_transformation": "Candidates lacked knowledge of skewness and could not describe skew of the selected boxplot.",
+        "missing_evidence": "A wrong or blank answer alone does not reveal the learner's method.",
+        "alternative_method": "Equivalent mathematics from the given data is valid.",
+        "possible_foundation_probe": "Describe a distribution with short left and long right tails.",
+        "diagnostic_boundary": "Cohort-level DBE evidence is context only; ask a neutral probe before learner-level attribution."
+      }
+    }
+  }
+}

@@ -1,163 +1,194 @@
 {
-  "question_id": "2025_P1_Q1",
-  "foundation_text": "When solving for x, we are finding the roots. A quadratic has a degree of 2, so it will always have TWO roots.",
-  "acronym_strip": [],
-  "subquestions": {
-    "1.1.1": {
-      "variant_question": "Solve for x: (x + 7)(x - 3) = 0",
-      "demonstration": "Zero Product Property: if A*B=0, then A=0 or B=0.\n1. x + 7 = 0 -> x = -7\n2. x - 3 = 0 -> x = 3\nAnswer: x = -7 or x = 3",
-      "memo_marks": [
-        "1 mark for first root",
-        "1 mark for second root"
-      ],
-      "fast_path": "Don't expand the brackets. Just flip the sign of the number inside.",
-      "fatal_error": "DBE says: Candidates copy the sign exactly as it is inside the bracket, or use 'and' instead of 'or'. Do NOT do this.",
-      "answer_book_layout": [
-        "x + 7 = 0    or    x - 3 = 0",
-        "x = -7       or    x = 3",
-        "_________________________",
-        "Final Answer: x = -7 or x = 3"
-      ],
-      "hack": "The sign inside the bracket is a liar — it always flips.",
-      "trap": "The biggest trap is writing only one answer, or copying the sign exactly as it is.",
-      "presentation": "You must write `x = -7 or x = 3`.",
-      "skill_id": "algebra.quadratic.solve",
-      "expected": ""
-    },
-    "1.1.2": {
-      "variant_question": "Solve for x: 2x^2 - 7x + 3 = 0",
-      "demonstration": "1. Standard form: a = +2, b = -7, c = +3.\n2. Formula: x = (-b ± √(b² - 4ac)) / 2a.\n3. Substitute: x = (7 ± √(49 - 24)) / 4 = (7 ± 5) / 4.\n4. Roots: x = 3 or x = 1/2.",
-      "memo_marks": [
-        "1 mark for formula",
-        "1 mark for substitution",
-        "1 mark for simplification",
-        "1 mark for roots"
-      ],
-      "fast_path": "Calculate the discriminant (b² - 4ac) first. If it's a perfect square (like 25), you know it factorises easily.",
-      "fatal_error": "DBE says: Candidates drop the negative sign on b. If you write b=7, the '-b' at the start becomes negative and you lose all marks.",
-      "answer_book_layout": [
-        "a = +2, b = -7, c = +3",
-        "x = (-b ± √(b² - 4ac)) / 2a",
-        "x = (-(-7) ± √((-7)² - 4(2)(3))) / 2(2)",
-        "x = (7 ± √25) / 4",
-        "x = (7 ± 5) / 4",
-        "x = 12/4 = 3   or   x = 2/4 = 1/2",
-        "_________________________",
-        "Final Answer: x = 3 or x = 1/2"
-      ],
-      "hack": "A number takes its surname from the sign in front of it. You don't call it '7', you call it 'NEGATIVE 7'.",
-      "trap": "If you drop the sign on 'b', you mess up the '-b' at the start of the formula.",
-      "presentation": "Show the substitution step into the formula.",
-      "skill_id": "algebra.quadratic.solve",
-      "expected": ""
-    },
-    "1.1.3": {
-      "variant_question": "Solve x^2 - 4x > 0",
-      "demonstration": "1. Bring to one side: x^2 - 4x > 0.\n2. Factorise: x(x - 4) > 0.\n3. Critical values: x = 0 or x = 4.\n4. Sketch smiley face. Greater than = outside.\nAnswer: x < 0 or x > 4.",
-      "memo_marks": [
-        "1 mark for factorising",
-        "1 mark for critical values",
-        "1 mark for correct interval"
-      ],
-      "fast_path": "Always sketch the parabola to see if you need the 'inside' or 'outside'.",
-      "fatal_error": "DBE says: Candidates divide by x and lose the root at x=0. Do NOT divide by x.",
-      "answer_book_layout": [
-        "x^2 - 4x > 0",
-        "x(x - 4) > 0",
-        "Critical values: x = 0 or x = 4",
-        "[Draw a rough parabola opening upwards]",
-        "Since it is > 0, we want the outside parts.",
-        "_________________________",
-        "Final Answer: x < 0 or x > 4"
-      ],
-      "hack": "Never divide by x! Bring everything to one side and factorise.",
-      "trap": "Dividing by x drops a mark immediately.",
-      "presentation": "Write your critical values clearly, then the inequality.",
-      "skill_id": "algebra.quadratic.inequality",
-      "expected": ""
-    },
-    "1.1.4": {
-      "variant_question": "Solve 3^(2x) - 10(3^x) + 9 = 0",
-      "demonstration": "1. Let k = 3^x.\n2. k^2 - 10k + 9 = 0.\n3. (k - 9)(k - 1) = 0 -> k = 9 or k = 1.\n4. 3^x = 9 -> x = 2; 3^x = 1 -> x = 0.",
-      "memo_marks": [
-        "1 mark for let k=...",
-        "1 mark for quadratic",
-        "1 mark for factors",
-        "1 mark for x values"
-      ],
-      "fast_path": "Look at the exponents (2x and x). This is a hidden quadratic. Let the smaller exponent = k.",
-      "fatal_error": "DBE says: Candidates do not substitute back to find x, or they accept a negative k. 3^x cannot be negative.",
-      "answer_book_layout": [
-        "Let k = 3^x, then 3^(2x) = k²",
-        "k² - 10k + 9 = 0",
-        "(k - 9)(k - 1) = 0",
-        "k = 9   or   k = 1",
-        "",
-        "Substitute back:",
-        "3^x = 9  =>  x = 2",
-        "3^x = 1  =>  x = 0",
-        "_________________________",
-        "Final Answer: x = 2 or x = 0"
-      ],
-      "hack": "This is a 'hidden quadratic' — it's wearing a disguise.",
-      "trap": "Don't forget to substitute back at the end.",
-      "presentation": "Write 'Let k = ...' as your first line.",
-      "skill_id": "algebra.exponential.solve",
-      "expected": ""
-    },
-    "1.1.5": {
-      "variant_question": "Solve √(1/√x + 3) = 1/√x",
-      "demonstration": "1. Let y = 1/√x.\n2. √(y + 3) = y.\n3. Square both sides: y + 3 = y^2.\n4. y^2 - y - 3 = 0.\n5. Solve for y. Reject negative y.",
-      "memo_marks": [
-        "1 mark for substitution",
-        "1 mark for squaring",
-        "1 mark for rejecting extraneous"
-      ],
-      "fast_path": "Let the entire square root term equal y. It converts a scary surd into a simple quadratic.",
-      "fatal_error": "DBE says: Candidates forget to reject the extraneous negative root after squaring both sides.",
-      "answer_book_layout": [
-        "Let y = 1/√x",
-        "√(y + 3) = y",
-        "y + 3 = y²",
-        "y² - y - 3 = 0",
-        "y = (1 ± √13)/2",
-        "Reject y = (1 - √13)/2 because 1/√x > 0",
-        "1/√x = (1 + √13)/2 ... solve for x",
-        "_________________________",
-        "Final Answer: x = ..."
-      ],
-      "hack": "Make it simple. Let y = 1/√x. Square both sides to kill the root.",
-      "trap": "When you square both sides, you might create fake roots.",
-      "presentation": "Show the substitution and the rejection of the invalid root.",
-      "skill_id": "algebra.surd.solve",
-      "expected": ""
-    },
-    "1.2": {
-      "variant_question": "Solve for x and y: x = y + 3 and x^2 - y^2 = 9",
-      "demonstration": "1. Linear: x = y + 3.\n2. Substitute: (y + 3)^2 - y^2 = 9.\n3. Expand: y^2 + 6y + 9 - y^2 = 9.\n4. 6y = 0 -> y = 0.\n5. x = 0 + 3 = 3.",
-      "memo_marks": [
-        "1 mark for substitution",
-        "1 mark for expanding",
-        "1 mark for y value",
-        "1 mark for x value"
-      ],
-      "fast_path": "Look for the linear equation. Make x or y the subject, then substitute into the quadratic.",
-      "fatal_error": "DBE says: Candidates stop when they find y and do not calculate x. You must find both.",
-      "answer_book_layout": [
-        "x = y + 3",
-        "(y + 3)² - y² = 9",
-        "y² + 6y + 9 - y² = 9",
-        "6y = 0",
-        "y = 0",
-        "Substitute back: x = 0 + 3 = 3",
-        "_________________________",
-        "Final Answer: x = 3, y = 0"
-      ],
-      "hack": "Make x the subject of the linear equation. Substitute it into the quadratic.",
-      "trap": "Never substitute a number into the equation that already has x and y in it.",
-      "presentation": "Write your final answer as coordinates: (x ; y).",
-      "skill_id": "algebra.simultaneous.solve",
-      "expected": ""
-    }
-  }
+    "question_id":  "2025_P1_Q1",
+    "foundation_text":  "When solving for x, we seek the roots. A quadratic has two complex roots counting multiplicity, but it can have zero, one, or two distinct real roots. For a product equal to zero, set each factor equal to zero.",
+    "acronym_strip":  [
+
+                      ],
+    "subquestions":  {
+                         "1.1.1":  {
+                                       "variant_question":  "Solve for x: (x + 5)(x - 2) = 0",
+                                       "demonstration":  "Zero Product Property: if A*B=0, then A=0 or B=0.\n1. x + 5 = 0, so x = -5.\n2. x - 2 = 0, so x = 2.\nAnswer: x = -5 or x = 2.",
+                                       "memo_marks":  [
+                                                          "1 mark for first root",
+                                                          "1 mark for second root"
+                                                      ],
+                                       "fast_path":  "Don\u0027t expand the brackets. Just flip the sign of the number inside.",
+                                       "fatal_error":  "Set each factor equal to zero and preserve both roots; this possible sign error is an educator-authored hypothesis, not a DBE finding.",
+                                       "answer_book_layout":  [
+                                                                  "x + 5 = 0    or    x - 2 = 0",
+                                                                  "x = -5       or    x = 2",
+                                                                  "_________________________",
+                                                                  "Final Answer: x = -5 or x = 2"
+                                                              ],
+                                       "hack":  "For a factor x + c, solve x + c = 0 to get x = -c; for x - c, the root is x = c.",
+                                       "trap":  "Keep both roots and join the separate solutions with \u0027or\u0027.",
+                                       "presentation":  "Write both roots clearly: x = -5 or x = 2.",
+                                       "skill_id":  "algebra.quadratic.solve",
+                                       "expected":  "x=-5 or x=2",
+                                       "question_id":  "2025_P1_Q1.1.1",
+                                       "question_text":  "Solve for x: (x+5)(x-2)=0",
+                                       "paper_reads":  "Solve for x: (x+5)(x-2)=0",
+                                       "teaching_objective_ids":  [
+                                                                      "TO_2025_P1_Q1_111_ZERO_PRODUCT_V1"
+                                                                  ],
+                                       "diagram_status":  "not_required"
+                                   },
+                         "1.1.2":  {
+                                       "variant_question":  "Solve for x: 5x^2+2=-9x, correct to two decimal places.",
+                                       "demonstration":  "1. Standard form: 5x^2+9x+2=0, so a=5, b=9, c=2.\n2. x=(-9 +/- sqrt(9^2-4*5*2))/(2*5).\n3. x=(-9 +/- sqrt(41))/10.\n4. x=-0.26 or x=-1.54 (rounded to two decimal places).",
+                                       "memo_marks":  [
+                                                          "1 mark for formula",
+                                                          "1 mark for substitution",
+                                                          "1 mark for simplification",
+                                                          "1 mark for roots"
+                                                      ],
+                                       "fast_path":  "Move -9x to the left, then substitute a=5, b=9, c=2 into the formula and round only the final roots.",
+                                       "fatal_error":  "The DBE diagnostic reports coefficient-substitution and rounding errors, and some candidates rejected a valid negative root. Keep the signed coefficients from 5x^2+9x+2=0 and retain both real roots.",
+                                       "answer_book_layout":  [
+                                                                  "5x^2+9x+2=0",
+                                                                  "a=5, b=9, c=2",
+                                                                  "x=(-9 +/- sqrt(41))/10",
+                                                                  "x=-0.26 or x=-1.54"
+                                                              ],
+                                       "hack":  "Move -9x to the left first: the standard-form equation is 5x^2+9x+2=0, so b=+9. Keep that sign when substituting into -b.",
+                                       "trap":  "Do not copy b=-9 from the original right-hand side. After rearranging, b=+9, so -b=-9 in the quadratic formula.",
+                                       "presentation":  "Show the substitution step into the formula.",
+                                       "skill_id":  "algebra.quadratic.solve",
+                                       "expected":  "x=-0.26 or x=-1.54",
+                                       "question_id":  "2025_P1_Q1.1.2",
+                                       "question_text":  "Solve for x: 5x^2+2=-9x, correct to two decimal places.",
+                                       "paper_reads":  "Solve for x: 5x^2+2=-9x, correct to two decimal places.",
+                                       "teaching_objective_ids":  [
+                                                                      "TO_2025_P1_Q1_112_STANDARD_FORM_ROUNDING_V1"
+                                                                  ],
+                                       "diagram_status":  "not_required"
+                                   },
+                         "1.1.3":  {
+                                       "variant_question":  "Solve for x: 8x^2 \u003e 2x.",
+                                       "demonstration":  "1. 8x^2-2x\u003e0.\n2. 2x(4x-1)\u003e0.\n3. Critical values are 0 and 1/4.\n4. The product is positive outside the roots: x\u003c0 or x\u003e1/4.",
+                                       "memo_marks":  [
+                                                          "1 mark for writing the inequality in standard form",
+                                                          "1 mark for the factors and critical values",
+                                                          "2 marks for the correct solution intervals: x\u003c0 or x\u003e1/4"
+                                                      ],
+                                       "fast_path":  "Bring all terms to one side, factor, mark the critical values, then choose the outside intervals.",
+                                       "fatal_error":  "The DBE diagnostic reports candidates who found the critical values but chose incorrect intervals or joined the disjoint intervals with \u0027and\u0027 instead of \u0027or\u0027.",
+                                       "answer_book_layout":  [
+                                                                  "8x^2-2x\u003e0",
+                                                                  "2x(4x-1)\u003e0",
+                                                                  "x=0 or x=1/4",
+                                                                  "x\u003c0 or x\u003e1/4"
+                                                              ],
+                                       "hack":  "Never divide by x! Bring everything to one side and factorise.",
+                                       "trap":  "Dividing by x drops a mark immediately.",
+                                       "presentation":  "Write your critical values clearly, then the inequality.",
+                                       "skill_id":  "algebra.quadratic.inequality",
+                                       "expected":  "x\u003c0 or x\u003e1/4",
+                                       "question_id":  "2025_P1_Q1.1.3",
+                                       "question_text":  "Solve for x: 8x^2\u003e2x.",
+                                       "paper_reads":  "Solve for x: 8x^2\u003e2x.",
+                                       "teaching_objective_ids":  [
+                                                                      "TO_2025_P1_Q1_113_INTERVALS_V1"
+                                                                  ],
+                                       "diagram_status":  "not_required"
+                                   },
+                         "1.1.4":  {
+                                       "variant_question":  "Solve 2(2^(2x))-9(2^x)+4=0.",
+                                       "demonstration":  "1. Let k=2^x, so 2k^2-9k+4=0.\n2. Factor: (2k-1)(k-4)=0.\n3. k=1/2 or k=4.\n4. Substitute back: 2^x=1/2 gives x=-1; 2^x=4 gives x=2.",
+                                       "memo_marks":  [
+                                                          "1 mark for let k=...",
+                                                          "1 mark for quadratic",
+                                                          "1 mark for factors",
+                                                          "1 mark for x values"
+                                                      ],
+                                       "fast_path":  "Let k=2^x, factor the quadratic, then convert each positive k-value back to x.",
+                                       "fatal_error":  "The DBE diagnostic records factorisation errors and candidates who stopped at k instead of solving for x.",
+                                       "answer_book_layout":  [
+                                                                  "Let k=2^x",
+                                                                  "2k^2-9k+4=0",
+                                                                  "(2k-1)(k-4)=0",
+                                                                  "k=1/2 or k=4",
+                                                                  "x=-1 or x=2"
+                                                              ],
+                                       "hack":  "Let k=2^x to expose the quadratic, then solve for x after finding k.",
+                                       "trap":  "Don\u0027t forget to substitute back at the end.",
+                                       "presentation":  "Write \u0027Let k = ...\u0027 as your first line.",
+                                       "skill_id":  "algebra.exponential.solve",
+                                       "expected":  "x=-1 or x=2",
+                                       "question_id":  "2025_P1_Q1.1.4",
+                                       "question_text":  "Solve 2(2^(2x))-9(2^x)+4=0.",
+                                       "paper_reads":  "Solve 2(2^(2x))-9(2^x)+4=0.",
+                                       "teaching_objective_ids":  [
+                                                                      "TO_2025_P1_Q1_114_FACTORISATION_V1",
+                                                                      "TO_2025_P1_Q1_114_BACK_SUBSTITUTION_V1"
+                                                                  ],
+                                       "diagram_status":  "not_required"
+                                   },
+                         "1.1.5":  {
+                                       "variant_question":  "Solve sqrt(1/sqrt(x)+2)=1/sqrt(x).",
+                                       "demonstration":  "Let k=1/sqrt(x), so k\u003e0.\nThen sqrt(k+2)=k.\nSquare: k+2=k^2, so (k-2)(k+1)=0.\nReject k=-1 because k\u003e0; k=2.\nThus 1/sqrt(x)=2, sqrt(x)=1/2, and x=1/4.",
+                                       "memo_marks":  [
+                                                          "1 mark for the substituted equation sqrt(k+2)=k",
+                                                          "1 mark for squaring to obtain k+2=k^2",
+                                                          "1 mark for the standard-form quadratic k^2-k-2=0",
+                                                          "1 mark for substituting the admissible root k=2 back into 1/sqrt(x)=k",
+                                                          "1 mark for the selected answer x=1/4"
+                                                      ],
+                                       "fast_path":  "Set k=1/sqrt(x)\u003e0. Solve the quadratic in k, reject the negative root, then return to x.",
+                                       "fatal_error":  "The DBE diagnostic documents errors when squaring expressions containing two surds and when checking the resulting candidates.",
+                                       "answer_book_layout":  [
+                                                                  "Let k=1/sqrt(x), k\u003e0",
+                                                                  "sqrt(k+2)=k",
+                                                                  "k^2-k-2=0",
+                                                                  "k=2 or k=-1; reject -1",
+                                                                  "1/sqrt(x)=2, so x=1/4"
+                                                              ],
+                                       "hack":  "Let k=1/sqrt(x), keeping k\u003e0, so the nested radical equation becomes a quadratic.",
+                                       "trap":  "When you square both sides, you might create fake roots.",
+                                       "presentation":  "Show the substitution and the rejection of the invalid root.",
+                                       "skill_id":  "algebra.surd.solve",
+                                       "expected":  "x=1/4",
+                                       "question_id":  "2025_P1_Q1.1.5",
+                                       "question_text":  "Solve for x: sqrt(1/sqrt(x)+2)=1/sqrt(x).",
+                                       "paper_reads":  "Solve for x: sqrt(1/sqrt(x)+2)=1/sqrt(x).",
+                                       "teaching_objective_ids":  [
+                                                                      "TO_2025_P1_Q1_115_SURD_SQUARING_V1"
+                                                                  ],
+                                       "diagram_status":  "not_required"
+                                   },
+                         "1.2":  {
+                                     "variant_question":  "Calculate x and y if x is the sum of 2 and y, and five times the product xy is 6 more than x^2.",
+                                     "demonstration":  "1. x=y+2.\n2. 5xy=x^2+6.\n3. Substitute x=y+2: 5(y+2)y=(y+2)^2+6.\n4. 2y^2+3y-5=0, so (2y+5)(y-1)=0.\n5. y=-5/2 gives x=-1/2; y=1 gives x=3.",
+                                     "memo_marks":  [
+                                                        "1 mark for x=y+2",
+                                                        "1 mark for 5xy=x^2+6",
+                                                        "1 mark for substitution",
+                                                        "1 mark for standard form",
+                                                        "1 mark for both y-values",
+                                                        "1 mark for both x-values"
+                                                    ],
+                                     "fast_path":  "Translate each sentence into an equation before substituting; solve for one variable and find its partner.",
+                                     "fatal_error":  "The DBE diagnostic reports errors translating \u00276 more than the square of x\u0027 into the second equation; preserve both variables and the stated direction.",
+                                     "answer_book_layout":  [
+                                                                "x=y+2",
+                                                                "5xy=x^2+6",
+                                                                "Substitute and simplify: 2y^2+3y-5=0",
+                                                                "y=-5/2 or y=1",
+                                                                "(x,y)=(-1/2,-5/2) or (3,1)"
+                                                            ],
+                                     "hack":  "Make x the subject of the linear equation. Substitute it into the quadratic.",
+                                     "trap":  "Use x=y+2 to replace x in the second equation; do not add 2 to 5xy or to x^2.",
+                                     "presentation":  "Write the ordered pairs as (x, y).",
+                                     "skill_id":  "algebra.simultaneous.solve",
+                                     "expected":  "x=-1/2, y=-5/2 or x=3, y=1",
+                                     "question_id":  "2025_P1_Q1.2",
+                                     "question_text":  "Calculate x and y if x is the sum of 2 and y, and five times the product xy is 6 more than x^2.",
+                                     "paper_reads":  "Calculate x and y if x is the sum of 2 and y, and five times the product xy is 6 more than x^2.",
+                                     "teaching_objective_ids":  [
+                                                                    "TO_2025_P1_Q1_2_WORD_RELATIONS_V1"
+                                                                ],
+                                     "diagram_status":  "not_required"
+                                 }
+                     },
+    "question_version":  "2025-11-P1-Q1-v2"
 }

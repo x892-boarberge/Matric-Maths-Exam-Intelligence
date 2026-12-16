@@ -1,0 +1,91 @@
+{
+  "question_id": "2024_P1_Q12",
+  "question_version": "2024-11-P1-Q12-v1",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "exam_page": 9,
+    "memo_page": 18,
+    "paper_file": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2024_nov_p1_memo_maths.pdf"
+  },
+  "foundation_text": "Count the allowed choices in each position of the code, then multiply those counts.",
+  "subquestions": {
+    "12.1": {
+      "question_id": "2024_P1_Q12.1",
+      "skill_id": "probability.counting",
+      "variant_question": "A company generates a 4-character code using the 26 letters and digits 0 to 9, in the form letter-digit-letter-digit. Letters and digits may be repeated. Determine the number of codes.",
+      "expected_answer": "67 600",
+      "parameters": {"letter_count": 26, "digit_count": 10},
+      "demonstration": "There are 26 choices for each letter position and 10 choices for each digit position.\nTotal = 26 x 10 x 26 x 10 = 67 600.",
+      "memo_marks": ["1 mark for the letter choices", "1 mark for the digit choices and product"],
+      "fast_path": "Write one choice count for each of the four positions, then multiply.",
+      "fatal_error": "The 2024 DBE diagnostic records factorial notation being applied to the choices for individual code positions. Use the number of options in each slot; do not factorialise a slot's choice count.",
+      "answer_book_layout": ["26 x 10 x 26 x 10", "= 67 600"],
+      "hack": "Four boxes: letter, digit, letter, digit.",
+      "trap": "A code position is a choice slot, not an arrangement of all letters or digits.",
+      "presentation": "Show each slot's number of choices before the product.",
+      "teaching_objective_ids": ["TO_2024_P1_Q12_1_FACTORIAL_V1"],
+      "diagram_status": "not_required"
+    },
+    "12.2": {
+      "question_id": "2024_P1_Q12.2",
+      "skill_id": "probability.counting",
+      "variant_question": "The code is letter-digit-letter-digit. The letters D, F, I, Q, U and V may not be used; the code may not start with W or Z; letters and digits may not be repeated; and the last digit must be odd. Determine the number of codes.",
+      "expected_answer": "15 390",
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": ["D", "F", "I", "Q", "U", "V"],
+        "initial_forbidden_letters": ["W", "Z"],
+        "old_total": 15390,
+        "new_total": 27000,
+        "percentage_increase": 75.44
+      },
+      "demonstration": "First letter: 26 - 6 excluded letters - 2 forbidden starting letters = 18 choices.\nSecond letter: 26 - 6 excluded letters - 1 letter already used = 19 choices; W and Z are allowed here.\nFor each of the 5 odd final digits, the first digit has 9 choices because it cannot repeat that final digit.\nTotal = 18 x 19 x 9 x 5 = 15 390.",
+      "memo_marks": ["1 mark for 18", "1 mark for 19", "1 mark for 9", "1 mark for 5 and 15 390"],
+      "fast_path": "Count the two letter positions and the ordered digit pair separately, applying restrictions to the position they affect.",
+      "fatal_error": "The DBE diagnostic lists several incorrect products for Q12.2. Diagnose only the documented products when they appear in working; an incorrect total alone does not establish which restriction was missed.",
+      "answer_book_layout": [
+        "Letter 1: 26 - 6 - 2 = 18",
+        "Letter 2: 26 - 6 - 1 = 19",
+        "Digits: 9 x 5 = 45 (last digit odd; digits do not repeat)",
+        "18 x 19 x 9 x 5 = 15 390"
+      ],
+      "hack": "Put the four code slots in boxes, then apply each restriction to the slot it affects.",
+      "trap": "W and Z are forbidden only as the first character. A final odd digit cannot equal the other digit.",
+      "presentation": "State the choice count for each position and show the multiplication.",
+      "teaching_objective_ids": ["TO_2024_P1_Q12_2_CONSTRAINTS_V1"],
+      "diagram_status": "not_required"
+    },
+    "12.3": {
+      "question_id": "2024_P1_Q12.3",
+      "skill_id": "probability.counting",
+      "variant_question": "For the letter-digit-letter-digit code, the company now allows D, F, I, Q, U and V. The code may still not start with W or Z, letters and digits may not repeat, and its final digit must be odd. Calculate the percentage increase in the number of codes.",
+      "expected_answer": "75.44%",
+      "parameters": {
+        "letter_count": 26,
+        "digit_count": 10,
+        "excluded_letters": ["D", "F", "I", "Q", "U", "V"],
+        "initial_forbidden_letters": ["W", "Z"],
+        "old_total": 15390,
+        "new_total": 27000,
+        "percentage_increase": 75.44
+      },
+      "demonstration": "New count = 24 x 25 x 9 x 5 = 27 000.\nPercentage increase = (new count - old count) / old count x 100.\n= (27 000 - 15 390) / 15 390 x 100 = 75.44%.",
+      "memo_marks": ["1 mark for the new count", "1 mark for 75.44%"],
+      "fast_path": "Calculate the new count first, then divide the increase by the old count.",
+      "fatal_error": "The DBE diagnostic reports difficulty with percentage increase and the odd-digit restriction. Keep the old count as the denominator and preserve the digit restrictions when finding the new count.",
+      "answer_book_layout": [
+        "New count = 24 x 25 x 9 x 5 = 27 000",
+        "Percentage increase = (27 000 - 15 390) / 15 390 x 100",
+        "= 75.44%"
+      ],
+      "hack": "Increase means (new - old) / old x 100.",
+      "trap": "Do not divide by the new count or remove the odd-final-digit restriction.",
+      "presentation": "Show both counts and the percentage-increase formula.",
+      "teaching_objective_ids": ["TO_2024_P1_Q12_3_PERCENT_BASE_V1"],
+      "diagram_status": "not_required"
+    }
+  }
+}

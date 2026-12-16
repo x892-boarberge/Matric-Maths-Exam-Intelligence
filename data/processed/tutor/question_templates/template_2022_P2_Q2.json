@@ -1,17 +1,17 @@
 {
-  "stem": "Percentage of salary spent on fuel.",
+  "stem": "A company’s ogive shows the cumulative frequency of employees by the percentage of monthly salary spent on fuel.",
   "diagram": "ogive",
   "subquestions": [
     {
       "n": "2.1",
-      "prompt_template": "How many people are employed?",
+      "prompt_template": "How many people are employed at this company?",
       "ranges": {},
       "marks": 1,
       "skill_id": "stats.ogive",
-      "expected_fn": "60",
+      "expected_fn": "60 employees",
       "steps": [
         {
-          "s": "60",
+          "s": "Ogive endpoint cumulative frequency = 60",
           "r": null,
           "mark": "S"
         }
@@ -19,14 +19,14 @@
     },
     {
       "n": "2.2",
-      "prompt_template": "Modal class.",
+      "prompt_template": "Write down the modal class of the data.",
       "ranges": {},
       "marks": 1,
       "skill_id": "stats.mode",
-      "expected_fn": "20 < x <= 25",
+      "expected_fn": "20 < x ≤ 25",
       "steps": [
         {
-          "s": "20 < x <= 25",
+          "s": "Steepest ogive segment: 20 < x ≤ 25",
           "r": null,
           "mark": "S"
         }
@@ -40,19 +40,19 @@
     },
     {
       "n": "2.3",
-      "prompt_template": "How many spent more than 22.5%?",
+      "prompt_template": "How many employees spent more than 22.5% of their monthly salary on fuel?",
       "ranges": {},
       "marks": 2,
       "skill_id": "stats.percentile",
-      "expected_fn": "26",
+      "expected_fn": "26 employees",
       "steps": [
         {
-          "s": "60 - 34 = 26",
+          "s": "Cumulative frequency at 22.5% = 34",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "26",
+          "s": "60 − 34 = 26 employees",
           "r": null,
           "mark": "S"
         }
@@ -68,19 +68,19 @@
     },
     {
       "n": "2.4",
-      "prompt_template": "Monthly salary if spent R2400 on 7% of salary.",
+      "prompt_template": "An employee spent R2 400 of his salary on fuel in that particular month. Determine the monthly salary of this employee if he spends 7% of his salary on fuel.",
       "ranges": {},
       "marks": 2,
       "skill_id": "stats.application",
       "expected_fn": "R34 285.71",
       "steps": [
         {
-          "s": "Salary = 100/7 x 2400",
+          "s": "Salary = (100/7) × R2 400",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "R34 285.71",
+          "s": "Salary = R34 285.71",
           "r": null,
           "mark": "S"
         }
@@ -98,21 +98,16 @@
     },
     {
       "n": "2.5",
-      "prompt_template": "How will ogive change if fuel price increases?",
+      "prompt_template": "The monthly salaries of these employees remain constant and the number of litres of fuel used in each month also remains constant. If the fuel price increases from R21.43 per litre to R22.79 per litre at the beginning of the next month, how will the above ogive change?",
       "ranges": {},
       "marks": 2,
       "skill_id": "stats.ogive",
-      "expected_fn": "Shifts right / steeper",
+      "expected_fn": "Accept either official memo wording: shifts to the right OR becomes steeper. Do not require both wordings.",
       "steps": [
         {
-          "s": "Ogive shifts right",
+          "s": "Whole-answer alternatives from the official memo: shifts to the right OR becomes steeper. The memo gives 2 marks total but does not define separate step criteria; keep step scoring unresolved.",
           "r": null,
-          "mark": "S"
-        },
-        {
-          "s": "or becomes steeper",
-          "r": null,
-          "mark": "S"
+          "mark": null
         }
       ],
       "given_from": [
@@ -132,7 +127,18 @@
   "source": {
     "year": 2022,
     "paper": "P2",
-    "qnum": "2"
+    "qnum": "2",
+    "exam_file": "data/raw/exams/2022_nov_p2_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2022_nov_p2_memo_maths.pdf",
+    "exam_printed_pages": [
+      4
+    ],
+    "memo_printed_pages": [
+      4
+    ],
+    "exam_sha256": "2AB6C4C7D1C8F202B20041BFCF46A1D5D390B8CA22D53EE80D75701EB851F000",
+    "memo_sha256": "683ADC90ABBDAB1804B14FF1015819FA3A732B707663138FCFE6EDDEBCAB7549",
+    "content_status": "draft_formative_only"
   },
   "diagram_page": "2022_P2_p04.png",
   "diagram_image": "data/processed/diagrams/pages/2022_P2_p04.png",

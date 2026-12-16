@@ -1,0 +1,47 @@
+{
+  "objective_id": "TO_2025_P2_Q2_2_1_2_CUMULATIVE_DIFFERENCE_V1",
+  "skill_id": "stats.frequency.count",
+  "question_id": "2025_P2_Q2.1.2",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2025, Part 1",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2025_maths_diagnostic_part1.pdf",
+    "year": 2025,
+    "paper": "P2",
+    "question_number": "2",
+    "subquestion_ref": "2.1.2;2.1.3",
+    "source_section": "errors and suggestions",
+    "page_reference_status": "not recorded in processed diagnostic row",
+    "documented_error_summary": "The DBE Diagnostic Report 2025 says many candidates struggled to interpret the cumulative-frequency table and calculate class frequencies; it notes confusion with ordinary frequency tables. The processed row has no printed-page reference."
+  },
+  "authoring_provenance": "educator_authored_from_official_2025_P2_source_and_DBE_diagnostic",
+  "authoring_note": "Diagnostic text is aggregate evidence about candidates, not evidence about this learner. No misconception trigger is asserted. Probe/example content authored here is not observed learner work.",
+  "lesson": {
+    "concept": "The count for 40 < t ≤ 80 is CF(80) − CF(40). Subtract the earlier cumulative group from the count up to 80 minutes.",
+    "why": "A cumulative value is a total up to a boundary; subtracting the earlier cumulative count leaves only observations between the two boundaries.",
+    "example": {
+      "problem": "The cumulative counts at 40 and 80 minutes are 40 and 67. Find the count in 40 < t ≤ 80.",
+      "work": [
+        "CF(80)−CF(40)=67−40",
+        "27 people"
+      ],
+      "provenance": "official_question_method_expressed_in_an_educator_example"
+    },
+    "probe": {
+      "problem": "If CF(30)=22 and CF(70)=61, how many observations satisfy 30 < t ≤ 70?",
+      "hint": "The 80-minute total includes people up to 40; subtract that earlier count.",
+      "expected": "61 − 22 = 39 observations.",
+      "provenance": "educator_authored_prerequisite_probe_not_observed_learner_work"
+    }
+  },
+  "learner_message": "To isolate an interval, subtract the cumulative count at its lower boundary from the count at its upper boundary.",
+  "diagnostic_contract": {
+    "correct_step": "record the mathematical step supported by submitted work",
+    "incorrect_step": "record the particular observed error only",
+    "missing_work": "missing evidence only; not a misconception",
+    "unrecognised_valid_method": "uncertain pending mathematical review",
+    "possible_foundational_weakness": "use the targeted probe before classifying",
+    "observation_policy": "preserve separate step observations; do not collapse the attempt into a final-answer label"
+  }
+}

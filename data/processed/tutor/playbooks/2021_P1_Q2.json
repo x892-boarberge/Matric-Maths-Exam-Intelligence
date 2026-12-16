@@ -1,0 +1,110 @@
+{
+  "question_id": "2021_P1_Q2",
+  "question_version": "2021-11-P1-Q2-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "assessment_eligibility": "formative_only",
+  "formal_mastery_eligible": false,
+  "mathematical_verification": "Author independently recomputed the geometric-series terms, finite-sum expression and convergent infinite sum, and checked each mark total against the authentic DBE memorandum. Independent mathematical QA and runtime marking are pending.",
+  "source": {
+    "exam_file": "data/raw/exams/2021_nov_p1_exam_maths.pdf",
+    "exam_printed_pages": [3],
+    "memo_file": "data/raw/memos/2021_nov_p1_memo_maths.pdf",
+    "memo_printed_pages": [4],
+    "exam_sha256": "C8ED5E69B594C2FA82A2F2377BA449BDAB55FDB5CC2401BB02C35A7632B330E5",
+    "memo_sha256": "F7200245C6DC0EA0B22489EAC95F2AE7977E55D4877D9788291DA5FF6ECF4610",
+    "official_exam_url": "https://www.education.gov.za/Portals/0/CD/2021NovemberExamPapers/Non-Languages%20Nov%202021%20PDF/Mathematics/Mathematics%20P1%20Nov%202021%20Eng.pdf?ver=2022-01-19-064250-000",
+    "official_memo_url": "https://www.education.gov.za/LinkClick.aspx?fileticket=LJo4MZ4DRZM%3D&forcedownload=true&mid=10135&portalid=0&tabid=2922"
+  },
+  "foundation_text": "Question 2 tests recognising a geometric series, finding an unknown first term from the constant ratio, applying the finite geometric sum formula, and checking the convergence condition before using the sum to infinity.",
+  "acronym_strip": "For a geometric sequence use r = next term / previous term. For a finite geometric series use S_n = a(1-r^n)/(1-r), with r != 1. For a sum to infinity require |r| < 1 and use S_infinity = a/(1-r).",
+  "question_marks_source_total": 6,
+  "subquestions": {
+    "2.1": {
+      "question_id": "2021_P1_Q2.1",
+      "official_question": "Given the geometric series x + 90 + 81 + ..., calculate x.",
+      "skill_id": "sequences.gp",
+      "expected": "x = 100",
+      "demonstration": "A geometric sequence has a constant ratio. From the known consecutive terms r = 81/90 = 9/10. Therefore 90/x = 9/10, so 9x = 900 and x = 100. Check: 90/100 = 0.9 and 81/90 = 0.9.",
+      "official_memo_methods": ["Equate consecutive ratios: 90/x = 81/90, then solve for x.", "Use r = 9/10 and x = 90/r."],
+      "memo_marks": ["1 mark for the correct ratio relationship or r = 9/10", "1 mark for x = 100"],
+      "marks": 2,
+      "valid_alternative_methods": ["Cross multiplication of equal consecutive ratios is equivalent to using the common ratio."],
+      "hints": ["A geometric sequence has the same multiplier between adjacent terms.", "Calculate the ratio from 90 to 81, then apply it from x to 90.", "Check that your value gives the same ratio in both steps."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1383,
+        "documented_error": "The DBE diagnostic reports that some candidates treated the given geometric sequence as arithmetic and used a common difference to find x.",
+        "use_boundary": "Use this cohort-level report only when the learner's working uses additive differences instead of a multiplicative ratio. A wrong x without working does not identify that approach."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Use equal consecutive ratios and solve for the first term.",
+        "incorrect_transformation": "Visible use of a common difference is an observed sequence-type error.",
+        "missing_evidence": "An answer of 100 without working does not reveal whether the ratio or another method was used.",
+        "alternative_method": "Either ratio equality or direct use of r = 9/10 is valid and listed by the memo.",
+        "possible_foundation_probe": "Ask the learner to distinguish the additive change and multiplicative ratio in a short arithmetic-versus-geometric pair."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q2_21_FIRST_TERM_GP_V1"],
+      "diagram_status": "not_required"
+    },
+    "2.2": {
+      "question_id": "2021_P1_Q2.2",
+      "official_question": "Show that the sum of the first n terms is S_n = 1,000(1 - (0.9)^n).",
+      "skill_id": "sequences.gp",
+      "expected": "S_n = 1,000(1 - (0.9)^n)",
+      "demonstration": "From the series, a = 100 and r = 0.9. Use S_n = a(1-r^n)/(1-r): S_n = 100(1-(0.9)^n)/(1-0.9) = 100(1-(0.9)^n)/0.1 = 1,000(1-(0.9)^n). The coefficient is 1,000 because 100/0.1 = 1,000.",
+      "official_memo_methods": ["Substitute a = 100 and r = 0.9 into the finite geometric-series sum formula and simplify."],
+      "memo_marks": ["1 mark for r = 0.9", "1 mark for substitution into the correct finite geometric-sum formula"],
+      "marks": 2,
+      "valid_alternative_methods": ["An equivalent derivation by subtracting rS_n from S_n is valid if it produces the required identity. The memo's two marks remain the source allocation; runtime recognition is not verified."],
+      "hints": ["Identify the first term and common ratio from the series.", "Choose the finite geometric-sum formula, not the nth-term formula.", "Simplify 100/(1 - 0.9) before writing the requested result."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1384,
+        "documented_error": "The DBE diagnostic reports use of the nth-term formula or the arithmetic-series formula instead of the finite geometric-sum formula.",
+        "use_boundary": "This is cohort evidence. Record formula confusion only when the learner's written formula or substitution supports it; do not infer it from an incomplete final expression."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Select the finite GP sum formula, insert a = 100 and r = 0.9, and simplify 100/0.1 to 1,000.",
+        "incorrect_transformation": "A visible use of T_n or an arithmetic-series sum is an observed formula-selection error.",
+        "missing_evidence": "A final identity with no derivation may be correct but does not show which formula or parameters were used.",
+        "alternative_method": "A correct geometric-series subtraction derivation is mathematically valid, though the official memo displays direct formula substitution.",
+        "possible_foundation_probe": "Ask the learner to identify whether a short expression requests one term or a sum of terms before selecting a formula."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q2_22_FINITE_GP_SUM_V1"],
+      "diagram_status": "not_required"
+    },
+    "2.3": {
+      "question_id": "2021_P1_Q2.3",
+      "official_question": "Hence, or otherwise, calculate the sum to infinity.",
+      "skill_id": "sequences.gp",
+      "expected": "S_infinity = 1,000",
+      "demonstration": "The first term is 100 and r = 0.9, so |r| < 1 and the infinite geometric series converges. S_infinity = a/(1-r) = 100/(1-0.9) = 100/0.1 = 1,000. Equivalently, taking the limit of S_n = 1,000(1-(0.9)^n) as n tends to infinity gives 1,000 because (0.9)^n tends to zero.",
+      "official_memo_methods": ["Use S_infinity = a/(1-r) with a = 100 and r = 0.9.", "Take the limit of the finite sum as n tends to infinity."],
+      "memo_marks": ["1 mark for correct substitution into the infinite-sum formula or the finite-sum limit", "1 mark for S_infinity = 1,000"],
+      "marks": 2,
+      "valid_alternative_methods": ["The memo explicitly accepts the limit of the finite-sum expression."],
+      "hints": ["Check the size of the common ratio before using a sum-to-infinity formula.", "Substitute a = 100 and r = 0.9.", "Or use the result from 2.2 and the fact that (0.9)^n tends to zero."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1385,
+        "documented_error": "The question-level DBE diagnostic (not individually tagged to 2.3) reports some candidates using the arithmetic difference to obtain r = -9, then applying an infinite-sum formula despite violating -1 < r < 1; others used 10/9 as r.",
+        "use_boundary": "The finding spans Question 2 and has no subquestion reference in the diagnostic table. Use as a targeted probe only if the learner's own ratio or convergence work exhibits the issue."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Use the multiplicative ratio r = 0.9, establish |r| < 1, and apply either the infinite GP formula or the limit from 2.2.",
+        "incorrect_transformation": "A visible ratio outside (-1, 1) or use of the arithmetic difference in place of r is an observed error.",
+        "missing_evidence": "An incorrect sum alone does not identify whether the ratio, convergence condition, or substitution was at fault.",
+        "alternative_method": "Direct infinite-sum formula and limit of the finite partial sums are both official memo routes.",
+        "possible_foundation_probe": "Use a separate GP with |r| >= 1 and ask whether its terms can have a finite sum to infinity, then compare with a convergent example."
+      },
+      "teaching_objective_ids": ["TO_2021_P1_Q2_23_CONVERGENT_GP_SUM_V1"],
+      "diagram_status": "not_required"
+    }
+  },
+  "integration_blocker": {
+    "status": "blocked_pending_template_reconciliation_and_independent_review",
+    "affected_ids": ["2021_P1_Q2.1", "2021_P1_Q2.2", "2021_P1_Q2.3"],
+    "note": "The tracked legacy Q2 template has parameter ranges for the given terms that do not include the official source values 90 and 81. It was preserved. This playbook is based on the official paper and memo; template reconciliation and runtime loading/scoring require separate review."
+  },
+  "runtime_marking_status": "not_verified_draft_only"
+}

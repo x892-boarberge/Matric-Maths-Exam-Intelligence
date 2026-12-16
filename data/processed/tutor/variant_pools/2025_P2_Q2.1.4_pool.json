@@ -1,0 +1,1025 @@
+{
+    "schema_version":  "1.0",
+    "pool_id":  "2025_P2_Q2.1.4_S7",
+    "family_id":  "2025_P2_Q2.1",
+    "source":  {
+                   "year":  2025,
+                   "paper":  "P2",
+                   "question_id":  "2025_P2_Q2",
+                   "subquestion":  "2.1.4",
+                   "exam_document":  "data/raw/exams/2025_nov_p2_exam_maths.pdf",
+                   "exam_sha256":  "C2328B6C16333A0185DB91DA36A8CA9E36530E02A0F43844D4955B82C56B031A",
+                   "exam_printed_page":  4,
+                   "official_memo_document":  "https://www.education.gov.za/LinkClick.aspx?fileticket=0Hh6qly8lfU%3D\u0026forcedownload=true\u0026mid=14845\u0026portalid=0\u0026tabid=5742",
+                   "official_memo_sha256":  "3EF079AF681B149DFFE25FB72393401F8370B3F0952B1AF3F4026920F01B6A4C",
+                   "official_dbe_listing":  "https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/2025NovemberExamPapers.aspx",
+                   "memo_printed_page":  4,
+                   "local_memo_candidate":  "data/raw/memos/2025_nov_p2_memo_maths.pdf",
+                   "local_memo_candidate_sha256":  "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+                   "local_memo_candidate_status":  "misidentified_as_2025_P1_preserved_and_not_used"
+               },
+    "skill_id":  "stats.skewness",
+    "variant_authoring_provenance":  "source_faithful_parameter_variation",
+    "selection_policy":  "Exactly ten non-anchor variants selected for independent review; inactive for formal assessment pending QA.",
+    "official_anchor_excluded":  true,
+    "selected_variant_count":  10,
+    "variant_count":  10,
+    "independent_qa_status":  "awaiting_independent_math_QA",
+    "formal_assessment_status":  "inactive_pending_QA",
+    "examiner_fingerprint":  {
+                                 "fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                                 "official_source_question":  "2025_P2_Q2",
+                                 "features":  [
+                                                  "Cumulative frequency table at five 20-minute endpoints",
+                                                  "Calculate a total or interval from cumulative counts",
+                                                  "Convert cumulative counts to class frequencies",
+                                                  "Draw histogram bars on adjacent equal-width time bins",
+                                                  "Interpret skew direction from the histogram tail"
+                                              ],
+                                 "source_page":  4,
+                                 "verification_status":  "author checked against official question and memo; independent QA pending"
+                             },
+    "variant_count_note":  "Official anchor frequencies 16,24,19,8,3 are excluded; linked variant_set_id keeps the four Q2.1 subparts on the same synthetic table.",
+    "variants":  [
+                     {
+                         "variant_id":  "2025_P2_Q2.1.4_SET_01",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_01",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.4",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.skewness",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 18; 0 \u003c t ≤ 40: 43; 0 \u003c t ≤ 60: 61; 0 \u003c t ≤ 80: 69; 0 \u003c t ≤ 100: 73. Comment on the skewness of the data.",
+                         "expected_answer":  "Skewed to the right (positively skewed).",
+                         "expected":  "Skewed to the right (positively skewed).",
+                         "demonstration":  "The class counts taper across the larger-time intervals, forming a longer right tail. The grouped-midpoint third-moment coefficient for this designed dataset is 0.575 (\u003e0); the official response is verbal: right-skewed / positively skewed.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Name right/positive skew",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "skewed to the right",
+                                                               "positively skewed",
+                                                               "right-skewed"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.4.skew_direction",
+                                                                    "criterion":  "State skewed right or positively skewed",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo p.4 accepts “Skewed to the right” OR “positively skewed”."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Either accepted wording is equivalent."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           18,
+                                                                           43,
+                                                                           61,
+                                                                           69,
+                                                                           73
+                                                                       ],
+                                            "class_frequencies":  [
+                                                                      18,
+                                                                      25,
+                                                                      18,
+                                                                      8,
+                                                                      4
+                                                                  ],
+                                            "bin_boundaries_minutes":  [
+                                                                           0,
+                                                                           20,
+                                                                           40,
+                                                                           60,
+                                                                           80,
+                                                                           100
+                                                                       ],
+                                            "grouped_midpoint_skewness":  0.575,
+                                            "expected_direction":  "right / positive",
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  18
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  43
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  61
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  69
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  73
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_4_RIGHT_SKEW_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.4",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.4_SET_02",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_02",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.4",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.skewness",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 15; 0 \u003c t ≤ 40: 37; 0 \u003c t ≤ 60: 57; 0 \u003c t ≤ 80: 66; 0 \u003c t ≤ 100: 70. Comment on the skewness of the data.",
+                         "expected_answer":  "Skewed to the right (positively skewed).",
+                         "expected":  "Skewed to the right (positively skewed).",
+                         "demonstration":  "The class counts taper across the larger-time intervals, forming a longer right tail. The grouped-midpoint third-moment coefficient for this designed dataset is 0.415 (\u003e0); the official response is verbal: right-skewed / positively skewed.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Name right/positive skew",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "skewed to the right",
+                                                               "positively skewed",
+                                                               "right-skewed"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.4.skew_direction",
+                                                                    "criterion":  "State skewed right or positively skewed",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo p.4 accepts “Skewed to the right” OR “positively skewed”."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Either accepted wording is equivalent."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           15,
+                                                                           37,
+                                                                           57,
+                                                                           66,
+                                                                           70
+                                                                       ],
+                                            "class_frequencies":  [
+                                                                      15,
+                                                                      22,
+                                                                      20,
+                                                                      9,
+                                                                      4
+                                                                  ],
+                                            "bin_boundaries_minutes":  [
+                                                                           0,
+                                                                           20,
+                                                                           40,
+                                                                           60,
+                                                                           80,
+                                                                           100
+                                                                       ],
+                                            "grouped_midpoint_skewness":  0.415,
+                                            "expected_direction":  "right / positive",
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  15
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  37
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  57
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  66
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  70
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_4_RIGHT_SKEW_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.4",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.4_SET_03",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_03",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.4",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.skewness",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 20; 0 \u003c t ≤ 40: 48; 0 \u003c t ≤ 60: 66; 0 \u003c t ≤ 80: 74; 0 \u003c t ≤ 100: 77. Comment on the skewness of the data.",
+                         "expected_answer":  "Skewed to the right (positively skewed).",
+                         "expected":  "Skewed to the right (positively skewed).",
+                         "demonstration":  "The class counts taper across the larger-time intervals, forming a longer right tail. The grouped-midpoint third-moment coefficient for this designed dataset is 0.617 (\u003e0); the official response is verbal: right-skewed / positively skewed.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Name right/positive skew",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "skewed to the right",
+                                                               "positively skewed",
+                                                               "right-skewed"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.4.skew_direction",
+                                                                    "criterion":  "State skewed right or positively skewed",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo p.4 accepts “Skewed to the right” OR “positively skewed”."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Either accepted wording is equivalent."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           20,
+                                                                           48,
+                                                                           66,
+                                                                           74,
+                                                                           77
+                                                                       ],
+                                            "class_frequencies":  [
+                                                                      20,
+                                                                      28,
+                                                                      18,
+                                                                      8,
+                                                                      3
+                                                                  ],
+                                            "bin_boundaries_minutes":  [
+                                                                           0,
+                                                                           20,
+                                                                           40,
+                                                                           60,
+                                                                           80,
+                                                                           100
+                                                                       ],
+                                            "grouped_midpoint_skewness":  0.617,
+                                            "expected_direction":  "right / positive",
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  20
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  48
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  66
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  74
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  77
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_4_RIGHT_SKEW_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.4",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.4_SET_04",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_04",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.4",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.skewness",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 17; 0 \u003c t ≤ 40: 44; 0 \u003c t ≤ 60: 65; 0 \u003c t ≤ 80: 74; 0 \u003c t ≤ 100: 78. Comment on the skewness of the data.",
+                         "expected_answer":  "Skewed to the right (positively skewed).",
+                         "expected":  "Skewed to the right (positively skewed).",
+                         "demonstration":  "The class counts taper across the larger-time intervals, forming a longer right tail. The grouped-midpoint third-moment coefficient for this designed dataset is 0.505 (\u003e0); the official response is verbal: right-skewed / positively skewed.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Name right/positive skew",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "skewed to the right",
+                                                               "positively skewed",
+                                                               "right-skewed"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.4.skew_direction",
+                                                                    "criterion":  "State skewed right or positively skewed",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo p.4 accepts “Skewed to the right” OR “positively skewed”."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Either accepted wording is equivalent."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           17,
+                                                                           44,
+                                                                           65,
+                                                                           74,
+                                                                           78
+                                                                       ],
+                                            "class_frequencies":  [
+                                                                      17,
+                                                                      27,
+                                                                      21,
+                                                                      9,
+                                                                      4
+                                                                  ],
+                                            "bin_boundaries_minutes":  [
+                                                                           0,
+                                                                           20,
+                                                                           40,
+                                                                           60,
+                                                                           80,
+                                                                           100
+                                                                       ],
+                                            "grouped_midpoint_skewness":  0.505,
+                                            "expected_direction":  "right / positive",
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  17
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  44
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  65
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  74
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  78
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_4_RIGHT_SKEW_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.4",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.4_SET_05",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_05",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.4",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.skewness",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 19; 0 \u003c t ≤ 40: 45; 0 \u003c t ≤ 60: 63; 0 \u003c t ≤ 80: 70; 0 \u003c t ≤ 100: 73. Comment on the skewness of the data.",
+                         "expected_answer":  "Skewed to the right (positively skewed).",
+                         "expected":  "Skewed to the right (positively skewed).",
+                         "demonstration":  "The class counts taper across the larger-time intervals, forming a longer right tail. The grouped-midpoint third-moment coefficient for this designed dataset is 0.615 (\u003e0); the official response is verbal: right-skewed / positively skewed.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Name right/positive skew",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "skewed to the right",
+                                                               "positively skewed",
+                                                               "right-skewed"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.4.skew_direction",
+                                                                    "criterion":  "State skewed right or positively skewed",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo p.4 accepts “Skewed to the right” OR “positively skewed”."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Either accepted wording is equivalent."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           19,
+                                                                           45,
+                                                                           63,
+                                                                           70,
+                                                                           73
+                                                                       ],
+                                            "class_frequencies":  [
+                                                                      19,
+                                                                      26,
+                                                                      18,
+                                                                      7,
+                                                                      3
+                                                                  ],
+                                            "bin_boundaries_minutes":  [
+                                                                           0,
+                                                                           20,
+                                                                           40,
+                                                                           60,
+                                                                           80,
+                                                                           100
+                                                                       ],
+                                            "grouped_midpoint_skewness":  0.615,
+                                            "expected_direction":  "right / positive",
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  19
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  45
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  63
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  70
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  73
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_4_RIGHT_SKEW_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.4",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.4_SET_06",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_06",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.4",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.skewness",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 14; 0 \u003c t ≤ 40: 37; 0 \u003c t ≤ 60: 57; 0 \u003c t ≤ 80: 67; 0 \u003c t ≤ 100: 72. Comment on the skewness of the data.",
+                         "expected_answer":  "Skewed to the right (positively skewed).",
+                         "expected":  "Skewed to the right (positively skewed).",
+                         "demonstration":  "The class counts taper across the larger-time intervals, forming a longer right tail. The grouped-midpoint third-moment coefficient for this designed dataset is 0.402 (\u003e0); the official response is verbal: right-skewed / positively skewed.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Name right/positive skew",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "skewed to the right",
+                                                               "positively skewed",
+                                                               "right-skewed"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.4.skew_direction",
+                                                                    "criterion":  "State skewed right or positively skewed",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo p.4 accepts “Skewed to the right” OR “positively skewed”."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Either accepted wording is equivalent."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           14,
+                                                                           37,
+                                                                           57,
+                                                                           67,
+                                                                           72
+                                                                       ],
+                                            "class_frequencies":  [
+                                                                      14,
+                                                                      23,
+                                                                      20,
+                                                                      10,
+                                                                      5
+                                                                  ],
+                                            "bin_boundaries_minutes":  [
+                                                                           0,
+                                                                           20,
+                                                                           40,
+                                                                           60,
+                                                                           80,
+                                                                           100
+                                                                       ],
+                                            "grouped_midpoint_skewness":  0.402,
+                                            "expected_direction":  "right / positive",
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  14
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  37
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  57
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  67
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  72
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_4_RIGHT_SKEW_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.4",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.4_SET_07",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_07",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.4",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.skewness",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 21; 0 \u003c t ≤ 40: 51; 0 \u003c t ≤ 60: 71; 0 \u003c t ≤ 80: 80; 0 \u003c t ≤ 100: 84. Comment on the skewness of the data.",
+                         "expected_answer":  "Skewed to the right (positively skewed).",
+                         "expected":  "Skewed to the right (positively skewed).",
+                         "demonstration":  "The class counts taper across the larger-time intervals, forming a longer right tail. The grouped-midpoint third-moment coefficient for this designed dataset is 0.604 (\u003e0); the official response is verbal: right-skewed / positively skewed.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Name right/positive skew",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "skewed to the right",
+                                                               "positively skewed",
+                                                               "right-skewed"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.4.skew_direction",
+                                                                    "criterion":  "State skewed right or positively skewed",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo p.4 accepts “Skewed to the right” OR “positively skewed”."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Either accepted wording is equivalent."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           21,
+                                                                           51,
+                                                                           71,
+                                                                           80,
+                                                                           84
+                                                                       ],
+                                            "class_frequencies":  [
+                                                                      21,
+                                                                      30,
+                                                                      20,
+                                                                      9,
+                                                                      4
+                                                                  ],
+                                            "bin_boundaries_minutes":  [
+                                                                           0,
+                                                                           20,
+                                                                           40,
+                                                                           60,
+                                                                           80,
+                                                                           100
+                                                                       ],
+                                            "grouped_midpoint_skewness":  0.604,
+                                            "expected_direction":  "right / positive",
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  21
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  51
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  71
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  80
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  84
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_4_RIGHT_SKEW_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.4",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.4_SET_08",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_08",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.4",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.skewness",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 16; 0 \u003c t ≤ 40: 42; 0 \u003c t ≤ 60: 64; 0 \u003c t ≤ 80: 74; 0 \u003c t ≤ 100: 78. Comment on the skewness of the data.",
+                         "expected_answer":  "Skewed to the right (positively skewed).",
+                         "expected":  "Skewed to the right (positively skewed).",
+                         "demonstration":  "The class counts taper across the larger-time intervals, forming a longer right tail. The grouped-midpoint third-moment coefficient for this designed dataset is 0.43 (\u003e0); the official response is verbal: right-skewed / positively skewed.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Name right/positive skew",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "skewed to the right",
+                                                               "positively skewed",
+                                                               "right-skewed"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.4.skew_direction",
+                                                                    "criterion":  "State skewed right or positively skewed",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo p.4 accepts “Skewed to the right” OR “positively skewed”."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Either accepted wording is equivalent."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           16,
+                                                                           42,
+                                                                           64,
+                                                                           74,
+                                                                           78
+                                                                       ],
+                                            "class_frequencies":  [
+                                                                      16,
+                                                                      26,
+                                                                      22,
+                                                                      10,
+                                                                      4
+                                                                  ],
+                                            "bin_boundaries_minutes":  [
+                                                                           0,
+                                                                           20,
+                                                                           40,
+                                                                           60,
+                                                                           80,
+                                                                           100
+                                                                       ],
+                                            "grouped_midpoint_skewness":  0.43,
+                                            "expected_direction":  "right / positive",
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  16
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  42
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  64
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  74
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  78
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_4_RIGHT_SKEW_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.4",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.4_SET_09",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_09",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.4",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.skewness",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 18; 0 \u003c t ≤ 40: 47; 0 \u003c t ≤ 60: 69; 0 \u003c t ≤ 80: 77; 0 \u003c t ≤ 100: 80. Comment on the skewness of the data.",
+                         "expected_answer":  "Skewed to the right (positively skewed).",
+                         "expected":  "Skewed to the right (positively skewed).",
+                         "demonstration":  "The class counts taper across the larger-time intervals, forming a longer right tail. The grouped-midpoint third-moment coefficient for this designed dataset is 0.526 (\u003e0); the official response is verbal: right-skewed / positively skewed.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Name right/positive skew",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "skewed to the right",
+                                                               "positively skewed",
+                                                               "right-skewed"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.4.skew_direction",
+                                                                    "criterion":  "State skewed right or positively skewed",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo p.4 accepts “Skewed to the right” OR “positively skewed”."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Either accepted wording is equivalent."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           18,
+                                                                           47,
+                                                                           69,
+                                                                           77,
+                                                                           80
+                                                                       ],
+                                            "class_frequencies":  [
+                                                                      18,
+                                                                      29,
+                                                                      22,
+                                                                      8,
+                                                                      3
+                                                                  ],
+                                            "bin_boundaries_minutes":  [
+                                                                           0,
+                                                                           20,
+                                                                           40,
+                                                                           60,
+                                                                           80,
+                                                                           100
+                                                                       ],
+                                            "grouped_midpoint_skewness":  0.526,
+                                            "expected_direction":  "right / positive",
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  18
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  47
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  69
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  77
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  80
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_4_RIGHT_SKEW_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.4",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     },
+                     {
+                         "variant_id":  "2025_P2_Q2.1.4_SET_10",
+                         "variant_set_id":  "2025_P2_Q2.1_SET_10",
+                         "source_year":  2025,
+                         "source_paper":  "P2",
+                         "source_question_id":  "2025_P2_Q2",
+                         "source_subquestion":  "2.1.4",
+                         "source_exam_printed_page":  4,
+                         "source_memo_printed_page":  4,
+                         "skill_id":  "stats.skewness",
+                         "variant_question":  "The cumulative-frequency table below gives the amount of time people spent on a particular website on one day: 0 \u003c t ≤ 20: 20; 0 \u003c t ≤ 40: 47; 0 \u003c t ≤ 60: 68; 0 \u003c t ≤ 80: 78; 0 \u003c t ≤ 100: 82. Comment on the skewness of the data.",
+                         "expected_answer":  "Skewed to the right (positively skewed).",
+                         "expected":  "Skewed to the right (positively skewed).",
+                         "demonstration":  "The class counts taper across the larger-time intervals, forming a longer right tail. The grouped-midpoint third-moment coefficient for this designed dataset is 0.501 (\u003e0); the official response is verbal: right-skewed / positively skewed.",
+                         "step_scheme":  [
+                                             {
+                                                 "index":  1,
+                                                 "desc":  "Name right/positive skew",
+                                                 "marks":  1,
+                                                 "forms":  [
+                                                               "skewed to the right",
+                                                               "positively skewed",
+                                                               "right-skewed"
+                                                           ],
+                                                 "is_final":  true
+                                             }
+                                         ],
+                         "marking_blueprint":  {
+                                                   "marks_total":  1,
+                                                   "rows":  [
+                                                                {
+                                                                    "mark_id":  "2.1.4.skew_direction",
+                                                                    "criterion":  "State skewed right or positively skewed",
+                                                                    "marks":  1,
+                                                                    "official_memo_basis":  "DBE memo p.4 accepts “Skewed to the right” OR “positively skewed”."
+                                                                }
+                                                            ],
+                                                   "alternative_routes":  [
+                                                                              "Either accepted wording is equivalent."
+                                                                          ]
+                                               },
+                         "parameters":  {
+                                            "cumulative_frequencies":  [
+                                                                           20,
+                                                                           47,
+                                                                           68,
+                                                                           78,
+                                                                           82
+                                                                       ],
+                                            "class_frequencies":  [
+                                                                      20,
+                                                                      27,
+                                                                      21,
+                                                                      10,
+                                                                      4
+                                                                  ],
+                                            "bin_boundaries_minutes":  [
+                                                                           0,
+                                                                           20,
+                                                                           40,
+                                                                           60,
+                                                                           80,
+                                                                           100
+                                                                       ],
+                                            "grouped_midpoint_skewness":  0.501,
+                                            "expected_direction":  "right / positive",
+                                            "cumulative_table":  [
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 20",
+                                                                         "cumulative_frequency":  20
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 40",
+                                                                         "cumulative_frequency":  47
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 60",
+                                                                         "cumulative_frequency":  68
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 80",
+                                                                         "cumulative_frequency":  78
+                                                                     },
+                                                                     {
+                                                                         "interval":  "0 \u003c t ≤ 100",
+                                                                         "cumulative_frequency":  82
+                                                                     }
+                                                                 ]
+                                        },
+                         "teaching_objective_id":  "TO_2025_P2_Q2_2_1_4_RIGHT_SKEW_V1",
+                         "playbook_question_id":  "2025_P2_Q2.1.4",
+                         "examiner_fingerprint_id":  "2025_P2_Q2_1_CUMULATIVE_TABLE_TO_FREQUENCY_HISTOGRAM_SKEW",
+                         "examiner_fingerprint_status":  "educator-derived from official structure; independent review pending",
+                         "variant_authoring_provenance":  "synthetic_source_faithful_parameter_variation",
+                         "selection_status":  "selected_for_independent_QA",
+                         "independent_qa_status":  "pending",
+                         "formal_assessment_status":  "inactive_pending_QA"
+                     }
+                 ]
+}

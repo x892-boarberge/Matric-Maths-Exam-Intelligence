@@ -1,0 +1,38 @@
+{
+  "objective_id": "TO_2024_P2_Q6_6_3_1_MAXIMUM_V1",
+  "skill_id": "trig.maximum",
+  "question_id": "2024_P2_Q6.3.1",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "6",
+    "subquestion_ref": "6.3.1",
+    "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "The report notes attempts based on selected x values, misuse of the quadratic vertex rule on x, and derivative work with a chain-rule error."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "DBE evidence is qualitative group-level reporting. The example and probe are hypothetical educator-authored practice, not observed individual work. No active misconception trigger is asserted.",
+  "lesson": {
+    "concept": "Find a trigonometric function's maximum from an identity and the range of cosine.",
+    "why": "A global maximum follows from the whole range, not from trying one or two values of x.",
+    "example": {
+      "problem": "Find the maximum of h(t)=(6-12sin^2 t)/5.",
+      "work": [
+        "h(t)=6(1-2sin^2 t)/5=6cos 2t/5.",
+        "Since max cos 2t=1, max h=6/5."
+      ],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "Why does cos 2t≤1 provide an upper bound for (6/5)cos 2t?",
+      "hint": "The coefficient 6/5 is positive.",
+      "expected": "Multiplying cos 2t≤1 by the positive 6/5 preserves the inequality, so h≤6/5; equality is attained when cos 2t=1."
+    }
+  },
+  "learner_message": "Use the identity to expose the bounded trigonometric ratio, then justify where its maximum is attained."
+}

@@ -354,7 +354,8 @@ def compute_confidence(signals: dict) -> float:
                  (rec - 1) * SIGNAL_WEIGHTS["recurrence_per_occurrence"])
     if signals.get("cross_skill"):
         score += SIGNAL_WEIGHTS["cross_skill"]
-    if signals.get("successful_intervention") is True:
+    if (signals.get("successful_intervention") is True
+            and signals.get("successful_intervention_provenance") == "real_learner"):
         score += SIGNAL_WEIGHTS["successful_intervention"]
     if signals.get("teacher_endorsed"):
         score += SIGNAL_WEIGHTS["teacher_endorsed"]

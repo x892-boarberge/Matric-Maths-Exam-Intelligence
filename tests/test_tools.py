@@ -21,10 +21,12 @@ def test_diagnose_callable():
     assert "error_type" in r
 
 
-def test_diagnose_returns_real_error():
+def test_diagnose_does_not_infer_a_sign_cause_from_final_answers_alone():
     r = tools.tool_diagnose("algebra.quadratic.solve",
                             "x = 5 or x = 2", "x = -5 or x = 2")
-    assert r["misconception_id"] == "M_SIGN_ERROR_FACTORISATION"
+    assert r["error_type"] == "unknown"
+    assert r["misconception_id"] is None
+    assert r["rule_id"] == "D_INSUFFICIENT_WORKING"
 
 
 def test_hint_level_callable():
@@ -66,7 +68,9 @@ def test_call_tool_dispatch():
         "response": "x = 5 or x = 2",
         "expected": "x = -5 or x = 2",
     })
-    assert r["misconception_id"] == "M_SIGN_ERROR_FACTORISATION"
+    assert r["error_type"] == "unknown"
+    assert r["misconception_id"] is None
+    assert r["rule_id"] == "D_INSUFFICIENT_WORKING"
 
 
 def test_call_tool_unknown():

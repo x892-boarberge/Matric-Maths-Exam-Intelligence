@@ -2,7 +2,11 @@
   "source": {
     "year": 2024,
     "paper": "P1",
-    "qnum": "2"
+    "qnum": "2",
+    "paper_file": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "paper_page": 3,
+    "memo_file": "data/raw/memos/2024_nov_p1_memo_maths.pdf",
+    "memo_pages": [4]
   },
   "stem": "",
   "subquestions": [
@@ -10,21 +14,14 @@
       "n": "2.1.1",
       "prompt_template": "The first term of an arithmetic series is {a}. The common difference is {d} and the series contains {n} terms. Calculate the sum of this series.",
       "ranges": {
-        "a": [
-          3,
-          5
-        ],
-        "d": [
-          2,
-          3
-        ],
-        "n": [
-          15,
-          18
-        ]
+        "a": [7],
+        "d": [5],
+        "n": [20],
+        "two_a_plus_d": [109],
+        "S_n": [1090]
       },
       "marks": 2,
-      "skill_id": "sequences.ap",
+      "skill_id": "sequences.ap.sum",
       "expected_fn": "S_{n} = {S_n}",
       "derive": "S_n = n/2 * (2*a + (n-1)*d)",
       "steps": [
@@ -37,27 +34,20 @@
     },
     {
       "n": "2.1.2",
-      "prompt_template": "The original arithmetic series is extended to {n2} terms. The sum of these {n2} terms is {S_n2}. Using sigma notation, write down an equation for the sum of the terms added to the original series.",
+      "prompt_template": "An arithmetic series has first term {a}, common difference {d}, and original length {n}. It is extended to {n2} terms. The sum of these {n2} terms is {S_n2}. Using sigma notation, write down an equation for the sum of the terms added to the original series.",
       "ranges": {
-        "a": [
-          3,
-          5
-        ],
-        "d": [
-          2,
-          3
-        ],
-        "n": [
-          15,
-          18
-        ],
-        "n2": [
-          60,
-          70
-        ]
+        "a": [7],
+        "d": [5],
+        "n": [20],
+        "n2": [75],
+        "c": [2],
+        "n_plus_1": [21],
+        "S_n": [1090],
+        "S_n2": [14400],
+        "S_n2_minus_S_n": [13310]
       },
-      "marks": 3,
-      "skill_id": "sequences.ap",
+      "marks": 4,
+      "skill_id": "sequences.ap.sum",
       "expected_fn": "sum_(k={n_plus_1})^{n2}({d}k + {c}) = {S_n2_minus_S_n}",
       "derive": "S_n = n/2*(2a+(n-1)d); S_n2 = n2/2*(2a+(n2-1)d); c = a - d; n_plus_1 = n + 1; S_n2_minus_S_n = S_n2 - S_n",
       "steps": [
@@ -79,25 +69,18 @@
       "n": "2.2.1",
       "prompt_template": "The sequence of the first differences of a quadratic pattern is: {d1}; {d2}; {d3}; ... If T_{N} of this quadratic pattern is {T_N}, calculate the value of T_{N_minus_1}.",
       "ranges": {
-        "d1": [
-          1,
-          2
-        ],
-        "step": [
-          2,
-          3
-        ],
-        "N": [
-          99,
-          50
-        ],
-        "T_N": [
-          9632,
-          5000
-        ]
+        "d1": [1],
+        "step": [2],
+        "N": [99],
+        "T_N": [9632],
+        "d2": [3],
+        "d3": [5],
+        "N_minus_1": [98],
+        "D_at_N_minus_1": [195],
+        "T_N_minus_1": [9437]
       },
-      "marks": 2,
-      "skill_id": "sequences.quadratic",
+      "marks": 3,
+      "skill_id": "sequences.quadratic.difference",
       "derive": "d2 = d1 + step; d3 = d1 + 2*step; N_minus_1 = N - 1; D_at_N_minus_1 = d1 + (N - 2)*step; T_N_minus_1 = T_N - D_at_N_minus_1",
       "expected_fn": "T_{N_minus_1} = {T_N_minus_1}",
       "steps": [
@@ -118,34 +101,28 @@
     },
     {
       "n": "2.2.2",
-      "prompt_template": "If it is further given that the third term of the quadratic pattern is {T3}, determine the general term, T_n, of the quadratic pattern.",
+      "prompt_template": "The first differences of a quadratic pattern are {d1}; {d2}; {d3}; ... . If it is further given that the third term is {T3}, determine the general term, T_n, of the quadratic pattern.",
       "ranges": {
-        "d1": [
-          1,
-          2,
-          3
-        ],
-        "step": [
-          2,
-          3,
-          4
-        ],
-        "T3": [
-          32,
-          45,
-          60,
-          75,
-          90
-        ]
+        "d1": [1],
+        "step": [2],
+        "T3": [32],
+        "d2": [3],
+        "d3": [5],
+        "a": [1],
+        "b": [-2],
+        "c": [29],
+        "a_disp": [""],
+        "b_terms": ["- 2n"],
+        "c_terms": ["+ 29"]
       },
-      "marks": 3,
-      "skill_id": "sequences.quadratic",
+      "marks": 5,
+      "skill_id": "sequences.quadratic.general",
       "derive": "a = step / 2; b = d1 - (3*step)/2; c = T3 - 9*a - 3*b",
       "expected_fn": "T_n = {a_disp}n^2 {b_terms} {c_terms}",
       "steps": [
         "Second difference = {step} (since 1st differences go {d1}; {d2}; {d3}...).",
         "So 2a = {step}  =>  a = {a}.",
-        "First differences: D_n = a(2n-1) + b. When n=1: {d1} = a + b  =>  b = {b}.",
+        "First difference: D_1 = 3a + b. Thus {d1} = 3({a}) + b, so b = {b}.",
         "Substitute T_3 = {T3}:  {a}(3)^2 + ({b})(3) + c = {T3}",
         "So c = {c}.",
         "T_n = {a_disp}n^2 {b_terms} {c_terms}"

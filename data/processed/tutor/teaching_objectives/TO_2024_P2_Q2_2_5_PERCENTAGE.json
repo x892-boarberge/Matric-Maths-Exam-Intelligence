@@ -1,0 +1,35 @@
+{
+  "objective_id": "TO_2024_P2_Q2_2_5_PERCENTAGE_V1",
+  "skill_id": "stats.percentage",
+  "question_id": "2024_P2_Q2.5",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "2",
+    "subquestion_ref": "blank in processed row; row text identifies the one-hour ogive reading",
+    "source_section": "errors and suggestions",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "The report says candidates read CF=26 at one hour but did not subtract it from the total 60; some used 65 as the total. Its suggestion clarifies that 26 employees travelled up to 60 minutes, not exactly 60 minutes."
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The diagnostic row's subquestion reference is blank; the content is attributed because its wording explicitly identifies the one-hour ogive reading. The examples are educator-authored. No active learner misconception is asserted.",
+  "lesson": {
+    "concept": "For a threshold x on an ogive, N-CF(x) is the count strictly above x when CF includes observations up to x. For an inclusive 'x or more' question, exact-x observations must also be counted; an ogive may not show that boundary count separately.",
+    "why": "Cumulative frequency records a cumulative group, not the number exactly at one value. Check whether the wording is strict or inclusive before using the complement, and follow source-approved alternatives when the graph does not resolve ties at the threshold.",
+    "example": {
+      "problem": "There are 90 employees. At a threshold time, the ogive shows cumulative frequency 40, and no employee has exactly that travel time. Find the percentage at or above the threshold.",
+      "work": ["With no exact-threshold cases, count at or above=90−40=50", "Percentage=50/90×100=55.56%"],
+      "provenance": "educator_authored_example"
+    },
+    "probe": {
+      "problem": "There are 75 riders. At the stated cutoff, the ogive reads cumulative frequency 29. No rider is exactly at the cutoff. What percentage are at or above it?",
+      "hint": "Because no rider is exactly at the cutoff, use 75−29, then divide by 75 and multiply by 100.",
+      "expected": "61.33%"
+    }
+  },
+  "learner_message": "Check the boundary wording. Total minus the ogive's cumulative count gives the strict-above group; an inclusive answer also needs the count exactly at the cutoff. Use a stated tie count or preserve the alternatives the source memo accepts."
+}

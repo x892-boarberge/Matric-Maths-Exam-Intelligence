@@ -36,6 +36,24 @@ PLANS_DIR = ROOT / "data" / "plans"
 REPORTS = ROOT / "data" / "reports"
 
 
+class EvidenceUnavailableError(RuntimeError):
+    def __init__(self, source, kind, detail):
+        self.source = source
+        self.kind = kind
+        self.detail = detail
+        super().__init__(f"{kind} for evidence source {source!r}: {detail}")
+
+
+def _evidence_query_error(source, error):
+    detail = str(error)
+    if isinstance(error, sqlite3.OperationalError) and \
+            detail.lower().startswith("no such table:"):
+        missing_name = detail.split(":", 1)[1].strip().split(".")[-1]
+        if missing_name.strip("\"'`[]").lower() == source.lower():
+            return EvidenceUnavailableError(source, "missing source table", detail)
+    return EvidenceUnavailableError(source, "evidence query failure", detail)
+
+
 def _parse(s):
     if not s:
         return None
@@ -153,48 +171,109 @@ def _compute_drill_escalation(events):
     return escalated
 
 
+_QUALIFYING_RETENTION_STATUSES = frozenset({"pending", "failed", "passed"})
+
+
+def _pending_retention_count(decisions):
+    """Return None unless this learner has a qualifying retention outcome."""
+    if decisions is None:
+        return None
+    qualifying = [
+        decision for decision in decisions
+        if decision.get("retention_status") in _QUALIFYING_RETENTION_STATUSES
+    ]
+    if not qualifying:
+        return None
+    # The existing metric counts pending and failed checks. A passed check is
+    # observed evidence of zero pending/failed checks; no row is not a zero.
+    return sum(
+        1 for decision in qualifying
+        if decision.get("retention_status") in ("pending", "failed")
+    )
+
+
 def gather_cohort(learner_ids, days):
     since = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
-    conn = sqlite3.connect(DB)
+    db_path = Path(DB).resolve()
+    if not db_path.is_file():
+        raise FileNotFoundError(f"Analytical database not found: {db_path}")
+    conn = sqlite3.connect(
+        db_path.as_uri() + "?mode=ro",
+        uri=True,
+        isolation_level=None,
+    )
     conn.row_factory = sqlite3.Row
 
-    if not learner_ids:
-        rows = conn.execute(
-            "SELECT DISTINCT learner_id FROM attempt ORDER BY learner_id"
-        ).fetchall()
-        learner_ids = [r[0] for r in rows]
-
-    if not learner_ids:
-        conn.close()
-        return [], {}, {}, {}
-
-    attempts = [dict(r) for r in _chunked_fetch(
-        conn,
-        "SELECT * FROM attempt WHERE learner_id IN ({placeholders}) "
-        "AND timestamp >= ? ORDER BY learner_id, timestamp",
-        (since,), learner_ids,
-    )]
-
-    events = [dict(r) for r in _chunked_fetch(
-        conn,
-        "SELECT * FROM learner_events WHERE learner_id IN ({placeholders}) "
-        "AND timestamp >= ? ORDER BY learner_id, timestamp",
-        (since,), learner_ids,
-    )]
-
     try:
-        decisions = [dict(r) for r in _chunked_fetch(
-            conn,
-            "SELECT * FROM mastery_decision WHERE learner_id IN ({placeholders}) "
-            "ORDER BY decided_at DESC",
-            (), learner_ids,
-        )]
-    except sqlite3.OperationalError as e:
-        print(f"[cohort_view] WARN: mastery_decision unavailable: {e}",
-              file=sys.stderr)
-        decisions = []
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from src.tutor.cohort_nodes import (
+            MANDATORY_SOURCE_TABLES,
+            _source_table_schema_issues,
+        )
 
-    conn.close()
+        for source in MANDATORY_SOURCE_TABLES:
+            issues = _source_table_schema_issues(conn, source)
+            if issues:
+                raise EvidenceUnavailableError(
+                    source, "invalid mandatory source schema", "; ".join(issues)
+                )
+
+        mastery_issues = _source_table_schema_issues(
+            conn, "mastery_decision"
+        )
+        mastery_available = not mastery_issues
+
+        if not learner_ids:
+            try:
+                rows = conn.execute(
+                    "SELECT DISTINCT learner_id FROM attempt ORDER BY learner_id"
+                ).fetchall()
+            except sqlite3.Error as exc:
+                raise _evidence_query_error("attempt", exc) from exc
+            learner_ids = [r[0] for r in rows]
+
+        if not learner_ids:
+            return [], {}, {}, {}
+
+        try:
+            attempts = [dict(r) for r in _chunked_fetch(
+                conn,
+                "SELECT * FROM attempt WHERE learner_id IN ({placeholders}) "
+                "AND timestamp >= ? ORDER BY learner_id, timestamp",
+                (since,), learner_ids,
+            )]
+        except sqlite3.Error as exc:
+            raise _evidence_query_error("attempt", exc) from exc
+
+        try:
+            events = [dict(r) for r in _chunked_fetch(
+                conn,
+                "SELECT * FROM learner_events WHERE learner_id IN ({placeholders}) "
+                "AND timestamp >= ? ORDER BY learner_id, timestamp",
+                (since,), learner_ids,
+            )]
+        except sqlite3.Error as exc:
+            raise _evidence_query_error("learner_events", exc) from exc
+
+        if mastery_available:
+            try:
+                decisions = [dict(r) for r in _chunked_fetch(
+                    conn,
+                    "SELECT * FROM mastery_decision "
+                    "WHERE learner_id IN ({placeholders}) "
+                    "ORDER BY decided_at DESC",
+                    (), learner_ids,
+                )]
+            except sqlite3.Error:
+                # Mastery is optional for raw cohort analysis. A malformed or
+                # unreadable optional source makes its metrics unavailable.
+                mastery_available = False
+                decisions = None
+        else:
+            decisions = None
+    finally:
+        conn.close()
 
     by_learner_attempts = defaultdict(list)
     for a in attempts:
@@ -208,9 +287,11 @@ def gather_cohort(learner_ids, days):
     for e in events:
         by_learner_events[e["learner_id"]].append(e)
 
-    by_learner_decisions = defaultdict(list)
-    for d in decisions:
-        by_learner_decisions[d["learner_id"]].append(d)
+    by_learner_decisions = None
+    if decisions is not None:
+        by_learner_decisions = defaultdict(list)
+        for d in decisions:
+            by_learner_decisions[d["learner_id"]].append(d)
 
     return learner_ids, by_learner_attempts, by_learner_events, by_learner_decisions
 
@@ -222,7 +303,8 @@ def summarize_learner(learner_id, attempts, events, decisions):
             "learner_id": learner_id, "display_name": name, "active": False,
             "total_attempts": 0, "passes": 0, "accuracy": 0.0,
             "misconceptions": {},
-            "quits": 0, "manual_variants": 0, "pending_retention": 0,
+            "quits": 0, "manual_variants": 0,
+            "pending_retention": _pending_retention_count(decisions),
             "top_misconception": None, "top_misconception_count": 0,
             "escalated_drills": [], "has_drill_escalation": False,
         }
@@ -234,7 +316,7 @@ def summarize_learner(learner_id, attempts, events, decisions):
     top = miscon.most_common(1)[0] if miscon else (None, 0)
     quits = sum(1 for e in events if e.get("event_type") == "QUIT_AFTER_VARIANTS")
     manual_variants = sum(1 for e in events if e.get("event_type") == "MANUAL_VARIANT_REQUEST")
-    pending_retention = sum(1 for d in decisions if d.get("retention_status") in ("pending", "failed"))
+    pending_retention = _pending_retention_count(decisions)
     escalated = _compute_drill_escalation(events)
 
     return {
@@ -288,10 +370,34 @@ def aggregate_class(learner_summaries, days):
     whole_class.sort(key=lambda x: -x["learners_affected"])
     small_group.sort(key=lambda x: -x["learners_affected"])
 
-    needs_human, urgent, moderate, stable = [], [], [], []
+    needs_human, urgent, moderate, stable, unclassified = [], [], [], [], []
     for l in active:
+        if l["pending_retention"] is None:
+            # A missing mastery/retention source is unknown evidence, not a
+            # zero-risk signal. Preserve observed facts without a composite
+            # learner classification.
+            unclassified.append({
+                "learner_id": l["learner_id"],
+                "display_name": l["display_name"],
+                "accuracy": round(l["accuracy"], 3),
+                "attempts": l["total_attempts"],
+                "top_misconception": l["top_misconception"],
+                "top_misconception_count": l["top_misconception_count"],
+                "quits": l["quits"],
+                "pending_retention": None,
+                "escalated_drills": l.get("escalated_drills") or [],
+                "classification": "unavailable",
+                "classification_reason": (
+                    "mastery/retention evidence is unavailable"
+                ),
+            })
+            continue
         high_signals = 0
-        if l["pending_retention"] > 0: high_signals += 1
+        if (
+            l["pending_retention"] is not None
+            and l["pending_retention"] > 0
+        ):
+            high_signals += 1
         if l["top_misconception_count"] >= 10: high_signals += 1
         if l["quits"] >= 2: high_signals += 1
         if l["total_attempts"] >= 30 and l["accuracy"] < 0.20: high_signals += 1
@@ -336,6 +442,7 @@ def aggregate_class(learner_summaries, days):
         "needs_human_learners": needs_human,
         "urgent_learners": urgent, "moderate_learners": moderate,
         "stable_learners": stable,
+        "unclassified_learners": unclassified,
         "inactive_learners": [
             {"learner_id": l["learner_id"], "display_name": l["display_name"]}
             for l in inactive
@@ -351,6 +458,19 @@ def aggregate_class(learner_summaries, days):
 
 def build_class_plan(learner_summaries, class_agg, days, data_version=None):
     _dv = data_version or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    unclassified_count = len(class_agg.get("unclassified_learners", []))
+    classified_count = class_agg["n_learners_active"] - unclassified_count
+    if class_agg["n_learners_total"] == 0:
+        classification_status = "empty"
+    elif unclassified_count and classified_count:
+        classification_status = "partial"
+    elif unclassified_count:
+        classification_status = "unavailable"
+    else:
+        classification_status = "available"
+    classification_count = (
+        lambda count: None if classification_status == "unavailable" else count
+    )
     plan = {
         "plan_version": "1.2",
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -359,17 +479,29 @@ def build_class_plan(learner_summaries, class_agg, days, data_version=None):
         "census_or_sample": class_agg.get("census_or_sample", "census"),
         "class_size": class_agg["n_learners_total"],
         "active_learners": class_agg["n_learners_active"],
+        "inactive_learner_count": class_agg["n_learners_inactive"],
         "inactive_learners": class_agg["n_learners_inactive"],
+        "classification_status": classification_status,
         "summary": {
             "aggregate_accuracy": class_agg.get("aggregate_accuracy", 0.0),
             "aggregate_accuracy_ci": class_agg.get("aggregate_accuracy_ci", (0.0, 0.0)),
             "census_or_sample": class_agg.get("census_or_sample", "census"),
             "whole_class_issue_count": len(class_agg["whole_class_misconceptions"]),
             "small_group_issue_count": len(class_agg["small_group_misconceptions"]),
-            "needs_human_count": len(class_agg.get("needs_human_learners", [])),
-            "urgent_learner_count": len(class_agg["urgent_learners"]),
-            "moderate_learner_count": len(class_agg["moderate_learners"]),
-            "stable_learner_count": len(class_agg["stable_learners"]),
+            "needs_human_count": classification_count(
+                len(class_agg.get("needs_human_learners", []))
+            ),
+            "urgent_learner_count": classification_count(
+                len(class_agg["urgent_learners"])
+            ),
+            "moderate_learner_count": classification_count(
+                len(class_agg["moderate_learners"])
+            ),
+            "stable_learner_count": classification_count(
+                len(class_agg["stable_learners"])
+            ),
+            "classified_learner_count": classified_count,
+            "unclassified_learner_count": unclassified_count,
         },
         "conversation_summary": {
             "status": "not_yet_captured",
@@ -383,6 +515,7 @@ def build_class_plan(learner_summaries, class_agg, days, data_version=None):
         "needs_human_learners": class_agg.get("needs_human_learners", []),
         "individual_priorities": [],
         "stable_learners": class_agg["stable_learners"],
+        "unclassified_learners": class_agg.get("unclassified_learners", []),
         "inactive_learners": class_agg["inactive_learners"],
         "thresholds": class_agg["thresholds"],
     }
@@ -485,19 +618,57 @@ def render_class_brief(class_plan):
     A("")
 
     s = class_plan["summary"]
+    classification_status = class_plan.get("classification_status", "unknown")
+    classification_unavailable = classification_status not in (
+        "available", "partial", "empty"
+    )
+    unclassified_count = s.get("unclassified_learner_count")
+    if type(unclassified_count) is not int or unclassified_count < 0:
+        unclassified_count = None
+    classified_count = s.get("classified_learner_count")
+    if type(classified_count) is not int or classified_count < 0:
+        active_count = class_plan.get("active_learners")
+        if (
+            type(active_count) is int and active_count >= 0
+            and unclassified_count is not None
+            and unclassified_count <= active_count
+        ):
+            classified_count = active_count - unclassified_count
+        else:
+            classified_count = None
     A("## At a glance")
     A("")
     A(f"- **Active learners:** {class_plan['active_learners']} of {class_plan['class_size']}")
     _inactive_names = [l["display_name"] for l in class_plan["inactive_learners"]]
-    A(f"- **Inactive (no attempts):** {len(_inactive_names)} "
+    _inactive_count = class_plan.get("inactive_learner_count", len(_inactive_names))
+    A(f"- **Inactive (no attempts):** {_inactive_count} "
       + (f"({', '.join(_inactive_names)})" if _inactive_names else ""))
     A(f"- **Class-wide misconceptions:** {s['whole_class_issue_count']}")
     A(f"- **Small-group misconceptions:** {s['small_group_issue_count']}")
-    A(f"- **Needs human intervention:** {s.get('needs_human_count', 0)} "
-      f"(digital drill exhausted)")
-    A(f"- **Urgent learners:** {s['urgent_learner_count']}")
-    A(f"- **Moderate learners:** {s['moderate_learner_count']}")
-    A(f"- **Stable learners:** {s['stable_learner_count']}")
+    if classification_status == "empty":
+        A("- **Learner classification:** not applicable (empty cohort)")
+    elif classification_unavailable:
+        A("- **Learner classification:** unavailable (required evidence incomplete)")
+    elif classification_status == "partial":
+        classified_label = (
+            str(classified_count) if classified_count is not None else "unknown"
+        )
+        unclassified_label = (
+            str(unclassified_count)
+            if unclassified_count is not None else "unknown"
+        )
+        A(
+            "- **Learner classification:** partial "
+            f"({classified_label} classified; {unclassified_label} unclassified)"
+        )
+    else:
+        A(f"- **Needs human intervention:** {s.get('needs_human_count', 0)} "
+          f"(digital drill exhausted)")
+        A(f"- **Urgent learners:** {s['urgent_learner_count']}")
+        A(f"- **Moderate learners:** {s['moderate_learner_count']}")
+        A(f"- **Stable learners:** {s['stable_learner_count']}")
+    A("- **Unclassified (required evidence unavailable):** "
+      f"{unclassified_count if unclassified_count is not None else 'unknown'}")
 
     _acc = s.get("aggregate_accuracy", 0.0)
     _ci = s.get("aggregate_accuracy_ci", (0.0, 0.0))
@@ -510,12 +681,33 @@ def render_class_brief(class_plan):
     A("")
     A("| State | Learners | % of active |")
     A("|---|---|---|")
-    _n = max(1, class_plan["active_learners"])
-    A(f"| Needs human | {s.get('needs_human_count', 0)} | "
-      f"{s.get('needs_human_count', 0)/_n*100:.1f}% |")
-    A(f"| Urgent | {s['urgent_learner_count']} | {s['urgent_learner_count']/_n*100:.1f}% |")
-    A(f"| Moderate | {s['moderate_learner_count']} | {s['moderate_learner_count']/_n*100:.1f}% |")
-    A(f"| Stable | {s['stable_learner_count']} | {s['stable_learner_count']/_n*100:.1f}% |")
+    active_for_percent = class_plan.get("active_learners")
+    _n = (
+        max(1, active_for_percent)
+        if type(active_for_percent) is int and active_for_percent >= 0 else 1
+    )
+    if class_plan.get("class_size") == 0:
+        A("| No learners in cohort | 0 | unavailable |")
+    elif classification_unavailable:
+        A("| Composite classification | unavailable | — |")
+        if unclassified_count is not None:
+            A(f"| Unclassified | {unclassified_count} | "
+              f"{unclassified_count/_n*100:.1f}% |")
+        else:
+            A("| Unclassified | unavailable | unavailable |")
+    elif classification_status == "empty":
+        A("| No learners evaluated | 0 | unavailable |")
+    else:
+        A(f"| Needs human | {s.get('needs_human_count', 0)} | "
+          f"{s.get('needs_human_count', 0)/_n*100:.1f}% |")
+        A(f"| Urgent | {s['urgent_learner_count']} | {s['urgent_learner_count']/_n*100:.1f}% |")
+        A(f"| Moderate | {s['moderate_learner_count']} | {s['moderate_learner_count']/_n*100:.1f}% |")
+        A(f"| Stable | {s['stable_learner_count']} | {s['stable_learner_count']/_n*100:.1f}% |")
+        if unclassified_count is None:
+            A("| Unclassified | unavailable | unavailable |")
+        else:
+            A(f"| Unclassified | {unclassified_count} | "
+              f"{unclassified_count/_n*100:.1f}% |")
     A("")
 
     _needs_human = class_plan.get("needs_human_learners", [])
@@ -582,7 +774,97 @@ def render_class_brief(class_plan):
     A("")
     _priorities = class_plan["individual_priorities"]
     if not _priorities:
-        A("*No learners need individual intervention this cycle.*")
+        class_size = class_plan.get("class_size")
+        active_count = class_plan.get("active_learners")
+        if class_size == 0:
+            A("*No learners are in this cohort, so no individual priorities could be evaluated.*")
+        elif active_count == 0:
+            A("*No active learners were available for individual priority evaluation this cycle.*")
+        elif class_plan.get("source") == "node":
+            if classification_unavailable:
+                A(
+                    "*Individual priorities cannot be determined because learner "
+                    "classification is unavailable and its counts could not be "
+                    "validated.*"
+                )
+            else:
+                bucket_counts = [
+                    s.get("needs_human_count"),
+                    s.get("urgent_learner_count"),
+                    s.get("moderate_learner_count"),
+                ]
+                if all(type(count) is int and count >= 0 for count in bucket_counts):
+                    priority_count = sum(bucket_counts)
+                    if priority_count:
+                        A(
+                            "*The snapshot records these aggregate individual- "
+                            "priority counts among classified learners: "
+                            f"{bucket_counts[0]} needs-human, {bucket_counts[1]} "
+                            f"urgent, and {bucket_counts[2]} moderate. It does not "
+                            "store learner identities, so this report cannot list "
+                            "those learners.*"
+                        )
+                    else:
+                        evaluated = (
+                            str(classified_count)
+                            if classified_count is not None else "an unknown number of"
+                        )
+                        learner_word = (
+                            "learner" if classified_count == 1 else "learners"
+                        )
+                        A(
+                            f"*No individual priorities are indicated among "
+                            f"{evaluated} classified {learner_word} with sufficient "
+                            "evidence in the stored aggregate classifications. "
+                            "This snapshot does not store individual identities.*"
+                        )
+                else:
+                    A(
+                        "*Individual priorities cannot be determined because the "
+                        "snapshot classification counts are unavailable.*"
+                    )
+            if unclassified_count is not None and unclassified_count > 0:
+                unclassified_word = (
+                    "learner" if unclassified_count == 1 else "learners"
+                )
+                A(
+                    f"*{unclassified_count} active {unclassified_word} "
+                    f"{'remains' if unclassified_count == 1 else 'remain'} "
+                    "unclassified; their intervention needs cannot be "
+                    "determined from the available evidence.*"
+                )
+        elif unclassified_count is not None and unclassified_count > 0:
+            evaluated = (
+                str(classified_count) if classified_count is not None else "an unknown number of"
+            )
+            evaluated_word = (
+                "learner" if classified_count == 1 else "learners"
+            )
+            unclassified_word = (
+                "learner" if unclassified_count == 1 else "learners"
+            )
+            A(
+                f"*No individual priorities were identified among {evaluated} "
+                f"active {evaluated_word} evaluated with sufficient evidence. "
+                f"{unclassified_count} active {unclassified_word} could not be "
+                "classified, so their intervention needs cannot be determined "
+                "from the available evidence.*"
+            )
+        elif classification_unavailable:
+            A(
+                "*Individual priorities cannot be determined because learner "
+                "classification is unavailable and its counts could not be "
+                "validated.*"
+            )
+        else:
+            evaluated = (
+                str(classified_count) if classified_count is not None else "no"
+            )
+            learner_word = "learner" if classified_count == 1 else "learners"
+            A(
+                f"*No individual priorities were identified among {evaluated} "
+                f"active {learner_word} evaluated with sufficient evidence this cycle.*"
+            )
         A("")
     else:
         _top_n = _priorities[:20]
@@ -601,7 +883,11 @@ def render_class_brief(class_plan):
             else:
                 urg = "🟡 moderate"
             mid = p["top_misconception_display"] or "—"
-            ret = f"{p['pending_retention_checks']} pending" if p["pending_retention_checks"] else "—"
+            retention = p["pending_retention_checks"]
+            ret = (
+                "unavailable" if retention is None else
+                f"{retention} pending" if retention else "none recorded"
+            )
             A(f"| {p['priority_rank']} | {p['display_name']} | {urg} | "
               f"{p['current_accuracy']*100:.0f}% | {mid} | {ret} |")
         A("")
@@ -612,10 +898,20 @@ def render_class_brief(class_plan):
         A("")
 
     if class_plan["stable_learners"]:
-        A("## Doing fine — no action needed")
+        partial_coverage = classification_status == "partial"
+        A(
+            "## Stable among learners with sufficient evidence"
+            if partial_coverage else "## Doing fine — no action needed"
+        )
         A("")
         names = [l["display_name"] for l in class_plan["stable_learners"]]
-        if len(names) <= 10:
+        if partial_coverage:
+            A(
+                f"{len(names)} classified learners are progressing without "
+                "concerning signals. This finding does not apply to the "
+                "unclassified learners listed below."
+            )
+        elif len(names) <= 10:
             A(f"{len(names)} learners are progressing without concerning signals: "
               f"{', '.join(names)}.")
         else:
@@ -623,12 +919,54 @@ def render_class_brief(class_plan):
               f"Full list in `data/plans/class_plan_*.json`.")
         A("")
 
-    if class_plan["inactive_learners"]:
+    unclassified = class_plan.get("unclassified_learners", [])
+    should_report_incomplete = (
+        classification_status in ("partial", "unavailable", "unknown")
+        or unclassified_count is None
+        or unclassified_count > 0
+    )
+    if should_report_incomplete and class_plan.get("class_size") != 0:
+        A("## Classification unavailable")
+        A("")
+        A(
+            "Mastery or retention evidence was unavailable. These learners are "
+            "not labeled stable, urgent, moderate, or needs-human from an "
+            "incomplete signal set. Their observed attempt facts remain listed."
+        )
+        A("")
+        if unclassified:
+            for learner in unclassified:
+                A(
+                    f"- **{learner['display_name']}** — "
+                    f"{learner['attempts']} attempts; accuracy "
+                    f"{learner['accuracy'] * 100:.0f}%; retention unavailable."
+                )
+        elif unclassified_count is None:
+            A(
+                "The number of active unclassified learners could not be "
+                "validated; intervention needs cannot be determined for "
+                "learners whose evidence is incomplete."
+            )
+        elif unclassified_count:
+            A(f"{unclassified_count} active learners are unclassified.")
+        if class_plan.get("source") == "node":
+            A(
+                "This aggregate snapshot does not contain individual learner "
+                "identities for the unclassified group."
+            )
+        A("")
+    if _inactive_count:
         A("## No activity this cycle")
         A("")
         names = [l["display_name"] for l in class_plan["inactive_learners"]]
-        _word = "learner" if len(names) == 1 else "learners"
-        A(f"{len(names)} {_word} recorded no attempts: {', '.join(names)}.")
+        _word = "learner" if _inactive_count == 1 else "learners"
+        if names:
+            A(
+                f"{_inactive_count} {_word} recorded no attempts: "
+                f"{', '.join(names)}."
+            )
+        else:
+            A(f"{_inactive_count} {_word} recorded no attempts.")
         A("")
 
     A("---")
@@ -643,7 +981,61 @@ def render_class_brief(class_plan):
     return "\n".join(L)
 
 
+def _evidence_coverage_note(source_missing):
+    if source_missing is None:
+        detail = (
+            "**Evidence coverage unknown.** Missing-source metadata was not "
+            "available; absence must not be interpreted as zero observations."
+        )
+    elif source_missing:
+        sources = ", ".join(f"`{source}`" for source in source_missing)
+        detail = (
+            f"**Incomplete evidence.** Unavailable or invalid source(s): {sources}. "
+            "Their absence must not be interpreted as zero observations."
+        )
+    else:
+        detail = (
+            "**Evidence sources available.** A zero record count means no "
+            "records were observed in an available source."
+        )
+    return f"\n\n## Evidence coverage\n\n{detail}\n"
+
+
+def _mastery_evidence_coverage(learner_summaries, source_available):
+    active = [summary for summary in learner_summaries if summary["active"]]
+    if not source_available:
+        return {
+            "status": "unavailable",
+            "active_learners": len(active),
+            "learners_with_qualifying_evidence": None,
+            "learners_without_qualifying_evidence": None,
+        }
+    covered = sum(
+        summary["pending_retention"] is not None for summary in active
+    )
+    uncovered = len(active) - covered
+    if not active or covered == 0:
+        status = "unavailable"
+    elif uncovered:
+        status = "partial"
+    else:
+        status = "complete"
+    return {
+        "status": status,
+        "active_learners": len(active),
+        "learners_with_qualifying_evidence": covered,
+        "learners_without_qualifying_evidence": uncovered,
+    }
+
+
 def generate_class_view(learner_ids=None, days=30, use_node=None, node_id=None):
+    fallback_metadata = {
+        "source": "node" if use_node else "raw",
+        "fallback_reason": None,
+        "node_freshness_status": None,
+        "node_rebuild_status": None,
+        "node_journal_freshness": None,
+    }
     """Generate class view.
 
     use_node:
@@ -655,19 +1047,42 @@ def generate_class_view(learner_ids=None, days=30, use_node=None, node_id=None):
     if use_node is True or (use_node is None and node_id):
         try:
             sys.path.insert(0, str(ROOT))
-            from src.tutor.cohort_nodes import get_node, list_members
+            from src.tutor.cohort_nodes import get_node
             target_node = node_id or "default_class"
             node = get_node(target_node)
             if node:
                 computed = datetime.fromisoformat(node["computed_at"].replace("Z", "+00:00"))
                 age = (datetime.now(timezone.utc) - computed).total_seconds()
-                is_fresh = age < 86400
+                is_fresh = (
+                    node.get("freshness_status") == "fresh" and age < 86400
+                )
                 if is_fresh:
-                    members = list_members(target_node)
-                    return _render_from_node(node, members, days)
-                elif use_node is True:
-                    print(f"  [node {target_node} is stale ({age/3600:.1f}h) - using raw]")
+                    return _render_from_node(node, [], days)
+                else:
+                    fallback_metadata.update({
+                        "source": "raw",
+                        "fallback_reason": (
+                            f"node status {node.get('freshness_status', 'unknown')}"
+                        ),
+                        "node_freshness_status": node.get("freshness_status"),
+                        "node_rebuild_status": node.get("last_rebuild_status"),
+                        "node_journal_freshness": node.get(
+                            "journal_freshness"
+                        ),
+                        "node_evidence_provenance": node.get(
+                            "evidence_provenance"
+                        ),
+                    })
+                    print(
+                        f"  [node {target_node} is "
+                        f"{node.get('freshness_status', 'unknown')} "
+                        f"({age/3600:.1f}h old) - using raw]"
+                    )
         except Exception as e:
+            fallback_metadata.update({
+                "source": "raw",
+                "fallback_reason": f"node read failed: {e}",
+            })
             print(f"  [node read failed: {e} - falling back to raw]")
 
     ids, attempts_by, events_by, decisions_by = gather_cohort(learner_ids or [], days)
@@ -680,13 +1095,39 @@ def generate_class_view(learner_ids=None, days=30, use_node=None, node_id=None):
     for lid in ids:
         summaries.append(summarize_learner(
             lid, attempts_by.get(lid, []), events_by.get(lid, []),
-            decisions_by.get(lid, []),
+            (
+                decisions_by.get(lid, [])
+                if decisions_by is not None else None
+            ),
         ))
 
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     class_agg = aggregate_class(summaries, days)
     class_plan = build_class_plan(summaries, class_agg, days, data_version=ts)
+    class_plan.update(fallback_metadata)
+    mastery_source_available = decisions_by is not None
+    mastery_coverage = _mastery_evidence_coverage(
+        summaries, mastery_source_available
+    )
+    class_plan["source_missing"] = (
+        [] if mastery_source_available else ["mastery_decision"]
+    )
+    class_plan["source_coverage_status"] = (
+        "complete" if mastery_source_available else "incomplete"
+    )
+    class_plan["mastery_evidence_coverage"] = mastery_coverage
+    class_plan["mastery_metric_status"] = {
+        "complete": "available",
+        "partial": "partial",
+        "unavailable": "unavailable",
+    }[mastery_coverage["status"]]
+    class_plan["mastery_freshness_status"] = (
+        "fresh" if mastery_source_available else "unavailable"
+    )
+    if not mastery_source_available:
+        class_plan["classification_status"] = "unavailable"
     md = render_class_brief(class_plan)
+    md += _evidence_coverage_note(class_plan["source_missing"])
 
     PLANS_DIR.mkdir(parents=True, exist_ok=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -702,17 +1143,87 @@ def generate_class_view(learner_ids=None, days=30, use_node=None, node_id=None):
 
 def _render_from_node(node, member_ids, days):
     """Render brief from node snapshot. O(1) path: one row read, one file write."""
+    distribution = node.get("state_distribution")
+    classification_status = node.get("classification_status", "unknown")
+    classification_counts_available = (
+        classification_status in ("available", "partial")
+        and isinstance(distribution, dict)
+    )
+
+    def classification_count(bucket):
+        if classification_counts_available:
+            return distribution.get(bucket)
+        if bucket == "unclassified" and isinstance(distribution, dict):
+            return distribution.get(bucket)
+        return None
+
+    learner_count = node.get("learner_count")
+    active_count = node.get("active_count")
+    inactive_count = (
+        learner_count - active_count
+        if type(learner_count) is int and type(active_count) is int
+        and 0 <= active_count <= learner_count else None
+    )
     plan = {
         "plan_version": "1.3-node",
         "generated_at": node["computed_at"],
         "data_version": node["data_version"],
+        "source_generation": node.get("source_generation"),
+        "freshness_status": node.get("freshness_status", "unknown"),
+        "journal_freshness": node.get("journal_freshness", {
+            "status": "unverified", "state": "unverified",
+        }),
+        "source_missing": node.get("source_missing"),
+        "snapshot_source_missing": node.get("snapshot_source_missing"),
+        "snapshot_source_coverage_status": node.get(
+            "snapshot_source_coverage_status", "unknown"
+        ),
+        "current_source_availability": node.get("current_source_availability"),
+        "mastery_metric_status": node.get("mastery_metric_status", "unknown"),
+        "mastery_freshness_status": node.get(
+            "mastery_freshness_status", "unknown"
+        ),
+        "mastery_evidence_coverage": node.get("mastery_evidence_coverage"),
+        "classification_status": node.get("classification_status", "unknown"),
+        "classification_validation_issues": node.get(
+            "classification_validation_issues", []
+        ),
+        "classification_unavailable_reason": node.get(
+            "classification_unavailable_reason"
+        ),
+        "source_coverage_status": (
+            "unknown" if node.get("source_missing") is None else
+            "incomplete" if node.get("source_missing") else "complete"
+        ),
+        "last_rebuild_status": node.get("last_rebuild_status", "unknown"),
+        "last_rebuild_attempted_at": node.get("last_rebuild_attempted_at"),
+        "last_rebuild_error": node.get("last_rebuild_error"),
+        "evidence_provenance": node.get("evidence_provenance"),
+        "evidence_eligibility_policy_version": (
+            node.get("evidence_eligibility_policy_version")
+            or (
+                node.get("evidence_provenance", {}).get(
+                    "eligibility_policy_version"
+                )
+                if isinstance(node.get("evidence_provenance"), dict)
+                else None
+            )
+        ),
+        "evidence_eligibility": (
+            node.get("evidence_eligibility")
+            or (
+                node.get("evidence_provenance", {}).get("evidence_eligibility")
+                if isinstance(node.get("evidence_provenance"), dict)
+                else None
+            )
+        ),
         "source": "node",
         "scope": "cohort",
         "window_days": days,
         "census_or_sample": "census",
         "class_size": node["learner_count"],
         "active_learners": node["active_count"],
-        "inactive_learners": node["state_distribution"].get("inactive", 0),
+        "inactive_learner_count": inactive_count,
         "summary": {
             "aggregate_accuracy": (
                 node["pass_count"] / node["attempt_count"]
@@ -722,10 +1233,11 @@ def _render_from_node(node, member_ids, days):
             "census_or_sample": "census",
             "whole_class_issue_count": 0,
             "small_group_issue_count": 0,
-            "needs_human_count": node["state_distribution"].get("needs_human", 0),
-            "urgent_learner_count": node["state_distribution"].get("urgent", 0),
-            "moderate_learner_count": node["state_distribution"].get("moderate", 0),
-            "stable_learner_count": node["state_distribution"].get("stable", 0),
+            "needs_human_count": classification_count("needs_human"),
+            "urgent_learner_count": classification_count("urgent"),
+            "moderate_learner_count": classification_count("moderate"),
+            "stable_learner_count": classification_count("stable"),
+            "unclassified_learner_count": classification_count("unclassified"),
         },
         "conversation_summary": {
             "status": "not_yet_captured" if node.get("questions_asked") is None else "captured",
@@ -739,10 +1251,12 @@ def _render_from_node(node, member_ids, days):
         "needs_human_learners": [],
         "individual_priorities": [],
         "stable_learners": [],
+        "unclassified_learners": [],
         "inactive_learners": [],
         "thresholds": node.get("threshold_snapshot", {}),
     }
     md = render_class_brief(plan)
+    md += _evidence_coverage_note(plan["source_missing"])
 
     PLANS_DIR.mkdir(parents=True, exist_ok=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -765,12 +1279,21 @@ def main():
     a = p.parse_args()
 
     learner_ids = a.learner_ids or None
-    md, plan_path, brief_path = generate_class_view(learner_ids, a.days)
+    try:
+        md, plan_path, brief_path = generate_class_view(learner_ids, a.days)
+    except EvidenceUnavailableError as exc:
+        print(
+            f"[cohort_view] ERROR: analysis unavailable "
+            f"({exc.kind}; source={exc.source}): {exc.detail}",
+            file=sys.stderr,
+        )
+        return 2
     if md:
         print(md)
         print(f"\n\n📋 Class plan:  {plan_path}")
         print(f"🗺️ Class brief: {brief_path}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

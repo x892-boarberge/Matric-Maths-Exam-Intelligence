@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2021_P1_Q3_33_CONSECUTIVE_DIFFERENCE_V1",
+  "skill_id": "sequences.quadratic",
+  "question_id": "2021_P1_Q3.3",
+  "trigger_misconception": "M_2021_P1_Q3_33_TERM_VS_FIRST_DIFFERENCE",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The diagnostic directly reports confusion between a term of the original pattern and a first difference; classify only from the learner's equation or explanation.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1392, "year": 2021, "paper": "P1", "question_number": "3", "subquestion_ref": "3.3", "error_class": "procedural", "documented_error_summary": "Many candidates set T_n = -121 instead of treating -121 as a difference between consecutive terms."},
+  "lesson": {
+    "concept": "A difference between consecutive quadratic-sequence terms belongs to the linear first-difference sequence.",
+    "why": "T_(n+1) - T_n = -2n + 25, which equals -121 when n = 73; the adjacent terms are T_73 and T_74.",
+    "example": {"problem": "For T_n = n^2, find between which terms the difference is 9. Illustrative probe, not an official examination item.", "work": ["Compute T_(n+1) - T_n = (n+1)^2 - n^2 = 2n + 1.", "Set 2n + 1 = 9 to get n = 4.", "The difference is between T_4 and T_5."]},
+    "probe": {"problem": "If a difference -121 occurs at index n=73 in T_(n+1)-T_n, which terms does it separate?", "hint": "The difference is the next term minus the current term.", "expected": "T_73 and T_74."}
+  },
+  "diagnostic_boundary": "Only classify term-versus-difference confusion if the learner visibly equates the quadratic term to -121 rather than a consecutive-term difference.",
+  "learner_message": "A difference belongs to the first-difference sequence. Use its index to name the two adjacent terms."
+}

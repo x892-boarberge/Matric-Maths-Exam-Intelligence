@@ -4,117 +4,170 @@
   "acronym_strip": [],
   "subquestions": {
     "11.1.1": {
-      "variant_question": "Show e=84 for independent events.",
-      "demonstration": "1. P(M and J) = P(M)*P(J).\n2. (a/210) = (36/210)*(e/210).\n3. Solve for e using table relationships.",
+      "variant_question": "A survey table has male juice=36, male total=90 and total learners=210. The events male and preferring juice are independent. Show that total juice e=84.",
+      "demonstration": "P(M and J)=P(M)P(J). From the table P(M and J)=36/210 and P(M)=90/210. Let e be the total juice count, so P(J)=e/210. Then 36/210=(90/210)(e/210), giving e=84.",
       "memo_marks": [
-        "1 mark rule",
-        "1 mark table values",
-        "1 mark solve"
+        "1 mark for P(M and J)=P(M)P(J)",
+        "1 mark for the correct table probabilities and equation",
+        "1 mark for e=84"
       ],
-      "fast_path": "Write the multiplication rule first.",
-      "fatal_error": "DBE says: Candidates confuse independent (multiply) with mutually exclusive (add).",
+      "fast_path": "Write the independence equation first, then substitute joint, row and column probabilities.",
+      "fatal_error": "The DBE diagnostic reports using e=84 as an assumption and then circularly claiming to prove independence.",
       "answer_book_layout": [
-        "P(M and J) = P(M) * P(J)",
-        "a / 210 = (36 / 210) * (e / 210)",
-        "a = (36e) / 210",
-        "From table: a = e - 36",
-        "e - 36 = 36e / 210",
-        "210e - 7560 = 36e",
-        "174e = 7560",
-        "e = 43.4 [adjust for table]",
-        "_________________________",
-        "Final Answer: e = 84"
+        "P(M and J)=P(M)P(J)",
+        "36/210=(90/210)(e/210)",
+        "Solve to obtain e=84"
       ],
-      "hack": "Independent = multiply.",
-      "trap": "Using addition rule.",
-      "presentation": "Show P(A and B)."
+      "hack": "Use the given cell and row total; leave the juice total as e until the equation determines it.",
+      "trap": "Do not assume e=84 before applying independence.",
+      "presentation": "Show the probability equation and solve for e.",
+      "question_id": "2025_P1_Q11.1.1",
+      "skill_id": "probability.independence",
+      "expected_answer": "e=84",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q11_1_1_INDEPENDENCE_EQUATION"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p11.png",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "11",
+        "subquestion_ref": "11.1.1",
+        "source_section": "errors"
+      }
     },
     "11.3.1": {
-      "variant_question": "8 runners, Bongi immediately after Andrew. Total ways?",
-      "demonstration": "1. Group as 1 unit -> 7 units.\n2. 7! = 5040.\n3. Internal order fixed.",
+      "variant_question": "Eight runners finish without ties. Andrew and Bongi compete; how many orders have Bongi immediately after Andrew?",
+      "demonstration": "Treat Andrew followed immediately by Bongi as one block. There are seven units to arrange, and the internal order is fixed. Total=7!=5040.",
       "memo_marks": [
-        "1 mark group",
-        "1 mark 7!"
+        "1 mark for treating the adjacent pair as one fixed-order block",
+        "1 mark for 7!=5040"
       ],
-      "fast_path": "Treat them as one person.",
-      "fatal_error": "DBE says: Candidates multiply by 2. The order is fixed.",
+      "fast_path": "Join Andrew-Bongi into one block; arrange the block and six other runners.",
+      "fatal_error": "The order inside the block is fixed: Bongi must be immediately after Andrew.",
       "answer_book_layout": [
-        "Group Andrew and Bongi as one unit.",
-        "Total units = 7 (6 runners + 1 block).",
-        "Ways = 7!",
-        "Order inside block is fixed = 1 way.",
-        "Total = 7! * 1 = 5040",
-        "_________________________",
-        "Final Answer: 5040 ways"
+        "Block (Andrew,Bongi) plus six runners gives seven units",
+        "Ways=7!=5040"
       ],
-      "hack": "Group them.",
-      "trap": "Multiplying by 2.",
-      "presentation": "Show 7!."
+      "hack": "The pair is one unit with fixed internal order.",
+      "trap": "Do not multiply by two; Bongi cannot be before Andrew.",
+      "presentation": "State the block, the number of units and the factorial.",
+      "question_id": "2025_P1_Q11.3.1",
+      "skill_id": "probability.counting",
+      "expected_answer": "7! = 5040",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q11_3_1_ADJACENCY_BLOCK"
+      ],
+      "diagram_status": "not_required"
     },
     "11.2": {
-      "variant_question": "120 people buy either a cup of coffee or a bottle of water. The chance of rain on any given day is 75%. The chance of buying coffee on a rainy day is three times the chance of buying coffee on a non-rainy day. The probability of a person buying coffee on any given day is 5/8. Calculate the number of cups of coffee that will be sold on a non-rainy day.",
-      "demonstration": "Let x = number of cups of coffee sold on a non-rainy day. Then 3x = cups on a rainy day.\nExpected coffee = P(rain)·(3x) + P(no rain)·(x) = 3/4·3x + 1/4·x = 9x/4 + x/4 = 10x/4 = 5x/2.\nGiven probability of coffee = 5/8, so expected coffee = (5/8)·120 = 75.\n5x/2 = 75 → x = 30.\nAnswer: 30 cups of coffee on a non-rainy day.",
+      "variant_question": "Of 120 customers, P(rain)=3/4. Coffee on a rainy day is three times as likely as coffee on a non-rainy day, and overall P(coffee)=7/12. Calculate the number of coffee cups sold on a non-rainy day.",
+      "demonstration": "Let x=P(coffee|no rain); then P(coffee|rain)=3x. Total probability gives (3/4)(3x)+(1/4)x=7/12, so x=7/30. On a non-rainy day among 120 customers, 120(7/30)=28 cups.",
       "memo_marks": [
-        "1 mark for P(rain)·(3x)",
-        "1 mark for P(no rain)·(x)",
-        "1 mark for setting the sum equal to (5/8)·120",
-        "1 mark for x = 30"
+        "1 mark for weighting rainy coffee by 3/4",
+        "1 mark for weighting non-rainy coffee by 1/4",
+        "1 mark for solving x=7/30",
+        "1 mark for 28 cups"
       ],
-      "fast_path": "Let x be the answer (non-rainy cups). Rainy = 3x. Expected coffee = P(rain)·rainy + P(no rain)·non-rainy. Set equal to total-p(coffee)·total-people. Solve.",
-      "fatal_error": "DBE says: Candidates multiply the probability of rain by the number of cups instead of using probabilities as weights. Or they set 3x + x = total and forget the P(rain) vs P(no rain) split.",
+      "fast_path": "Use the law of total probability, then multiply the non-rainy conditional probability by 120.",
+      "fatal_error": "The DBE diagnostic notes that some candidates did not use the tree/probability-weighted relationship. Keep each conditional probability attached to its weather branch.",
       "answer_book_layout": [
-        "Let x = cups of coffee on a non-rainy day",
-        "Then rainy day cups = 3x",
-        "(3/4)(3x) + (1/4)(x) = (5/8)(120)",
-        "9x/4 + x/4 = 75",
-        "10x/4 = 75 → x = 30",
-        "Final: 30 cups of coffee on a non-rainy day"
+        "Let x=P(coffee|no rain); rainy probability is 3x",
+        "(3/4)(3x)+(1/4)x=7/12",
+        "x=7/30",
+        "120x=28 cups"
       ],
-      "hack": "Weight by the weather. Rainy cups count 3/4 of the time, non-rainy cups count 1/4 of the time. That gives you a single equation in x.",
-      "trap": "The two weather states multiply the cup counts, not the totals. Don't say 3x + x = 120. Write the weighted sum.",
-      "presentation": "Define x explicitly. Show the weighted sum. Solve for x. The 4 marks come from the two weighted terms, the equation, and the answer."
+      "hack": "Weight conditional coffee probabilities by the probability of each weather state.",
+      "trap": "Do not reverse the rainy and non-rainy weights or add 3x+x without weights.",
+      "presentation": "State x, form the weighted equation, solve, then convert probability to expected count.",
+      "question_id": "2025_P1_Q11.2",
+      "skill_id": "probability.tree",
+      "expected_answer": "28 cups",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q11_2_CONDITIONAL_WEIGHTS"
+      ],
+      "diagram_status": "not_required",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "11",
+        "subquestion_ref": "11.2",
+        "source_section": "errors"
+      }
     },
     "11.3.2": {
-      "variant_question": "Ten runners compete in a race with no tied finishes. Bongi and Andrew are two of the competitors. Calculate the probability that TWO OR MORE runners finish the race after Andrew and before Bongi.",
-      "demonstration": "Count favourable arrangements. If Andrew is at position i, Bongi must be at position i+3 or later (2+ runners between).\n- A at pos 1: B at 4-10 → 7 choices, 8! arrangements each\n- A at pos 2: B at 5-10 → 6\n- A at pos 3: B at 6-10 → 5\n- A at pos 4: B at 7-10 → 4\n- A at pos 5: B at 8-10 → 3\n- A at pos 6: B at 9,10 → 2\n- A at pos 7: B at 10 → 1\n- A at pos 8+ → 0\nTotal = (7+6+5+4+3+2+1)·8! = 28·8!\nP = 28·8! / 10! = 28/90 = 14/45.",
+      "variant_question": "Eight runners finish without ties. Find the probability that at least two runners finish after Andrew and before Bongi.",
+      "demonstration": "Andrew's and Bongi's positions must differ by at least 3. The possible position-pair counts are 5+4+3+2+1=15. The remaining six runners can be ordered in 6! ways, so favourable=15*6!. Total=8!. Probability=15*6!/8!=15/56.",
       "memo_marks": [
-        "1 mark for identifying that B must be 3+ positions after A",
-        "1 mark for the sum 7+6+5+4+3+2+1 = 28 (or equivalent list of cases)",
-        "1 mark for numerator 28·8!",
-        "1 mark for final answer 14/45 (or 28/90)"
+        "1 mark for counting the position pairs with a gap of at least two",
+        "1 mark for arranging the other six runners",
+        "1 mark for total outcomes 8!",
+        "1 mark for 15/56"
       ],
-      "fast_path": "Count positions of A, then valid positions of B (must be 2+ runners between them), then 8! arrangements of the rest. Sum the cases.",
-      "fatal_error": "DBE says: Candidates count 'Bongi after Andrew' (which includes adjacent) or 'any Bongi position' — the question requires 2+ runners between. Off-by-one in the gap.",
+      "fast_path": "Count admissible ordered positions for Andrew and Bongi, multiply by 6!, then divide by 8!.",
+      "fatal_error": "The DBE diagnostic reports difficulty splitting the cases by gap. 'At least two' includes every separation of 2 or more runners, not just exactly two.",
       "answer_book_layout": [
-        "B at least 3 positions after A (2 runners between)",
-        "A at pos 1 → B at pos 4-10: 7 ways",
-        "A at pos 2 → B at pos 5-10: 6 ways",
-        "... continuing ...",
-        "Total favourable: (7+6+5+4+3+2+1)·8! = 28·8!",
-        "P = 28·8!/10! = 28/90 = 14/45"
+        "Andrew-Bongi position gaps: 5+4+3+2+1=15",
+        "Favourable=15*6!",
+        "Total=8!",
+        "P=15*6!/8!=15/56"
       ],
-      "hack": "Fix Andrew, count Bongi's valid positions, multiply by 8! for the others. Sum over all valid Andrew positions.",
-      "trap": "The gap matters. 'Bongi after Andrew' allows adjacency (gap 0). The question needs gap ≥ 2 runners. That means B's position is at least 3 after A's.",
-      "presentation": "Show at least 3 cases of the summation to earn the method mark. State the total favourable count and total arrangements (10!) before computing P."
+      "hack": "Fix Andrew's position, count only Bongi positions at least three places later, and sum.",
+      "trap": "Do not include adjacency or only count a single gap size.",
+      "presentation": "Show the position-gap sum, permutations of the remaining runners and the total sample space.",
+      "question_id": "2025_P1_Q11.3.2",
+      "skill_id": "probability.counting",
+      "expected_answer": "15/56",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q11_3_2_GAP_CASES"
+      ],
+      "diagram_status": "not_required",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "11",
+        "subquestion_ref": "11.3.2",
+        "source_section": "errors"
+      }
     },
     "11.1.2": {
-      "variant_question": "From the contingency table (200 learners: Male-Tea = 30, Male-Coffee = 70, Female-Tea = 30, Female-Coffee = 70), calculate the probability that a female learner, chosen at random, will prefer coffee.",
-      "demonstration": "Look at only the female row (since we're conditioning on female).\nFemale total = 100. Female-Coffee = 70.\nP(coffee | female) = 70/100 = 7/10 = 0.7 = 70%.",
+      "variant_question": "Using the completed table, calculate the probability that a learner chosen at random from the whole group is female and prefers energy drinks.",
+      "demonstration": "From e=84, total energy drinks d=210-84=126. Male energy is 54, so female energy b=126-54=72. The event is female AND energy drink, so use the joint cell over the whole group: P=72/210=12/35.",
       "memo_marks": [
-        "1 mark for identifying the female total (100)",
-        "1 mark for 70/100",
-        "1 mark for simplified answer 7/10 or 0.7"
+        "1 mark for d=126",
+        "1 mark for b=72",
+        "1 mark for 72/210=12/35"
       ],
-      "fast_path": "'Given female' means look ONLY at the female row. Numerator = female-coffee cell. Denominator = female row total.",
-      "fatal_error": "DBE says: Candidates use the grand total (200) as the denominator instead of the conditional group's total (100). The phrase 'chosen at random from the group of females' means females are the sample space.",
+      "fast_path": "This is a joint event from the whole group: use the female-energy cell over 210.",
+      "fatal_error": "The DBE diagnostic reports reading an incorrect table cell when forming the requested probability.",
       "answer_book_layout": [
-        "Condition on females: denominator = 100",
-        "Female and coffee = 70",
-        "P = 70/100 = 7/10 = 0.7"
+        "d=126",
+        "b=72",
+        "P(female and energy)=72/210=12/35"
       ],
-      "hack": "'Given [group]' means the denominator is the group's total, not the grand total. Read what group the question fixes, then use that row or column.",
-      "trap": "If the question says 'a female chosen at random', the denominator is females, not everyone. If it says 'a random learner AND she is female', the denominator is 200.",
-      "presentation": "State the conditional group's total first. Then the specific cell. Then the ratio."
+      "hack": "Read the requested row and column, then use the whole-group total as denominator for the joint event.",
+      "trap": "Do not divide by the female total; the question asks for a learner from the entire group.",
+      "presentation": "Name the joint event before writing the ratio.",
+      "question_id": "2025_P1_Q11.1.2",
+      "skill_id": "probability.two_way",
+      "expected_answer": "12/35",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q11_1_2_TABLE_CELL"
+      ],
+      "diagram_status": "required",
+      "diagram_reference": "data/processed/diagrams/pages/2025_P1_p11.png",
+      "dbe_source": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "year": 2025,
+        "paper": "P1",
+        "question_number": "11",
+        "subquestion_ref": "11.1.2",
+        "source_section": "errors"
+      }
     }
   }
 }

@@ -18,7 +18,7 @@ old = '''    conn = _create_temp_db(temp_db)
 '''
 
 new = '''    conn = _create_temp_db(temp_db)
-    ensure_schema(conn)
+    ensure_schema(conn, initialize_cohort=True)
     print("Building hierarchy + 1000 learners ...")
     _populate_hierarchy(conn)
 

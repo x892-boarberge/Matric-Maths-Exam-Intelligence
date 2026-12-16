@@ -16,21 +16,33 @@
       },
       "marks": 8,
       "skill_id": "calculus.optimisation",
-      "expected_fn": "Distance = 2 sqrt(17) ≈ 8.25",
+      "expected_fn": "Minimum distance = 2*sqrt(17), approximately 8.25",
       "steps": [
-        "Point on f: (x; x^2).",
-        "Distance d = sqrt((x-10)^2 + (x^2-2)^2).",
-        "Minimise d^2 = x^4 - 3x^2 - 20x + 104.",
-        "Set derivative to zero: 4x^3 - 6x - 20 = 0.",
-        "Factor: (x - 2)(4x^2 + 8x + 10) = 0",
-        "Only real root: x = 2.",
-        "d = sqrt(2^4 - 3(2)^2 - 20(2) + 104) = 2 sqrt(17)."
+        "Let A=(x,x^2), B=(10,2). d^2=(x-10)^2+(x^2-2)^2=x^4-3x^2-20x+104.",
+        "Set derivative to zero: 4x^3-6x-20=0=(x-2)(4x^2+8x+10). The quadratic has discriminant -96, so x=2 is the only real stationary candidate.",
+        "At x=2, d^2=68 and d=2*sqrt(17), approximately 8.25.",
+        "The memo's alternative complete route (printed as 9.2, not a separate exam item) uses AB perpendicular to the tangent: 2x=-(x-10)/(x^2-2), giving 2x^3-3x-10=0=(x-2)(2x^2+4x+5); its quadratic discriminant is -24, so x=2 and the same distance follows."
+      ],
+      "teaching_objective_ids": [
+        "TO_2022_P1_Q9_1_MINIMUM_DISTANCE_TO_PARABOLA"
       ]
     }
   ],
   "source": {
     "year": 2022,
     "paper": "P1",
-    "qnum": "9"
-  }
+    "qnum": "9",
+    "exam_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "exam_pages": [
+      9
+    ],
+    "memo_pages": [
+      20
+    ],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A",
+    "content_status": "draft_formative_only"
+  },
+  "content_state": "draft_formative_only"
 }

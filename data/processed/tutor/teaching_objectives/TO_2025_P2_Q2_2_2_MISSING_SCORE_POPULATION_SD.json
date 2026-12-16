@@ -1,0 +1,49 @@
+{
+  "objective_id": "TO_2025_P2_Q2_2_2_MISSING_SCORE_POPULATION_SD_V1",
+  "skill_id": "stats.mean.parameter",
+  "question_id": "2025_P2_Q2.2",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2025, Part 1",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2025_maths_diagnostic_part1.pdf",
+    "year": 2025,
+    "paper": "P2",
+    "question_number": "2",
+    "subquestion_ref": "2.2",
+    "source_section": "errors and suggestions",
+    "page_reference_status": "not recorded in processed diagnostic row",
+    "documented_error_summary": "The DBE Diagnostic Report 2025 states that many candidates used only the eight listed scores rather than all nine, leading to an incorrect standard deviation and downstream answers. It also reports difficulty explaining which scores lie outside one standard deviation. The processed row has no printed-page reference."
+  },
+  "authoring_provenance": "educator_authored_from_official_2025_P2_source_and_DBE_diagnostic",
+  "authoring_note": "Diagnostic text is aggregate evidence about candidates, not evidence about this learner. No misconception trigger is asserted. Probe/example content authored here is not observed learner work.",
+  "lesson": {
+    "concept": "The mean of 12 applies to all nine players. Recover the missing score from total=9×12, then compute population σ using all nine scores and divisor 9. Count values strictly below mean−σ or above mean+σ.",
+    "why": "The missing player is part of the population described, so omitting the player changes the data and its dispersion. “Outside” means beyond the interval.",
+    "example": {
+      "problem": "Official source: known scores 11,14,19,20,8,10,2,14; all nine players average 12 points.",
+      "work": [
+        "Required total=9×12=108; known total=98; x=10.",
+        "Use all nine values; sum of squared deviations from 12 is 246.",
+        "σ=√(246/9)=5.22812…≈5.23.",
+        "Interval=(6.77;17.23); outside values are 2,19,20; count=3."
+      ],
+      "provenance": "official question checked against authentic DBE memo, printed p.5"
+    },
+    "probe": {
+      "problem": "Eight scores are 9, 12, 10, 13, 15, 11, 14 and 8. A team of nine has mean 12. Find the ninth score, σ to 2 d.p., and the number outside one standard deviation.",
+      "hint": "Add the eight scores and solve for the ninth. Include all nine values when finding σ.",
+      "expected": "x=16; σ=2.58; interval (9.42;14.58); 4 players.",
+      "provenance": "educator_authored_prerequisite_probe_not_observed_learner_work"
+    }
+  },
+  "learner_message": "Use the mean for all nine players to find the missing score first. Then use all nine scores to calculate σ and count values beyond the interval.",
+  "diagnostic_contract": {
+    "correct_step": "record the mathematical step supported by submitted work",
+    "incorrect_step": "record the particular observed error only",
+    "missing_work": "missing evidence only; not a misconception",
+    "unrecognised_valid_method": "uncertain pending mathematical review",
+    "possible_foundational_weakness": "use the targeted probe before classifying",
+    "observation_policy": "preserve separate step observations; do not collapse the attempt into a final-answer label"
+  }
+}

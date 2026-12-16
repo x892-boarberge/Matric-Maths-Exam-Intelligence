@@ -1,0 +1,120 @@
+{
+  "question_id": "2022_P1_Q2",
+  "question_version": "2022-11-P1-Q2-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "mathematical_verification": "Author independently recalculated every answer and checked the official mark totals against the original DBE memorandum. Independent QA is pending; formal runtime marking is blocked by the Q2.1.3 shared mark-map mismatch.",
+  "source": {
+    "exam_file": "data/raw/exams/2022_nov_p1_exam_maths.pdf",
+    "exam_printed_pages": [3],
+    "memo_file": "data/raw/memos/2022_nov_p1_memo_maths.pdf",
+    "memo_printed_pages": [7, 8],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A"
+  },
+  "foundation_text": "Distinguish terms from sums and geometric from arithmetic series. For a geometric series use T_n=ar^(n-1), S_n=a(r^n-1)/(r-1) when r>1, and S_infinity=a/(1-r) only when |r|<1. Read sigma bounds inclusively.",
+  "acronym_strip": "GP term: T_n=ar^(n-1). GP finite sum: S_n=a(r^n-1)/(r-1) for r not equal to 1. Infinite GP: require |r|<1, then S_infinity=a/(1-r). AP sum: S_n=n/2[2a+(n-1)d].",
+  "question_marks_source_total": 14,
+  "runtime_marking_status": "blocked_by_2022_P1_Q2_1_3_shared_step_mark_map_mark_total_mismatch",
+  "subquestions": {
+    "2.1.1": {
+      "question_id": "2022_P1_Q2.1.1",
+      "official_question": "The first term of a geometric series is 14 and the sixth term is 448. Calculate r.",
+      "skill_id": "sequences.gp.ratio",
+      "expected": "r = 2",
+      "demonstration": "T_6=ar^(6-1), so 448=14r^5. Divide by 14 to get r^5=32=2^5, hence r=2.",
+      "official_memo_methods": ["Use the geometric nth-term formula and solve for r."],
+      "memo_marks": ["1 mark for T_6=14r^5=448", "1 mark for r=2", "Official memo note: answer only receives full marks."],
+      "marks": 2,
+      "hints": ["How many ratio multipliers separate the first and sixth terms?", "Use 14r^5=448 and divide by 14."],
+      "dbe_diagnostic": null,
+      "diagnosis_contract": {
+        "correct_transformation": "Use exponent 5 for T_6 and obtain r^5=32.",
+        "incorrect_transformation": "A visible exponent other than 5 is an observed term-index error; an incorrect ratio alone does not identify its cause.",
+        "missing_evidence": "A final r without working leaves the formula choice unobserved; the official memo accepts answer-only full marks for this part.",
+        "alternative_method": "Any correct solution of r^5=32 is mathematically equivalent.",
+        "possible_foundation_probe": "Ask what exponent appears in T_6 before asking the learner to solve for r."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q2_211_GEOMETRIC_RATIO_V1"],
+      "diagram_status": "not_required"
+    },
+    "2.1.2": {
+      "question_id": "2022_P1_Q2.1.2",
+      "official_question": "Determine the number of consecutive terms that must be added to the first 6 terms to obtain a total sum of 114 674.",
+      "skill_id": "sequences.gp.term",
+      "expected": "7 additional terms (13 terms in total)",
+      "demonstration": "From 2.1.1, a=14 and r=2. First six terms sum to S_6=14(2^6-1)/(2-1)=882. The additional sum is 114674-882=113792. The seventh term is 14*2^6=896, so the next m terms sum to 896(2^m-1). Set 896(2^m-1)=113792; dividing by 896 gives 2^m-1=127, so 2^m=128 and m=7. Therefore seven more terms are required. The official memo also solves S_n=114674 to obtain n=13 total terms, then subtracts the six already included: 13-6=7.",
+      "official_memo_methods": ["Find the sum of the first six and solve for the sum of the next m terms.", "Solve the total-series sum formula for n=13, then subtract the six existing terms."],
+      "memo_marks": ["1 mark for correct GP sum-formula substitution", "1 mark for S_6=882", "1 mark for obtaining 2^m=128 (or equivalent n=13 total route)", "1 mark for 7 additional terms"],
+      "marks": 4,
+      "hints": ["Separate the sum already present from the requested total.", "Compute S_6, then subtract it from 114674.", "Decide whether your n counts all terms or only the new terms."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1586,
+        "documented_error": "Candidates found that the total included 13 terms but did not subtract the six already present.",
+        "use_boundary": "Ask what the learner's 13 counts. Do not infer the distinction error from the numeral alone."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Distinguish total n=13 from additional m=7.",
+        "incorrect_transformation": "Reporting 13 as the number still to add is evidence only if the working identifies 13 as the remaining terms.",
+        "missing_evidence": "A lone 13 is ambiguous; ask whether it refers to the whole sequence or the additional terms.",
+        "alternative_method": "Both official routes are valid and have the same required result.",
+        "possible_foundation_probe": "Use a simpler total-versus-already-present counting question before inferring a sequence misconception."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q2_112_ADDED_TERMS_V1"],
+      "diagram_status": "not_required"
+    },
+    "2.1.3": {
+      "question_id": "2022_P1_Q2.1.3",
+      "official_question": "A new geometric series has first term 448 and sixth term 14. Calculate its sum to infinity.",
+      "skill_id": "sequences.gp.sum_infinity",
+      "expected": "S_infinity = 896",
+      "demonstration": "Use T_6=ar^5: 14=448r^5, so r^5=1/32 and r=1/2. Since |r|<1, the infinite series converges. Thus S_infinity=448/(1-1/2)=896.",
+      "official_memo_methods": ["Find r from the sixth term, apply the convergence condition, and use the infinite GP sum."],
+      "memo_marks": ["1 mark for r=1/2", "1 mark for substitution into S_infinity=a/(1-r)", "1 mark for S_infinity=896"],
+      "marks": 3,
+      "hints": ["Use the sixth term to determine the ratio.", "Check the magnitude of the ratio before using an infinite sum.", "Substitute a=448 and r=1/2."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1587,
+        "documented_error": "Some candidates did not check the condition -1<r<1 for convergence.",
+        "use_boundary": "Observe whether the learner actually applied the infinite-sum formula without the convergence condition; do not infer from an incorrect answer alone."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Establish r=1/2, confirm |r|<1, and use the correct first term in S_infinity.",
+        "incorrect_transformation": "Using the infinite-sum formula when |r| is not below 1 is an observable conceptual error; here the ratio is convergent.",
+        "missing_evidence": "If the condition is not written but the answer is correct, the omitted evidence must not be treated as proof of misunderstanding.",
+        "alternative_method": "An equivalent derivation of the limiting geometric sum is mathematically valid; formal memo equivalence needs review.",
+        "possible_foundation_probe": "Probe convergence with a separate ratio before deciding whether the formula or ratio caused difficulty."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q2_113_CONVERGENCE_V1"],
+      "diagram_status": "not_required",
+      "integration_note": "The official memo allocates 3 marks (printed memo page 7); the shared memo_step_marks CSV currently has four 1-mark rows. Do not use that mapping for formal scoring until reconciled."
+    },
+    "2.2": {
+      "question_id": "2022_P1_Q2.2",
+      "official_question": "If sum from p=0 to k of (p/3 + 1/6) equals 20 1/6, determine k.",
+      "skill_id": "sequences.ap.sum",
+      "expected": "k = 10",
+      "demonstration": "The term at p=0 is 1/6; the next is 1/2, so the sequence is arithmetic with a=1/6 and d=1/3. The inclusive index set 0,1,...,k contains n=k+1 terms. Convert 20 1/6 to 121/6. Then S_n=n/2[2(1/6)+(n-1)(1/3)]=n^2/6. Set n^2/6=121/6, so n=11 (n is a positive number of terms), and k=n-1=10.",
+      "official_memo_methods": ["Let n=k+1 and use the AP sum formula to find n=11, then k=10.", "Alternatively identify the first and last terms for indices 0 through k and substitute them into the AP sum formula directly; this also gives (k+1)^2/6=121/6 and k=10."],
+      "memo_marks": ["1 mark for first term T_1=1/6", "1 mark for common difference d=1/3", "1 mark for substitution into the AP sum formula", "1 mark for n=11", "1 mark for k=10"],
+      "marks": 5,
+      "hints": ["Evaluate the term at p=0 and p=1.", "Count the integers from 0 through k, including both endpoints.", "Use the AP sum formula with n=k+1, then convert n back to k."],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1588,
+        "documented_error": "Candidates misread the sigma notation, chose a geometric series, failed to identify the first terms/common difference, or missed n=k+1.",
+        "use_boundary": "Record the exact expansion or index values the learner wrote; keep sequence type, term calculation, and inclusive counting distinct."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Expand p=0 to k as k+1 AP terms, find a=1/6 and d=1/3, and solve for n then k.",
+        "incorrect_transformation": "A geometric sum formula is an observed sequence-type error only if shown in the learner's work.",
+        "missing_evidence": "If the learner skips expansion, sequence identification is unknown; do not infer it from a wrong final k.",
+        "alternative_method": "Directly summing the arithmetic expression over p=0,...,k or an equivalent AP formula is valid.",
+        "possible_foundation_probe": "Ask the learner to list the indices 0 through k and count them before probing the AP formula."
+      },
+      "teaching_objective_ids": ["TO_2022_P1_Q2_2_SIGMA_INDEX_V1"],
+      "diagram_status": "not_required"
+    }
+  }
+}

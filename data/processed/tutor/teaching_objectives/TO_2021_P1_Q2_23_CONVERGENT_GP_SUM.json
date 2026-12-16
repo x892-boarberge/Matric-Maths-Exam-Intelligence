@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2021_P1_Q2_23_CONVERGENT_GP_SUM_V1",
+  "skill_id": "sequences.gp",
+  "question_id": "2021_P1_Q2.3",
+  "trigger_misconception": "M_2021_P1_Q2_INFINITE_SUM_RATIO_OR_CONVERGENCE",
+  "authoring_provenance": "educator_authored_from_question_level_dbe_diagnostic",
+  "authoring_note": "The diagnostic error record has no subquestion reference and describes Question 2 generally. It is used as a probe target only, not as a Q2.3-specific rate.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1385, "year": 2021, "paper": "P1", "question_number": "2", "subquestion_ref": null, "error_class": "arithmetic", "documented_error_summary": "The question-level report describes candidates using an arithmetic difference to obtain r = -9 or using 10/9, despite the convergence requirement -1 < r < 1."},
+  "lesson": {
+    "concept": "An infinite geometric series has a finite sum only when the common ratio satisfies |r| < 1.",
+    "why": "With a = 100 and r = 0.9, the series converges and S_infinity = 100/(1 - 0.9) = 1,000.",
+    "example": {"problem": "Find the sum to infinity of 8 + 4 + 2 + ... . Illustrative probe, not an official examination item.", "work": ["The ratio is r = 1/2 and |r| < 1.", "Use S_infinity = a/(1-r).", "S_infinity = 8/(1/2) = 16."]},
+    "probe": {"problem": "Can the formula S_infinity = a/(1-r) be used when r = 1.2?", "hint": "Check whether the terms approach zero.", "expected": "No. |1.2| > 1, so the terms do not approach zero and the series does not converge to a finite sum."}
+  },
+  "diagnostic_boundary": "This diagnostic row is question-level, not Q2.3-specific. Diagnose a ratio or convergence error only from visible work.",
+  "learner_message": "Before using the infinite-sum formula, confirm that the common ratio has absolute value less than 1."
+}

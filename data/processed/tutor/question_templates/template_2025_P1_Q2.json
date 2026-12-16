@@ -1,130 +1,100 @@
 {
-  "stem": "Given the infinite geometric series: (t + {a}) + (t - {b}) + (t + {c}) + ...",
+  "stem": "",
   "subquestions": [
     {
       "n": "2.1.1",
-      "prompt_template": "Show that t = {t_val}.",
-      "ranges": {
-        "a": [
-          10,
-          12
-        ],
-        "b": [
-          2,
-          3
-        ],
-        "c": [
-          4,
-          6
-        ],
-        "t_val": [
-          -2,
-          -3
-        ]
-      },
+      "question_id": "2025_P1_Q2.1.1",
+      "prompt_template": "Given the infinite geometric series (t + 10) + (t - 2) + (t + 4) + ..., show that t = -2.",
+      "ranges": {},
       "marks": 3,
-      "skill_id": "sequences.gp",
-      "expected_fn": "t = {t_val}",
+      "skill_id": "sequences.gp.ratio",
+      "expected_fn": "t = -2",
       "steps": [
-        "For a geometric series, the ratio of consecutive terms is constant.",
-        "(t - {b}) / (t + {a}) = (t + {c}) / (t - {b})",
-        "Cross-multiply and solve for t.",
-        "t = {t_val}"
+        "Equate consecutive ratios: (t-2)/(t+10)=(t+4)/(t-2).",
+        "Cross-multiply to obtain (t-2)^2=(t+4)(t+10).",
+        "Solve to get t=-2."
       ]
     },
     {
       "n": "2.1.2",
-      "prompt_template": "Calculate the value of T_25. Write in the form T_n = b^x.",
-      "ranges": {
-        "shift": [
-          -1,
-          1,
-          2,
-          3,
-          4
-        ]
-      },
+      "question_id": "2025_P1_Q2.1.2",
+      "prompt_template": "Given the infinite geometric series (t + 10) + (t - 2) + (t + 4) + ..., use t = -2 from 2.1.1 to calculate T_25. Write your answer in the form T_n = b^x.",
+      "ranges": {},
       "marks": 3,
-      "skill_id": "sequences.gp",
-      "expected_fn": "T_25 = b^x form",
+      "skill_id": "sequences.gp.term",
+      "expected_fn": "T_25 = (1/2)^21",
       "steps": [
-        "Identify a and r.",
-        "T_n = a*r^(n-1)",
-        "T_25 = a*r^24",
-        "Write in exponential form."
+        "Using t=-2, identify a=8 and r=-1/2.",
+        "Use T_n=ar^(n-1): T_25=8(-1/2)^24.",
+        "Simplify to T_25=2^-21=(1/2)^21."
       ],
       "given_from": [
         "2.1.1"
-      ],
-      "requires_skills": [
-        "sequences.gp"
       ]
     },
     {
       "n": "2.1.3",
-      "prompt_template": "Calculate the sum of the infinite series.",
-      "ranges": {
-        "shift": [
-          -1,
-          1,
-          2,
-          3,
-          4,
-          5
-        ]
-      },
+      "question_id": "2025_P1_Q2.1.3",
+      "prompt_template": "Given the infinite geometric series (t + 10) + (t - 2) + (t + 4) + ..., use t = -2 from 2.1.1 to calculate its sum to infinity.",
+      "ranges": {},
       "marks": 2,
-      "skill_id": "sequences.gp",
-      "expected_fn": "S_inf = a/(1-r)",
+      "skill_id": "sequences.gp.sum_infinity",
+      "expected_fn": "S_inf = 16/3",
       "steps": [
-        "S_inf = a/(1-r) for -1 < r < 1",
-        "Substitute a and r.",
-        "S_inf = ..."
+        "Using t=-2, the series begins 8,-4,2,... and r=-1/2.",
+        "Check |r|<1 before applying S_inf=a/(1-r).",
+        "Substitute to obtain S_inf=8/(1+1/2)=16/3."
       ],
       "given_from": [
-        "2.1.1",
-        "2.1.2"
-      ],
-      "requires_skills": [
-        "sequences.gp"
+        "2.1.1"
       ]
     },
     {
-      "n": "2.2",
-      "prompt_template": "Given sum_(p={k})^117 (4p - 1) = {total}. Calculate k.",
+      "n": "2.2.1",
+      "question_id": "2025_P1_Q2.2.1",
+      "prompt_template": "Given sum_(p=k)^117 (4p - 1) = {total}, write down the difference between T_14 and T_6.",
       "ranges": {
-        "k": [
-          3,
-          5
+        "total": [
+          26675
+        ]
+      },
+      "marks": 2,
+      "skill_id": "sequences.ap.difference",
+      "expected_fn": "T_14 - T_6 = 32",
+      "steps": [
+        "The arithmetic sequence has common difference d=4.",
+        "T_14-T_6=4(14-6)=32."
+      ]
+    },
+    {
+      "n": "2.2.2",
+      "question_id": "2025_P1_Q2.2.2",
+      "prompt_template": "Given sum_(p=k)^117 (4p - 1) = {total}, calculate k.",
+      "ranges": {
+        "k_ans": [
+          21
         ],
         "total": [
-          26675,
-          25000
+          26675
         ]
       },
       "marks": 5,
-      "skill_id": "sequences.ap",
+      "skill_id": "sequences.ap.sum",
       "expected_fn": "k = {k_ans}",
       "steps": [
-        "S_n = n/2[2a + (n-1)d]",
-        "T_p = 4p - 1",
-        "T_1 = 4k - 1, d = 4",
-        "Number of terms = 117 - k + 1",
-        "Set S = {total} and solve for k."
-      ],
-      "given_from": [
-        "2.1.1",
-        "2.1.2",
-        "2.1.3"
-      ],
-      "requires_skills": [
-        "sequences.gp"
+        "Count inclusively: n=117-k+1=118-k.",
+        "The first term is 4k-1 and the last term is 467.",
+        "Substitute into S_n=n/2(first+last).",
+        "Rearrange to 2k^2-3k-819=0.",
+        "Select the valid integer index k=21."
       ]
     }
   ],
   "source": {
     "year": 2025,
     "paper": "P1",
-    "qnum": "2"
+    "qnum": "2",
+    "exam_document": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+    "memo_document": "data/raw/memos/2025_nov_p1_memo_maths.pdf"
   }
 }

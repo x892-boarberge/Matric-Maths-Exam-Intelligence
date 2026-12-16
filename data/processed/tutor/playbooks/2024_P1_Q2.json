@@ -1,0 +1,124 @@
+{
+  "question_id": "2024_P1_Q2",
+  "question_version": "2024-11-P1-Q2-v1",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "paper_file": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "paper_page": 3,
+    "memo_file": "data/raw/memos/2024_nov_p1_memo_maths.pdf",
+    "memo_pages": [4]
+  },
+  "foundation_text": "Arithmetic series sums use S_n; a quadratic sequence has constant second differences.",
+  "acronym_strip": [
+    {"code": "S", "meaning": "S_n is the sum of the first n terms; T_n is one term."},
+    {"code": "ICE", "meaning": "When counting from one included end to another, count both ends."},
+    {"code": "2a", "meaning": "For T_n=an^2+bn+c, the constant second difference equals 2a."}
+  ],
+  "subquestions": {
+    "2.1.1": {
+      "question_id": "2024_P1_Q2.1.1",
+      "skill_id": "sequences.ap.sum",
+      "question_text": "The first term of an arithmetic series is 7. The common difference of this series is 5 and the series contains 20 terms. Calculate the sum of this series.",
+      "paper_reads": "The first term of an arithmetic series is 7. The common difference of this series is 5 and the series contains 20 terms. Calculate the sum of this series.",
+      "variant_question": "An arithmetic series has first term 7, common difference 5, and 20 terms. Calculate its sum.",
+      "expected": "S_20 = 1090",
+      "demonstration": "S_20 = 20/2 [2(7) + (20 - 1)(5)]\nS_20 = 10[14 + 95] = 1090",
+      "memo_marks": [
+        "1 mark for substituting a=7, d=5, n=20 into the arithmetic-series sum formula",
+        "1 mark for S_20=1090"
+      ],
+      "fast_path": "Use S_n = n/2[2a+(n-1)d], then substitute n=20, a=7 and d=5.",
+      "fatal_error": "Possible error to check: calculating T_20, one term, instead of S_20, the total of 20 terms.",
+      "hack": "Write S_n before substituting so the total is not confused with the last term T_n.",
+      "trap": "T_20 is 102, but the question asks for the sum S_20.",
+      "presentation": "Show the sum formula, the substitution, and the final value on separate lines.",
+      "answer_book_layout": [
+        "S_20 = 20/2[2(7)+(20-1)(5)]",
+        "S_20 = 10(109)",
+        "S_20 = 1090"
+      ],
+      "diagram_status": "not_required"
+    },
+    "2.1.2": {
+      "question_id": "2024_P1_Q2.1.2",
+      "skill_id": "sequences.ap.sum",
+      "question_text": "The original arithmetic series is extended to 75 terms. The sum of these 75 terms is 14 400. Using sigma notation, write down an equation for the sum of the terms added to the original series.",
+      "paper_reads": "The original arithmetic series is extended to 75 terms. The sum of these 75 terms is 14 400. Using sigma notation, write down an equation for the sum of the terms added to the original series.",
+      "variant_question": "The original series has T_n=5n+2 and S_20=1090. It is extended to 75 terms and S_75=14400. Write an equation in sigma notation for the added terms.",
+      "expected": "Either sum from n=21 to 75 of (5n+2) = 13310, or sum from k=1 to 55 of (5k+102) = 13310.",
+      "demonstration": "T_n = 7+(n-1)(5) = 5n+2\nS_75-S_20 = 14400-1090 = 13310\nMethod A (original index): sum from n=21 to 75 of (5n+2) = 13310\nMethod B (shifted index): T_{k+20}=5(k+20)+2=5k+102, so sum from k=1 to 55 of (5k+102) = 13310",
+      "memo_marks": [
+        "1 mark for the general term T_n=5n+2",
+        "1 mark for subtracting S_20 from S_75",
+        "1 mark for valid sigma limits and summand using either accepted indexing",
+        "1 mark for 13 310"
+      ],
+      "fast_path": "Find the added total S_75-S_20=13 310. Then write the added terms with either original indices 21 to 75 or shifted indices 1 to 55.",
+      "fatal_error": "Possible error to check: changing the summation index to start at 1 but keeping the original summand 5k+2.",
+      "hack": "If the index is shifted by 20, replace n by k+20 in T_n; this gives 5k+102.",
+      "trap": "Both indexings describe the same 55 added terms. Do not include the original 20 terms again.",
+      "presentation": "Show the difference of sums, then the sigma bounds, summand, and total. Either valid indexing receives credit.",
+      "answer_book_layout": [
+        "T_n = 7+(n-1)5 = 5n+2",
+        "S_75-S_20 = 14400-1090 = 13310",
+        "Method A: sum from n=21 to 75 (5n+2) = 13310",
+        "Method B: sum from k=1 to 55 (5k+102) = 13310"
+      ],
+      "diagram_status": "not_required"
+    },
+    "2.2.1": {
+      "question_id": "2024_P1_Q2.2.1",
+      "skill_id": "sequences.quadratic.difference",
+      "question_text": "The sequence of the first differences of a quadratic pattern is: 1; 3; 5; ... If T_99 of this quadratic pattern is 9 632, calculate the value of T_98.",
+      "paper_reads": "The sequence of the first differences of a quadratic pattern is: 1; 3; 5; ... If T_99 of this quadratic pattern is 9 632, calculate the value of T_98.",
+      "variant_question": "Given first differences 1; 3; 5; ... and T_99=9 632, calculate T_98.",
+      "expected": "T_98 = 9437",
+      "demonstration": "The 98th first difference joins T_98 to T_99.\nD_98 = 2(98)-1 = 195\nT_99-T_98=195, so T_98=9632-195=9437",
+      "memo_marks": [
+        "1 mark for finding the 98th first difference as 195",
+        "1 mark for using T_99-T_98=195",
+        "1 mark for T_98=9437"
+      ],
+      "fast_path": "The difference between T_98 and T_99 is D_98, not D_99.",
+      "fatal_error": "Possible error to check: using the difference after T_99 when stepping back from T_99 to T_98.",
+      "hack": "The first-difference index is the earlier term's position in the pair.",
+      "trap": "Subtract the 98th first difference from T_99.",
+      "presentation": "Write D_98=195 before using T_99-T_98=D_98.",
+      "answer_book_layout": [
+        "D_98 = 2(98)-1 = 195",
+        "T_99-T_98 = 195",
+        "T_98 = 9632-195 = 9437"
+      ],
+      "diagram_status": "not_required"
+    },
+    "2.2.2": {
+      "question_id": "2024_P1_Q2.2.2",
+      "skill_id": "sequences.quadratic.general",
+      "question_text": "If it is further given that the third term of the quadratic pattern is 32, determine the general term, T_n, of the quadratic pattern.",
+      "paper_reads": "The first differences are 1; 3; 5; ... and the third term is 32. Determine the general term T_n.",
+      "variant_question": "For the quadratic pattern with first differences 1; 3; 5; 7; ... and T_3=32, determine T_n.",
+      "expected": "T_n = n^2 - 2n + 29",
+      "demonstration": "First differences: 1; 3; 5; 7. Second differences: 2; 2; 2, so 2a=2 and a=1.\nD_1=3a+b: 1=3(1)+b, so b=-2.\nT_3=9a+3b+c: 32=9-6+c, so c=29.\nT_n=n^2-2n+29",
+      "memo_marks": [
+        "1 mark for identifying the second difference as 2",
+        "1 mark for a=1 using 2a=2",
+        "1 mark for b=-2 using the first difference",
+        "1 mark for c=29 using T_3=32",
+        "1 mark for the general term T_n=n^2-2n+29"
+      ],
+      "fast_path": "Start with T_n=an^2+bn+c. The second difference gives a, the first difference gives b, and T_3 gives c.",
+      "fatal_error": "Possible error to check: setting a equal to the second difference instead of using 2a=2.",
+      "hack": "For a quadratic sequence, second difference = 2a.",
+      "trap": "Use the first difference to find b; do not try to infer b from T_3 alone.",
+      "presentation": "Show the second differences, coefficient equations, and final formula.",
+      "answer_book_layout": [
+        "Second difference = 2, so 2a=2 and a=1",
+        "D_1=3a+b: 1=3(1)+b, so b=-2",
+        "T_3=9a+3b+c: 32=9-6+c, so c=29",
+        "T_n=n^2-2n+29"
+      ],
+      "diagram_status": "not_required"
+    }
+  }
+}

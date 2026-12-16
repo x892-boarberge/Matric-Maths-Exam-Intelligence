@@ -1,4 +1,6 @@
 {
+  "content_state": "draft_formative_only",
+  "assessment_status": "blocked_shared_marking_identity_mismatch",
   "stem": "",
   "subquestions": [
     {
@@ -15,33 +17,35 @@
         ]
       },
       "marks": 4,
-      "skill_id": "finance.compound",
+      "skill_id": "finance.compound.r",
       "expected_fn": "m = 5.78%",
       "steps": [
-        "A = P(1 + i)^n, i = m/400, n = 8.",
-        "13459 = 12000(1 + m/400)^8",
-        "(1 + m/400)^8 = 1.1216",
-        "1 + m/400 = (1.1216)^(1/8) = 1.01444",
-        "m/400 = 0.01444, m = 5.78%."
-      ]
+        "There are 8 quarterly compounding periods in 24 months, and i = m/400 per quarter.",
+        "13 459 = 12 000(1 + m/400)^8.",
+        "(1 + m/400)^8 = 13 459/12 000.",
+        "1 + m/400 = (13 459/12 000)^(1/8).",
+        "m = 400[(13 459/12 000)^(1/8) - 1] ≈ 5.78% p.a."
+      ],
+      "teaching_objective_ids": ["TO_2022_P1_Q6_1_NOMINAL_RATE"]
     },
     {
       "n": "6.2",
-      "prompt_template": "Tino deposits R1 000 at end of each month at 7.5% p.a. compounded monthly for 12 months. Can he buy a R13 000 computer?",
+      "prompt_template": "Tino deposits R1 000 on 31 January 2022, then R1 000 on the last day of every month through 31 December 2022, at 7.5% p.a. compounded monthly. Will the account contain at least R13 000 on 1 January 2023? Justify with an appropriate calculation.",
       "ranges": {},
       "marks": 4,
-      "skill_id": "finance.annuity",
+      "skill_id": "finance.annuity.future",
       "expected_fn": "F = R12 421.22; cannot afford",
       "steps": [
-        "F = x[(1+i)^n - 1]/i, i = 0.075/12, n = 12.",
-        "F = R12 421.22",
-        "12 421.22 < 13 000 so he cannot afford it."
+        "There are 12 end-of-month deposits. Let i = 0.075/12.",
+        "F = 1 000[((1+i)^12 - 1)/i] = R12 421.22 (rounded to cents only at the end).",
+        "R12 421.22 < R13 000, short by R578.78; therefore he does not have enough."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q6_2_ORDINARY_ANNUITY"],
       "given_from": [
         "6.1"
       ],
       "requires_skills": [
-        "finance.compound"
+        "finance.compound.r"
       ]
     },
     {
@@ -49,47 +53,55 @@
       "prompt_template": "Car costs R250 000, 15% deposit, 13% p.a. loan. Calculate loan value.",
       "ranges": {},
       "marks": 1,
-      "skill_id": "finance.loan",
+      "skill_id": "finance.loan.n",
       "expected_fn": "Loan = R212 500",
       "steps": [
-        "Loan = 85% of 250 000 = R212 500."
+        "Deposit = 0.15 × R250 000 = R37 500.",
+        "Loan = R250 000 − R37 500 = R212 500 (equivalently 0.85 × R250 000)."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q6_3_1_LOAN_PRINCIPAL"],
       "given_from": [
         "6.1",
         "6.2"
       ],
       "requires_skills": [
-        "finance.compound",
-        "finance.annuity"
+        "finance.compound.r",
+        "finance.annuity.future"
       ]
     },
     {
       "n": "6.3.2",
-      "prompt_template": "Loan repaid over 6 years, first payment 6 months after loan. Monthly instalment?",
+      "prompt_template": "Thabo buys a R250 000 car with a 15% deposit and borrows the balance at 13% p.a. compounded monthly. The first monthly repayment is made 6 months after the loan is granted, and the loan is repaid over 6 years from the grant date. Calculate the monthly instalment.",
       "ranges": {},
       "marks": 5,
-      "skill_id": "finance.loan",
+      "skill_id": "finance.loan.n",
       "expected_fn": "x = R4 724.96",
       "steps": [
-        "A = 212 500(1 + 0.13/12)^6 (loan accrues 6 months before first payment)",
-        "Then P = x[1 - (1+i)^(-n)]/i with n = 67 payments.",
-        "Solve for x."
+        "There are 67 monthly payments from month 6 through month 72 inclusive. Let i = 0.13/12.",
+        "Move the loan forward 5 months to the date one month before the first repayment: A = 212 500(1+i)^5 = R224 262.53.",
+        "Use the present value of an ordinary annuity: 224 262.53 = x[1 - (1+i)^(-67)]/i.",
+        "x = 224 262.53i/[1 - (1+i)^(-67)] = R4 724.96 per month (round the final payment amount to cents)."
       ],
+      "teaching_objective_ids": ["TO_2022_P1_Q6_3_2_DEFERRED_REPAYMENT"],
       "given_from": [
         "6.1",
         "6.2",
         "6.3.1"
       ],
       "requires_skills": [
-        "finance.compound",
-        "finance.annuity",
-        "finance.loan"
+        "finance.compound.r",
+        "finance.annuity.future",
+        "finance.loan.n"
       ]
     }
   ],
   "source": {
     "year": 2022,
     "paper": "P1",
-    "qnum": "6"
+    "qnum": "6",
+    "exam_page": 7,
+    "memo_pages": [14, 15],
+    "exam_sha256": "4ACCF6359531A294ED93EFD23B6190FD857928CB86FA290543EFD4380C3551BC",
+    "memo_sha256": "CEEF63FFDD41E709990DF8B81FCAFB4893745A5E7E9F2CA56516D4C72F70AE2A"
   }
 }

@@ -41,6 +41,13 @@ for r in rows:
         continue
 
     ev = json.loads(r["evidence_json"])
+    metadata = ev.get("_methodmarker") or {}
+    provenance = metadata.get("source_provenance", "unknown")
+    print(f"  PROVENANCE {provenance}")
+    if not any(key in ev for key in ("raw", "interpretation", "diagnosis", "decision")):
+        print("  <<provenance recorded; structured grader evidence unavailable>>")
+        continue
+
     raw    = ev.get("raw") or {}
     interp = ev.get("interpretation")
     diag   = ev.get("diagnosis")

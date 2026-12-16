@@ -1,0 +1,42 @@
+{
+  "question_id": "2024_P1_Q10",
+  "question_version": "2024-11-P1-Q10-v1",
+  "source": {"year": 2024, "paper": "P1", "exam_page": 8, "memo_page": 16, "paper_file": "data/raw/exams/2024_nov_p1_exam_maths.pdf", "memo_file": "data/raw/memos/2024_nov_p1_memo_maths.pdf"},
+  "foundation_text": "The given function s'(t) is the cyclist's speed. To maximize speed, differentiate the speed function. To find distance, integrate speed from the departure time to the stopping time and use s(0)=0.",
+  "subquestions": {
+    "10.1": {
+      "question_id": "2024_P1_Q10.1", "skill_id": "calculus.optimisation.max",
+      "question_text": "The cyclist's speed is s'(t)=-3t^2+18t km/h. Calculate the maximum speed.",
+      "paper_reads": "Calculate the maximum speed that the cyclist reached on this ride.",
+      "variant_question": "Find the maximum value of the given speed function.",
+      "expected": "t=3 h; maximum speed=27 km/h",
+      "demonstration": "Differentiate the speed: -6t+18=0.\nThus t=3 h, the vertex time.\ns'(3)=-3(3)^2+18(3)=27 km/h.",
+      "memo_marks": ["1 mark for differentiating speed and setting its derivative to zero", "1 mark for t=3", "1 mark for maximum speed 27 km/h"],
+      "fast_path": "The speed parabola opens downward; its vertex occurs at t=3 h and its height is 27 km/h.",
+      "fatal_error": "Do not set speed equal to zero to find its maximum; that finds departure and stopping times.",
+      "hack": "Differentiate the speed function, solve for the stationary time, then substitute that time into s'(t).",
+      "trap": "The provided s'(t) is already speed; s''(t) locates the speed maximum.",
+      "presentation": "Show the stationary-time equation and state the speed with km/h units.",
+      "answer_book_layout": ["-6t+18=0", "t=3", "s'(3)=27 km/h"],
+      "diagram_status": "not_required",
+      "teaching_objective_ids": ["TO_2024_P1_Q10_1_MAX_SPEED"]
+    },
+    "10.2": {
+      "question_id": "2024_P1_Q10.2", "skill_id": "calculus.optimisation.model",
+      "question_text": "Given speed s'(t)=-3t^2+18t, find the distance from town P at t=0 to town T when the cyclist stops at t=6.",
+      "paper_reads": "Calculate the distance between town P and town T.",
+      "variant_question": "Integrate the given speed from departure until the later time at which the speed is zero.",
+      "expected": "s(t)=-t^3+9t^2; distance=108 km",
+      "demonstration": "Set speed to zero: -3t(t-6)=0, so the ride ends at t=6.\nSince s'(t)=-3t^2+18t, integrate: s(t)=-t^3+9t^2+C.\nAt departure s(0)=0, so C=0.\nThe distance is s(6)=-(6)^3+9(6)^2=108 km.",
+      "memo_marks": ["1 mark for factoring speed to find the later time", "1 mark for the time values", "1 mark for integration coefficients", "1 mark for substitution", "1 mark for 108 km"],
+      "fast_path": "Integrate speed over the trip interval [0,6]; the initial distance is zero.",
+      "fatal_error": "Do not report 27 km/h or multiply maximum speed by time; distance is the accumulated speed.",
+      "hack": "Find both zero-speed times, use the later one, integrate s'(t), and evaluate the change in s.",
+      "trap": "The root t=0 marks departure; the destination is the later root t=6.",
+      "presentation": "Show the stopping time, antiderivative, initial condition and final distance in km.",
+      "answer_book_layout": ["-3t(t-6)=0; t=0 or 6", "s(t)=-t^3+9t^2+C", "s(0)=0 gives C=0", "s(6)=108 km"],
+      "diagram_status": "not_required",
+      "teaching_objective_ids": ["TO_2024_P1_Q10_2_DISTANCE_FROM_SPEED"]
+    }
+  }
+}

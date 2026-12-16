@@ -1,0 +1,39 @@
+{
+  "objective_id": "TO_2025_P1_Q4_3_INVERSE_BASE_V1",
+  "skill_id": "functions.log.inverse",
+  "question_id": "2025_P1_Q4.3",
+  "trigger_misconception": "M_INVERSE_WRONG_BASE",
+  "authoring_provenance": "educator_authored_hypothesis",
+  "authoring_note": "The DBE report records difficulty writing the inverse equation after swapping x and y. This specific exponent-sign pattern is an educator-authored, working-dependent hypothesis, not a DBE-named root cause.",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2025,
+    "paper": "P1",
+    "question_number": "4",
+    "subquestion_ref": "4.3",
+    "source_section": "errors",
+    "error_class": "procedural",
+    "page_reference_status": "not_recorded_in_v9_row",
+    "documented_error_summary": "Candidates could swap x and y but some could not write the inverse equation correctly."
+  },
+  "lesson": {
+    "concept": "For f(x) = log_a(x), the inverse is y = a^x. First swap x and y, then change logarithmic form to exponential form.",
+    "why": "A logarithm asks for the exponent. After the swap, x is the exponent that produces y from the original base.",
+    "example": {
+      "problem": "Find the inverse of f(x) = log base 1/3 of x.",
+      "work": [
+        "y = log_(1/3)(x)",
+        "Swap x and y: x = log_(1/3)(y)",
+        "Write in exponential form: (1/3)^x = y",
+        "Therefore y = (1/3)^x."
+      ]
+    },
+    "probe": {
+      "problem": "Find the inverse of f(x) = log base 1/5 of x.",
+      "hint": "Swap x and y, then ask what power of 1/5 gives y.",
+      "expected": "y = (1/5)^x"
+    }
+  },
+  "learner_message": "Your written exponent sign changes the inverse. Swap x and y, then convert x = log_(1/3)(y) to (1/3)^x = y."
+}

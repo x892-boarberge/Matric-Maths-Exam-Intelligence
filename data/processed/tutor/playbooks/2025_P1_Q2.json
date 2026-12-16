@@ -1,138 +1,181 @@
 {
   "question_id": "2025_P1_Q2",
-  "foundation_text": "Seats and Piggy Banks: Sn is the total, Tn is the single seat. GAPS rule, ICE rule, OMS rule.",
+  "total_marks": 15,
+  "source": {
+    "year": 2025,
+    "paper": "P1",
+    "exam_file": "data/raw/exams/2025_nov_p1_exam_maths.pdf",
+    "exam_sha256": "48F257790CA4400CB9FBA5BBAAF9955DEEB1DFF268F72DA80E8E339CD8E95684",
+    "exam_printed_page": 3,
+    "memo_file": "data/raw/memos/2025_nov_p1_memo_maths.pdf",
+    "memo_printed_pages": [5, 6],
+    "memo_sha256": "3CE14CA7F0866F4033906D5A569FF9E039859F020C69A5ADFBC66D5B18110E39",
+    "memo_question": "Q2",
+    "mark_rows": "data/processed/memo_step_marks/memo_step_marks_2025_P1.csv",
+    "answer_rows": "data/processed/memo_answers/memo_answers_2025_P1.csv"
+  },
+  "foundation_text": "T_n names one term; S_n names a sum. Question 2.1 is geometric, so compare consecutive ratios. Question 2.2 has T_p=4p-1, an arithmetic sequence with common difference 4.",
+  "diagnostic_note": "An empty or incomplete response is missing evidence. Do not infer a misconception unless the learner's visible work supports it.",
   "acronym_strip": [
     {
-      "code": "GAPS",
-      "meaning": "Steps between seats = n \u2212 1"
+      "code": "T_n",
+      "meaning": "One term of a sequence."
     },
     {
-      "code": "ICE",
-      "meaning": "Include both ends under sigma"
+      "code": "S_n",
+      "meaning": "The sum of n terms."
     },
     {
-      "code": "BRAKE",
-      "meaning": "S_inf check -1 < r < 1"
+      "code": "AP / GP",
+      "meaning": "An arithmetic sequence has a constant difference; a geometric sequence has a constant ratio."
+    },
+    {
+      "code": "Inclusive count",
+      "meaning": "For integer indices from lower to upper, the count is upper - lower + 1."
     }
   ],
   "subquestions": {
     "2.1.1": {
-      "variant_question": "Show that x = 7 for the series (x+5) + (x-1) + (x-4) + ...",
-      "demonstration": "1. T2/T1 = T3/T2.\n2. (x-1)/(x+5) = (x-4)/(x-1).\n3. Cross multiply: (x-1)^2 = (x-4)(x+5).\n4. x^2 - 2x + 1 = x^2 + x - 20.\n5. -3x = -21 -> x = 7.",
+      "question_id": "2025_P1_Q2.1.1",
+      "skill_id": "sequences.gp.ratio",
+      "question_text": "Given the infinite geometric series (t+10)+(t-2)+(t+4)+..., show that t=-2.",
+      "variant_question": "Given the infinite geometric series (t+10)+(t-2)+(t+4)+..., show that t=-2.",
+      "expected_answer": "t=-2",
+      "demonstration": "Let T_1=t+10, T_2=t-2 and T_3=t+4. For a geometric series, consecutive ratios are equal: (t-2)/(t+10)=(t+4)/(t-2). Cross-multiply: (t-2)^2=(t+4)(t+10). Expand: t^2-4t+4=t^2+14t+40, so -18t=36 and t=-2. Check: the terms are 8,-4,2 and both consecutive ratios are -1/2.",
       "memo_marks": [
-        "1 mark for ratio equation",
-        "1 mark for cross multiplying",
-        "1 mark for x=7"
+        "3 marks total: 1 for equating the consecutive ratios, 1 for the cross-multiplication step, and 1 for t=-2."
       ],
-      "fast_path": "Set up T2/T1 = T3/T2 and cross-multiply. Don't overcomplicate it.",
-      "fatal_error": "DBE says: Candidates jump to the answer x=7 without showing the cross-multiplication. The working is the mark.",
+      "fast_path": "Set the first ratio equal to the second: (t-2)/(t+10)=(t+4)/(t-2), then solve.",
+      "fatal_error": "The DBE diagnostic records candidates treating this stated geometric series as arithmetic by equating differences. That observed work does not establish the learner's underlying reason.",
       "answer_book_layout": [
-        "For a geometric series, T2/T1 = T3/T2",
-        "(x - 1) / (x + 5) = (x - 4) / (x - 1)",
-        "(x - 1)\u00b2 = (x - 4)(x + 5)",
-        "x\u00b2 - 2x + 1 = x\u00b2 + x - 20",
-        "-3x = -21",
-        "x = 7",
-        "_________________________",
-        "Final Answer: x = 7"
+        "(t-2)/(t+10)=(t+4)/(t-2)",
+        "(t-2)^2=(t+4)(t+10)",
+        "t^2-4t+4=t^2+14t+40",
+        "-18t=36",
+        "t=-2; terms 8,-4,2 have common ratio -1/2"
       ],
-      "hack": "For a geometric series, the ratio between consecutive terms is constant.",
-      "trap": "You must show the cross-multiplication.",
-      "presentation": "Write down T2/T1 = T3/T2 as your first line."
+      "hack": "For a geometric sequence, divide a term by the preceding term to get the common ratio.",
+      "trap": "Do not use equal differences to test a geometric sequence.",
+      "presentation": "Show the ratio equation, the algebra used to solve it, and the value of t.",
+      "missing_work_policy": "Missing work is missing evidence, not a diagnosed misconception.",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q2_211_GP_RATIO_V1"
+      ],
+      "diagram_status": "not_required"
     },
     "2.1.2": {
-      "variant_question": "Calculate T15 for 4, -2, 1 ... in the form b^x.",
-      "demonstration": "1. r = -1/2. a = 4.\n2. Tn = a*r^(n-1).\n3. T15 = 4*(-1/2)^14.\n4. T15 = 2^2 * 2^-14 = 2^-12.",
+      "question_id": "2025_P1_Q2.1.2",
+      "skill_id": "sequences.gp.term",
+      "question_text": "Using the series in 2.1 and t=-2, calculate T_25 and write the answer in the form b^x.",
+      "variant_question": "For the infinite geometric series (t+10)+(t-2)+(t+4)+..., use t=-2 to calculate T_25 and write the answer in the form b^x.",
+      "expected_answer": "T_25=(1/2)^21",
+      "demonstration": "From t=-2, the terms begin 8,-4,2,..., so a=8 and r=-1/2. Use T_n=ar^(n-1): T_25=8(-1/2)^24. Since 24 is even, this is 2^3/2^24=2^-21=(1/2)^21.",
       "memo_marks": [
-        "1 mark for r",
-        "1 mark for substituting",
-        "1 mark for exponent laws"
+        "Official method A (3 marks): 1 for stating a=8 and r=-1/2, 1 for substituting into T_n=ar^(n-1), and 1 for an accepted exponential answer.",
+        "Official method B (3 marks): 2 for identifying a and r and substituting into T_n, and 1 for an accepted equivalent exponential answer.",
+        "Methods A and B are alternatives; do not add their marks together."
       ],
-      "fast_path": "Use your exponent laws. (1/2)^14 becomes 2^-14.",
-      "fatal_error": "DBE says: Candidates write r^15 instead of r^14. Remember GAPS: the power is one less than the seat number.",
+      "fast_path": "Use the exponent n-1: for T_25 the exponent is 24. Then simplify the power of 2.",
+      "fatal_error": "The off-by-one exponent is an educator-authored teaching hypothesis for this item, not a separately linked DBE error row. If no working is shown, ask which term formula the learner used before drawing a conclusion.",
       "answer_book_layout": [
-        "r = T2 / T1 = -2 / 4 = -1/2",
-        "Tn = a * r^(n-1)",
-        "T15 = 4 * (-1/2)^(15-1)",
-        "T15 = 4 * (-1/2)^14",
-        "T15 = 2\u00b2 * 2^-14",
-        "_________________________",
-        "Final Answer: T15 = 2^-12"
+        "a=8; r=-1/2",
+        "T_n=ar^(n-1)",
+        "T_25=8(-1/2)^24",
+        "T_25=2^3/2^24=2^-21=(1/2)^21"
       ],
-      "hack": "The power is always one less than the seat number. GAPS.",
-      "trap": "Don't forget the negative sign on the ratio if it alternates.",
-      "presentation": "Show the substitution Tn = a*r^(n-1) before simplifying."
+      "hack": "The term formula uses n-1, so T_25 has exponent 24.",
+      "trap": "The exponent is even, so T_25 is positive; do not use exponent 25.",
+      "presentation": "Show a, r, the n-1 substitution, and the exponential form requested.",
+      "missing_work_policy": "Missing work is missing evidence, not a diagnosed misconception.",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q2_1_2_TERM_EXPONENT_V1"
+      ],
+      "diagram_status": "not_required"
     },
     "2.1.3": {
-      "variant_question": "Calculate S_inf for 4, -2, 1 ...",
-      "demonstration": "1. r = -1/2. Check: -1 < -1/2 < 1.\n2. S_inf = a/(1-r).\n3. S_inf = 4 / (1 - (-1/2)) = 4 / (1.5) = 8/3.",
+      "question_id": "2025_P1_Q2.1.3",
+      "skill_id": "sequences.gp.sum_infinity",
+      "question_text": "Calculate the sum of the infinite series from 2.1.",
+      "variant_question": "Calculate the sum of the infinite series 8,-4,2,-1,... .",
+      "expected_answer": "S_inf=16/3",
+      "demonstration": "The series is 8-4+2-1+..., with a=8 and r=-1/2. Check convergence: |r|=1/2<1, so the infinite sum exists. Then S_inf=a/(1-r)=8/(1-(-1/2))=8/(3/2)=16/3.",
       "memo_marks": [
-        "1 mark for brake check",
-        "1 mark for formula",
-        "1 mark for answer"
+        "2 marks total: 1 for substituting into the infinite-sum formula, and 1 for S_inf=16/3.",
+        "The convergence condition is mathematically required before using the formula; it is not a separate mark in the recorded Q2.1.3 mark rows."
       ],
-      "fast_path": "Write the brake check first. It's a free mark.",
-      "fatal_error": "DBE says: Candidates use the S_inf formula without checking if -1 < r < 1. You must write the brake check down.",
+      "fast_path": "First verify |r|<1; only then use S_inf=a/(1-r). Here that gives 8/(1+1/2)=16/3.",
+      "fatal_error": "The DBE diagnostic records use of a ratio outside the convergence interval and use of a finite-sum formula for an infinite series. Diagnose only when that working is visible; a missing response gives no evidence of either error.",
       "answer_book_layout": [
-        "r = -1/2",
-        "Check: -1 < -1/2 < 1 (converges)",
-        "S_\u221e = a / (1 - r)",
-        "S_\u221e = 4 / (1 - (-1/2))",
-        "S_\u221e = 4 / (3/2)",
-        "S_\u221e = 4 * 2/3 = 8/3",
-        "_________________________",
-        "Final Answer: S_\u221e = 8/3"
+        "a=8; r=-1/2",
+        "|r|=1/2<1, so the infinite sum converges",
+        "S_inf=a/(1-r)=8/(1-(-1/2))",
+        "S_inf=8/(3/2)=16/3"
       ],
-      "hack": "Before you use S_inf, do the Brake Check.",
-      "trap": "If you don't write the brake check, you lose a mark.",
-      "presentation": "Writing down -1 < r < 1 is a mark on its own."
+      "hack": "For a geometric series, check |r|<1 before using the sum-to-infinity formula.",
+      "trap": "Do not use the finite-sum formula for an infinite series, and do not claim convergence when |r| is at least 1.",
+      "presentation": "Show the common ratio, convergence check, formula, substitution, and final sum. The convergence check is part of sound reasoning, not an extra memo mark.",
+      "missing_work_policy": "Missing work is missing evidence, not a diagnosed misconception.",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q2_213_INFINITY_V1"
+      ],
+      "diagram_status": "not_required"
     },
     "2.2.1": {
-      "variant_question": "Given T_p = 4p - 1, write down the difference between T_14 and T_6.",
-      "demonstration": "1. d = 4 (coefficient of p).\n2. Difference = (14 - 6)*d.\n3. 8 * 4 = 32.",
+      "question_id": "2025_P1_Q2.2.1",
+      "skill_id": "sequences.ap.difference",
+      "question_text": "Using T_p=4p-1 from 2.2, write down the difference between T_14 and T_6.",
+      "variant_question": "Using the term rule T_p=4p-1, write down the difference T_14-T_6.",
+      "expected_answer": "T_14-T_6=32",
+      "demonstration": "The common difference is d=4. T_14-T_6=(4(14)-1)-(4(6)-1)=55-23=32. Equivalently, there are 14-6=8 steps, so the difference is 8(4)=32.",
       "memo_marks": [
-        "1 mark for d=4",
-        "1 mark for 32"
+        "2 marks total: 1 for calculating T_14-T_6=4(14-6) (or an equivalent calculation), and 1 for the answer 32."
       ],
-      "fast_path": "The coefficient of p is your d. Just multiply the difference in seats by d.",
-      "fatal_error": "DBE says: Candidates calculate T14 and T6 manually and make arithmetic errors. Use (14-6)*d.",
+      "fast_path": "The requested difference spans 8 steps of size 4, so T_14-T_6=8(4)=32.",
+      "fatal_error": "The DBE diagnostic records candidates giving the common difference d=4 instead of the requested difference between T_14 and T_6. An answer of 4 alone does not show why they made that choice.",
       "answer_book_layout": [
-        "d = 4",
-        "Difference = (14 - 6) * d",
-        "Difference = 8 * 4",
-        "_________________________",
-        "Final Answer: 32"
+        "d=4",
+        "T_14-T_6=4(14-6)",
+        "T_14-T_6=32"
       ],
-      "hack": "The coefficient of p is your common difference d.",
-      "trap": "Do not waste time calculating T6 and T14 manually.",
-      "presentation": "Write down (14 - 6) * d."
+      "hack": "The common difference is 4 per index step; count the 8 steps from term 6 to term 14.",
+      "trap": "The question asks for T_14-T_6, not for the common difference alone.",
+      "presentation": "Label both the term difference and the final value so they cannot be confused with d.",
+      "missing_work_policy": "Missing work is missing evidence, not a diagnosed misconception.",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q2_221_TERM_DIFFERENCE_V1"
+      ],
+      "diagram_status": "not_required"
     },
     "2.2.2": {
-      "variant_question": "Given sum from p=k to 117 of (4p - 1) = 26675, calculate k.",
-      "demonstration": "1. First term (p=k): 4k-1. Last term: 467.\n2. Number of terms: 118-k.\n3. Sum = (118-k)/2 * (4k - 1 + 467) = 26675.\n4. Solve for k.",
+      "question_id": "2025_P1_Q2.2.2",
+      "skill_id": "sequences.ap.sum",
+      "question_text": "Given sum from p=k to 117 of (4p-1)=26675, calculate k.",
+      "variant_question": "Given sum from p=k to 117 of (4p-1)=26675, calculate k.",
+      "expected_answer": "k=21",
+      "demonstration": "Method A: The inclusive number of terms is n=117-k+1=118-k. The first term is 4k-1 and the last is 4(117)-1=467. Substitute into S_n=n/2(first+last): 26675=(118-k)/2[(4k-1)+467]. Rearranging gives 2k^2-3k-819=0. Factor: (2k+39)(k-21)=0. The roots are k=21 and k=-39/2. Since k is an integer index, k=-39/2 is invalid; therefore k=21. Check: n=97, first term 83, last term 467, and S_97=97/2(83+467)=26675.\n\nMethod C: Write T_p=4p-1=3+4(p-1). The sum from p=1 to 117 is S_117=117/2[2(3)+116(4)]=27495. Therefore S_(k-1)=27495-26675=820. Use 820=(k-1)/2[2(3)+4(k-2)], which reduces to 2k^2-3k-819=0 and the valid integer index k=21.",
       "memo_marks": [
-        "1 mark for first/last term",
-        "1 mark for n",
-        "1 mark for sum formula",
-        "2 marks for solving"
+        "Official method A (5 marks): 1 for n=118-k, 1 for the last term 467, 1 for substitution into the arithmetic-sum formula, 1 for 2k^2-3k-819=0, and 1 for the selected answer k=21.",
+        "Official method C (5 marks): 1 for S_117=27 495, 1 for S_(k-1)=820, 1 for the prefix-sum formula, 1 for the quadratic equation, and 1 for the selected answer k=21. Methods A and C are alternatives, not cumulative."
       ],
-      "fast_path": "Use ICE. Number of terms is (117 - k) + 1 = 118 - k.",
-      "fatal_error": "DBE says: Candidates use 117 - k for the number of terms. You must use ICE: (Top - Bottom) + 1.",
+      "fast_path": "Count both limits, use the AP sum formula, solve the resulting quadratic, then keep the integer index root.",
+      "fatal_error": "The DBE diagnostic records the inclusive-count error 117-k instead of 118-k. Check the learner's written count before attributing that error; an incorrect k alone does not identify the cause.",
       "answer_book_layout": [
-        "First term (p=k): 4k - 1",
-        "Last term (p=117): 4(117) - 1 = 467",
-        "Number of terms: (117 - k) + 1 = 118 - k",
-        "",
-        "Sn = n/2 (a + l)",
-        "26675 = (118 - k)/2 * (4k - 1 + 467)",
-        "53350 = (118 - k)(4k + 466)",
-        "...solve quadratic...",
-        "_________________________",
-        "Final Answer: k = 21"
+        "n=117-k+1=118-k",
+        "First term=4k-1; last term=4(117)-1=467",
+        "26675=(118-k)/2[(4k-1)+467]",
+        "2k^2-3k-819=0",
+        "(2k+39)(k-21)=0",
+        "k=21 or k=-39/2; k must be an integer index, so k=21",
+        "Check: 97/2(83+467)=26675"
       ],
-      "hack": "Sigma is a recipe card. Use ICE: Include Count Ends.",
-      "trap": "If you just do 117 - k for the number of terms, you will get the wrong answer.",
-      "presentation": "Write down n, first term, last term clearly."
+      "hack": "From p=k through p=117, count 117-k+1 included indices. Then check which quadratic root is a valid index.",
+      "trap": "Do not drop the +1 in the term count. The term 4k-1 is the first term only for Method A; Method C starts its full prefix at p=1.",
+      "presentation": "State the inclusive term count, first and last terms, sum equation, quadratic, and valid index root.",
+      "missing_work_policy": "Missing work is missing evidence, not a diagnosed misconception.",
+      "teaching_objective_ids": [
+        "TO_2025_P1_Q2_222_SIGMA_COUNT_V1"
+      ],
+      "diagram_status": "not_required"
     }
   }
 }

@@ -1,0 +1,654 @@
+{
+    "question_id":  "2024_P2_Q11",
+    "question_version":  "2024-11-P2-Q11-v1",
+    "source":  {
+                   "year":  2024,
+                   "paper":  "P2",
+                   "exam_document":  "data/raw/exams/2024_nov_p2_exam_maths.pdf",
+                   "exam_printed_page":  13,
+                   "memo_document":  "data/raw/memos/2024_nov_p2_memo_maths.pdf",
+                   "memo_printed_pages":  [
+                                              23,
+                                              24,
+                                              25
+                                          ],
+                   "source_page_visual":  "data/processed/diagrams/verify/template_2024_P2_Q11.png",
+                   "extracted_exam_text":  "data/processed/extracted_text/NSC_Mathematics_2024_Nov_P2_exam.txt",
+                   "extracted_memo_text":  "data/processed/extracted_text/NSC_Mathematics_2024_Nov_P2_memo.txt",
+                   "diagnostic_dataset":  "data/processed/diagnostics/diagnostic_errors_v9.csv",
+                   "diagnostic_page_reference_status":  "Processed rows do not record printed page numbers or stable row IDs."
+               },
+    "source_question_text":  "A, B, G and F lie on the larger circle. The smaller circle touches the larger circle internally at A. EA is a common tangent at A. EBCF is tangent to the smaller circle at C. AC is produced to G. AF meets the smaller circle again at D. AB, CD and GF are drawn. 11.1 If angle EAG=x, determine with reasons FOUR other angles equal to x (6). 11.2 Prove AG.AD=AC.AF (4). 11.3 Prove triangle AGF~triangle ABC (4). 11.4 Prove GF^2=(BC.FC.AF)/AD (6).",
+    "total_marks":  20,
+    "subquestion_marks":  {
+                              "11.1":  6,
+                              "11.2":  4,
+                              "11.3":  4,
+                              "11.4":  6
+                          },
+    "visual_source_review":  {
+                                 "source_image":  "data/processed/diagrams/verify/template_2024_P2_Q11.png",
+                                 "status":  "VISUALLY_REVIEWED_READ_ONLY_SOURCE_PAGE",
+                                 "printed_page":  13,
+                                 "incidence_claims_confirmed":  [
+                                                                    "A,B,G,F lie on the larger circle.",
+                                                                    "The smaller circle is internally tangent at A.",
+                                                                    "EA is the common tangent at A.",
+                                                                    "E,B,C,F are collinear and the line is tangent to the smaller circle at C.",
+                                                                    "A,C,G are collinear; AC is produced to G.",
+                                                                    "A,D,F are collinear and AF meets the smaller circle at D.",
+                                                                    "AB,CD,GF are drawn."
+                                                                ],
+                                 "angle_label_key":  {
+                                                         "D1":  "angle CDA",
+                                                         "C1":  "angle BCA",
+                                                         "C4":  "angle FCG",
+                                                         "A2":  "angle BAC",
+                                                         "A3":  "angle CAF",
+                                                         "B2":  "angle ABC"
+                                                     },
+                                 "scale_policy":  "No numeric length or angle is inferred from the drawing. The proofs use stated incidences and Euclidean theorems.",
+                                 "note":  "The read-only scan of printed page 13 is source authority; the generated diagram specification is not treated as measurement evidence.",
+                                 "complete_angle_label_key":  {
+                                                                  "F1":  "angle AFC",
+                                                                  "B1":  "angle EBA",
+                                                                  "F2":  "angle CFG",
+                                                                  "C4":  "angle FCG",
+                                                                  "C3":  "angle DCF",
+                                                                  "B2":  "angle ABC",
+                                                                  "A1":  "angle EAB",
+                                                                  "C2":  "angle ACD",
+                                                                  "D2":  "angle FDC",
+                                                                  "C1":  "angle BCA",
+                                                                  "D1":  "angle CDA",
+                                                                  "A3":  "angle CAF",
+                                                                  "A2":  "angle BAC"
+                                                              }
+                             },
+    "independently_verified_mathematics":  {
+                                               "11.1":  "Tangent-chord at A on the inner circle gives D1=x; at C gives C1=D1; vertical opposites give C4=C1; tangent-chord at A on the outer circle gives AFG=x. The official alternative uses EA=EC and isosceles EAC.",
+                                               "11.2":  "D1=AFG from 11.1 proves DC||FG by the converse angle theorem. Proportionality gives AD/AF=AC/AG and hence AG*AD=AC*AF. The memo also accepts ACD~AGF.",
+                                               "11.3":  "AGF angle at G equals ABC by same-segment on chord AF; AFG=ACB follows from 11.1; remaining angles A3=A2 follow from angle sums. Thus AGF~ABC in that order.",
+                                               "11.4":  "GF/BC=AF/AC and AC/GF=AD/FC imply GF=BC*AF*FC/(AD*GF), hence GF^2=BC*FC*AF/AD. The memo alternative multiplies two GF expressions and uses FCD~FAC."
+                                           },
+    "shared_row_integration_status":  {
+                                          "11.1":  "Shared answer row records 5 vs official 6; shared proof rows total 4 vs official 6.",
+                                          "11.2":  "Shared proof rows total 3 vs official 4; answer row is 4.",
+                                          "11.3":  "Shared answer and proof rows total 4.",
+                                          "11.4":  "Shared answer and proof rows total 6.",
+                                          "status":  "Pools remain draft-only pending P2 completion-ledger approval. This package does not change templates, shared CSVs, graders or activation files."
+                                      },
+    "subquestions":  {
+                         "11.1":  {
+                                      "question_id":  "2024_P2_Q11.1",
+                                      "skill_id":  "euclidean.tangent_chord",
+                                      "marks":  6,
+                                      "question_text":  "If angle EAG=x, determine with reasons FOUR other angles equal to x.",
+                                      "expected":  "angle CDA (D1)=x; angle BCA (C1)=x; angle FCG (C4)=x; angle AFG=x.",
+                                      "demonstration":  [
+                                                            "Given angle EAG=x. Since AC and AG are the same ray, EAG is the angle between tangent EA and chord AC of the smaller circle.",
+                                                            "By tangent-chord theorem on the smaller circle, D1=angle CDA=EAG=x.",
+                                                            "The tangent at C and chord CA give C1=angle BCA=D1=x by tangent-chord theorem.",
+                                                            "Lines B-C-F and A-C-G intersect at C, so C4=angle FCG=C1=x by vertically opposite angles.",
+                                                            "EA is tangent to the larger circle at A and AG is a chord; tangent-chord theorem gives angle AFG=EAG=x."
+                                                        ],
+                                      "official_methods":  [
+                                                               {
+                                                                   "method_id":  "A_tangent_chord_chain",
+                                                                   "status":  "official_memo_method",
+                                                                   "method_total_marks":  6,
+                                                                   "steps":  [
+                                                                                 {
+                                                                                     "statement":  "D1=EAG=x",
+                                                                                     "reason":  "tangent-chord theorem, smaller circle",
+                                                                                     "marks":  [
+                                                                                                   {
+                                                                                                       "type":  "S",
+                                                                                                       "count":  1
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "type":  "R",
+                                                                                                       "count":  1
+                                                                                                   }
+                                                                                               ]
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "C1=D1=x",
+                                                                                     "reason":  "tangent-chord theorem, smaller circle",
+                                                                                     "marks":  [
+                                                                                                   {
+                                                                                                       "type":  "S",
+                                                                                                       "count":  1
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "type":  "R",
+                                                                                                       "count":  1
+                                                                                                   }
+                                                                                               ]
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "C4=C1=x",
+                                                                                     "reason":  "vertically opposite angles",
+                                                                                     "marks":  [
+                                                                                                   {
+                                                                                                       "type":  "S/R",
+                                                                                                       "count":  1
+                                                                                                   }
+                                                                                               ]
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "AFG=EAG=x",
+                                                                                     "reason":  "tangent-chord theorem, larger circle",
+                                                                                     "marks":  [
+                                                                                                   {
+                                                                                                       "type":  "S",
+                                                                                                       "count":  1
+                                                                                                   }
+                                                                                               ]
+                                                                                 }
+                                                                             ]
+                                                               },
+                                                               {
+                                                                   "method_id":  "B_equal_tangents_from_E",
+                                                                   "status":  "official_memo_alternative",
+                                                                   "method_total_marks":  6,
+                                                                   "steps":  [
+                                                                                 {
+                                                                                     "statement":  "EA=EC",
+                                                                                     "reason":  "tangents from common external point E",
+                                                                                     "marks":  [
+                                                                                                   {
+                                                                                                       "type":  "S/R",
+                                                                                                       "count":  1
+                                                                                                   }
+                                                                                               ]
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "C1=EAG=x",
+                                                                                     "reason":  "base angles opposite equal sides in isosceles triangle EAC",
+                                                                                     "marks":  [
+                                                                                                   {
+                                                                                                       "type":  "S",
+                                                                                                       "count":  1
+                                                                                                   }
+                                                                                               ]
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "C4=C1=x",
+                                                                                     "reason":  "vertically opposite angles",
+                                                                                     "marks":  [
+                                                                                                   {
+                                                                                                       "type":  "S/R",
+                                                                                                       "count":  1
+                                                                                                   }
+                                                                                               ]
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "D1=EAG=x",
+                                                                                     "reason":  "tangent-chord theorem, smaller circle",
+                                                                                     "marks":  [
+                                                                                                   {
+                                                                                                       "type":  "S",
+                                                                                                       "count":  1
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "type":  "R",
+                                                                                                       "count":  1
+                                                                                                   }
+                                                                                               ]
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "AFG=EAG=x",
+                                                                                     "reason":  "tangent-chord theorem, larger circle",
+                                                                                     "marks":  [
+                                                                                                   {
+                                                                                                       "type":  "S",
+                                                                                                       "count":  1
+                                                                                                   }
+                                                                                               ]
+                                                                                 }
+                                                                             ]
+                                                               }
+                                                           ],
+                                      "official_mark_note":  "Official total 6. Both routes are printed in the memorandum; mark tokens are transcribed from processed memo text.",
+                                      "angle_label_key":  {
+                                                              "D1":  "angle CDA",
+                                                              "C1":  "angle BCA",
+                                                              "C4":  "angle FCG",
+                                                              "A2":  "angle BAC",
+                                                              "A3":  "angle CAF",
+                                                              "B2":  "angle ABC"
+                                                          },
+                                      "acceptable_alternatives":  [
+                                                                      "The memo\u0027s EA=EC isosceles-triangle route is accepted.",
+                                                                      "Use full three-letter angle names; an isolated vertex name is ambiguous."
+                                                                  ],
+                                      "conceptual_explanation":  "A tangent-chord theorem links a tangent and chord to an alternate-segment angle. The straight lines at C form vertical opposites. Three-letter names identify both arms.",
+                                      "hint_ladder":  [
+                                                          "At A, identify the tangent and chord AC on the smaller circle.",
+                                                          "At C, use tangent-chord, then identify the vertical opposite angle.",
+                                                          "At A on the larger circle, use tangent EA and chord AG for angle AFG."
+                                                      ],
+                                      "common_error_evidence":  {
+                                                                    "source":  "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv",
+                                                                    "diagnostic_row_lookup":  {
+                                                                                                  "year":  "2024",
+                                                                                                  "paper":  "P2",
+                                                                                                  "question_number":  "11",
+                                                                                                  "subquestion_ref":  "11.1",
+                                                                                                  "source_section":  "errors",
+                                                                                                  "source":  "DBE diagnostic"
+                                                                                              },
+                                                                    "diagnostic_row_identity_status":  "No stable row ID or printed-page field is provided by the processed dataset.",
+                                                                    "page_reference_status":  "not recorded in processed row",
+                                                                    "documented_summary":  "Many candidates did not name angles in a precise and correct way when answering Q11.1. For example, they wrote 𝐹̂. In the context of this question, 𝐹̂ could refer to three different angles: 𝐹̂1 or 𝐹̂2 or AF̂𝐺. Some candidates stated that EÂG = Ĉ1 and provided the reason \u0027tangents from a common point\u0027. These candidates combined two steps into one. They were not credited with any marks because the reason did not correspond to the statement. Some candidates assumed that if EÂG = 𝑥, then 𝐴̂1 = 𝑥 or 𝐴̂2 = 𝑥.",
+                                                                    "educator_authored_hypothetical_example":  "A response writes only \u0027F-hat=x\u0027 or combines EA=EC and a tangent-chord conclusion under one mismatched reason.",
+                                                                    "example_status":  "hypothetical teaching example, not an observed individual response"
+                                                                },
+                                      "correction":  "Name the vertex and both arms. State EA=EC before using the isosceles route; pair each equality with its actual theorem.",
+                                      "answer_book_layout":  [
+                                                                 "D1=angle CDA=EAG=x (tangent-chord, smaller circle).",
+                                                                 "C1=angle BCA=D1=x (tangent-chord, smaller circle).",
+                                                                 "C4=angle FCG=C1=x (vertically opposite).",
+                                                                 "angle AFG=EAG=x (tangent-chord, larger circle)."
+                                                             ],
+                                      "teaching_objective_ids":  [
+                                                                     "TO_2024_P2_Q11_11_1_ANGLE_CHASE_V1"
+                                                                 ],
+                                      "source_reference":  {
+                                                               "exam_printed_page":  13,
+                                                               "exam_subquestion":  "11.1",
+                                                               "memo_printed_pages":  [
+                                                                                          23
+                                                                                      ],
+                                                               "diagnostic_row":  "Q11.1; diagnostic page not recorded"
+                                                           }
+                                  },
+                         "11.2":  {
+                                      "question_id":  "2024_P2_Q11.2",
+                                      "skill_id":  "euclidean.prop_theorem",
+                                      "marks":  4,
+                                      "question_text":  "Prove that AG.AD=AC.AF.",
+                                      "expected":  "AG*AD=AC*AF.",
+                                      "demonstration":  [
+                                                            "From 11.1, angle ADC (D1)=angle AFG=x.",
+                                                            "Since A,D,F are collinear, the equal angles give DC parallel FG by the converse corresponding/alternate-angle theorem.",
+                                                            "In triangle AFG, D lies on AF and C lies on AG. With DC parallel FG, AD/AF=AC/AG, equivalently AG/AC=AF/AD.",
+                                                            "Cross-multiply: AG*AD=AC*AF."
+                                                        ],
+                                      "official_methods":  [
+                                                               {
+                                                                   "method_id":  "A_parallel_line_proportionality",
+                                                                   "status":  "official_memo_method",
+                                                                   "method_total_marks":  4,
+                                                                   "steps":  [
+                                                                                 {
+                                                                                     "statement":  "D1=AFG=x",
+                                                                                     "reason":  "proved in 11.1",
+                                                                                     "memo_mark":  "S"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "DC parallel FG",
+                                                                                     "reason":  "the corresponding/alternate angles are equal; converse angle theorem",
+                                                                                     "memo_mark":  "S/R"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "AG/AC=AF/AD",
+                                                                                     "reason":  "proportionality theorem because DC parallel FG",
+                                                                                     "memo_mark":  "S and R shown beside this result in text extraction"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "AG*AD=AC*AF",
+                                                                                     "reason":  "cross-multiplication",
+                                                                                     "memo_mark":  "tick association NOT_VERIFIED"
+                                                                                 }
+                                                                             ],
+                                                                   "mark_association_status":  "NOT_VERIFIED: official total is 4. Text extraction shows S at D1=AFG, S/R at DC||FG, then S and R beside the proportionality result. Without a memo-page raster, the last tick-to-line association cannot be resolved. Do not infer another total."
+                                                               },
+                                                               {
+                                                                   "method_id":  "B_AAA_similarity",
+                                                                   "status":  "official_memo_alternative",
+                                                                   "method_total_marks":  4,
+                                                                   "steps":  [
+                                                                                 {
+                                                                                     "statement":  "A3 is common to triangles ACD and AGF",
+                                                                                     "reason":  "its arms lie on the same two lines",
+                                                                                     "memo_mark":  "S shown"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "AFG=D1=x",
+                                                                                     "reason":  "proved in 11.1",
+                                                                                     "memo_mark":  "S shown"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "C2=AGF",
+                                                                                     "reason":  "angle sums after the other equal pairs",
+                                                                                     "memo_mark":  "S shown"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "triangle ACD ~ triangle AGF",
+                                                                                     "reason":  "AAA similarity",
+                                                                                     "memo_mark":  "S/R shown"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "AC/AG=AD/AF",
+                                                                                     "reason":  "corresponding sides",
+                                                                                     "memo_mark":  "S shown"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "AG*AD=AC*AF",
+                                                                                     "reason":  "cross-multiply",
+                                                                                     "memo_mark":  "association NOT_VERIFIED"
+                                                                                 }
+                                                                             ],
+                                                                   "mark_association_status":  "NOT_VERIFIED: the memo prints this alternative and total 4; exact tick-to-line association is uncertain in the text-only extraction."
+                                                               }
+                                                           ],
+                                      "official_mark_note":  "Official total 4. The memo requires proving DC||FG before proportionality.",
+                                      "acceptable_alternatives":  [
+                                                                      "The official AAA route through triangles ACD and AGF is accepted.",
+                                                                      "AD/AF=AC/AG and AG/AC=AF/AD are equivalent corresponding proportions."
+                                                                  ],
+                                      "conceptual_explanation":  "Prove parallelism from equal angles before using proportionality. The same product follows from the official similar-triangle route.",
+                                      "hint_ladder":  [
+                                                          "Use D1=AFG from 11.1.",
+                                                          "Prove DC||FG with the converse angle theorem; do not assume it from the sketch.",
+                                                          "Apply corresponding side ratios and cross-multiply."
+                                                      ],
+                                      "common_error_evidence":  {
+                                                                    "source":  "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv",
+                                                                    "diagnostic_row_lookup":  {
+                                                                                                  "year":  "2024",
+                                                                                                  "paper":  "P2",
+                                                                                                  "question_number":  "11",
+                                                                                                  "subquestion_ref":  "11.2",
+                                                                                                  "source_section":  "errors",
+                                                                                                  "source":  "DBE diagnostic"
+                                                                                              },
+                                                                    "diagnostic_row_identity_status":  "No stable row ID or printed-page field is provided by the processed dataset.",
+                                                                    "page_reference_status":  "not recorded in processed row",
+                                                                    "documented_summary":  "In Q11.2 many candidates assumed that CD || GF and immediately started with a ratio of sides. This was not accepted as candidates had to first prove that CD ||GF. When proving that CD || GF, many provided the incorrect reasons: \u0027corresponding angles\u0027, \u0027converse corresponding angles\u0027 or \u0027corresponding angles present\u0027 instead of corresponding angles are equal.",
+                                                                    "educator_authored_hypothetical_example":  "A response starts with a side ratio because the sketch looks parallel, without proving DC||FG.",
+                                                                    "example_status":  "hypothetical teaching example, not an observed individual response"
+                                                                },
+                                      "correction":  "State D1=AFG, prove DC||FG by the converse angle theorem, then apply proportionality.",
+                                      "answer_book_layout":  [
+                                                                 "D1=AFG=x (11.1).",
+                                                                 "DC||FG by the converse angle theorem.",
+                                                                 "AG/AC=AF/AD (proportionality theorem).",
+                                                                 "Therefore AG*AD=AC*AF."
+                                                             ],
+                                      "teaching_objective_ids":  [
+                                                                     "TO_2024_P2_Q11_11_2_PARALLEL_PROPORTION_V1"
+                                                                 ],
+                                      "source_reference":  {
+                                                               "exam_printed_page":  13,
+                                                               "exam_subquestion":  "11.2",
+                                                               "memo_printed_pages":  [
+                                                                                          24
+                                                                                      ],
+                                                               "diagnostic_row":  "Q11.2; diagnostic page not recorded"
+                                                           }
+                                  },
+                         "11.3":  {
+                                      "question_id":  "2024_P2_Q11.3",
+                                      "skill_id":  "euclidean.similarity",
+                                      "marks":  4,
+                                      "question_text":  "Prove that triangle AGF is similar to triangle ABC.",
+                                      "expected":  "triangle AGF ~ triangle ABC; correspondence A\u003c-\u003eA, G\u003c-\u003eB, F\u003c-\u003eC.",
+                                      "demonstration":  [
+                                                            "A,B,F,G lie on the larger circle. Angles AGF and ABF stand on chord AF, so they are equal; B,C,F are collinear, hence angle ABF=ABC (B2).",
+                                                            "From 11.1, angle AFG=C1=angle ACB=x.",
+                                                            "By the angle sums of triangles AGF and ABC, the remaining angles A3=angle GAF and A2=angle BAC are equal.",
+                                                            "Therefore triangle AGF~triangle ABC by AAA, with A\u003c-\u003eA, G\u003c-\u003eB, F\u003c-\u003eC."
+                                                        ],
+                                      "official_methods":  [
+                                                               {
+                                                                   "method_id":  "A_same_segment_angle_sum",
+                                                                   "status":  "official_memo_method",
+                                                                   "method_total_marks":  4,
+                                                                   "steps":  [
+                                                                                 {
+                                                                                     "statement":  "angle AGF=angle ABC (B2)",
+                                                                                     "reason":  "same segment, chord AF",
+                                                                                     "marks":  1
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "AFG=C1=x=ACB",
+                                                                                     "reason":  "proved in 11.1",
+                                                                                     "marks":  1
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "A3=A2",
+                                                                                     "reason":  "angle sums in the two triangles",
+                                                                                     "marks":  1
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "triangle AGF~triangle ABC",
+                                                                                     "reason":  "AAA",
+                                                                                     "marks":  1
+                                                                                 }
+                                                                             ]
+                                                               }
+                                                           ],
+                                      "official_mark_note":  "Official total 4; same-segment pair, 11.1 pair, remaining-angle equality, then AAA.",
+                                      "acceptable_alternatives":  [
+                                                                      "A correctly reasoned AA proof is sufficient mathematically; the memo displays the third-angle equality and AAA conclusion.",
+                                                                      "State correspondence A\u003c-\u003eA, G\u003c-\u003eB, F\u003c-\u003eC."
+                                                                  ],
+                                      "conceptual_explanation":  "The angles at G and B intercept chord AF. The tangent-chord work supplies the second pair. The remaining pair follows from angle sums; A2 and A3 are not a common angle.",
+                                      "hint_ladder":  [
+                                                          "Identify the chord intercepted by angle AGF.",
+                                                          "Use AFG=C1 from 11.1.",
+                                                          "Use both triangle sums for A3=A2, then state the correspondence."
+                                                      ],
+                                      "common_error_evidence":  {
+                                                                    "source":  "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv",
+                                                                    "diagnostic_row_lookup":  {
+                                                                                                  "year":  "2024",
+                                                                                                  "paper":  "P2",
+                                                                                                  "question_number":  "11",
+                                                                                                  "subquestion_ref":  "11.3",
+                                                                                                  "source_section":  "errors",
+                                                                                                  "source":  "DBE diagnostic"
+                                                                                              },
+                                                                    "diagnostic_row_identity_status":  "No stable row ID or printed-page field is provided by the processed dataset.",
+                                                                    "page_reference_status":  "not recorded in processed row",
+                                                                    "documented_summary":  "When answering Q11.3 many candidates stated that 𝐴̂ was common. Some even stated that 𝐴̂2 = 𝐴̂3 and gave the reason that they were common even though these were angles in two different triangles. When proving the two triangles similar, some candidates used the reason \u0027remaining angles\u0027 or \u0027sum of angles in triangle\u0027 for the first Mathematics National Senior Certificate 243 Diagnostic Report 2024 – Part 1 pair of equal angles. They failed to understand that remaining angles is a consequence of two other pairs of angles being equal in both triangles.",
+                                                                    "educator_authored_hypothetical_example":  "A proof says A2=A3 because common, although they are distinct angles in different triangles.",
+                                                                    "example_status":  "hypothetical teaching example, not an observed individual response"
+                                                                },
+                                      "correction":  "Prove the same-segment and 11.1 pairs first. Then derive A3=A2 from the two angle sums.",
+                                      "answer_book_layout":  [
+                                                                 "angle AGF=angle ABC (same segment, chord AF).",
+                                                                 "angle AFG=angle ACB=C1=x (11.1).",
+                                                                 "angle GAF=angle BAC by angle sums.",
+                                                                 "triangle AGF~triangle ABC (AAA)."
+                                                             ],
+                                      "teaching_objective_ids":  [
+                                                                     "TO_2024_P2_Q11_11_3_SIMILARITY_V1"
+                                                                 ],
+                                      "source_reference":  {
+                                                               "exam_printed_page":  13,
+                                                               "exam_subquestion":  "11.3",
+                                                               "memo_printed_pages":  [
+                                                                                          24
+                                                                                      ],
+                                                               "diagnostic_row":  "Q11.3; diagnostic page not recorded"
+                                                           }
+                                  },
+                         "11.4":  {
+                                      "question_id":  "2024_P2_Q11.4",
+                                      "skill_id":  "euclidean.prop_theorem",
+                                      "marks":  6,
+                                      "question_text":  "Prove that GF^2=(BC*FC*AF)/AD.",
+                                      "expected":  "GF^2=BC*FC*AF/AD.",
+                                      "demonstration":  [
+                                                            "By Q11.3, triangle AGF~triangle ABC with A\u003c-\u003eA, G\u003c-\u003eB, F\u003c-\u003eC. Thus GF/BC=AF/AC and GF=BC*AF/AC.",
+                                                            "From Q11.1, D1=C1 by tangent-chord theorem and C4=C1 by vertical opposites. Since D1=angle ADC and C4=angle FCG, angle ADC=angle FCG.",
+                                                            "Q11.2 established DC||FG. Since A,C,G are collinear, angle ACD=angle FGC by corresponding/alternate interior angles. Therefore triangle ACD~triangle FGC by AA; the third angle pair follows from the triangle angle sums. Correspondence: A\u003c-\u003eF, C\u003c-\u003eG, D\u003c-\u003eC.",
+                                                            "Corresponding sides give AC/GF=AD/FC, so AC=AD*GF/FC.",
+                                                            "Substitute into GF=BC*AF/AC: GF=BC*AF/(AD*GF/FC)=BC*AF*FC/(AD*GF).",
+                                                            "Multiply through by AD*GF to obtain GF^2=BC*FC*AF/AD."
+                                                        ],
+                                      "official_methods":  [
+                                                               {
+                                                                   "method_id":  "A_two_similar_triangles_substitution",
+                                                                   "status":  "official_memo_method",
+                                                                   "method_total_marks":  6,
+                                                                   "steps":  [
+                                                                                 {
+                                                                                     "statement":  "GF/BC=AF/AC",
+                                                                                     "reason":  "triangle AGF~ABC",
+                                                                                     "marks":  1
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "GF=BC*AF/AC",
+                                                                                     "reason":  "rearrange",
+                                                                                     "marks":  1
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "triangle ACD~triangle FGC",
+                                                                                     "reason":  "memo states similarity (AAA)",
+                                                                                     "marks":  1
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "AC/GF=AD/FC",
+                                                                                     "reason":  "corresponding sides",
+                                                                                     "marks":  1
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "AC=AD*GF/FC; substitute",
+                                                                                     "reason":  "rearrange and substitute",
+                                                                                     "marks":  1
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "GF^2=BC*FC*AF/AD",
+                                                                                     "reason":  "rearrange to target",
+                                                                                     "marks":  1
+                                                                                 }
+                                                                             ],
+                                                                   "similarity_angle_derivation":  [
+                                                                                                       "Q11.1 gives D1=C1; the vertical-opposite relation gives C4=C1. Thus angle ADC=D1=C4=angle FCG.",
+                                                                                                       "Q11.2 proves DC||FG. With A,C,G collinear, angle ACD=angle FGC.",
+                                                                                                       "The two angle pairs establish triangle ACD~triangle FGC by AA; the remaining pair follows by angle sums. The memo records AAA similarity. The correspondence is A\u003c-\u003eF, C\u003c-\u003eG, D\u003c-\u003eC."
+                                                                                                   ]
+                                                               },
+                                                               {
+                                                                   "method_id":  "B_product_of_GF_expressions",
+                                                                   "status":  "official_memo_alternative",
+                                                                   "method_total_marks":  6,
+                                                                   "steps":  [
+                                                                                 {
+                                                                                     "statement":  "GF=AF*BC/AC",
+                                                                                     "reason":  "triangle AGF~ABC",
+                                                                                     "marks":  "memo tick shown"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "GF=AF*CD/AD",
+                                                                                     "reason":  "triangle ACD~AGF",
+                                                                                     "marks":  "memo tick shown"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "GF*GF=(AF*BC/AC)*(AF*CD/AD)",
+                                                                                     "reason":  "multiply the two GF expressions",
+                                                                                     "marks":  "memo tick shown"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "triangle FCD~triangle FAC",
+                                                                                     "reason":  "AAA similarity",
+                                                                                     "marks":  "memo tick shown"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "FC/CD=FA/AC; hence CD/AC=FC/FA",
+                                                                                     "reason":  "corresponding sides",
+                                                                                     "marks":  "memo tick shown"
+                                                                                 },
+                                                                                 {
+                                                                                     "statement":  "GF^2=AF*FC*BC/AD",
+                                                                                     "reason":  "substitute and simplify",
+                                                                                     "marks":  "memo tick shown"
+                                                                                 }
+                                                                             ],
+                                                                   "note":  "Adjacent algebra operations are grouped; both official similar-triangle pairs and the ratio substitution are retained.",
+                                                                   "full_worked_derivation":  [
+                                                                                                  "From Q11.3, GF/BC=AF/AC, hence GF=AF*BC/AC.",
+                                                                                                  "Using the official Q11.2 alternative, angle CAD=angle GAF because the arms lie on the same lines; angle CDA=D1=AFG by Q11.1. Therefore triangle ACD~triangle AGF and AD/AF=CD/GF, so GF=AF*CD/AD.",
+                                                                                                  "Multiply the two GF expressions: GF^2=(AF*BC/AC)*(AF*CD/AD)=AF^2*BC*CD/(AC*AD).",
+                                                                                                  "For triangle FCD and triangle FAC, CF is tangent to the smaller circle at C and CD is a chord. The tangent-chord theorem gives angle FCD=angle CAD=angle FAC, since A,D,F are collinear.",
+                                                                                                  "Also angle FDC=180-D1 because DA and DF are opposite rays. Angle FCA=180-C1 because CB and CF are opposite rays. Q11.1 gives D1=C1, so angle FDC=angle FCA. Hence triangle FCD~triangle FAC by AA (and therefore AAA).",
+                                                                                                  "Corresponding sides give FC/CD=FA/AC, equivalently CD/AC=FC/FA. Substitute: GF^2=AF^2*BC/AD*(CD/AC)=AF^2*BC/AD*(FC/FA)=AF*BC*FC/AD."
+                                                                                              ]
+                                                               }
+                                                           ],
+                                      "official_mark_note":  "Official total 6. The memorandum prints both routes.",
+                                      "acceptable_alternatives":  [
+                                                                      "The official product-of-two-expressions route is accepted.",
+                                                                      "Keep vertex correspondence consistent when writing each ratio."
+                                                                  ],
+                                      "conceptual_explanation":  "The target combines proportions from two triangle pairs. Express GF from the first pair, use the second to replace AC, then isolate GF squared.",
+                                      "hint_ladder":  [
+                                                          "Start with GF/BC=AF/AC.",
+                                                          "Use triangle ACD~FGC for AC/GF and AD/FC.",
+                                                          "Substitute, multiply through by GF, and state the target."
+                                                      ],
+                                      "common_error_evidence":  {
+                                                                    "source":  "DBE Diagnostic Report 2024, diagnostic_errors_v9.csv",
+                                                                    "diagnostic_row_lookup":  {
+                                                                                                  "year":  "2024",
+                                                                                                  "paper":  "P2",
+                                                                                                  "question_number":  "11",
+                                                                                                  "subquestion_ref":  "11.4",
+                                                                                                  "source_section":  "errors",
+                                                                                                  "source":  "DBE diagnostic"
+                                                                                              },
+                                                                    "diagnostic_row_identity_status":  "No stable row ID or printed-page field is provided by the processed dataset.",
+                                                                    "page_reference_status":  "not recorded in processed row",
+                                                                    "documented_summary":  "In Q11.4 most of the candidates found it challenging to correctly identify which pair of triangles they should prove similar. Some candidates were able to write down the correct proportions from the pairs of similar triangles but were unable to link these proportions to prove that GF2 = BC.FC.AF AD .",
+                                                                    "educator_authored_hypothetical_example":  "A proof gives GF/BC=AF/AC but never uses a second similarity.",
+                                                                    "example_status":  "hypothetical teaching example, not an observed individual response"
+                                                                },
+                                      "correction":  "Show both triangle pairs, both ratios, the substitution, and the final rearrangement.",
+                                      "answer_book_layout":  [
+                                                                 "GF/BC=AF/AC, so GF=BC*AF/AC.",
+                                                                 "AC/GF=AD/FC, so AC=AD*GF/FC.",
+                                                                 "GF=BC*AF*FC/(AD*GF).",
+                                                                 "Therefore GF^2=BC*FC*AF/AD."
+                                                             ],
+                                      "teaching_objective_ids":  [
+                                                                     "TO_2024_P2_Q11_11_4_LINKED_PROPORTIONS_V1"
+                                                                 ],
+                                      "source_reference":  {
+                                                               "exam_printed_page":  13,
+                                                               "exam_subquestion":  "11.4",
+                                                               "memo_printed_pages":  [
+                                                                                          25
+                                                                                      ],
+                                                               "diagnostic_row":  "Q11.4; diagnostic page not recorded"
+                                                           }
+                                  }
+                     },
+    "template_runtime_skill_differences":  [
+                                               {
+                                                   "runtime_skill_id":  "euclidean.tangent_chord",
+                                                   "subquestion":  "11.1",
+                                                   "template_value":  "geometry.circle"
+                                               },
+                                               {
+                                                   "runtime_skill_id":  "euclidean.prop_theorem",
+                                                   "subquestion":  "11.2",
+                                                   "template_value":  "geometry.similarity"
+                                               },
+                                               {
+                                                   "runtime_skill_id":  "euclidean.similarity",
+                                                   "subquestion":  "11.3",
+                                                   "template_value":  "geometry.similarity"
+                                               },
+                                               {
+                                                   "runtime_skill_id":  "euclidean.prop_theorem",
+                                                   "subquestion":  "11.4",
+                                                   "template_value":  "geometry.similarity"
+                                               }
+                                           ],
+    "learner_facing_diagram_alt_text":  "Not to scale; the drawing supplies no length or angle measurements. A smaller circle touches a larger circle internally at A. A, B, G and F lie on the larger circle. EA is a common tangent at A to both circles. A straight line E-B-C-F is tangent to the smaller circle at C and meets the larger circle at B and F. A-C-G are collinear, with AC extended through C to G. A-D-F are collinear; AF meets the smaller circle again at D. Segments AB, CD and GF are drawn. The numbered angles are: A1=EAB, A2=BAC, A3=CAF; B1=EBA, B2=ABC; C1=BCA, C2=ACD, C3=DCF, C4=FCG; D1=CDA, D2=FDC; F1=AFC, F2=CFG. The numbers identify angle regions; they are labels, not measurements."
+}

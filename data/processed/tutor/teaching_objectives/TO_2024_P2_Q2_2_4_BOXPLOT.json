@@ -1,0 +1,35 @@
+{
+  "objective_id": "TO_2024_P2_Q2_2_4_BOXPLOT_V1",
+  "skill_id": "stats.boxplot",
+  "question_id": "2024_P2_Q2.4",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "2",
+    "subquestion_ref": "2.1;2.3;2.4",
+    "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "Some candidates drew a box-and-whisker diagram using median or quartile values different from those they had read in 2.1-2.3; those inconsistent values received no marks."
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "This cohort-level observation informs the carry-forward check only; it is not an active learner trigger. Examples and probes are educator-authored.",
+  "lesson": {
+    "concept": "A box-and-whisker diagram represents the five-number summary: minimum, Q1, median, Q3 and maximum.",
+    "why": "The box spans Q1 to Q3, the median line lies inside it, and whiskers extend to the minimum and maximum. Carrying forward the same graph readings keeps the diagram consistent with the preceding answers.",
+    "example": {
+      "problem": "Use the five-number summary 4, 20, 32, 50, 71 minutes to describe a box plot.",
+      "work": ["Whiskers end at 4 and 71", "Box extends from 20 to 50", "Median line is at 32"],
+      "provenance": "educator_authored_example"
+    },
+    "probe": {
+      "problem": "The minimum, Q1, median, Q3 and maximum are 5, 24, 38, 57 and 82. State the box endpoints, median location and whisker endpoints.",
+      "hint": "Keep the five values in increasing order and identify which three belong inside the box.",
+      "expected": "Box 24-57; median 38; whiskers 5 and 82"
+    }
+  },
+  "learner_message": "Use the same Q1, median and Q3 values you read from the ogive. Draw the box between Q1 and Q3, place the median inside, and extend whiskers to the stated minimum and maximum."
+}

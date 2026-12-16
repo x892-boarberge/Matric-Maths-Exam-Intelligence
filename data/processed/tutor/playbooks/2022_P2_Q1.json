@@ -1,0 +1,393 @@
+{
+  "question_id": "2022_P2_Q1",
+  "question_version": "2022-11-P2-Q1-draft-content-v1",
+  "content_status": "draft_formative_only",
+  "independent_review_status": "pending",
+  "operational_grading_status": "not_assessed; draft formative content only",
+  "mathematical_verification": "The author independently recalculated answers and checked marks against the authentic memo. Independent QA has not been performed.",
+  "source": {
+    "exam_file": "data/raw/exams/2022_nov_p2_exam_maths.pdf",
+    "exam_printed_pages": [
+      3
+    ],
+    "memo_file": "data/raw/memos/2022_nov_p2_memo_maths.pdf",
+    "memo_printed_pages": [
+      3
+    ],
+    "exam_sha256": "2AB6C4C7D1C8F202B20041BFCF46A1D5D390B8CA22D53EE80D75701EB851F000",
+    "memo_sha256": "683ADC90ABBDAB1804B14FF1015819FA3A732B707663138FCFE6EDDEBCAB7549",
+    "diagnostic_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "diagnostic_page_reference_status": "The processed CSV has no separate printed-page field."
+  },
+  "source_interpretation_notes": [
+    "The authentic memo printed p3 states ANSWER ONLY: Full marks for Q1.",
+    "For 1.4, the memo shows rounded coefficients yield 17.61≈18 and unrounded coefficients yield 17.92≈18."
+  ],
+  "question_source_summary": "The paper compares IQ and votes for ten learners in a scatter plot, then gives popularity x=(32,89,35,82,50,59,81,40,79,65) and votes y=(9,22,10,21,11,15,20,12,19,16).",
+  "foundation_text": "Keep the IQ-votes scatter plot distinct from the popularity-votes table. In the table, popularity is x and votes are y.",
+  "question_marks_source_total": 12,
+  "subquestions": {
+    "1.1.1": {
+      "question_id": "2022_P2_Q1.1.1",
+      "official_question": "Calculate the mean number of votes that these 10 learners received.",
+      "skill_id": "stats.mean",
+      "expected": "Mean number of votes=15.5.",
+      "demonstration": "Sum y=155; mean=155/10=15.5 votes.",
+      "official_memo_methods": [
+        "The memo shows 155/10=15.5; Q1 memo header permits answer-only full marks."
+      ],
+      "memo_marks": [
+        "1 mark: sum 155",
+        "1 mark: mean 15.5"
+      ],
+      "marks": 2,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "Identify the requested row.",
+        "Use the vote values and all ten learners.",
+        "155/10=15.5."
+      ],
+      "common_observable_errors": [
+        "Candidates calculated the mean of popularity scores x instead of votes y."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1658,
+        "year": 2022,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.1.1",
+        "error_class": "reading",
+        "documented_error_summary": "Candidates calculated the mean of popularity scores x instead of votes y.",
+        "page_reference_status": "not separately recorded by processed CSV",
+        "use_boundary": "Cohort-level DBE evidence only; use visible learner work before attributing an individual error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Choose the variable requested before calculating a mean.",
+        "incorrect_transformation": "Candidates calculated the mean of popularity scores x instead of votes y.",
+        "missing_evidence": "A final answer alone does not reveal the learner’s route; ask a neutral follow-up.",
+        "alternative_method": "Accept equivalent mathematics consistent with the official paper and memo.",
+        "possible_foundation_probe": "A practice table gives votes 4, 6 and 8; find their mean.",
+        "diagnostic_boundary": "DBE findings describe a cohort; use visible learner work only."
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P2_Q1_111_MEAN_VOTES_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2022_P2_p03.png"
+      ]
+    },
+    "1.1.2": {
+      "question_id": "2022_P2_Q1.1.2",
+      "official_question": "Calculate the standard deviation of the number of votes that these 10 learners received.",
+      "skill_id": "stats.std_dev",
+      "expected": "Population SD σ_y=4.59.",
+      "demonstration": "For the ten vote values, mean=15.5 and σ_y=sqrt(Σ(y−15.5)^2/10)=sqrt(21.05)=4.5880…≈4.59.",
+      "official_memo_methods": [
+        "Use population SD for the ten observations shown; the memo gives 4.59 and Q1 permits answer-only full marks."
+      ],
+      "memo_marks": [
+        "1 mark: population SD 4.59"
+      ],
+      "marks": 1,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "Use the vote row, not popularity scores.",
+        "The displayed ten learners are the group being described.",
+        "Population SD rounds to 4.59."
+      ],
+      "common_observable_errors": [
+        "Candidates calculated the SD of popularity scores instead of votes."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1659,
+        "year": 2022,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.1.2",
+        "error_class": "general",
+        "documented_error_summary": "Candidates calculated the SD of popularity scores instead of votes.",
+        "page_reference_status": "not separately recorded by processed CSV",
+        "use_boundary": "Cohort-level DBE evidence only; use visible learner work before attributing an individual error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Use the requested row and population SD for the complete displayed group.",
+        "incorrect_transformation": "Candidates calculated the SD of popularity scores instead of votes.",
+        "missing_evidence": "A final answer alone does not reveal the learner’s route; ask a neutral follow-up.",
+        "alternative_method": "Accept equivalent mathematics consistent with the official paper and memo.",
+        "possible_foundation_probe": "A complete group has values 2, 4, 6; find its population SD.",
+        "diagnostic_boundary": "DBE findings describe a cohort; use visible learner work only."
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P2_Q1_112_POPULATION_SD_VOTES_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2022_P2_p03.png"
+      ]
+    },
+    "1.2": {
+      "question_id": "2022_P2_Q1.2",
+      "official_question": "The learners who received fewer votes than one standard deviation below the mean were not invited for an interview. How many learners were invited?",
+      "skill_id": "stats.std_dev",
+      "expected": "8 learners.",
+      "demonstration": "Threshold=15.5−4.59=10.91. Values 9 and 10 are below it; eight remain invited.",
+      "official_memo_methods": [
+        "Find ȳ−SD=10.91 and count the learners not below the cutoff."
+      ],
+      "memo_marks": [
+        "1 mark: 10.91",
+        "1 mark: 8 learners"
+      ],
+      "marks": 2,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "The question says one SD below.",
+        "Find 15.5−4.59.",
+        "9 and 10 are excluded; eight remain."
+      ],
+      "common_observable_errors": [
+        "Some used ȳ+SD instead of ȳ−SD; others did not distinguish invited from uninvited learners."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1660,
+        "year": 2022,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.2",
+        "error_class": "general",
+        "documented_error_summary": "Some used ȳ+SD instead of ȳ−SD; others did not distinguish invited from uninvited learners.",
+        "page_reference_status": "not separately recorded by processed CSV",
+        "use_boundary": "Cohort-level DBE evidence only; use visible learner work before attributing an individual error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Translate the exclusion rule into a threshold and count the remaining group.",
+        "incorrect_transformation": "Some used ȳ+SD instead of ȳ−SD; others did not distinguish invited from uninvited learners.",
+        "missing_evidence": "A final answer alone does not reveal the learner’s route; ask a neutral follow-up.",
+        "alternative_method": "Accept equivalent mathematics consistent with the official paper and memo.",
+        "possible_foundation_probe": "Values are 3, 5, 7, 9, 11; exclude values below 6. How many remain?",
+        "diagnostic_boundary": "DBE findings describe a cohort; use visible learner work only."
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P2_Q1_12_INVITATION_THRESHOLD_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2022_P2_p03.png"
+      ]
+    },
+    "1.3": {
+      "question_id": "2022_P2_Q1.3",
+      "official_question": "Determine the equation of the least-squares regression line for the table data.",
+      "skill_id": "stats.regression",
+      "expected": "ŷ=1.77+0.22x.",
+      "demonstration": "For popularity x and votes y, least-squares intercept a=1.770975… and slope b=0.224330…; ŷ=1.77+0.22x.",
+      "official_memo_methods": [
+        "Calculate and record a=1.7709… and b=0.2243…, then state the equation."
+      ],
+      "memo_marks": [
+        "1 mark: a=1.7709…",
+        "1 mark: b=0.2243…",
+        "1 mark: equation"
+      ],
+      "marks": 3,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "Popularity is x; votes are y.",
+        "a is the intercept and b the slope.",
+        "Write ŷ=a+bx after recording both values."
+      ],
+      "common_observable_errors": [
+        "Some interchanged a and b; others found both but omitted the equation."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1661,
+        "year": 2022,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.3",
+        "error_class": "general",
+        "documented_error_summary": "Some interchanged a and b; others found both but omitted the equation.",
+        "page_reference_status": "not separately recorded by processed CSV",
+        "use_boundary": "Cohort-level DBE evidence only; use visible learner work before attributing an individual error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Place the intercept and slope in the correct positions and write the full line.",
+        "incorrect_transformation": "Some interchanged a and b; others found both but omitted the equation.",
+        "missing_evidence": "A final answer alone does not reveal the learner’s route; ask a neutral follow-up.",
+        "alternative_method": "Accept equivalent mathematics consistent with the official paper and memo.",
+        "possible_foundation_probe": "A model reports intercept 2.4 and slope 0.5. Write its regression line.",
+        "diagnostic_boundary": "DBE findings describe a cohort; use visible learner work only."
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P2_Q1_13_LEAST_SQUARES_LINE_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2022_P2_p03.png"
+      ]
+    },
+    "1.4": {
+      "question_id": "2022_P2_Q1.4",
+      "official_question": "Predict the number of votes that a learner with a popularity score of 72 will receive.",
+      "skill_id": "stats.regression",
+      "expected": "18 votes (17.61≈18 with rounded coefficients; 17.92≈18 with unrounded coefficients).",
+      "demonstration": "Rounded: ŷ=1.77+0.22(72)=17.61≈18. Unrounded coefficients give ŷ=17.922769…≈18.",
+      "official_memo_methods": [
+        "Substitute x=72. The memo prints both the rounded- and unrounded-coefficient routes."
+      ],
+      "memo_marks": [
+        "1 mark: substitute 72",
+        "1 mark: prediction 18 votes"
+      ],
+      "marks": 2,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "The given popularity score is x=72.",
+        "Substitute 72 where x appears.",
+        "Round the vote prediction to 18."
+      ],
+      "common_observable_errors": [
+        "Some used a value other than 72; others substituted y=72 and solved for x."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1662,
+        "year": 2022,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.4",
+        "error_class": "procedural",
+        "documented_error_summary": "Some used a value other than 72; others substituted y=72 and solved for x.",
+        "page_reference_status": "not separately recorded by processed CSV",
+        "use_boundary": "Cohort-level DBE evidence only; use visible learner work before attributing an individual error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Use the regression relation in the direction of the requested prediction.",
+        "incorrect_transformation": "Some used a value other than 72; others substituted y=72 and solved for x.",
+        "missing_evidence": "A final answer alone does not reveal the learner’s route; ask a neutral follow-up.",
+        "alternative_method": "Accept equivalent mathematics consistent with the official paper and memo.",
+        "possible_foundation_probe": "Use ŷ=3+0.4x to predict y when x=10.",
+        "diagnostic_boundary": "DBE findings describe a cohort; use visible learner work only."
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P2_Q1_14_REGRESSION_PREDICTION_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2022_P2_p03.png"
+      ]
+    },
+    "1.5.1": {
+      "question_id": "2022_P2_Q1.5.1",
+      "official_question": "Using the scatter plot and table above, provide a reason why IQ is not a good indicator of the number of votes that a learner could receive.",
+      "skill_id": "stats.correlation",
+      "expected": "IQ-votes points are scattered, indicating low correlation and an unrealistic prediction.",
+      "demonstration": "The IQ-versus-votes scatter plot is scattered rather than linear; the memo links this to low correlation and unrealistic prediction.",
+      "official_memo_methods": [
+        "Use the IQ scatter plot: points are scattered, so correlation is low and prediction unrealistic."
+      ],
+      "memo_marks": [
+        "1 mark: scattered points / low correlation and unrealistic prediction"
+      ],
+      "marks": 1,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "Use the IQ-versus-votes plot.",
+        "Describe its point pattern.",
+        "Scattered points mean low correlation."
+      ],
+      "common_observable_errors": [
+        "Some gave a general response instead of using the scatter plot."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1663,
+        "year": 2022,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.5.1",
+        "error_class": "general",
+        "documented_error_summary": "Some gave a general response instead of using the scatter plot.",
+        "page_reference_status": "not separately recorded by processed CSV",
+        "use_boundary": "Cohort-level DBE evidence only; use visible learner work before attributing an individual error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Use the relevant graph as evidence for a correlation comment.",
+        "incorrect_transformation": "Some gave a general response instead of using the scatter plot.",
+        "missing_evidence": "A final answer alone does not reveal the learner’s route; ask a neutral follow-up.",
+        "alternative_method": "Accept equivalent mathematics consistent with the official paper and memo.",
+        "possible_foundation_probe": "A shoe-size/test-score scatter plot has widely scattered points. What does this suggest?",
+        "diagnostic_boundary": "DBE findings describe a cohort; use visible learner work only."
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P2_Q1_151_IQ_SCATTER_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2022_P2_p03.png"
+      ]
+    },
+    "1.5.2": {
+      "question_id": "2022_P2_Q1.5.2",
+      "official_question": "Using the scatter plot and table above, provide a reason why the prediction in QUESTION 1.4 is reliable.",
+      "skill_id": "stats.correlation",
+      "expected": "Popularity-votes r=0.98, a very strong correlation supporting reliability.",
+      "demonstration": "For popularity and votes, r=0.983696…; the memo reports 0.98, indicating very strong positive correlation.",
+      "official_memo_methods": [
+        "State r=0.98 and interpret the popularity-votes correlation as very strong."
+      ],
+      "memo_marks": [
+        "1 mark: r=0.98 / very strong correlation, hence reliable"
+      ],
+      "marks": 1,
+      "exam_printed_page": 3,
+      "memo_printed_page": 3,
+      "answer_only_full_marks": true,
+      "hint_ladder": [
+        "Use r for popularity and votes.",
+        "Interpret its strength.",
+        "r=0.98 is very strong."
+      ],
+      "common_observable_errors": [
+        "Many stated reliability without supporting it with the correlation coefficient."
+      ],
+      "dbe_diagnostic": {
+        "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+        "source_csv_line": 1664,
+        "year": 2022,
+        "paper": "P2",
+        "question_number": "1",
+        "subquestion_ref": "1.5.2",
+        "error_class": "general",
+        "documented_error_summary": "Many stated reliability without supporting it with the correlation coefficient.",
+        "page_reference_status": "not separately recorded by processed CSV",
+        "use_boundary": "Cohort-level DBE evidence only; use visible learner work before attributing an individual error."
+      },
+      "diagnosis_contract": {
+        "correct_transformation": "Use the correlation coefficient to support a reliability comment.",
+        "incorrect_transformation": "Many stated reliability without supporting it with the correlation coefficient.",
+        "missing_evidence": "A final answer alone does not reveal the learner’s route; ask a neutral follow-up.",
+        "alternative_method": "Accept equivalent mathematics consistent with the official paper and memo.",
+        "possible_foundation_probe": "A data set has r=−0.97. Describe strength and direction.",
+        "diagnostic_boundary": "DBE findings describe a cohort; use visible learner work only."
+      },
+      "teaching_objective_ids": [
+        "TO_2022_P2_Q1_152_CORRELATION_RELIABILITY_V1"
+      ],
+      "source_visuals": [
+        "data/processed/diagrams/pages/2022_P2_p03.png"
+      ]
+    }
+  }
+}

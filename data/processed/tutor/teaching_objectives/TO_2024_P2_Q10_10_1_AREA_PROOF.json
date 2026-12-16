@@ -1,0 +1,44 @@
+{
+  "objective_id": "TO_2024_P2_Q10_10_1_AREA_PROOF_V1",
+  "skill_id": "euclidean.prop_theorem",
+  "question_id": "2024_P2_Q10.1",
+  "trigger_misconception": null,
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "10",
+    "subquestion_ref": "10.1",
+    "source_section": "errors",
+    "source": "DBE diagnostic",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "Some candidates omitted required constructions or perpendicular signs, selected incorrect heights/triangles, or renamed the given triangle."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "DBE diagnostic evidence is qualitative group reporting. Any learner example below is an educator-authored hypothetical, not an observed individual response. No active misconception trigger is asserted.",
+  "lesson": {
+    "concept": "Prove the proportionality theorem for a line parallel to one side of a triangle by comparing triangle areas.",
+    "why": "Using the same altitude in each area ratio turns a ratio of areas into a ratio of side segments. The parallel bases also make the two lower triangles equal in area.",
+    "example": {
+      "problem": "In triangle RST, A lies on RS, B lies on RT and AB is parallel to ST. Prove RA/AS=RB/BT using the official area construction.",
+      "work": [
+        "Join SB and TA. From B draw h1 perpendicular to RS; from A draw h2 perpendicular to RT.",
+        "Area(RAB)/Area(ASB)=[(1/2)RA*h1]/[(1/2)AS*h1]=RA/AS.",
+        "Area(RAB)/Area(ABT)=[(1/2)RB*h2]/[(1/2)BT*h2]=RB/BT.",
+        "Area(RAB) is the common numerator in the two ratios.",
+        "Area(ASB)=Area(ABT), since both have base AB and lie between the parallel lines AB and ST.",
+        "Therefore the two ratios are equal: RA/AS=RB/BT."
+      ],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "In triangle KLM, X lies on KL, Y lies on KM, and XY is parallel to LM. Which two altitudes make the area ratios compare the required side segments?",
+      "hint": "Use one perpendicular from Y to KL and one from X to KM; each must be shared by the pair of triangles whose bases lie on that same side.",
+      "expected": "From Y perpendicular to KL and from X perpendicular to KM.",
+      "provenance": "hypothetical_educator_authored_probe"
+    }
+  },
+  "learner_message": "State the construction and perpendicular symbols first. Keep the source triangle labels, use the same altitude within each area ratio, and use equal areas only after identifying the common base and parallel lines."
+}

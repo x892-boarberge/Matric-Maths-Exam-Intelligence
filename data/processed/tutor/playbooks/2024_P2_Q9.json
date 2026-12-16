@@ -1,0 +1,91 @@
+{
+  "question_id": "2024_P2_Q9",
+  "question_version": "2024-11-P2-Q9-v1",
+  "source": {
+    "year": 2024,
+    "paper": "P2",
+    "exam_document": "data/raw/exams/2024_nov_p2_exam_maths.pdf",
+    "exam_printed_page": 11,
+    "memo_document": "data/raw/memos/2024_nov_p2_memo_maths.pdf",
+    "memo_printed_page": 19,
+    "source_page_visual": "data/processed/diagrams/pages/2024_P2_p11.png",
+    "diagnostic_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "diagnostic_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "diagnostic_page_reference_status": "Processed diagnostic rows contain no reliable printed-page or stable row-ID field."
+  },
+  "source_question_text": "ABCD is a cyclic quadrilateral. BC is produced to E and AC is drawn. A1=(1/2)B, A2=46 degrees and C1=86 degrees. 9.1 Calculate, with a reason, A1 (2). 9.2 Hence, prove AD=DC (4).",
+  "source_diagram_review": {
+    "source_page": "data/processed/diagrams/pages/2024_P2_p11.png",
+    "review_status": "Original examination page 11 was visually reviewed alongside the source PDF.",
+    "angle_labels": {
+      "A1": "angle DAC, between DA and AC",
+      "A2": "angle CAB, between CA and AB",
+      "C1": "angle DCE, between DC and CE",
+      "C2": "angle DCA, between DC and CA",
+      "C3": "angle ACB, between CA and CB",
+      "B": "whole interior angle ABC"
+    },
+    "not_to_scale": true,
+    "measurement_policy": "Use only the stated angle relationships and Euclidean theorems. Do not infer a tangent, parallel lines, diameter, lengths, or angles from the drawing; no dimensions are supplied.",
+    "construction_policy": "No additional line is needed; AC is already drawn in the source."
+  },
+  "total_marks": 6,
+  "integration_status": "Question-specific content and pools are additive. Existing shared Q9.1 step rows incorrectly describe OMB=90 degrees. Q9.2 shared step rows total 4 but use skill euclidean.circle rather than runtime euclidean.cyclic_quad. These Integrator-owned shared files were not changed. Pool activation and end-to-end marking are not certified.",
+  "subquestions": {
+    "9.1": {
+      "question_id": "2024_P2_Q9.1",
+      "skill_id": "euclidean.cyclic_quad",
+      "question_text": "Calculate, with a reason, the value of A1.",
+      "expected": "A1=40 degrees",
+      "demonstration": "C1=A1+A2 because the exterior angle of a cyclic quadrilateral equals its opposite interior angle.\nA1=86-46=40 degrees.",
+      "memo_marks_total": 2,
+      "memo_marks": ["1 mark: A1=40 degrees (statement/value).", "1 mark: exterior-angle-of-cyclic-quadrilateral reason; C1 is the whole angle A1+A2."],
+      "official_method": "The memo states A1=40 degrees and gives the exterior-angle theorem for a cyclic quadrilateral as the reason. In detail, C1=A1+A2, so A1=86-46=40 degrees.",
+      "acceptable_alternative_methods": ["Use the exterior angle of the cyclic quadrilateral to equate C1 to the full opposite angle A1+A2, then subtract the given A2."],
+      "conceptual_explanation": "C1 is an exterior angle of cyclic quadrilateral ABCD. It equals the full angle at A, which AC splits into A1 and A2. The 86-degree angle is therefore not A1 by itself.",
+      "hint_ladder": ["Read which two rays form C1 and identify the full opposite angle at A.", "The full angle at A is A1+A2. Apply the exterior-angle theorem for a cyclic quadrilateral.", "Set A1+A2=86 degrees and subtract A2=46 degrees."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, processed Q9.1 errors row",
+        "diagnostic_row_lookup": {"year":"2024","paper":"P2","question_number":"9","subquestion_ref":"9.1","source_section":"errors","source":"DBE diagnostic"},
+        "diagnostic_row_identity_status": "The processed CSV has no stable row ID or printed-page field.",
+        "summary": "The report says some candidates treated ECB as a tangent and wrote A1=86 degrees. It also reports confusion between supplementary opposite cyclic angles and equal angles, treating C1 as an exterior angle of triangle ADC, and assuming AB is parallel to DC.",
+        "teaching_response": "The question states BC is produced to E; no tangent or parallel relation is given. C1 equals the whole opposite angle A1+A2. Do not infer tangency or parallelism from the sketch.",
+        "hypothetical_example": "An educator-authored hypothetical response says A1=86 degrees because ECB is assumed tangent.",
+        "example_status": "hypothetical practice based on aggregate reporting, not an observed individual response"
+      },
+      "answer_book_layout": ["C1=A1+A2 (exterior angle of cyclic quadrilateral)", "A1=86-46=40 degrees"],
+      "teaching_objective_ids": ["TO_2024_P2_Q9_9_1_CYCLIC_EXTERIOR_ANGLE_V1"],
+      "diagram_status": "Use the original printed-page diagram for ray labels only; do not measure its shape.",
+      "source_reference": {"exam_printed_page":11,"exam_subquestion":"9.1","memo_printed_page":19,"diagnostic_row":"Q9.1; page not recorded in processed row"}
+    },
+    "9.2": {
+      "question_id": "2024_P2_Q9.2",
+      "skill_id": "euclidean.cyclic_quad",
+      "question_text": "Hence, prove that AD=DC.",
+      "expected": "AD=DC",
+      "demonstration": "A1=40 degrees from 9.1.\nB=2A1=80 degrees because A1=(1/2)B.\nD=180-80=100 degrees because opposite angles of a cyclic quadrilateral are supplementary.\nIn triangle ACD, C2=180-40-100=40 degrees.\nThus C2=A1. In triangle ACD, equal angles have equal opposite sides, so AD=DC.",
+      "memo_marks_total": 4,
+      "memo_marks": ["Method A (4): B=80; D=100 using opposite cyclic angles supplementary; C2=40 using the angle sum in triangle ACD; conclude AD=DC from equal opposite angles.", "The memo also gives two alternative four-mark routes (OR/OF); each establishes C2=A1 before concluding equal sides."],
+      "official_method": "Memo method A: B=80; D=100 by the opposite-angle cyclic-quadrilateral theorem; C2=40 by the angle sum in triangle ACD; C2=A1, so AD=DC because equal angles in a triangle have equal opposite sides.",
+      "acceptable_alternative_methods": [
+        "Official memo method B: Find B=80. In triangle ABC, exterior angle ACE=A2+B=126 degrees. Since ACE=C1+C2 and C1=86 degrees, C2=40 degrees. Then C2=A1 and equal angles in triangle ACD imply AD=DC.",
+        "Official memo method C: Find B=80. In triangle ABC, C3=180-46-80=54 degrees. On straight line B-C-E, C1+C2+C3=180 degrees, so C2=180-86-54=40 degrees. Then C2=A1 and equal angles in triangle ACD imply AD=DC."
+      ],
+      "conceptual_explanation": "The given relation is A1=(1/2)B, so B is twice A1. Opposite angles of a cyclic quadrilateral are supplementary. Once triangle ACD has equal angles A1 and C2, its opposite sides AD and DC are equal.",
+      "hint_ladder": ["Use A1=40 degrees and A1=(1/2)B to find the whole angle B.", "Use supplementary opposite angles in the cyclic quadrilateral to find D, then use the angle sum in triangle ACD to find C2.", "Show C2=A1; then use equal angles and opposite sides in triangle ACD."],
+      "common_error_evidence": {
+        "source": "DBE Diagnostic Report 2024, processed Q9.2 errors row",
+        "diagnostic_row_lookup": {"year":"2024","paper":"P2","question_number":"9","subquestion_ref":"9.2","source_section":"errors","source":"DBE diagnostic"},
+        "diagnostic_row_identity_status": "The processed CSV has no stable row ID or printed-page field.",
+        "summary": "The report notes unsupported statements C2=A1, reversing A1=(1/2)B as B=(1/2)A1, and assuming AC is a diameter so D=90 degrees.",
+        "teaching_response": "Show the calculation that proves C2=A1. From A1=(1/2)B, multiply by 2 to get B=2A1. Do not call AC a diameter; the question does not state that AC passes through the centre.",
+        "hypothetical_example": "An educator-authored hypothetical response writes C2=A1 without a reason or gives D=90 degrees because AC is incorrectly assumed to be a diameter.",
+        "example_status": "hypothetical practice based on aggregate reporting, not an observed individual response"
+      },
+      "answer_book_layout": ["B=2A1=80 degrees", "D=180-80=100 degrees (opposite angles of a cyclic quadrilateral)", "C2=180-40-100=40 degrees (triangle ACD)", "C2=A1; therefore AD=DC (equal angles have equal opposite sides)"],
+      "teaching_objective_ids": ["TO_2024_P2_Q9_9_2_CYCLIC_PROOF_V1"],
+      "diagram_status": "The original diagram supplies labels only. The proof uses stated angle relations and theorems, not apparent shape or size.",
+      "source_reference": {"exam_printed_page":11,"exam_subquestion":"9.2","memo_printed_page":19,"diagnostic_row":"Q9.2; page not recorded in processed row"}
+    }
+  }
+}

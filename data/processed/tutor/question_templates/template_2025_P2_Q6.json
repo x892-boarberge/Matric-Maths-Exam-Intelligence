@@ -3,7 +3,7 @@
   "subquestions": [
     {
       "n": "6.1",
-      "prompt_template": "Prove: [tan(180-x)](1-cos^2 x) + cos^2 x = (sin x - cos x)(1 + sin x cos x)/(-cos x).",
+      "prompt_template": "Prove that [tan(180 degrees - x)](1 - cos^2 x) + cos^2 x = ((sin x - cos x)(1 + sin x cos x))/(-cos x).",
       "ranges": {},
       "marks": 6,
       "skill_id": "trig.proof",
@@ -43,11 +43,11 @@
     },
     {
       "n": "6.2",
-      "prompt_template": "sin^2 x; cos^2 x; (1/2) sin 2x are first three terms of an arithmetic sequence. General solution.",
+      "prompt_template": "The first three terms sin^2 x, cos^2 x and (1/2)sin 2x form an arithmetic sequence with nonzero common difference. Determine the general solution for x.",
       "ranges": {},
       "marks": 7,
       "skill_id": "trig.identities",
-      "expected_fn": "x = 116.57 + k.180 or x = 45 + k.180",
+      "expected_fn": "x = 116.57 degrees + 180 degrees k, k in Z; the tan(x)=1 branch gives zero common difference and is excluded",
       "steps": [
         {
           "s": "cos^2 x - sin^2 x = (1/2)sin 2x - cos^2 x",
@@ -55,8 +55,13 @@
           "mark": "S"
         },
         {
-          "s": "2cos^2 x - sin x cos x - sin^2 x = 0",
+          "s": "sin 2x = 2 sin x cos x",
           "r": null,
+          "mark": "S"
+        },
+        {
+          "s": "2cos^2 x - sin x cos x - sin^2 x = 0",
+          "r": "standard form",
           "mark": "S"
         },
         {
@@ -65,31 +70,24 @@
           "mark": "S"
         },
         {
-          "s": "tan x = -2 or tan x = 1",
+          "s": "tan x = -2 OR tan x = 1",
           "r": null,
           "mark": "S"
         },
         {
-          "s": "ref angle = 63.43 or 45",
-          "r": null,
+          "s": "Since the common difference is nonzero, exclude tan x = 1; tan x = -2 gives x = 116.57 degrees",
+          "r": "reference angle 63.43 degrees",
           "mark": "S"
         },
         {
-          "s": "x = 116.57 + k.180",
-          "r": "general solution",
-          "mark": "S"
-        },
-        {
-          "s": "x = 45 + k.180; k in Z",
+          "s": "x = 116.57 degrees + 180 degrees k, k in Z",
           "r": "general solution",
           "mark": "S"
         }
       ],
-      "given_from": [
-        "6.1"
-      ],
+      "source_note": "The official question paper (printed p. 7) states that the arithmetic sequence common difference is NOT zero. Notation in the authentic P2 memorandum (printed p. 16) shows two alternative derivation routes; OR separates the methods. The seven-tick route awards separate marks for both equations, x = 116.57 degrees, and x = 116.57 degrees + 180 degrees k, after the preceding algebra ticks. For formal scoring, tan x = 1 is excluded by the nonzero-difference condition; exclusion is not an additional tick.",
       "requires_skills": [
-        "trig.proof"
+        "trig.identities"
       ]
     }
   ],

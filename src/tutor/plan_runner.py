@@ -163,48 +163,71 @@ def log_retention_result(conn, decision_id, passed, question_ids, evidence):
     the logic identical here means the CLI and the scheduler agree on
     what 'passed' means.
     """
-    try:
-        from src.tutor.retention_scheduler import log_retention_result as _log
-        return _log(conn, decision_id, passed, question_ids, evidence)
-    except Exception as e:
-        return None
+    from src.tutor.retention_scheduler import log_retention_result as _log
+    return _log(
+        conn,
+        decision_id,
+        passed,
+        question_ids,
+        {},
+        evidence,
+    )
 
 
 def log_drill_outcome(conn, learner_id, session_id, skill_id, action_id,
                       attempted, passed, misconception_id=None,
-                      evidence_extra=None):
+                      evidence_extra=None, store=None):
     """Record a drill attempt outcome into learner_events.
 
     Returns the event_id or None on failure.
     """
     import uuid
-    try:
-        event_id = "evt_" + uuid.uuid4().hex[:12]
-        notes = {
-            "plan_action_id": action_id,
-            "drill_attempted": attempted,
-            "drill_passed": passed,
-            "skill_id": skill_id,
-        }
-        if misconception_id:
-            notes["misconception_id"] = misconception_id
-        if evidence_extra:
-            notes["extra"] = evidence_extra
-        conn.execute(
-            "INSERT INTO learner_events "
-            "(event_id, learner_id, skill_id, question_id, event_type, "
-            " timestamp, notes, session_id) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            (
-                event_id, learner_id, skill_id, None,
-                "DRILL_OUTCOME", datetime.now(timezone.utc).isoformat(),
-                json.dumps(notes), session_id,
-            ),
+    notes = {
+        "plan_action_id": action_id,
+        "drill_attempted": attempted,
+        "drill_passed": passed,
+        "skill_id": skill_id,
+    }
+    if misconception_id:
+        notes["misconception_id"] = misconception_id
+    if evidence_extra:
+        notes["extra"] = evidence_extra
+    identity = "\x00".join(
+        str(value) for value in (
+            session_id, skill_id, action_id, attempted, passed, misconception_id,
         )
-        conn.commit()
+    )
+    import hashlib
+    event_id = "evt_drill_" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:24]
+    if store is not None:
+        return event_id if store.log_event(
+            learner_id,
+            skill_id,
+            None,
+            "DRILL_OUTCOME",
+            json.dumps(notes),
+            session_id,
+            event_id=event_id,
+        ) else None
+    existing = conn.execute(
+        "SELECT event_id FROM learner_events WHERE event_id = ?",
+        (event_id,),
+    ).fetchone()
+    if existing:
         return event_id
-    except Exception:
-        return None
+    conn.execute(
+        "INSERT INTO learner_events "
+        "(event_id, learner_id, skill_id, question_id, event_type, "
+        " timestamp, notes, session_id) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (
+            event_id, learner_id, skill_id, None,
+            "DRILL_OUTCOME", datetime.now(timezone.utc).isoformat(),
+            json.dumps(notes), session_id,
+        ),
+    )
+    conn.commit()
+    return event_id
 
 
 # ─── Self-test (only runs when this file is executed directly) ────────────

@@ -1,0 +1,104 @@
+{
+  "manifest_id": "2021_NOV_P1_Q1_Q3_CONTENT_BATCH_V1",
+  "manifest_version": 1,
+  "authored_date": "2026-12-06",
+  "content_status": "draft_formative_only",
+  "independent_math_review_status": "pending",
+  "runtime_marking_status": "not_verified",
+  "activation_status": "inactive_pending_independent_review_and_existing_content_gates",
+  "official_sources": {
+    "exam": {
+      "local_path": "data/raw/exams/2021_nov_p1_exam_maths.pdf",
+      "sha256": "C8ED5E69B594C2FA82A2F2377BA449BDAB55FDB5CC2401BB02C35A7632B330E5",
+      "official_dbe_url": "https://www.education.gov.za/Portals/0/CD/2021NovemberExamPapers/Non-Languages%20Nov%202021%20PDF/Mathematics/Mathematics%20P1%20Nov%202021%20Eng.pdf?ver=2022-01-19-064250-000",
+      "printed_pages": {"Q1": [3], "Q2": [3], "Q3": [4]}
+    },
+    "memorandum": {
+      "local_path": "data/raw/memos/2021_nov_p1_memo_maths.pdf",
+      "sha256": "F7200245C6DC0EA0B22489EAC95F2AE7977E55D4877D9788291DA5FF6ECF4610",
+      "official_dbe_url": "https://www.education.gov.za/LinkClick.aspx?fileticket=LJo4MZ4DRZM%3D&forcedownload=true&mid=10135&portalid=0&tabid=2922",
+      "printed_pages": {"Q1": [2, 3], "Q2": [4], "Q3": [5]}
+    },
+    "diagnostic": {
+      "local_path": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+      "sha256": "68F069ED0DF3669FA8FBB6F6C6BA61DAA8A4EF35DCF159D570D3102FF19D34FA",
+      "primary_report_pdf": "data/raw/diagnostic_reports/2021_maths_diagnostic_part1.pdf",
+      "primary_report_sha256": "7D7135E03C9271B93866C5B1C7EFBA4B7542710789A9C8E846FB45336D45CB6A",
+      "use_boundary": "DBE diagnostic findings are cohort-level evidence. They are teaching probe targets, not claims about an individual learner."
+    }
+  },
+  "official_question_coverage": {
+    "Q1": {"subquestions": ["1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.2", "1.3"], "official_marks": 24, "exam_printed_page": 3, "memo_printed_pages": [2, 3]},
+    "Q2": {"subquestions": ["2.1", "2.2", "2.3"], "official_marks": 6, "exam_printed_page": 3, "memo_printed_page": 4},
+    "Q3": {"subquestions": ["3.1", "3.2", "3.3", "3.4"], "official_marks": 11, "exam_printed_page": 4, "memo_printed_page": 5},
+    "batch_total": {"official_question_families": 3, "official_subquestions": 13, "official_marks": 41}
+  },
+  "existing_templates_reused_without_modification": [
+    {"path": "data/processed/tutor/question_templates/template_2021_P1_Q1.json", "sha256_before_authoring": "46BB145699D302579CDA7DF2043EDF34F369CF5E5952DDBC9AC5CF2A98B4A24F", "git_blob": "aae4ba7e7d5219d93a12bec2d411a9641c7420b8", "tracked": true},
+    {"path": "data/processed/tutor/question_templates/template_2021_P1_Q2.json", "sha256_before_authoring": "C07917F68EF4290507B335EF550FDF7F5B23B1AF8FD77B926601A9175C898E41", "git_blob": "7b40b7c73637d289dbd040f855332fef2ee35b8f", "tracked": true},
+    {"path": "data/processed/tutor/question_templates/template_2021_P1_Q3.json", "sha256_before_authoring": "24BBC91848F69721E582CB6C9D41A942FA8E64718953130D85626A0B5F0007E3", "git_blob": "617f008bdd411d49c520af84d9dc4a6138d1fe94", "tracked": true}
+  ],
+  "author_verification": {
+    "calculation_method": "Answers were recomputed from the official question conditions and cross-checked against memo answers and mark ticks.",
+    "not_independently_reviewed": true,
+    "questions": {
+      "1.1.1": {"marks": 3, "answer": "x=6 or x=-4", "memo_ticks": ["factors", "x=6", "x=-4"]},
+      "1.1.2": {"marks": 3, "answer": "x=2.19 or x=-0.69", "memo_ticks": ["formula substitution", "x=2.19", "x=-0.69"]},
+      "1.1.3": {"marks": 4, "answer": "[-4,-1]", "memo_ticks": ["standard form", "critical values", "two answer marks"]},
+      "1.1.4": {"marks": 4, "answer": "x=-3", "memo_ticks": ["square both sides", "standard form", "factors", "answers with selection"]},
+      "1.2": {"marks": 6, "answer": "(-2,1/2) and (-1,1)", "memo_methods": ["substitute x=2y-3", "substitute y=(3+x)/2"]},
+      "1.3": {"marks": 4, "answer": "Delta=-3mp<0, hence non-real", "memo_alternatives": ["Delta=-3mp", "Delta=-3n^2"]},
+      "2.1": {"marks": 2, "answer": "x=100", "memo_routes": ["equate consecutive ratios", "use r=9/10"]},
+      "2.2": {"marks": 2, "answer": "S_n=1000(1-(0.9)^n)", "memo_ticks": ["r=0.9", "substitution into correct finite-sum formula"]},
+      "2.3": {"marks": 2, "answer": "S_infinity=1000", "memo_routes": ["infinite-sum formula", "limit of finite sums"]},
+      "3.1": {"marks": 1, "answer": "T_4=-82", "memo_route": "continue first differences"},
+      "3.2": {"marks": 3, "answer": "T_n=-n^2+26n-170", "memo_routes": ["second difference and first difference", "second difference and first term/difference"]},
+      "3.3": {"marks": 4, "answer": "between T_73 and T_74", "memo_route": "set consecutive-term difference -2n+25 equal to -121"},
+      "3.4": {"marks": 3, "answer": "add 2", "memo_routes": ["vertex at n=13", "first difference changes sign at n=13"]}
+    }
+  },
+  "diagnostic_evidence_rows": [
+    {"csv_line": 1369, "question": "1.1.1", "summary": "incorrect factorisation reported"},
+    {"csv_line": 1370, "question": "1.1.2", "summary": "coefficient-sign/calculator grouping and rounding errors reported"},
+    {"csv_line": 1371, "question": "1.1.3", "summary": "equation-style response and interval-selection errors reported"},
+    {"csv_line": 1372, "question": "1.1.4", "summary": "binomial expansion and extraneous-root checking errors reported"},
+    {"csv_line": 1373, "question": "1.2", "summary": "rearrangement, substitution factor and coordinate-label errors reported"},
+    {"csv_line": 1374, "question": "1.3", "summary": "arbitrary-value proof and incomplete discriminant implication reported"},
+    {"csv_line": 1383, "question": "2.1", "summary": "some candidates used an arithmetic difference for a geometric sequence"},
+    {"csv_line": 1384, "question": "2.2", "summary": "nth-term or arithmetic sum used instead of finite GP sum"},
+    {"csv_line": 1385, "question": "Q2 general; no subquestion ID", "summary": "arithmetic-ratio and convergence errors reported"},
+    {"csv_line": 1392, "question": "3.3", "summary": "some candidates set the quadratic term T_n equal to -121 instead of using a first difference"},
+    {"csv_line": 1393, "question": "3.4", "summary": "difficulty linking the quadratic pattern to its maximum and required shift reported"}
+  ],
+  "proposed_variant_pool_identities": [
+    {"path": "data/processed/tutor/variant_pools/2021_P1_Q1.1.1_pool.json", "sha256": "84866D03E256A24659688A175A90471FAAE4924FD56A11F42723EC5CDB87F0EF", "subquestion": "1.1.1", "variant_count": 10, "variant_ids": ["2021_P1_Q1.1.1_FORM_01", "2021_P1_Q1.1.1_FORM_02", "2021_P1_Q1.1.1_FORM_03", "2021_P1_Q1.1.1_FORM_04", "2021_P1_Q1.1.1_FORM_05", "2021_P1_Q1.1.1_FORM_06", "2021_P1_Q1.1.1_FORM_07", "2021_P1_Q1.1.1_FORM_08", "2021_P1_Q1.1.1_FORM_09", "2021_P1_Q1.1.1_FORM_10"], "independent_review": "pending", "activation": "inactive"},
+    {"path": "data/processed/tutor/variant_pools/2021_P1_Q1.1.3_pool.json", "sha256": "A46D75C6996B6DE3C8BDF989C5A9B109F5B3C77DBBD0F5560AD8E3C5C37C61D8", "subquestion": "1.1.3", "variant_count": 10, "variant_ids": ["2021_P1_Q1.1.3_FORM_01", "2021_P1_Q1.1.3_FORM_02", "2021_P1_Q1.1.3_FORM_03", "2021_P1_Q1.1.3_FORM_04", "2021_P1_Q1.1.3_FORM_05", "2021_P1_Q1.1.3_FORM_06", "2021_P1_Q1.1.3_FORM_07", "2021_P1_Q1.1.3_FORM_08", "2021_P1_Q1.1.3_FORM_09", "2021_P1_Q1.1.3_FORM_10"], "independent_review": "pending", "activation": "inactive"},
+    {"path": "data/processed/tutor/variant_pools/2021_P1_Q3.1_pool.json", "sha256": "9B5D6F7BD08170E015CB1D55CF149F94275B0D9F41EA95CD6C00806DC9809CBC", "subquestion": "3.1", "variant_count": 10, "variant_ids": ["2021_P1_Q3.1_FORM_01", "2021_P1_Q3.1_FORM_02", "2021_P1_Q3.1_FORM_03", "2021_P1_Q3.1_FORM_04", "2021_P1_Q3.1_FORM_05", "2021_P1_Q3.1_FORM_06", "2021_P1_Q3.1_FORM_07", "2021_P1_Q3.1_FORM_08", "2021_P1_Q3.1_FORM_09", "2021_P1_Q3.1_FORM_10"], "independent_review": "pending", "activation": "inactive"}
+  ],
+  "known_integration_limitations": [
+    "The existing templates are tracked and were preserved byte-for-byte. Their math strings visibly contain legacy mojibake; they require an independently reviewed, separately authorized repair before learner-facing rendering.",
+    "The existing Q2 template's parameter ranges do not include the official given terms 90 and 81; do not use it to instantiate the official source question until reconciled.",
+    "The playbooks and proposed pools are not in the content version registry and are not activated.",
+    "No production marking, answer-release, mastery or learner-store behavior was changed."
+  ],
+  "new_batch_files": {
+    "playbooks": ["data/processed/tutor/playbooks/2021_P1_Q1.json", "data/processed/tutor/playbooks/2021_P1_Q2.json", "data/processed/tutor/playbooks/2021_P1_Q3.json"],
+    "objectives": [
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q1_111_FACTOR_QUADRATIC.json",
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q1_112_QUADRATIC_FORMULA_ROUNDING.json",
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q1_113_QUADRATIC_INEQUALITY.json",
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q1_114_SURD_ROOT_SELECTION.json",
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q1_12_SIMULTANEOUS_SUBSTITUTION.json",
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q1_13_DISCRIMINANT_PROOF.json",
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q2_21_FIRST_TERM_GP.json",
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q2_22_FINITE_GP_SUM.json",
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q2_23_CONVERGENT_GP_SUM.json",
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q3_31_NEXT_QUADRATIC_TERM.json",
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q3_32_GENERAL_QUADRATIC_TERM.json",
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q3_33_CONSECUTIVE_DIFFERENCE.json",
+      "data/processed/tutor/teaching_objectives/TO_2021_P1_Q3_34_MAXIMUM_SHIFT.json"
+    ],
+    "variant_pools": ["data/processed/tutor/variant_pools/2021_P1_Q1.1.1_pool.json", "data/processed/tutor/variant_pools/2021_P1_Q1.1.3_pool.json", "data/processed/tutor/variant_pools/2021_P1_Q3.1_pool.json"],
+    "tests": ["tests/test_2021_p1_q1_q3_content.py"]
+  }
+}

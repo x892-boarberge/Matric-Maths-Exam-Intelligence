@@ -1,0 +1,4516 @@
+{
+  "schema_version": 1,
+  "pool_id": "2024_P1_Q8.3.1_S7",
+  "source": {
+    "year": 2024,
+    "paper": "P1",
+    "question_id": "2024_P1_Q8",
+    "subquestion": "8.3.1",
+    "exam_document": "data/raw/exams/2024_nov_p1_exam_maths.pdf",
+    "marking_source": "data/processed/memo_step_marks/memo_step_marks_2024_P1.csv",
+    "pool_authoring_note": "Thirty linked differentiation, tangent, first-principles and inverse-branch variations."
+  },
+  "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation",
+  "variants": [
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_01",
+      "variant_set_id": "2024_P1_Q8_LINKED_01",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-3x^2.",
+      "expected_answer": "f'(x)=-6x",
+      "expected": "f'(x)=-6x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-3x^2-6xh-3h^2\nf(x+h)-f(x)=-6xh-3h^2\nh(-6x-3h)/h=-6x-3h\nf'(x)=-6x",
+      "alternative_working": [
+        "[-3(x+h)^2+3x^2]/h",
+        "(-6xh-3h^2)/h",
+        "-6x-3h",
+        "f'(x)=-6x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-3x^2-6xh-3h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-6xh-3h^2",
+            "-6xh-3h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-6x-3h)/h",
+            "h(-6x-3h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-6x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-3(x+h)^2+3x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-6xh-3h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-6x-3h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-6x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-6x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-3x^2",
+            "f(x+h)=-3x^2-3h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 3,
+        "expected_derivative_coefficient": -6,
+        "variant_set_id": "2024_P1_Q8_LINKED_01"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_02",
+      "variant_set_id": "2024_P1_Q8_LINKED_02",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-4x^2.",
+      "expected_answer": "f'(x)=-8x",
+      "expected": "f'(x)=-8x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-4x^2-8xh-4h^2\nf(x+h)-f(x)=-8xh-4h^2\nh(-8x-4h)/h=-8x-4h\nf'(x)=-8x",
+      "alternative_working": [
+        "[-4(x+h)^2+4x^2]/h",
+        "(-8xh-4h^2)/h",
+        "-8x-4h",
+        "f'(x)=-8x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-4x^2-8xh-4h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-8xh-4h^2",
+            "-8xh-4h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-8x-4h)/h",
+            "h(-8x-4h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-8x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-4(x+h)^2+4x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-8xh-4h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-8x-4h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-8x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-8x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-4x^2",
+            "f(x+h)=-4x^2-4h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 4,
+        "expected_derivative_coefficient": -8,
+        "variant_set_id": "2024_P1_Q8_LINKED_02"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_03",
+      "variant_set_id": "2024_P1_Q8_LINKED_03",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-5x^2.",
+      "expected_answer": "f'(x)=-10x",
+      "expected": "f'(x)=-10x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-5x^2-10xh-5h^2\nf(x+h)-f(x)=-10xh-5h^2\nh(-10x-5h)/h=-10x-5h\nf'(x)=-10x",
+      "alternative_working": [
+        "[-5(x+h)^2+5x^2]/h",
+        "(-10xh-5h^2)/h",
+        "-10x-5h",
+        "f'(x)=-10x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-5x^2-10xh-5h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-10xh-5h^2",
+            "-10xh-5h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-10x-5h)/h",
+            "h(-10x-5h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-10x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-5(x+h)^2+5x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-10xh-5h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-10x-5h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-10x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-10x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-5x^2",
+            "f(x+h)=-5x^2-5h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 5,
+        "expected_derivative_coefficient": -10,
+        "variant_set_id": "2024_P1_Q8_LINKED_03"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_04",
+      "variant_set_id": "2024_P1_Q8_LINKED_04",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-6x^2.",
+      "expected_answer": "f'(x)=-12x",
+      "expected": "f'(x)=-12x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-6x^2-12xh-6h^2\nf(x+h)-f(x)=-12xh-6h^2\nh(-12x-6h)/h=-12x-6h\nf'(x)=-12x",
+      "alternative_working": [
+        "[-6(x+h)^2+6x^2]/h",
+        "(-12xh-6h^2)/h",
+        "-12x-6h",
+        "f'(x)=-12x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-6x^2-12xh-6h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-12xh-6h^2",
+            "-12xh-6h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-12x-6h)/h",
+            "h(-12x-6h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-12x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-6(x+h)^2+6x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-12xh-6h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-12x-6h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-12x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-12x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-6x^2",
+            "f(x+h)=-6x^2-6h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 6,
+        "expected_derivative_coefficient": -12,
+        "variant_set_id": "2024_P1_Q8_LINKED_04"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_05",
+      "variant_set_id": "2024_P1_Q8_LINKED_05",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-7x^2.",
+      "expected_answer": "f'(x)=-14x",
+      "expected": "f'(x)=-14x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-7x^2-14xh-7h^2\nf(x+h)-f(x)=-14xh-7h^2\nh(-14x-7h)/h=-14x-7h\nf'(x)=-14x",
+      "alternative_working": [
+        "[-7(x+h)^2+7x^2]/h",
+        "(-14xh-7h^2)/h",
+        "-14x-7h",
+        "f'(x)=-14x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-7x^2-14xh-7h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-14xh-7h^2",
+            "-14xh-7h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-14x-7h)/h",
+            "h(-14x-7h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-14x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-7(x+h)^2+7x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-14xh-7h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-14x-7h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-14x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-14x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-7x^2",
+            "f(x+h)=-7x^2-7h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 7,
+        "expected_derivative_coefficient": -14,
+        "variant_set_id": "2024_P1_Q8_LINKED_05"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_06",
+      "variant_set_id": "2024_P1_Q8_LINKED_06",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-8x^2.",
+      "expected_answer": "f'(x)=-16x",
+      "expected": "f'(x)=-16x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-8x^2-16xh-8h^2\nf(x+h)-f(x)=-16xh-8h^2\nh(-16x-8h)/h=-16x-8h\nf'(x)=-16x",
+      "alternative_working": [
+        "[-8(x+h)^2+8x^2]/h",
+        "(-16xh-8h^2)/h",
+        "-16x-8h",
+        "f'(x)=-16x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-8x^2-16xh-8h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-16xh-8h^2",
+            "-16xh-8h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-16x-8h)/h",
+            "h(-16x-8h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-16x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-8(x+h)^2+8x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-16xh-8h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-16x-8h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-16x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-16x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-8x^2",
+            "f(x+h)=-8x^2-8h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 8,
+        "expected_derivative_coefficient": -16,
+        "variant_set_id": "2024_P1_Q8_LINKED_06"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_07",
+      "variant_set_id": "2024_P1_Q8_LINKED_07",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-9x^2.",
+      "expected_answer": "f'(x)=-18x",
+      "expected": "f'(x)=-18x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-9x^2-18xh-9h^2\nf(x+h)-f(x)=-18xh-9h^2\nh(-18x-9h)/h=-18x-9h\nf'(x)=-18x",
+      "alternative_working": [
+        "[-9(x+h)^2+9x^2]/h",
+        "(-18xh-9h^2)/h",
+        "-18x-9h",
+        "f'(x)=-18x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-9x^2-18xh-9h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-18xh-9h^2",
+            "-18xh-9h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-18x-9h)/h",
+            "h(-18x-9h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-18x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-9(x+h)^2+9x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-18xh-9h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-18x-9h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-18x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-18x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-9x^2",
+            "f(x+h)=-9x^2-9h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 9,
+        "expected_derivative_coefficient": -18,
+        "variant_set_id": "2024_P1_Q8_LINKED_07"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_08",
+      "variant_set_id": "2024_P1_Q8_LINKED_08",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-10x^2.",
+      "expected_answer": "f'(x)=-20x",
+      "expected": "f'(x)=-20x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-10x^2-20xh-10h^2\nf(x+h)-f(x)=-20xh-10h^2\nh(-20x-10h)/h=-20x-10h\nf'(x)=-20x",
+      "alternative_working": [
+        "[-10(x+h)^2+10x^2]/h",
+        "(-20xh-10h^2)/h",
+        "-20x-10h",
+        "f'(x)=-20x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-10x^2-20xh-10h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-20xh-10h^2",
+            "-20xh-10h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-20x-10h)/h",
+            "h(-20x-10h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-20x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-10(x+h)^2+10x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-20xh-10h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-20x-10h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-20x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-20x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-10x^2",
+            "f(x+h)=-10x^2-10h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 10,
+        "expected_derivative_coefficient": -20,
+        "variant_set_id": "2024_P1_Q8_LINKED_08"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_09",
+      "variant_set_id": "2024_P1_Q8_LINKED_09",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-11x^2.",
+      "expected_answer": "f'(x)=-22x",
+      "expected": "f'(x)=-22x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-11x^2-22xh-11h^2\nf(x+h)-f(x)=-22xh-11h^2\nh(-22x-11h)/h=-22x-11h\nf'(x)=-22x",
+      "alternative_working": [
+        "[-11(x+h)^2+11x^2]/h",
+        "(-22xh-11h^2)/h",
+        "-22x-11h",
+        "f'(x)=-22x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-11x^2-22xh-11h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-22xh-11h^2",
+            "-22xh-11h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-22x-11h)/h",
+            "h(-22x-11h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-22x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-11(x+h)^2+11x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-22xh-11h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-22x-11h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-22x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-22x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-11x^2",
+            "f(x+h)=-11x^2-11h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 11,
+        "expected_derivative_coefficient": -22,
+        "variant_set_id": "2024_P1_Q8_LINKED_09"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_10",
+      "variant_set_id": "2024_P1_Q8_LINKED_10",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-12x^2.",
+      "expected_answer": "f'(x)=-24x",
+      "expected": "f'(x)=-24x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-12x^2-24xh-12h^2\nf(x+h)-f(x)=-24xh-12h^2\nh(-24x-12h)/h=-24x-12h\nf'(x)=-24x",
+      "alternative_working": [
+        "[-12(x+h)^2+12x^2]/h",
+        "(-24xh-12h^2)/h",
+        "-24x-12h",
+        "f'(x)=-24x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-12x^2-24xh-12h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-24xh-12h^2",
+            "-24xh-12h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-24x-12h)/h",
+            "h(-24x-12h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-24x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-12(x+h)^2+12x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-24xh-12h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-24x-12h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-24x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-24x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-12x^2",
+            "f(x+h)=-12x^2-12h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 12,
+        "expected_derivative_coefficient": -24,
+        "variant_set_id": "2024_P1_Q8_LINKED_10"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_11",
+      "variant_set_id": "2024_P1_Q8_LINKED_11",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-13x^2.",
+      "expected_answer": "f'(x)=-26x",
+      "expected": "f'(x)=-26x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-13x^2-26xh-13h^2\nf(x+h)-f(x)=-26xh-13h^2\nh(-26x-13h)/h=-26x-13h\nf'(x)=-26x",
+      "alternative_working": [
+        "[-13(x+h)^2+13x^2]/h",
+        "(-26xh-13h^2)/h",
+        "-26x-13h",
+        "f'(x)=-26x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-13x^2-26xh-13h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-26xh-13h^2",
+            "-26xh-13h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-26x-13h)/h",
+            "h(-26x-13h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-26x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-13(x+h)^2+13x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-26xh-13h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-26x-13h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-26x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-26x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-13x^2",
+            "f(x+h)=-13x^2-13h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 13,
+        "expected_derivative_coefficient": -26,
+        "variant_set_id": "2024_P1_Q8_LINKED_11"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_12",
+      "variant_set_id": "2024_P1_Q8_LINKED_12",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-14x^2.",
+      "expected_answer": "f'(x)=-28x",
+      "expected": "f'(x)=-28x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-14x^2-28xh-14h^2\nf(x+h)-f(x)=-28xh-14h^2\nh(-28x-14h)/h=-28x-14h\nf'(x)=-28x",
+      "alternative_working": [
+        "[-14(x+h)^2+14x^2]/h",
+        "(-28xh-14h^2)/h",
+        "-28x-14h",
+        "f'(x)=-28x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-14x^2-28xh-14h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-28xh-14h^2",
+            "-28xh-14h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-28x-14h)/h",
+            "h(-28x-14h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-28x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-14(x+h)^2+14x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-28xh-14h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-28x-14h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-28x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-28x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-14x^2",
+            "f(x+h)=-14x^2-14h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 14,
+        "expected_derivative_coefficient": -28,
+        "variant_set_id": "2024_P1_Q8_LINKED_12"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_13",
+      "variant_set_id": "2024_P1_Q8_LINKED_13",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-15x^2.",
+      "expected_answer": "f'(x)=-30x",
+      "expected": "f'(x)=-30x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-15x^2-30xh-15h^2\nf(x+h)-f(x)=-30xh-15h^2\nh(-30x-15h)/h=-30x-15h\nf'(x)=-30x",
+      "alternative_working": [
+        "[-15(x+h)^2+15x^2]/h",
+        "(-30xh-15h^2)/h",
+        "-30x-15h",
+        "f'(x)=-30x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-15x^2-30xh-15h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-30xh-15h^2",
+            "-30xh-15h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-30x-15h)/h",
+            "h(-30x-15h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-30x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-15(x+h)^2+15x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-30xh-15h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-30x-15h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-30x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-30x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-15x^2",
+            "f(x+h)=-15x^2-15h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 15,
+        "expected_derivative_coefficient": -30,
+        "variant_set_id": "2024_P1_Q8_LINKED_13"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_14",
+      "variant_set_id": "2024_P1_Q8_LINKED_14",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-16x^2.",
+      "expected_answer": "f'(x)=-32x",
+      "expected": "f'(x)=-32x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-16x^2-32xh-16h^2\nf(x+h)-f(x)=-32xh-16h^2\nh(-32x-16h)/h=-32x-16h\nf'(x)=-32x",
+      "alternative_working": [
+        "[-16(x+h)^2+16x^2]/h",
+        "(-32xh-16h^2)/h",
+        "-32x-16h",
+        "f'(x)=-32x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-16x^2-32xh-16h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-32xh-16h^2",
+            "-32xh-16h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-32x-16h)/h",
+            "h(-32x-16h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-32x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-16(x+h)^2+16x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-32xh-16h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-32x-16h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-32x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-32x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-16x^2",
+            "f(x+h)=-16x^2-16h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 16,
+        "expected_derivative_coefficient": -32,
+        "variant_set_id": "2024_P1_Q8_LINKED_14"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_15",
+      "variant_set_id": "2024_P1_Q8_LINKED_15",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-17x^2.",
+      "expected_answer": "f'(x)=-34x",
+      "expected": "f'(x)=-34x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-17x^2-34xh-17h^2\nf(x+h)-f(x)=-34xh-17h^2\nh(-34x-17h)/h=-34x-17h\nf'(x)=-34x",
+      "alternative_working": [
+        "[-17(x+h)^2+17x^2]/h",
+        "(-34xh-17h^2)/h",
+        "-34x-17h",
+        "f'(x)=-34x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-17x^2-34xh-17h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-34xh-17h^2",
+            "-34xh-17h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-34x-17h)/h",
+            "h(-34x-17h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-34x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-17(x+h)^2+17x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-34xh-17h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-34x-17h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-34x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-34x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-17x^2",
+            "f(x+h)=-17x^2-17h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 17,
+        "expected_derivative_coefficient": -34,
+        "variant_set_id": "2024_P1_Q8_LINKED_15"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_16",
+      "variant_set_id": "2024_P1_Q8_LINKED_16",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-18x^2.",
+      "expected_answer": "f'(x)=-36x",
+      "expected": "f'(x)=-36x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-18x^2-36xh-18h^2\nf(x+h)-f(x)=-36xh-18h^2\nh(-36x-18h)/h=-36x-18h\nf'(x)=-36x",
+      "alternative_working": [
+        "[-18(x+h)^2+18x^2]/h",
+        "(-36xh-18h^2)/h",
+        "-36x-18h",
+        "f'(x)=-36x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-18x^2-36xh-18h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-36xh-18h^2",
+            "-36xh-18h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-36x-18h)/h",
+            "h(-36x-18h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-36x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-18(x+h)^2+18x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-36xh-18h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-36x-18h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-36x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-36x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-18x^2",
+            "f(x+h)=-18x^2-18h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 18,
+        "expected_derivative_coefficient": -36,
+        "variant_set_id": "2024_P1_Q8_LINKED_16"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_17",
+      "variant_set_id": "2024_P1_Q8_LINKED_17",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-19x^2.",
+      "expected_answer": "f'(x)=-38x",
+      "expected": "f'(x)=-38x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-19x^2-38xh-19h^2\nf(x+h)-f(x)=-38xh-19h^2\nh(-38x-19h)/h=-38x-19h\nf'(x)=-38x",
+      "alternative_working": [
+        "[-19(x+h)^2+19x^2]/h",
+        "(-38xh-19h^2)/h",
+        "-38x-19h",
+        "f'(x)=-38x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-19x^2-38xh-19h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-38xh-19h^2",
+            "-38xh-19h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-38x-19h)/h",
+            "h(-38x-19h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-38x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-19(x+h)^2+19x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-38xh-19h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-38x-19h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-38x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-38x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-19x^2",
+            "f(x+h)=-19x^2-19h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 19,
+        "expected_derivative_coefficient": -38,
+        "variant_set_id": "2024_P1_Q8_LINKED_17"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_18",
+      "variant_set_id": "2024_P1_Q8_LINKED_18",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-20x^2.",
+      "expected_answer": "f'(x)=-40x",
+      "expected": "f'(x)=-40x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-20x^2-40xh-20h^2\nf(x+h)-f(x)=-40xh-20h^2\nh(-40x-20h)/h=-40x-20h\nf'(x)=-40x",
+      "alternative_working": [
+        "[-20(x+h)^2+20x^2]/h",
+        "(-40xh-20h^2)/h",
+        "-40x-20h",
+        "f'(x)=-40x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-20x^2-40xh-20h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-40xh-20h^2",
+            "-40xh-20h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-40x-20h)/h",
+            "h(-40x-20h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-40x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-20(x+h)^2+20x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-40xh-20h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-40x-20h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-40x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-40x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-20x^2",
+            "f(x+h)=-20x^2-20h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 20,
+        "expected_derivative_coefficient": -40,
+        "variant_set_id": "2024_P1_Q8_LINKED_18"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_19",
+      "variant_set_id": "2024_P1_Q8_LINKED_19",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-21x^2.",
+      "expected_answer": "f'(x)=-42x",
+      "expected": "f'(x)=-42x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-21x^2-42xh-21h^2\nf(x+h)-f(x)=-42xh-21h^2\nh(-42x-21h)/h=-42x-21h\nf'(x)=-42x",
+      "alternative_working": [
+        "[-21(x+h)^2+21x^2]/h",
+        "(-42xh-21h^2)/h",
+        "-42x-21h",
+        "f'(x)=-42x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-21x^2-42xh-21h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-42xh-21h^2",
+            "-42xh-21h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-42x-21h)/h",
+            "h(-42x-21h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-42x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-21(x+h)^2+21x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-42xh-21h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-42x-21h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-42x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-42x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-21x^2",
+            "f(x+h)=-21x^2-21h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 21,
+        "expected_derivative_coefficient": -42,
+        "variant_set_id": "2024_P1_Q8_LINKED_19"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_20",
+      "variant_set_id": "2024_P1_Q8_LINKED_20",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-22x^2.",
+      "expected_answer": "f'(x)=-44x",
+      "expected": "f'(x)=-44x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-22x^2-44xh-22h^2\nf(x+h)-f(x)=-44xh-22h^2\nh(-44x-22h)/h=-44x-22h\nf'(x)=-44x",
+      "alternative_working": [
+        "[-22(x+h)^2+22x^2]/h",
+        "(-44xh-22h^2)/h",
+        "-44x-22h",
+        "f'(x)=-44x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-22x^2-44xh-22h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-44xh-22h^2",
+            "-44xh-22h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-44x-22h)/h",
+            "h(-44x-22h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-44x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-22(x+h)^2+22x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-44xh-22h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-44x-22h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-44x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-44x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-22x^2",
+            "f(x+h)=-22x^2-22h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 22,
+        "expected_derivative_coefficient": -44,
+        "variant_set_id": "2024_P1_Q8_LINKED_20"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_21",
+      "variant_set_id": "2024_P1_Q8_LINKED_21",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-23x^2.",
+      "expected_answer": "f'(x)=-46x",
+      "expected": "f'(x)=-46x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-23x^2-46xh-23h^2\nf(x+h)-f(x)=-46xh-23h^2\nh(-46x-23h)/h=-46x-23h\nf'(x)=-46x",
+      "alternative_working": [
+        "[-23(x+h)^2+23x^2]/h",
+        "(-46xh-23h^2)/h",
+        "-46x-23h",
+        "f'(x)=-46x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-23x^2-46xh-23h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-46xh-23h^2",
+            "-46xh-23h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-46x-23h)/h",
+            "h(-46x-23h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-46x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-23(x+h)^2+23x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-46xh-23h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-46x-23h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-46x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-46x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-23x^2",
+            "f(x+h)=-23x^2-23h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 23,
+        "expected_derivative_coefficient": -46,
+        "variant_set_id": "2024_P1_Q8_LINKED_21"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_22",
+      "variant_set_id": "2024_P1_Q8_LINKED_22",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-24x^2.",
+      "expected_answer": "f'(x)=-48x",
+      "expected": "f'(x)=-48x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-24x^2-48xh-24h^2\nf(x+h)-f(x)=-48xh-24h^2\nh(-48x-24h)/h=-48x-24h\nf'(x)=-48x",
+      "alternative_working": [
+        "[-24(x+h)^2+24x^2]/h",
+        "(-48xh-24h^2)/h",
+        "-48x-24h",
+        "f'(x)=-48x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-24x^2-48xh-24h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-48xh-24h^2",
+            "-48xh-24h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-48x-24h)/h",
+            "h(-48x-24h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-48x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-24(x+h)^2+24x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-48xh-24h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-48x-24h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-48x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-48x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-24x^2",
+            "f(x+h)=-24x^2-24h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 24,
+        "expected_derivative_coefficient": -48,
+        "variant_set_id": "2024_P1_Q8_LINKED_22"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_23",
+      "variant_set_id": "2024_P1_Q8_LINKED_23",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-25x^2.",
+      "expected_answer": "f'(x)=-50x",
+      "expected": "f'(x)=-50x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-25x^2-50xh-25h^2\nf(x+h)-f(x)=-50xh-25h^2\nh(-50x-25h)/h=-50x-25h\nf'(x)=-50x",
+      "alternative_working": [
+        "[-25(x+h)^2+25x^2]/h",
+        "(-50xh-25h^2)/h",
+        "-50x-25h",
+        "f'(x)=-50x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-25x^2-50xh-25h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-50xh-25h^2",
+            "-50xh-25h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-50x-25h)/h",
+            "h(-50x-25h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-50x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-25(x+h)^2+25x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-50xh-25h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-50x-25h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-50x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-50x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-25x^2",
+            "f(x+h)=-25x^2-25h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 25,
+        "expected_derivative_coefficient": -50,
+        "variant_set_id": "2024_P1_Q8_LINKED_23"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_24",
+      "variant_set_id": "2024_P1_Q8_LINKED_24",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-26x^2.",
+      "expected_answer": "f'(x)=-52x",
+      "expected": "f'(x)=-52x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-26x^2-52xh-26h^2\nf(x+h)-f(x)=-52xh-26h^2\nh(-52x-26h)/h=-52x-26h\nf'(x)=-52x",
+      "alternative_working": [
+        "[-26(x+h)^2+26x^2]/h",
+        "(-52xh-26h^2)/h",
+        "-52x-26h",
+        "f'(x)=-52x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-26x^2-52xh-26h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-52xh-26h^2",
+            "-52xh-26h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-52x-26h)/h",
+            "h(-52x-26h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-52x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-26(x+h)^2+26x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-52xh-26h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-52x-26h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-52x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-52x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-26x^2",
+            "f(x+h)=-26x^2-26h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 26,
+        "expected_derivative_coefficient": -52,
+        "variant_set_id": "2024_P1_Q8_LINKED_24"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_25",
+      "variant_set_id": "2024_P1_Q8_LINKED_25",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-27x^2.",
+      "expected_answer": "f'(x)=-54x",
+      "expected": "f'(x)=-54x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-27x^2-54xh-27h^2\nf(x+h)-f(x)=-54xh-27h^2\nh(-54x-27h)/h=-54x-27h\nf'(x)=-54x",
+      "alternative_working": [
+        "[-27(x+h)^2+27x^2]/h",
+        "(-54xh-27h^2)/h",
+        "-54x-27h",
+        "f'(x)=-54x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-27x^2-54xh-27h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-54xh-27h^2",
+            "-54xh-27h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-54x-27h)/h",
+            "h(-54x-27h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-54x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-27(x+h)^2+27x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-54xh-27h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-54x-27h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-54x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-54x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-27x^2",
+            "f(x+h)=-27x^2-27h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 27,
+        "expected_derivative_coefficient": -54,
+        "variant_set_id": "2024_P1_Q8_LINKED_25"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_26",
+      "variant_set_id": "2024_P1_Q8_LINKED_26",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-28x^2.",
+      "expected_answer": "f'(x)=-56x",
+      "expected": "f'(x)=-56x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-28x^2-56xh-28h^2\nf(x+h)-f(x)=-56xh-28h^2\nh(-56x-28h)/h=-56x-28h\nf'(x)=-56x",
+      "alternative_working": [
+        "[-28(x+h)^2+28x^2]/h",
+        "(-56xh-28h^2)/h",
+        "-56x-28h",
+        "f'(x)=-56x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-28x^2-56xh-28h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-56xh-28h^2",
+            "-56xh-28h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-56x-28h)/h",
+            "h(-56x-28h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-56x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-28(x+h)^2+28x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-56xh-28h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-56x-28h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-56x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-56x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-28x^2",
+            "f(x+h)=-28x^2-28h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 28,
+        "expected_derivative_coefficient": -56,
+        "variant_set_id": "2024_P1_Q8_LINKED_26"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_27",
+      "variant_set_id": "2024_P1_Q8_LINKED_27",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-29x^2.",
+      "expected_answer": "f'(x)=-58x",
+      "expected": "f'(x)=-58x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-29x^2-58xh-29h^2\nf(x+h)-f(x)=-58xh-29h^2\nh(-58x-29h)/h=-58x-29h\nf'(x)=-58x",
+      "alternative_working": [
+        "[-29(x+h)^2+29x^2]/h",
+        "(-58xh-29h^2)/h",
+        "-58x-29h",
+        "f'(x)=-58x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-29x^2-58xh-29h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-58xh-29h^2",
+            "-58xh-29h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-58x-29h)/h",
+            "h(-58x-29h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-58x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-29(x+h)^2+29x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-58xh-29h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-58x-29h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-58x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-58x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-29x^2",
+            "f(x+h)=-29x^2-29h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 29,
+        "expected_derivative_coefficient": -58,
+        "variant_set_id": "2024_P1_Q8_LINKED_27"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_28",
+      "variant_set_id": "2024_P1_Q8_LINKED_28",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-30x^2.",
+      "expected_answer": "f'(x)=-60x",
+      "expected": "f'(x)=-60x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-30x^2-60xh-30h^2\nf(x+h)-f(x)=-60xh-30h^2\nh(-60x-30h)/h=-60x-30h\nf'(x)=-60x",
+      "alternative_working": [
+        "[-30(x+h)^2+30x^2]/h",
+        "(-60xh-30h^2)/h",
+        "-60x-30h",
+        "f'(x)=-60x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-30x^2-60xh-30h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-60xh-30h^2",
+            "-60xh-30h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-60x-30h)/h",
+            "h(-60x-30h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-60x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-30(x+h)^2+30x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-60xh-30h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-60x-30h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-60x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-60x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-30x^2",
+            "f(x+h)=-30x^2-30h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 30,
+        "expected_derivative_coefficient": -60,
+        "variant_set_id": "2024_P1_Q8_LINKED_28"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_29",
+      "variant_set_id": "2024_P1_Q8_LINKED_29",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-31x^2.",
+      "expected_answer": "f'(x)=-62x",
+      "expected": "f'(x)=-62x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-31x^2-62xh-31h^2\nf(x+h)-f(x)=-62xh-31h^2\nh(-62x-31h)/h=-62x-31h\nf'(x)=-62x",
+      "alternative_working": [
+        "[-31(x+h)^2+31x^2]/h",
+        "(-62xh-31h^2)/h",
+        "-62x-31h",
+        "f'(x)=-62x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-31x^2-62xh-31h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-62xh-31h^2",
+            "-62xh-31h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-62x-31h)/h",
+            "h(-62x-31h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-62x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-31(x+h)^2+31x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-62xh-31h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-62x-31h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-62x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-62x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-31x^2",
+            "f(x+h)=-31x^2-31h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 31,
+        "expected_derivative_coefficient": -62,
+        "variant_set_id": "2024_P1_Q8_LINKED_29"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    },
+    {
+      "variant_id": "2024_P1_Q8.3.1_SET_30",
+      "variant_set_id": "2024_P1_Q8_LINKED_30",
+      "source_year": 2024,
+      "source_paper": "P1",
+      "source_question_id": "2024_P1_Q8",
+      "source_subquestion": "8.3.1",
+      "skill_id": "calculus.derivative.first_principles",
+      "variant_question": "Use first principles to differentiate f(x)=-32x^2.",
+      "expected_answer": "f'(x)=-64x",
+      "expected": "f'(x)=-64x",
+      "demonstration": "f'(x)=lim[h->0](f(x+h)-f(x))/h\nf(x+h)=-32x^2-64xh-32h^2\nf(x+h)-f(x)=-64xh-32h^2\nh(-64x-32h)/h=-64x-32h\nf'(x)=-64x",
+      "alternative_working": [
+        "[-32(x+h)^2+32x^2]/h",
+        "(-64xh-32h^2)/h",
+        "-64x-32h",
+        "f'(x)=-64x"
+      ],
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "Substitute into first-principles quotient",
+          "marks": 1,
+          "forms": [
+            "f'(x)=lim[h->0](f(x+h)-f(x))/h",
+            "f'(x)=lim(f(x+h)-f(x))/h"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Expand f(x+h)",
+          "marks": 1,
+          "forms": [
+            "f(x+h)=-32x^2-64xh-32h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "f(x+h)-f(x)=-64xh-32h^2",
+            "-64xh-32h^2"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Factor and cancel h",
+          "marks": 1,
+          "forms": [
+            "h(-64x-32h)/h",
+            "h(-64x-32h)"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "Take limit",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-64x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 1,
+          "desc": "Substitute and expand",
+          "marks": 1,
+          "forms": [
+            "[-32(x+h)^2+32x^2]/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "Simplify numerator",
+          "marks": 1,
+          "forms": [
+            "(-64xh-32h^2)/h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Cancel common h",
+          "marks": 1,
+          "forms": [
+            "-64x-32h"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 4,
+          "desc": "Take the limit as h tends to zero",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-64x"
+          ],
+          "method_group": "B",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 5,
+          "desc": "State derivative",
+          "marks": 1,
+          "forms": [
+            "f'(x)=-64x"
+          ],
+          "method_group": "B",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "misconception_examples": [
+        {
+          "working": [
+            "f(x)=-32x^2",
+            "f(x+h)=-32x^2-32h^2"
+          ],
+          "expected_misconception_id": "M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL",
+          "authoring_provenance": "educator_authored_hypothesis_for_2024_P1_Q8"
+        }
+      ],
+      "parameters": {
+        "quadratic_coefficient": 32,
+        "expected_derivative_coefficient": -64,
+        "variant_set_id": "2024_P1_Q8_LINKED_30"
+      },
+      "variant_authoring_provenance": "synthetic_question_faithful_parameter_variation"
+    }
+  ]
+}

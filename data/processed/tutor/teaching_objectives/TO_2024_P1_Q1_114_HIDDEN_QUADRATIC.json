@@ -1,0 +1,16 @@
+{
+  "objective_id": "TO_2024_P1_Q1_114_HIDDEN_QUADRATIC_V1",
+  "skill_id": "algebra.exponential.solve",
+  "question_id": "2024_P1_Q1.1.4",
+  "trigger_misconception": "M_2024_P1_Q1_114_EXPONENT_LAW_OR_INVALID_ROOT",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The 2024 DBE diagnostic entry documents incorrect exponential-law manipulation and retaining a negative value for 2^x.",
+  "dbe_source": {"source_label": "DBE diagnostic", "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "year": 2024, "paper": "P1", "question_number": "1", "subquestion_ref": "1.1.4", "source_section": "errors", "error_class": "procedural", "page_reference_status": "not_recorded_in_v9_row", "documented_error_summary": "The source reports errors applying exponential laws and accepting an impossible negative value for 2^x."},
+  "lesson": {
+    "concept": "Let u=2^x. Then 2^(2x)=u^2 and 2^(x+2)=4u, giving u^2-4u-32=0.",
+    "why": "The substitution reveals a quadratic, but only positive u-values are possible because 2^x>0.",
+    "example": {"problem": "Solve 3^(2x)-4(3^x)-45=0.", "work": ["Let u=3^x, so u^2-4u-45=0.", "Factor: (u-9)(u+5)=0.", "Since u=3^x>0, reject -5; 3^x=9 gives x=2."]},
+    "probe": {"problem": "If 5^x=-2 appears as a candidate equation, can it have a real solution?", "hint": "Check the sign of an exponential with positive base.", "expected": "No; 5^x is positive for every real x."}
+  },
+  "learner_message": "After solving the hidden quadratic, check that each candidate is possible for 2^x."
+}

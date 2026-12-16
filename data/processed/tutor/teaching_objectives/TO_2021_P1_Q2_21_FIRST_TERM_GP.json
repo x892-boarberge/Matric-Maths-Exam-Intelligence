@@ -1,0 +1,17 @@
+{
+  "objective_id": "TO_2021_P1_Q2_21_FIRST_TERM_GP_V1",
+  "skill_id": "sequences.gp",
+  "question_id": "2021_P1_Q2.1",
+  "trigger_misconception": "M_2021_P1_Q2_21_ARITHMETIC_INSTEAD_OF_GEOMETRIC",
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "The report explicitly says some candidates used a common difference despite the sequence being identified as geometric. Diagnose only when that operation is visible.",
+  "dbe_source": {"source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv", "source_csv_line": 1383, "year": 2021, "paper": "P1", "question_number": "2", "subquestion_ref": "2.1", "error_class": "arithmetic", "documented_error_summary": "Some candidates assumed the geometric series was arithmetic and used a common difference to find x."},
+  "lesson": {
+    "concept": "A geometric sequence uses a constant multiplicative ratio between consecutive terms.",
+    "why": "The known terms give r = 81/90 = 0.9, so the first term must satisfy 90/x = 0.9.",
+    "example": {"problem": "Find the first term of a GP whose next two terms are 40 and 32. Illustrative probe, not an official examination item.", "work": ["The common ratio is 32/40 = 0.8.", "Let the first term be a. Then 40/a = 0.8.", "Solve to obtain a = 50."]},
+    "probe": {"problem": "For 90 followed by 81 in a GP, what is the common ratio?", "hint": "Divide the next term by the previous term.", "expected": "81/90 = 0.9."}
+  },
+  "diagnostic_boundary": "Do not label arithmetic-sequence reasoning unless the learner visibly uses additive differences in a stated GP.",
+  "learner_message": "Use the same multiplier between each pair of consecutive terms."
+}
