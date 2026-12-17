@@ -486,10 +486,10 @@ def chart_mastery_heatmap(skill_results):
     values = [tiers.get(skill_results[s]["tier"], 0) for s in skills]
 
     fig, ax = plt.subplots(figsize=(10, max(3, len(skills) * 0.35)))
-    colors = ["#e5e7eb", "#fca5a5", "#fdba74", "#fde047", "#86efac"]
+    colors = ["#e5e7eb", "#fca5a5", "#fdba74", "#fde047", "#86efac", "#15803d"]
     bars = ax.barh(skills, values, color=[colors[v] for v in values])
     for i, (s, v) in enumerate(zip(skills, values)):
-        ax.text(v + 0.05, i, f"L{v}", va="center", fontsize=9)
+        ax.text(v + 0.05, i, skill_results[s]["tier"], va="center", fontsize=9)
     ax.set_xlim(0, 5.5)
     ax.set_xticks([0, 1, 2, 3, 4, 5])
     ax.set_xticklabels(["L0\nattempted", "L1\npass", "L2\nvariant",
@@ -526,7 +526,7 @@ def chart_trajectory(traj):
         return None
     days = traj["days"]
     rates = traj["daily_rates"]
-    x = list(range(len(days)))
+    x = [(d - days[0]).days for d in days]
 
     fig, ax = plt.subplots(figsize=(10, 4))
     ax.plot(x, rates, marker="o", linestyle="-", color="#3b82f6", label="Daily accuracy")
@@ -534,7 +534,7 @@ def chart_trajectory(traj):
     if len(x) >= 3:
         slope, intercept, _, _, _ = stats.linregress(x, rates)
         fit = [slope * i + intercept for i in x]
-        ax.plot(x, fit, "--", color="#ef4444", alpha=0.7, label="Trend")
+        ax.plot(x, fit, "--", color="#ef4444", alpha=0.7, label="Descriptive daily-rate trend")
     ax.set_xticks(x[::max(1, len(x) // 6)])
     ax.set_xticklabels([d.strftime("%m-%d") for d in days[::max(1, len(x) // 6)]], rotation=45)
     ax.set_ylabel("Accuracy")
