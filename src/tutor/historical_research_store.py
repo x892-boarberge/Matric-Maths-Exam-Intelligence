@@ -74,14 +74,35 @@ def fit_nested_gaussian(outcomes, paths):
                         re_formula="1", vc_formula={name: "0 + C(" + name + ")"
                         for name in names[1:]})
     from statsmodels.tools.sm_exceptions import ConvergenceWarning
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter('always', ConvergenceWarning)
-        fit = model.fit(reml=True)
-    if any(issubclass(w.category, ConvergenceWarning) for w in caught):
-        return {'status': 'fit_warning', 'warnings': [str(w.message) for w in caught],
-                'population_claim_authorized': False}
-    if not fit.converged:
-        return {"status": "not_converged", "population_claim_authorized": False}
+    # Compare independent optimizers on the same restricted likelihood.
+    # A boundary optimum is not repaired by forcing a positive variance.
+    candidates, diagnostics = [], []
+    for method in ("lbfgs", "bfgs", "cg"):
+        try:
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always")
+                trial = model.fit(reml=True, method=method, maxiter=500)
+            ll = float(trial.llf)
+            flagged = any(issubclass(w.category, (ConvergenceWarning, RuntimeWarning))
+                          for w in caught)
+            diagnostics.append(dict(method=method, converged=bool(trial.converged),
+                                    log_likelihood=ll if np.isfinite(ll) else None,
+                                    warnings=[str(w.message) for w in caught]))
+            if trial.converged and np.isfinite(ll):
+                candidates.append((ll, flagged, trial))
+        except (ValueError, np.linalg.LinAlgError, FloatingPointError) as exc:
+            diagnostics.append(dict(method=method, converged=False,
+                                    warnings=[str(exc)]))
+    if not candidates:
+        return dict(status="not_converged", optimizer_diagnostics=diagnostics,
+                    population_claim_authorized=False)
+    best_ll = max(c[0] for c in candidates)
+    clean = [c for c in candidates if not c[1] and best_ll-c[0] <= 1e-5]
+    if not clean:
+        return dict(status="fit_warning", optimizer_diagnostics=diagnostics,
+                    warnings=[w for d in diagnostics for w in d["warnings"]],
+                    population_claim_authorized=False)
+    fit = max(clean, key=lambda c:c[0])[2]
     components = dict(zip(model.exog_vc.names, map(float, fit.vcomp)))
     components["province"] = float(fit.cov_re.iloc[0, 0])
     components["residual"] = float(fit.scale)
@@ -89,4 +110,5 @@ def fit_nested_gaussian(outcomes, paths):
         return {"status": "invalid_fit", "population_claim_authorized": False}
     return {"status": "conditional_reml_fit", "n": len(y),
             "variance_components": components, "population_claim_authorized": False,
-            "scope": "continuous_outcome_random_intercepts"}
+            "scope": "continuous_outcome_random_intercepts",
+            "optimizer_diagnostics": diagnostics}
