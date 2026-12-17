@@ -21,7 +21,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from collections import defaultdict, Counter
 
-from .learner_store import SCHEMA as LEARNER_STORE_SCHEMA
+from .learner_store import SCHEMA as LEARNER_STORE_SCHEMA, classify_attempt_provenance
 from .schema_migrations import (
     LEARNER_EVENT_COLUMNS,
     LEARNER_EVENT_INDEX_SQL,
@@ -58,8 +58,8 @@ ROOT = _find_root()
 DB = ROOT / "data" / "learner_store" / "learners.db"
 
 EVIDENCE_ELIGIBILITY_POLICY_VERSION = "db-c-evidence-eligibility-v1"
-_ELIGIBLE_EVIDENCE_PROVENANCE = frozenset({"real_learner"})
-_SEPARATE_EVIDENCE_PROVENANCE = frozenset({"development", "synthetic"})
+SNAPSHOT_PROVENANCE_MIGRATION = "005_snapshot_evidence_provenance"
+SNAPSHOT_PROVENANCE_COLUMN = "evidence_provenance"
 
 
 LEVEL_PARENT = {
@@ -184,7 +184,7 @@ _COHORT_MIGRATION_VERSIONS = (
     "002_cleanup_approval_audit",
     "003_rebuild_status",
     "004_snapshot_source_coverage",
-    "005_snapshot_evidence_provenance",
+    SNAPSHOT_PROVENANCE_MIGRATION,
 )
 
 # The only schema eligible for the one-time generation bootstrap is the
@@ -643,8 +643,8 @@ def _validate_recorded_cohort_artifacts(conn, existing, applied):
             "cohort_node source_missing metadata conflicts with its "
             "recorded coverage migration"
         )
-    has_evidence_provenance = "evidence_provenance" in node_columns
-    if ("005_snapshot_evidence_provenance" in applied) != has_evidence_provenance:
+    has_evidence_provenance = SNAPSHOT_PROVENANCE_COLUMN in node_columns
+    if (SNAPSHOT_PROVENANCE_MIGRATION in applied) != has_evidence_provenance:
         raise CohortSourceIntegrityError(
             "cohort_node evidence_provenance metadata conflicts with its "
             "recorded provenance migration"
@@ -680,9 +680,9 @@ def _apply_schema_migrations(conn, *, manage_transaction=True):
                 "ALTER TABLE cohort_node ADD COLUMN source_missing "
                 "TEXT NOT NULL DEFAULT '[]'"
             )
-        if "evidence_provenance" not in columns:
+        if SNAPSHOT_PROVENANCE_COLUMN not in columns:
             conn.execute(
-                "ALTER TABLE cohort_node ADD COLUMN evidence_provenance TEXT"
+                f"ALTER TABLE cohort_node ADD COLUMN {SNAPSHOT_PROVENANCE_COLUMN} TEXT"
             )
 
         if source_state_preexisted:
@@ -756,11 +756,11 @@ def _apply_schema_migrations(conn, *, manage_transaction=True):
                 "VALUES (?, ?)",
                 ("004_snapshot_source_coverage", _now_iso()),
             )
-        if "005_snapshot_evidence_provenance" not in applied:
+        if SNAPSHOT_PROVENANCE_MIGRATION not in applied:
             conn.execute(
                 "INSERT INTO cohort_schema_migration (version, applied_at) "
                 "VALUES (?, ?)",
-                ("005_snapshot_evidence_provenance", _now_iso()),
+                (SNAPSHOT_PROVENANCE_MIGRATION, _now_iso()),
             )
 
         if source_state_preexisted:
@@ -1089,8 +1089,8 @@ def _legacy_snapshot_index_matches(conn, table, name, expected_sql, expected_ord
     return actual_order == expected_order
 
 
-def _legacy_snapshot_index_set_matches(conn, table):
-    """Require the complete legacy snapshot index contract, including its PK."""
+def _snapshot_index_set_matches(conn, table):
+    """Require the complete snapshot index contract, including its PK."""
     escaped_table = table.replace('"', '""')
     indexes = conn.execute(
         f'PRAGMA main.index_list("{escaped_table}")'
@@ -1163,7 +1163,7 @@ def _legacy_generation_bootstrap_eligible(conn, existing):
         _validate_table_constraints(
             conn, actual_name, _LEGACY_COHORT_NODE_FOREIGN_KEYS
         )
-        if not _legacy_snapshot_index_set_matches(conn, actual_name):
+        if not _snapshot_index_set_matches(conn, actual_name):
             return False
     except (sqlite3.Error, MigrationError, ValueError):
         return False
@@ -1532,6 +1532,10 @@ def _journal_freshness_evidence(
             "detail": detail,
             "failed_generation": failed_generation,
             "failed_at": None,
+            "operation_state": {
+                "not_configured": "not_configured",
+                "verified": "no_pending_operation",
+            }.get(state, "unknown"),
         }
 
     try:
@@ -1585,6 +1589,16 @@ def _journal_freshness_evidence(
             "verified",
             detail="journal has no relevant rebuild run for this node",
         )
+    operation_state = (
+        "pending" if any(run.get("state") == "STARTED" for run in relevant_runs)
+        else "no_pending_operation"
+    )
+
+    def for_snapshot(status, state, **kwargs):
+        result = evidence(status, state, **kwargs)
+        result["operation_state"] = operation_state
+        return result
+
     run_with_snapshot_binding = []
     for run in relevant_runs:
         expected_versions = run.get("expected_snapshot_versions")
@@ -1597,7 +1611,7 @@ def _journal_freshness_evidence(
         ):
             run_with_snapshot_binding.append(run)
     if snapshot_data_version is not None and not run_with_snapshot_binding:
-        return evidence(
+        return for_snapshot(
             "blocked",
             "unresolved",
             detail="snapshot is not bound to a relevant journaled rebuild run",
@@ -1607,22 +1621,22 @@ def _journal_freshness_evidence(
         relevant_runs = run_with_snapshot_binding
         run_states = [run.get("state") for run in relevant_runs]
     if "STARTED" in run_states:
-        return evidence(
+        return for_snapshot(
             "blocked", "pending",
             detail="a journaled rebuild for this node is unresolved",
         )
     if any(state in {"AMBIGUOUS", "ambiguous"} for state in run_states):
-        return evidence(
+        return for_snapshot(
             "blocked", "ambiguous",
             detail="journal reports an ambiguous rebuild outcome",
         )
     if any(state in {"UNRESOLVED", "unresolved"} for state in run_states):
-        return evidence(
+        return for_snapshot(
             "blocked", "unresolved",
             detail="journal reports an unresolved rebuild outcome",
         )
     if any(state not in {"STARTED", "FAILED"} for state in run_states):
-        return evidence(
+        return for_snapshot(
             "blocked", "unresolved",
             detail="journal contains an unrecognized run state",
         )
@@ -1630,7 +1644,7 @@ def _journal_freshness_evidence(
         run for run in relevant_runs if run.get("state") == "FAILED"
     ]
     latest_failed = failed_runs[-1] if failed_runs else None
-    result = evidence(
+    result = for_snapshot(
         "failed" if latest_failed else "verified",
         "failed" if latest_failed else "verified",
         failed_generation=(
@@ -1669,6 +1683,8 @@ def _snapshot_freshness_status(
             return "unverified"
         if journal_state == "unavailable":
             return "unavailable"
+        if journal_evidence.get("operation_state") == "pending":
+            return "rebuild_pending"
         if (
             journal_state == "failed"
             and journal_evidence.get("failed_generation") == current_generation
@@ -2339,44 +2355,32 @@ def _evidence_provenance_composition(conn, learner_ids):
         )
     attempt_count = len(rows)
     for row in rows:
-        evidence_json = row[0]
-        if evidence_json is None or evidence_json == "":
-            totals["legacy_unverified"] += 1
-            continue
-        try:
-            evidence = json.loads(
-                evidence_json, object_pairs_hook=_unique_json_object
-            )
-            if not isinstance(evidence, dict):
-                totals["malformed"] += 1
-                continue
-        except (TypeError, json.JSONDecodeError, ValueError):
-            totals["malformed"] += 1
-            continue
-        if "_methodmarker" not in evidence:
-            totals["legacy_unverified"] += 1
-            continue
-        metadata = evidence.get("_methodmarker")
-        if not isinstance(metadata, dict):
-            totals["malformed"] += 1
-            continue
-        schema_version = metadata.get("schema_version")
-        if type(schema_version) is not int or schema_version != 1:
-            totals["malformed"] += 1
-            continue
-        provenance = metadata.get("source_provenance")
-        if not isinstance(provenance, str):
-            totals["malformed"] += 1
-            continue
-        if provenance in _ELIGIBLE_EVIDENCE_PROVENANCE | _SEPARATE_EVIDENCE_PROVENANCE:
-            totals[provenance] += 1
-        elif provenance == "legacy_unverified":
-            totals["legacy_unverified"] += 1
-        elif provenance is None or provenance == "unknown":
-            totals["unknown"] += 1
-        else:
-            totals["unknown"] += 1
+        totals[classify_attempt_provenance(row[0])] += 1
     return summary(attempt_count)
+
+
+def _attach_snapshot_provenance(snapshot):
+    stored = snapshot.get(SNAPSHOT_PROVENANCE_COLUMN)
+    if isinstance(stored, str):
+        try:
+            stored = json.loads(stored, object_pairs_hook=_unique_json_object)
+        except (TypeError, ValueError, RecursionError):
+            stored = None
+    if not isinstance(stored, dict):
+        original = snapshot.get(SNAPSHOT_PROVENANCE_COLUMN)
+        stored = {
+            "attempt_count": None,
+            "counts": None,
+            "scope": "recorded_attempt_evidence",
+            "status": "unavailable",
+            "detail": ("snapshot provenance is unavailable" if original in (None, "")
+                       else "snapshot provenance metadata is malformed"),
+        }
+    snapshot[SNAPSHOT_PROVENANCE_COLUMN] = stored
+    snapshot["evidence_eligibility_policy_version"] = EVIDENCE_ELIGIBILITY_POLICY_VERSION
+    snapshot["evidence_eligibility"] = (
+        stored.get("evidence_eligibility") or _evidence_eligibility_policy()
+    )
 
 
 def get_node(node_id, data_version=None, conn=None):
@@ -2504,43 +2508,7 @@ def get_node(node_id, data_version=None, conn=None):
             "unknown" if d["source_missing"] is None else
             "incomplete" if d["source_missing"] else "complete"
         )
-        stored_provenance = d.get("evidence_provenance")
-        if isinstance(stored_provenance, str) and stored_provenance:
-            try:
-                parsed_provenance = json.loads(
-                    stored_provenance,
-                    object_pairs_hook=_unique_json_object,
-                )
-            except (json.JSONDecodeError, TypeError, ValueError):
-                parsed_provenance = None
-            if isinstance(parsed_provenance, dict):
-                d["evidence_provenance"] = parsed_provenance
-            else:
-                d["evidence_provenance"] = {
-                    "attempt_count": None,
-                    "counts": None,
-                    "scope": "recorded_attempt_evidence",
-                    "status": "unavailable",
-                    "detail": "snapshot provenance metadata is malformed",
-                }
-        elif isinstance(stored_provenance, dict):
-            d["evidence_provenance"] = stored_provenance
-        else:
-            d["evidence_provenance"] = {
-                "attempt_count": None,
-                "counts": None,
-                "scope": "recorded_attempt_evidence",
-                "status": "unavailable",
-                "detail": "snapshot provenance is unavailable",
-            }
-        d["evidence_eligibility_policy_version"] = (
-            EVIDENCE_ELIGIBILITY_POLICY_VERSION
-        )
-        d["evidence_eligibility"] = (
-            d["evidence_provenance"].get("evidence_eligibility")
-            if isinstance(d.get("evidence_provenance"), dict)
-            else _evidence_eligibility_policy()
-        ) or _evidence_eligibility_policy()
+        _attach_snapshot_provenance(d)
 
         distribution = d.get("state_distribution")
         distribution_issues = _snapshot_state_distribution_issues(

@@ -1271,12 +1271,14 @@ def test_journal_state_and_generation_share_canonical_reader_freshness(
         pending = cohort_nodes.get_node(
             "default_class", version, conn=conn
         )
-        assert pending["freshness_status"] == "rebuild_pending"
+        assert pending["freshness_status"] == "rebuild_unresolved"
+        assert pending["journal_freshness"]["operation_state"] == "pending"
         analyst_snapshots = analyst.list_snapshots(
             "default_class", conn=conn
         )
-        assert analyst_snapshots[0]["freshness_status"] == "rebuild_pending"
-        assert analyst_snapshots[0]["journal_freshness"]["state"] == "pending"
+        assert analyst_snapshots[0]["freshness_status"] == "rebuild_unresolved"
+        assert analyst_snapshots[0]["journal_freshness"]["operation_state"] == "pending"
+        assert analyst_snapshots[0]["journal_freshness"]["state"] == "unresolved"
     finally:
         conn.close()
 
@@ -1331,8 +1333,9 @@ def test_journal_freshness_applies_to_individual_and_institutional_nodes(
 
         for node_id in ("default_class", individual_id, "national"):
             node = cohort_nodes.get_node(node_id, conn=conn)
-            assert node["freshness_status"] == "rebuild_pending"
-            assert node["journal_freshness"]["state"] == "pending"
+            assert node["freshness_status"] == "rebuild_unresolved"
+            assert node["journal_freshness"]["operation_state"] == "pending"
+            assert node["journal_freshness"]["state"] == "unresolved"
     finally:
         conn.close()
 
@@ -1396,43 +1399,17 @@ def test_canonical_freshness_blocks_unverified_journal_states(
 def test_evidence_provenance_composition_is_observed_not_inferred(tmp_path):
     conn = _database(tmp_path / "provenance_composition.db")
     try:
-        now = _now()
-        conn.execute(
-            "INSERT INTO learner (learner_id, created_at, last_seen) "
-            "VALUES (?, ?, ?)",
-            ("learner-1", now, now),
-        )
-        conn.execute(
-            "INSERT INTO attempt "
-            "(attempt_id, session_id, learner_id, skill_id, timestamp, "
-            "evidence_json, question_id) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (
-                "attempt-real",
-                "session-1",
-                "learner-1",
-                "skill",
-                now,
-                '{"_methodmarker":{"source_provenance":"real_learner"}}',
-                "2025_P1_Q1.1.1",
-            ),
-        )
-        conn.execute(
-            "INSERT INTO attempt "
-            "(attempt_id, session_id, learner_id, skill_id, timestamp, "
-            "evidence_json, question_id) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (
-                "attempt-synthetic",
-                "session-1",
-                "learner-1",
-                "skill",
-                now,
-                '{"_methodmarker":{"source_provenance":"synthetic"}}',
-                "2025_P1_Q1.1.1",
-            ),
-        )
-        conn.commit()
+        store = open_store(tmp_path / "provenance_composition.db")
+        try:
+            store.load_learner("learner-1")
+            for tier in ("real_learner", "synthetic"):
+                attempt_id = store.save_attempt(
+                    "session-1", "learner-1", "skill", "x=0", "", None, None,
+                    "none", question_id="2025_P1_Q1.1.1", provenance=tier,
+                )
+                assert store.get_attempt_provenance(attempt_id) == tier
+        finally:
+            store.close()
         cohort_nodes.create_node("national", "national", "Nation", conn=conn)
         cohort_nodes.create_node("province", "province", "Province", "national", conn=conn)
         cohort_nodes.create_node("district", "district", "District", "province", conn=conn)
@@ -2732,7 +2709,8 @@ def test_raw_cohort_reader_distinguishes_missing_source_from_zero_rows(
     assert len(attempts["learner"]) == 1
     assert decisions is None
 
-    zero_path = tmp_path / "raw_zero_rows.db"
+    zero_path = tmp_path / "zero-case" / "raw_zero_rows.db"
+    zero_path.parent.mkdir()
     conn = _database(zero_path, include_mastery=True)
     try:
         now = _now()
@@ -2931,16 +2909,16 @@ def test_source_generation_migration_is_versioned_and_legacy_is_unknown(tmp_path
             row[1] for row in conn.execute("PRAGMA table_info(cohort_node)")
         }
         assert "source_generation" in columns
-        assert conn.execute(
-            "SELECT COUNT(*) FROM cohort_schema_migration"
-        ).fetchone()[0] == 4
+        assert tuple(row[0] for row in conn.execute(
+            "SELECT version FROM cohort_schema_migration ORDER BY version"
+        )) == cohort_nodes._COHORT_MIGRATION_VERSIONS
         assert cohort_nodes.get_node(
             "default_class", "legacy", conn=conn
         )["freshness_status"] == "unknown"
         cohort_nodes.ensure_schema(conn)
-        assert conn.execute(
-            "SELECT COUNT(*) FROM cohort_schema_migration"
-        ).fetchone()[0] == 4
+        assert tuple(row[0] for row in conn.execute(
+            "SELECT version FROM cohort_schema_migration ORDER BY version"
+        )) == cohort_nodes._COHORT_MIGRATION_VERSIONS
     finally:
         conn.close()
 
@@ -4205,3 +4183,59 @@ def test_snapshot_brief_reports_priority_aggregates_without_reassurance(
         assert "**Learner classification:** unavailable" in brief
         assert "| Stable | 0 |" not in brief
         assert "No learners need individual intervention this cycle" not in brief
+
+
+@pytest.mark.parametrize("raw, expected", [
+    (None, "legacy_unverified"),
+    ("{}", "legacy_unverified"),
+    ("{", "malformed"),
+    ('{"_methodmarker":{"source_provenance":"real_learner"}}', "malformed"),
+    ('{"_methodmarker":{"schema_version":2,"source_provenance":"real_learner"}}', "malformed"),
+    ('{"_methodmarker":{"schema_version":1,"source_provenance":"founder"}}', "unknown"),
+    ('{"_methodmarker":{"schema_version":1,"source_provenance":"synthetic"}}', "synthetic"),
+    ('{"_methodmarker":{"schema_version":1,"source_provenance":"real_learner",'
+     '"source_provenance":"synthetic"}}', "malformed"),
+])
+def test_shared_attempt_origin_parser(raw, expected):
+    from src.tutor.learner_store import (
+        LEARNING_PROVENANCE, classify_attempt_provenance, provenance_from_evidence_json,
+    )
+    assert classify_attempt_provenance(raw) == expected
+    assert provenance_from_evidence_json(raw) == (
+        expected if expected in LEARNING_PROVENANCE else "unknown"
+    )
+
+
+def test_analyst_snapshot_binding_is_per_row_and_preserves_caller_transaction(tmp_path, monkeypatch):
+    conn = _database(tmp_path / "history.db")
+    try:
+        _create_root_class(conn)
+        assert analyst.list_snapshots("default_class", conn=conn) == []
+        assert analyst.find_anomaly("default_class", conn=conn)["error"] == "insufficient history"
+        _insert_attempt(conn, "learner", "attempt-1")
+        _, earlier = cohort_nodes.rebuild_class_node("default_class", conn=conn)
+        _insert_attempt(conn, "learner", "attempt-2")
+        _, later = cohort_nodes.rebuild_class_node("default_class", conn=conn)
+        generations = dict(conn.execute(
+            "SELECT data_version, source_generation FROM cohort_node"
+        ))
+        bindings = []
+
+        def journal(_conn, _node, *, snapshot_data_version, snapshot_generation):
+            bindings.append((snapshot_data_version, snapshot_generation))
+            return {
+                "state": "unresolved" if snapshot_data_version == later else "verified",
+                "operation_state": "pending",
+            }
+
+        monkeypatch.setattr(analyst, "_journal_freshness_evidence", journal)
+        conn.execute("BEGIN")
+        history = analyst.list_snapshots("default_class", conn=conn)
+        assert bindings == [(later, generations[later]), (earlier, generations[earlier])]
+        assert history[0]["freshness_status"] == "rebuild_unresolved"
+        assert history[1]["journal_freshness"]["state"] == "verified"
+        assert history[1]["freshness_status"] != "fresh"
+        assert all("evidence_provenance" in row for row in history)
+        assert conn.in_transaction
+    finally:
+        conn.close()

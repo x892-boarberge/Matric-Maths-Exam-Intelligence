@@ -1375,7 +1375,7 @@ def test_database_identity_replacement_between_validation_and_open_fails_closed(
     assert journal.read_history()["events"] == []
 
 
-def test_committed_test_foundation_snapshot_can_look_fresh_to_legacy_reader(
+def test_committed_foundation_snapshot_remains_pending_without_terminal_proof(
     tmp_path,
 ):
     database_path = tmp_path / "reader-publication-limitation.db"
@@ -1394,7 +1394,8 @@ def test_committed_test_foundation_snapshot_can_look_fresh_to_legacy_reader(
     finally:
         connection.close()
     assert node is not None
-    assert node["freshness_status"] == "fresh"
+    assert node["freshness_status"] == "rebuild_pending"
+    assert node["journal_freshness"]["operation_state"] == "pending"
 
 
 def test_start_append_failure_with_rollback_error_is_not_claimed_rolled_back(
@@ -1783,3 +1784,45 @@ def test_normal_commit_with_independent_verification_error_is_not_success(
     assert [event["event_type"] for event in journal.read_history()["events"]] == [
         "STARTED"
     ]
+
+
+@pytest.mark.parametrize("mutation, message", [
+    ("DROP INDEX idx_node_latest", "index contract"),
+    ("CREATE INDEX extra_snapshot ON cohort_node(notes)", "index contract"),
+    ("ALTER TABLE cohort_node ADD COLUMN unexpected TEXT", "columns do not match"),
+    ("CREATE TRIGGER extra_snapshot_trigger AFTER INSERT ON cohort_node BEGIN SELECT 1; END",
+     "Unexpected triggers"),
+])
+def test_snapshot_exact_schema_rejects_tampering(tmp_path, mutation, message):
+    path = tmp_path / "tampered.db"
+    _create_database(path)
+    with sqlite3.connect(path) as conn:
+        coordinator_module._validate_database(conn)
+        conn.execute(mutation)
+        with pytest.raises(coordinator_module.CoordinatorIntegrityError, match=message):
+            coordinator_module._validate_database(conn)
+
+
+def test_v004_upgrade_preserves_snapshot_without_inventing_provenance(tmp_path):
+    path = tmp_path / "upgrade.db"
+    _create_database(path)
+    with sqlite3.connect(path) as conn:
+        cohort_nodes.rebuild_node("class-a", conn=conn)
+        before = conn.execute(
+            "SELECT node_id, data_version, computed_at, attempt_count FROM cohort_node"
+        ).fetchall()
+        assert before
+        # Simulate the precise pre-005 schema and local migration ledger.
+        conn.execute("ALTER TABLE cohort_node DROP COLUMN evidence_provenance")
+        conn.execute("DELETE FROM cohort_schema_migration WHERE version = ?",
+                     (cohort_nodes.SNAPSHOT_PROVENANCE_MIGRATION,))
+        conn.commit()
+        with pytest.raises(coordinator_module.CoordinatorIntegrityError, match="005"):
+            coordinator_module._validate_database(conn)
+        for _ in range(2):
+            cohort_nodes.ensure_schema(conn)
+            coordinator_module._validate_database(conn)
+        assert conn.execute(
+            "SELECT node_id, data_version, computed_at, attempt_count FROM cohort_node"
+        ).fetchall() == before
+        assert conn.execute("SELECT evidence_provenance FROM cohort_node").fetchall() == [(None,)]

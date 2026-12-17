@@ -33,24 +33,45 @@ LEARNING_PROVENANCE = frozenset({
 _ATTEMPT_METADATA_KEY = "_methodmarker"
 
 
-def provenance_from_evidence_json(evidence_json: Optional[str]) -> str:
-    """Return an established source tier, defaulting historical rows to unknown.
+def _unique_evidence_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate evidence key")
+        result[key] = value
+    return result
 
-    This is deliberately read-only: old attempts are never reclassified based
-    on which entrypoint happened to read them.
-    """
+
+def classify_attempt_provenance(evidence_json: Optional[str]) -> str:
+    """Classify recorded origin only; this says nothing about assistance or validity."""
+    if evidence_json is None or evidence_json == "":
+        return "legacy_unverified"
     try:
-        evidence = json.loads(evidence_json or "{}")
-        provenance = evidence.get(_ATTEMPT_METADATA_KEY, {}).get(
-            "source_provenance"
-        )
-    except (TypeError, ValueError, AttributeError):
-        provenance = None
-    return (
-        provenance
-        if isinstance(provenance, str) and provenance in LEARNING_PROVENANCE
-        else "unknown"
-    )
+        evidence = json.loads(evidence_json, object_pairs_hook=_unique_evidence_object)
+    except (TypeError, ValueError, RecursionError):
+        return "malformed"
+    if not isinstance(evidence, dict):
+        return "malformed"
+    if _ATTEMPT_METADATA_KEY not in evidence:
+        return "legacy_unverified"
+    metadata = evidence[_ATTEMPT_METADATA_KEY]
+    if not isinstance(metadata, dict):
+        return "malformed"
+    version = metadata.get("schema_version")
+    if type(version) is not int or version != 1:
+        return "malformed"
+    provenance = metadata.get("source_provenance")
+    if not isinstance(provenance, str):
+        return "malformed"
+    if provenance in LEARNING_PROVENANCE or provenance == "legacy_unverified":
+        return provenance
+    return "unknown"
+
+
+def provenance_from_evidence_json(evidence_json: Optional[str]) -> str:
+    """Return a versioned origin, or unknown on unverified historical data."""
+    provenance = classify_attempt_provenance(evidence_json)
+    return provenance if provenance in LEARNING_PROVENANCE else "unknown"
 
 
 SCHEMA = """

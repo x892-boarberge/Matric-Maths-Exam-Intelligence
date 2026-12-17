@@ -1541,8 +1541,23 @@ def _verify_applied_schema(conn, migration_id):
                 raise MigrationConflictError(
                     f"Applied mastery_decision migration is missing {name}"
                 )
+        # Cohort provisioning owns these triggers. Accept only exact canonical
+        # definitions; a prefix alone is not proof of ownership.
+        from .cohort_nodes import SOURCE_GENERATION_TRIGGER_CONTRACT
+
+        present = {
+            row[0] for row in conn.execute(
+                "SELECT name FROM main.sqlite_schema WHERE type='trigger' "
+                "AND tbl_name='mastery_decision'"
+            )
+        }
+        expected = {
+            name: sql for name, (table, sql) in SOURCE_GENERATION_TRIGGER_CONTRACT.items()
+            if table == "mastery_decision" and name in present
+        }
         _validate_table_objects(
-            conn, "mastery_decision", MASTERY_DECISION_INDEX_SQL
+            conn, "mastery_decision", MASTERY_DECISION_INDEX_SQL,
+            expected_triggers=expected,
         )
     elif migration_id == FRESH_INSTALL_PROVENANCE_MIGRATION_ID:
         if not _validate_table(

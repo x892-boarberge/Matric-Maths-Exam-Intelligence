@@ -91,6 +91,7 @@ _SNAPSHOT_COLUMNS = {
     "improvement_after": ("REAL", 0, 0),
     "source_generation": ("INTEGER", 0, 0),
     "source_missing": ("TEXT", 1, 0),
+    cohort_nodes.SNAPSHOT_PROVENANCE_COLUMN: ("TEXT", 0, 0),
     "computed_at": ("TEXT", 1, 0),
     "computed_from": ("TEXT", 1, 0),
     "notes": ("TEXT", 0, 0),
@@ -612,8 +613,10 @@ def _snapshot_table_contract(connection):
         )
     escaped = info[1].replace('"', '""')
     rows = connection.execute(
-        f'PRAGMA main.table_info("{escaped}")'
+        f'PRAGMA main.table_xinfo("{escaped}")'
     ).fetchall()
+    if any(row[6] != 0 for row in rows):
+        raise CoordinatorIntegrityError("cohort_node contains hidden or generated columns")
     actual = {
         row[1]: (str(row[2]).upper(), row[3], row[5], row[4])
         for row in rows
@@ -634,6 +637,8 @@ def _snapshot_table_contract(connection):
                 f"cohort_node column {name!r} is incompatible with the "
                 "snapshot contract"
             )
+    if not cohort_nodes._snapshot_index_set_matches(connection, info[1]):
+        raise CoordinatorIntegrityError("cohort_node index contract is incompatible")
     foreign_keys = connection.execute(
         f'PRAGMA main.foreign_key_list("{escaped}")'
     ).fetchall()
@@ -695,9 +700,9 @@ def _validate_database(connection):
         local_history = cohort_nodes._read_local_cohort_migration_history(
             connection, objects
         )
-        if not local_history or "004_snapshot_source_coverage" not in local_history:
+        if not local_history or cohort_nodes.SNAPSHOT_PROVENANCE_MIGRATION not in local_history:
             raise CoordinatorIntegrityError(
-                "A validated current cohort migration ledger is required"
+                "A validated cohort migration 005 ledger is required"
             )
         cohort_nodes._validate_recorded_cohort_artifacts(
             connection, objects, local_history

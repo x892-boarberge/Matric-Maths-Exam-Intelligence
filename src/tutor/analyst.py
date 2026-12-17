@@ -27,6 +27,7 @@ from .cohort_nodes import (
     DB, get_node, list_members, list_descendant_learners,
     current_source_generation, _snapshot_freshness_status, get_rebuild_status,
     _journal_freshness_evidence, _evidence_eligibility_policy,
+    _attach_snapshot_provenance,
     EVIDENCE_ELIGIBILITY_POLICY_VERSION,
     _source_generation_trigger_gaps,
     _mandatory_source_generation_trigger_gaps,
@@ -226,17 +227,17 @@ def _get_snapshots(node_id, limit=10, conn=None):
             conn, trigger_gaps
         )
         rebuild_status = get_rebuild_status(conn, node_id)
-        journal_evidence = _journal_freshness_evidence(
-            conn,
-            node_id,
-            snapshot_data_version=snapshot.get("data_version"),
-            snapshot_generation=snapshot.get("source_generation"),
-        )
         snapshots = []
         for row in rows:
             snapshot = (
                 dict(row) if hasattr(row, "keys")
                 else dict(zip(columns, row))
+            )
+            journal_evidence = _journal_freshness_evidence(
+                conn,
+                node_id,
+                snapshot_data_version=snapshot.get("data_version"),
+                snapshot_generation=snapshot.get("source_generation"),
             )
             snapshot_missing = _decode_source_missing(
                 snapshot.get("source_missing")
@@ -249,7 +250,7 @@ def _get_snapshots(node_id, limit=10, conn=None):
                 journal_evidence=journal_evidence,
             )
             snapshot["journal_freshness"] = journal_evidence
-            snapshot["evidence_eligibility"] = _evidence_eligibility_policy()
+            _attach_snapshot_provenance(snapshot)
             snapshot["source_tracking_gaps"] = trigger_gaps
             snapshot["current_source_availability"] = {
                 "mastery_decision": {
@@ -380,6 +381,7 @@ def list_snapshots(node_id, limit=20, conn=None):
             "evidence_eligibility_policy_version": (
                 EVIDENCE_ELIGIBILITY_POLICY_VERSION
             ),
+            "evidence_provenance": s.get("evidence_provenance"),
             "evidence_eligibility": s.get(
                 "evidence_eligibility",
                 _evidence_eligibility_policy(),
