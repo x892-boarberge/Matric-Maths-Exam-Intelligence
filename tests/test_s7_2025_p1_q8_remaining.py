@@ -119,7 +119,21 @@ def test_q8_variant_teaching_probes_and_synthetic_records():
                 assert row["variant_teaching_delivered_and_linked"]>=30
                 assert row["variant_teaching_probes_correct"]>=30
             attempts=store.conn.execute("SELECT attempt_id FROM attempt").fetchall()
-            assert len(attempts)==420
+            # Each response scenario is a distinct synthetic submission, not a
+            # teaching probe or a real learner observation.
+            assert report["counts"]["synthetic_attempt_record_failures"] == 0
+            assert len(attempts) == report["counts"]["synthetic_attempts_recorded"] == 630
+            assert len({row[0] for row in attempts}) == 630
+            expected_categories = {
+                "correct_answer": 90, "valid_alternative": 90,
+                "partial_method": 90, "incorrect_final_only": 90,
+                "ambiguous": 90, "supported_misconception": 180,
+            }
+            from collections import Counter
+            observed_categories = Counter(
+                row[0].rsplit("-", 1)[-1] for row in attempts
+            )
+            assert observed_categories == expected_categories
             assert all(store.get_attempt_provenance(row[0])=="synthetic" for row in attempts)
         finally:store.close()
 
