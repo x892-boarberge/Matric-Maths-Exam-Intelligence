@@ -4,6 +4,8 @@ The tables are an explicit export contract, not a migration of legacy attempts.
 Missing tables fail closed. No current membership is substituted.
 """
 import sqlite3
+from contextlib import closing
+import warnings
 from pathlib import Path
 import json
 
@@ -11,7 +13,7 @@ from .historical_population import analyze_historical_population
 
 
 def analyze_database(path, *, assessment_id, origin="real_learner"):
-    with sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True) as conn:
+    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as conn:
         try:
             conn.row_factory = sqlite3.Row
             conn.execute("BEGIN")
@@ -39,7 +41,6 @@ def analyze_database(path, *, assessment_id, origin="real_learner"):
                                                  assessment_id=assessment_id, origin=origin)
         finally:
             conn.rollback()
-            conn.close()
 
 
 def fit_nested_gaussian(outcomes, paths):
@@ -72,7 +73,13 @@ def fit_nested_gaussian(outcomes, paths):
     model = smf.mixedlm("outcome ~ 1", data, groups=data["province"],
                         re_formula="1", vc_formula={name: "0 + C(" + name + ")"
                         for name in names[1:]})
-    fit = model.fit(reml=True)
+    from statsmodels.tools.sm_exceptions import ConvergenceWarning
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter('always', ConvergenceWarning)
+        fit = model.fit(reml=True)
+    if any(issubclass(w.category, ConvergenceWarning) for w in caught):
+        return {'status': 'fit_warning', 'warnings': [str(w.message) for w in caught],
+                'population_claim_authorized': False}
     if not fit.converged:
         return {"status": "not_converged", "population_claim_authorized": False}
     components = dict(zip(model.exog_vc.names, map(float, fit.vcomp)))
