@@ -987,3 +987,55 @@ def diagnostic_evidence_report(question_id="2025_P1_Q2", conn=None):
             "Attempt counts by recorded provenance are not population prevalence, correlation, or teaching-effectiveness estimates.",
         ],
     }
+
+
+def compare_assessment_outcomes(node_a, node_b, outcomes, *, assessment_id,
+                                evidence_origin, independent_units_verified=False,
+                                comparable_measurement_verified=False, conn=None):
+    """Compare disjoint institutional memberships using one outcome per learner.
+
+    outcomes maps learner IDs to independently adjudicated boolean outcomes
+    for the specified assessment; missing outcomes are not failures.
+    Membership is current, not historical. Callers must verify assessment-time
+    membership and sampling design before enabling conditional inference.
+    """
+    from .population_statistics import categorical_association
+
+    if not isinstance(assessment_id, str) or not assessment_id.strip():
+        raise ValueError("assessment_id is required")
+    if any(type(value) is not bool for value in outcomes.values()):
+        raise ValueError("Outcomes must be adjudicated booleans")
+    owned = conn is None
+    if owned:
+        conn = _readonly_connection()
+    started = not conn.in_transaction
+    try:
+        if started:
+            conn.execute("BEGIN")
+        a = set(list_descendant_learners(node_a, conn=conn))
+        b = set(list_descendant_learners(node_b, conn=conn))
+        if a & b:
+            raise ValueError("Institutional groups overlap")
+        groups = []
+        for node, members in ((node_a, a), (node_b, b)):
+            observed = members.intersection(outcomes)
+            passed = sum(outcomes[lid] for lid in observed)
+            groups.append(dict(node_id=node, members=len(members),
+                               assessed=len(observed), missing=len(members)-len(observed),
+                               passed=passed, failed=len(observed)-passed))
+        result = categorical_association(
+            [[g["passed"], g["failed"]] for g in groups],
+            evidence_origin=evidence_origin,
+            independent_units_verified=independent_units_verified,
+            comparable_measurement_verified=comparable_measurement_verified,
+        )
+        result.update(assessment_id=assessment_id, groups=groups,
+                      membership_scope="current_membership",
+                      caveat="Caller-adjudicated outcomes; missing assessments excluded. "
+                             "Association is not causation or national representativeness.")
+        return result
+    finally:
+        if started and conn.in_transaction:
+            conn.rollback()
+        if owned:
+            conn.close()
