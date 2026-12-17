@@ -4,6 +4,9 @@ import time
 import subprocess
 import sys
 import tempfile
+import sqlite3
+from pathlib import Path
+from src.tutor.national_evidence import analyze_export, interval_coverage
 from src.tutor.national_research import NationalREML
 
 def benchmark(n):
@@ -18,6 +21,24 @@ def benchmark(n):
     return dict(n=model.n,classrooms=len(model.leaves),aggregation_seconds=aggregated-start,
                 likelihood_seconds=time.perf_counter()-aggregated,nll=likelihood)
 
+def export_benchmark(n):
+    start=time.perf_counter()
+    with tempfile.TemporaryDirectory(prefix="MM-export-") as tmp:
+        path=Path(tmp)/"synthetic.db"
+        with sqlite3.connect(path) as conn:
+            conn.executescript("""
+            CREATE TABLE research_assessment(learner_id INTEGER,assessment_id TEXT,origin TEXT,purpose TEXT,assisted INTEGER,previously_exposed INTEGER,mathematically_verified INTEGER,passed INTEGER,timestamp TEXT);
+            CREATE TABLE research_membership(learner_id INTEGER,start TEXT,end TEXT,path_json TEXT);
+            """)
+            conn.executemany("INSERT INTO research_assessment VALUES (?,'control','synthetic','independent_reassessment',0,0,1,?,'2026-01-02T00:00:00+00:00')",((i,i%2) for i in range(n)))
+            conn.executemany("INSERT INTO research_membership VALUES (?,'2026-01-01T00:00:00+00:00',NULL,?)",((i,json.dumps([str(i//800000),str(i//80000),str(i//800),str(i//40)])) for i in range(n)))
+            conn.execute("CREATE INDEX membership_learner ON research_membership(learner_id)")
+        conn.close()
+        written=time.perf_counter()
+        result=analyze_export(path,"control",origin="synthetic")
+        assert result["n"]==n and result["successes"]==n//2
+        return dict(n=n,write_seconds=written-start,analysis_seconds=time.perf_counter()-written,result=result)
+
 def main():
     with tempfile.TemporaryDirectory(prefix="MM-national-") as tmp:
         result=subprocess.run([sys.executable,"-m","pytest","tests/test_national_research.py",
@@ -26,6 +47,8 @@ def main():
           "tests/test_assessment_coverage.py","tests/test_fixed_province_research.py",
           "-p","no:cacheprovider","--basetemp",tmp+"/pytest"])
     report=dict(test_exit_code=result.returncode,benchmarks=[benchmark(n) for n in (2000000,5000000,7000000)],
+                export_benchmarks=[export_benchmark(n) for n in (2000000,5000000,7000000)],
+                interval_coverage=[interval_coverage(range(20),mechanism=m,replicates=20) for m in ("MCAR","MAR","MNAR")],
                 synthetic_only=True,population_claim_authorized=False)
     with open("national-research-verification.json","w",encoding="utf-8") as f:
         json.dump(report,f,indent=2,allow_nan=False)
