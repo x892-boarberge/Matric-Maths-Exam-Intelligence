@@ -56,7 +56,7 @@ def test_parameterized_assessment(evidence_db):
     assert r["n"] == 0
 
 
-def test_reml_balanced_nested_control():
+def test_reml_boundary_seed_421():
     pytest.importorskip("statsmodels")
     import numpy as np
     rng = np.random.default_rng(421)
@@ -73,13 +73,49 @@ def test_reml_balanced_nested_control():
                         paths.append(tuple(map(str, (p,d,s,c))))
                         outcomes.append(50+u+v+w+z+rng.normal(0,6))
     result = fit_nested_gaussian(outcomes, paths)
-    assert result["status"] == "conditional_reml_fit"
     assert not result["population_claim_authorized"]
-    for name, expected in dict(province=4,district=9,school=16,classroom=25,residual=36).items():
-        assert expected * .2 < result["variance_components"][name] < expected * 3
+    if result["status"] == "conditional_reml_fit":
+        for name, expected in dict(province=4,district=9,school=16,classroom=25,residual=36).items():
+            assert expected * .2 < result["variance_components"][name] < expected * 3
+    else:
+        assert result["status"] == "fit_warning"
+        assert result["warnings"]
+        assert "variance_components" not in result
 
 
 def test_reml_rejects_binary():
     pytest.importorskip("statsmodels")
     with pytest.raises(ValueError):
         fit_nested_gaussian([0,1]*20, [("p","d","s","c")]*40)
+
+
+def test_reml_orthogonal_balanced_control():
+    """Exact balanced Gaussian-model REML oracle using orthogonal contrasts.
+
+    Construct each stratum with known mean square, rather than relying on
+    a lucky random seed. Expected REML components are interior and positive.
+    """
+    pytest.importorskip("statsmodels")
+    import math
+    paths, outcomes = [], []
+    # 8 provinces, 2 children per level, 4 observations per classroom.
+    # Expected mean squares from bottom to top: 36,136,264,408,536.
+    # Orthogonal +/- contrasts with amplitudes adjusted for stratum df.
+    sizes = [8, 16, 32, 64, 256]
+    dfs = [7, 8, 16, 32, 192]
+    ms = [536, 408, 264, 136, 36]
+    amps = [math.sqrt(m*d/256) for m,d in zip(ms,dfs)]
+    for p in range(8):
+        for d in range(2):
+            for s in range(2):
+                for c in range(2):
+                    for i in range(4):
+                        paths.append(tuple(map(str,(p,d,s,c))))
+                        signs = [(-1)**p,(-1)**d,(-1)**s,(-1)**c,(-1)**i]
+                        outcomes.append(50+sum(a*b for a,b in zip(amps,signs)))
+    result = fit_nested_gaussian(outcomes, paths)
+    assert result["status"] == "conditional_reml_fit", result
+    # Province replication is 32; district 16; school 8; classroom 4.
+    expected = dict(province=4,district=9,school=16,classroom=25,residual=36)
+    for name, value in expected.items():
+        assert result["variance_components"][name] == pytest.approx(value, rel=.03)
