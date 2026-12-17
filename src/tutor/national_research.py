@@ -43,6 +43,50 @@ class NationalREML:
         a,b,q,ld=sum(level.values())
         return .5*(ld+math.log(a)+q-b*b/a+(self.n-1)*math.log(2*math.pi))
 
+    def _compiled_objective(self):
+        """Vectorized sufficient statistics and exact forward derivatives."""
+        keys=list(self.leaves)
+        n,m,q=np.asarray([self.leaves[k] for k in keys],float).T
+        center=np.dot(n,m)/self.n
+        b=n*(m-center)
+        q=q+n*(m-center)**2
+        parents=[]
+        for depth in (3,2,1):
+            lookup={}
+            ids=np.array([lookup.setdefault(k[:depth],len(lookup)) for k in keys])
+            parents.append((ids,len(lookup)))
+            keys=list(lookup)
+        def objective(v):
+            r=v[4]
+            t=np.column_stack((n/r,b/r,q/r,n*np.log(r)))
+            g=np.zeros((len(n),4,5))
+            g[:,:3,4]=-t[:,:3]/r
+            g[:,3,4]=n/r
+            for j in (3,2,1,0):
+                a,h,s,l=t.T
+                da,dh,ds,dl=g.transpose(1,0,2)
+                den=1+v[j]*a
+                dv=np.eye(5)[j]
+                dd=v[j]*da+a[:,None]*dv
+                inv=1/den
+                di=-dd*inv[:,None]**2
+                t=np.column_stack((a*inv,h*inv,s-v[j]*h*h*inv,l+np.log1p(v[j]*a)))
+                g=np.stack((da*inv[:,None]+a[:,None]*di,
+                    dh*inv[:,None]+h[:,None]*di,
+                    ds-(h*h*inv)[:,None]*dv-2*v[j]*(h*inv)[:,None]*dh-v[j]*(h*h)[:,None]*di,
+                    dl+dd*inv[:,None]),axis=1)
+                if j:
+                    ids,size=parents[3-j]
+                    nt=np.zeros((size,4)); ng=np.zeros((size,4,5))
+                    np.add.at(nt,ids,t); np.add.at(ng,ids,g)
+                    t,g=nt,ng
+            a,h,s,l=t.sum(axis=0)
+            da,dh,ds,dl=g.sum(axis=0)
+            value=.5*(l+np.log(a)+s-h*h/a+(self.n-1)*np.log(2*np.pi))
+            grad=.5*(dl+da/a+ds-2*h*dh/a+h*h*da/a**2)
+            return float(value),grad
+        return objective
+
     def fit(self,province=None):
         counts=[len({p[:i] for p in self.leaves}) for i in range(1,5)]
         if counts[0]<2 or any(a>=b for a,b in zip(counts,counts[1:]+[self.n])):
@@ -55,7 +99,11 @@ class NationalREML:
         bounds=[(0,None)]*4+[(1e-9,None)]
         if province is not None:
             initial=initial[1:]; bounds=bounds[1:]
-        fit=minimize(lambda x:self.nll(unpack(x)),initial,bounds=bounds,method="L-BFGS-B")
+        objective=self._compiled_objective()
+        def value_gradient(x):
+            value,grad=objective(unpack(x))
+            return value,grad if province is None else grad[1:]
+        fit=minimize(value_gradient,initial,jac=True,bounds=bounds,method="L-BFGS-B")
         v=unpack(fit.x)
         return dict(converged=bool(fit.success),n=self.n,variance_components=dict(zip(NAMES,map(float,v))),
                     restricted_log_likelihood=-float(fit.fun),boundary=bool(min(v[:-1])<1e-6),
