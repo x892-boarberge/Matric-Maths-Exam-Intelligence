@@ -1,40 +1,39 @@
 """Synthetic research controls; never authorize population claims."""
 import numpy as np
-from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
 
 def province_profile(outcomes, paths, grid):
     """Profile restricted likelihood at fixed provincial variances.
-    Dense blocks are intended for controlled experiments, not national deployment.
+    Nested sufficient statistics avoid dense covariance matrices.
     """
     y = np.asarray(outcomes, float)
     if y.ndim != 1 or len(y)!=len(paths) or not np.isfinite(y).all():
         raise ValueError("Aligned finite outcomes required")
     if any(len(p)!=4 for p in paths):
         raise ValueError("Four-level paths required")
-    groups = {}
-    for i,p in enumerate(paths):
-        groups.setdefault(p[0], []).append(i)
-    if len(groups)<2 or max(map(len,groups.values()))>500:
-        raise ValueError("Profile requires replicated provinces and blocks <=500")
-    blocks=[]
-    for ids in groups.values():
-        pp=[paths[i] for i in ids]
-        kernels=[np.array([[a[:d]==b[:d] for b in pp] for a in pp],float)
-                 for d in (2,3,4)]
-        blocks.append((y[ids],np.ones(len(ids)),kernels+[np.eye(len(ids))]))
+    # Sufficient statistics at classroom leaves, then rank-one updates
+    # up the tree. No observation-by-observation covariance matrices.
+    from collections import defaultdict
+    tree = defaultdict(lambda: [0,0.,0.])
+    for value,p in zip(y,paths):
+        t=tree[tuple(p)]
+        t[0]+=1; t[1]+=value; t[2]+=value*value
+    if len({p[0] for p in tree})<2:
+        raise ValueError("Replicated provinces required")
     def objective(logv, province):
-        v=np.exp(logv)
-        a=b=c=ld=0.
-        for yy,one,k in blocks:
-            cov=province+sum(t*m for t,m in zip(v,k))
-            cf=cho_factor(cov)
-            iy=cho_solve(cf,yy)
-            io=cho_solve(cf,one)
-            a+=one@io
-            b+=one@iy
-            c+=yy@iy
-            ld+=2*np.log(np.diag(cf[0])).sum()
+        district,school,classroom,residual=np.exp(logv)
+        def update(t,v):
+            a,b,c,ld=t
+            den=1+v*a
+            return np.array([a/den,b/den,c-v*b*b/den,ld+np.log1p(v*a)])
+        level={p:update((n/residual,s/residual,q/residual,n*np.log(residual)),classroom)
+               for p,(n,s,q) in tree.items()}
+        for variance in (school,district,province):
+            parents=defaultdict(lambda:np.zeros(4))
+            for p,t in level.items():
+                parents[p[:-1]]+=t
+            level={p:update(t,variance) for p,t in parents.items()}
+        a,b,c,ld=sum(level.values())
         return .5*(ld+np.log(a)+max(0,c-b*b/a)+(len(y)-1)*np.log(2*np.pi))
     rows=[]
     for p in grid:
