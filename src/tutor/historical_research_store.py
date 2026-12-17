@@ -87,7 +87,8 @@ def fit_nested_gaussian(outcomes, paths):
                           for w in caught)
             diagnostics.append(dict(method=method, converged=bool(trial.converged),
                                     log_likelihood=ll if np.isfinite(ll) else None,
-                                    warnings=[str(w.message) for w in caught]))
+                                    warnings=[str(w.message) for w in caught],
+                                    diagnostic_variances=dict(zip(model.exog_vc.names, map(float, trial.vcomp))) | {'province': float(trial.cov_re.iloc[0,0]), 'residual': float(trial.scale)}))
             if trial.converged and np.isfinite(ll):
                 candidates.append((ll, flagged, trial))
         except (ValueError, np.linalg.LinAlgError, FloatingPointError) as exc:
