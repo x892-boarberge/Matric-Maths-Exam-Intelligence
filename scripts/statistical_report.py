@@ -431,49 +431,27 @@ def analyze_trajectory(attempts):
 
 
 def analyze_dbe_comparison(attempts, dbe):
-    """Compare learner's error distribution by topic to DBE's."""
+    """Describe different evidence units without population inference."""
     if dbe is None:
         return None
-
-    learner_errors_by_topic = Counter()
-    for a in attempts:
-        if not is_pass(a["error_type"]):
-            learner_errors_by_topic[topic_of(a["skill_id"])] += 1
-
-    if not learner_errors_by_topic:
+    observed_topics = {topic_of(a["skill_id"]) for a in attempts}
+    errors = Counter(topic_of(a["skill_id"]) for a in attempts
+                     if not is_pass(a["error_type"]))
+    topics = sorted(observed_topics & set(dbe["by_topic"]))
+    if not topics:
         return None
-
-    dbe_topics = dbe["by_topic"]
-    common_topics = set(learner_errors_by_topic.keys()) & set(dbe_topics.keys())
-    if not common_topics:
-        return None
-
-    # Build contingency table: rows = topics, columns = [learner, dbe]
-    obs = []
-    topics = sorted(common_topics)
-    for t in topics:
-        obs.append([learner_errors_by_topic[t], dbe_topics[t]])
-    obs = np.array(obs, dtype=float)
-
-    try:
-        chi2, p, dof, expected = stats.chi2_contingency(obs)
-    except Exception:
-        return None
-
-    # Normalize both columns to percentages for readability
-    learner_pct = {t: learner_errors_by_topic[t] / learner_errors_by_topic.most_common()[0][1] for t in topics}
-    dbe_pct = {t: dbe_topics[t] / max(dbe_topics.values()) for t in topics}
-
     return {
         "topics": topics,
-        "learner_counts": {t: learner_errors_by_topic[t] for t in topics},
-        "dbe_counts": {t: dbe_topics[t] for t in topics},
-        "chi2": round(chi2, 3),
-        "p_value": round(p, 4),
-        "dof": int(dof),
-        "significant": p < 0.05,
-        "caveat": "Populations differ (self-selected tutor users vs full Grade 12 cohort). "
-                  "Chi-square tests distribution difference, not superiority.",
+        "learner_counts": {t: errors[t] for t in topics},
+        "dbe_counts": {t: dbe["by_topic"][t] for t in topics},
+        "chi2": None,
+        "p_value": None,
+        "dof": None,
+        "significant": None,
+        "analysis_scope": "descriptive_only",
+        "caveat": "Learner error attempts and DBE diagnostic narrative rows "
+                  "are different evidence units, not comparable population "
+                  "frequencies. No significance or population inference is justified.",
     }
 
 
@@ -564,7 +542,7 @@ def chart_dbe_comparison(dbe_cmp):
     ax.set_xticks(x)
     ax.set_xticklabels(topics)
     ax.set_ylabel("Count")
-    ax.set_title(f"Error Distribution: Learner vs DBE (χ²={dbe_cmp['chi2']}, p={dbe_cmp['p_value']})")
+    ax.set_title("Descriptive evidence counts: learner attempts vs DBE rows")
     ax.legend()
     plt.tight_layout()
     buf = io.BytesIO()
@@ -798,14 +776,7 @@ def render_markdown(learner_id, days, skill_results, misconceptions, trajectory,
     if not dbe_cmp:
         A("_DBE diagnostic data unavailable or no comparable topics._")
     else:
-        A(f"**Chi-square test of homogeneity:** χ² = {dbe_cmp['chi2']}, "
-          f"df = {dbe_cmp['dof']}, p = {dbe_cmp['p_value']}")
-        if dbe_cmp["significant"]:
-            A(f"→ **Statistically significant** (p < 0.05). "
-              f"The learner's error distribution differs from DBE's aggregated pattern.")
-        else:
-            A(f"→ **Not significant**. Learner's error distribution is consistent "
-              f"with DBE's aggregated pattern at current sample size.")
+        A("**Descriptive comparison only.** No hypothesis test is performed.")
         A("")
         A(f"⚠️ **Caveat:** {dbe_cmp['caveat']}")
         A("")
@@ -866,7 +837,7 @@ def render_markdown(learner_id, days, skill_results, misconceptions, trajectory,
     A("")
     A(f"- Learner attempts: `{DB.relative_to(ROOT)}`")
     A(f"- DBE diagnostics: `{DBE_DIAG.relative_to(ROOT)}` "
-      f"({dbe_cmp['dbe_counts'] and 'loaded' or 'unavailable'})")
+      f"({'loaded' if dbe_cmp and dbe_cmp['dbe_counts'] else 'unavailable'})")
     A(f"- Analysis window: {days} days")
     A(f"- Total attempts: {sum(r['attempts_total'] for r in skill_results.values())}")
 
