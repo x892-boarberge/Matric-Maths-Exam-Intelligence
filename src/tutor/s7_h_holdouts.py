@@ -50,8 +50,8 @@ _VERIFIED_DISTINCT_METHOD_REVIEWS: dict[str, dict[str, Any]] = {
                       "method_comparison": "quadratic vertex formula versus stationary point from f'(x)=0"},
     "2024_P1_Q6.3": {"paper_page": 6, "memo_page": 9, "method_group_count": 2,
                       "method_comparison": "differentiate the vertical-gap quadratic versus use its vertex formula"},
-    "2024_P1_Q7.3.2": {"paper_page": 7, "memo_page": 12, "method_group_count": 2,
-                       "method_comparison": "value the remaining annuity at payment date versus accumulate the loan to that date"},
+    "2024_P1_Q7.3.2": {"paper_page": 7, "memo_page": 12, "method_group_count": 3,
+                       "method_comparison": "value the remaining annuity at payment date versus accumulate the loan to that date versus discount all cash flows to time zero"},
     "2025_P1_Q2.2.2": {"paper_page": 3, "memo_page": 6, "method_group_count": 2,
                        "method_comparison": "solve the tail sum directly versus subtract the preceding partial sum from S_117"},
     "2025_P1_Q3.3": {"paper_page": 4, "memo_page": 7, "method_group_count": 2,
@@ -316,6 +316,10 @@ def _run_reference_holdouts(year: int, ledger: dict[str, Any]) -> dict[str, Any]
         method_results = []
         for method_id, method_steps in sorted(groups.items()):
             lines = _accepted_form_lines(method_steps)
+            if qid == "2025_P1_Q4.5":
+                # The point-on-curve criterion stores a function predicate,
+                # not a learner response. Supply an actual non-intercept point.
+                lines = ["decreasing exponential", "(0;1)", "(-1;3)"]
             expected_marks = sum(int(step.get("marks") or 0) for step in method_steps)
             grade = grade_steps(qid, lines)
             final_step_present = bool(method_steps and method_steps[-1].get("is_final"))
