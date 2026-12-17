@@ -69,7 +69,7 @@ def bootstrap_variances(model, *, replicates=199, seed=42):
                 if key not in effects: effects[key]=rng.normal(0,np.sqrt(v[name]))
                 mean+=effects[key]
             r=v["residual"]
-            simulated.leaves[path]=(n,mean+rng.normal(0,np.sqrt(r/n)),r*rng.chisquare(n-1))
+            simulated.leaves[path]=(n,mean+rng.normal(0,np.sqrt(r/n)),(r*rng.chisquare(n-1) if n>1 else 0.0))
             simulated.n+=n
         trial=simulated.fit()
         if trial["converged"]: draws.append([trial["variance_components"][k] for k in NAMES])
