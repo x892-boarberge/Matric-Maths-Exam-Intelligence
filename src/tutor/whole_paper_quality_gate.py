@@ -20,7 +20,8 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-from .learner_store import open_store
+from .learner_store import open_production_store
+from .schema_migrations import create_fresh_database
 from .math_grader import grade as grade_answer
 from .question_loader import load_year_questions
 from .step_grader import grade_steps, grade_steps_inline, load_steps
@@ -3098,7 +3099,9 @@ def _run_cli_objective_smokes(
         output = io.StringIO()
         try:
             with tempfile_module.TemporaryDirectory(prefix=f"methodmarker-whole-cli-{year}-") as temp:
-                store = open_store(Path(temp) / "learners.sqlite")
+                database = Path(temp) / "learners.sqlite"
+                create_fresh_database(database)
+                store = open_production_store(database)
                 store.load_learner(learner_id)
                 store.start_session(learner_id, problem.skill_id, session_id=session_id)
                 old_pool = cli_tutor._load_variant_pool_for_problem
@@ -3438,7 +3441,9 @@ def run_whole_paper_campaign(
     for year in years:
         inventory = inventories[year]
         with tempfile.TemporaryDirectory(prefix=f"methodmarker-whole-paper-{year}-") as temp:
-            store = open_store(Path(temp) / "synthetic-learners.sqlite")
+            database = Path(temp) / "synthetic-learners.sqlite"
+            create_fresh_database(database)
+            store = open_production_store(database)
             try:
                 smokes = _run_paper_smokes(year, paper, inventory, store)
                 variant_scenarios = _run_exact_variant_scenarios(year, paper, store) if include_variants else None
