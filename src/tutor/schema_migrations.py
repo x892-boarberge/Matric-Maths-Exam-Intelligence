@@ -1106,7 +1106,94 @@ def _apply_fresh_install_provenance(conn):
     )
 
 
+TUTOR_EVIDENCE_MIGRATION_ID = "source.004.tutor_evidence.v1"
+
+TUTOR_EVIDENCE_TABLES = (
+    ("tutor_discovery", """CREATE TABLE tutor_discovery (
+    discovery_id        TEXT PRIMARY KEY,
+    pattern_description TEXT NOT NULL,
+    example_lines       TEXT NOT NULL,
+    first_seen_at       TEXT NOT NULL,
+    last_seen_at        TEXT NOT NULL,
+    times_seen          INTEGER NOT NULL DEFAULT 1,
+    learners_affected   TEXT NOT NULL,
+    confidence          REAL NOT NULL DEFAULT 0.1,
+    skill_id            TEXT,
+    question_id         TEXT,
+    expected_answer     TEXT,
+    session_id          TEXT,
+    llm_explanation     TEXT,
+    promoted_to_rule    INTEGER NOT NULL DEFAULT 0,
+    teacher_notes       TEXT,
+    status              TEXT NOT NULL DEFAULT 'open',
+    evidence_signals    TEXT NOT NULL DEFAULT '{}',
+    tutor_verdict       TEXT NOT NULL DEFAULT '{}'
+)""", {
+        "idx_discovery_pattern": """CREATE INDEX idx_discovery_pattern
+    ON tutor_discovery(skill_id, pattern_description)""",
+        "idx_discovery_status": """CREATE INDEX idx_discovery_status
+    ON tutor_discovery(status, times_seen DESC)""",
+    }),
+    ("intervention", """CREATE TABLE intervention (
+    intervention_id      TEXT PRIMARY KEY,
+    learner_id           TEXT NOT NULL,
+    discovery_id         TEXT,
+    skill_id             TEXT NOT NULL,
+    question_id          TEXT,
+    action_type          TEXT NOT NULL,
+    action_desc          TEXT NOT NULL,
+    applied_at           TEXT NOT NULL,
+    session_id           TEXT,
+    context              TEXT NOT NULL DEFAULT '{}'
+)""", {
+        "idx_intervention_learner_skill": """CREATE INDEX idx_intervention_learner_skill
+    ON intervention (learner_id, skill_id, applied_at DESC)""",
+    }),
+    ("outcome", """CREATE TABLE outcome (
+    outcome_id           TEXT PRIMARY KEY,
+    intervention_id      TEXT NOT NULL,
+    learner_id           TEXT NOT NULL,
+    measured_at          TEXT NOT NULL,
+    measurement_kind     TEXT NOT NULL,
+    result               TEXT NOT NULL,
+    days_since           INTEGER,
+    evidence             TEXT NOT NULL DEFAULT '{}'
+)""", {
+        "idx_outcome_intervention": """CREATE INDEX idx_outcome_intervention
+    ON outcome (intervention_id)""",
+    }),
+)
+
+
+def _verify_tutor_evidence(conn):
+    for table, ddl, indexes in TUTOR_EVIDENCE_TABLES:
+        _validate_table_definition(conn, table, ddl)
+        for name, sql in indexes.items():
+            if not _validate_index(conn, table, name, sql):
+                raise MigrationConflictError(f"Missing tutor evidence index {name}")
+        _validate_table_objects(conn, table, indexes)
+
+
+def _apply_tutor_evidence(conn):
+    for table, ddl, indexes in TUTOR_EVIDENCE_TABLES:
+        if _object_type(conn, table) is None:
+            conn.execute(ddl)
+        else:
+            _validate_table_definition(conn, table, ddl)
+        for name, sql in indexes.items():
+            _ensure_index(conn, table, name, sql)
+    _verify_tutor_evidence(conn)
+
+
 MIGRATIONS = (
+    MigrationDefinition(
+        TUTOR_EVIDENCE_MIGRATION_ID,
+        (LEARNER_STORE_CORE_MIGRATION_ID,),
+        tuple(sql for _, ddl, indexes in TUTOR_EVIDENCE_TABLES
+              for sql in (ddl, *indexes.values())),
+        "tutor-evidence-tables-v1",
+        _apply_tutor_evidence,
+    ),
     MigrationDefinition(
         LEARNER_STORE_CORE_MIGRATION_ID,
         ("registry.v1",),
@@ -1445,6 +1532,7 @@ def _selected_migrations(fresh_install, install_mastery):
     selected_ids = {
         "source.001.learner_events.v2",
         LEARNER_STORE_CORE_MIGRATION_ID,
+        TUTOR_EVIDENCE_MIGRATION_ID,
     }
     if include_mastery:
         selected_ids.update({
@@ -1461,7 +1549,9 @@ def _selected_migrations(fresh_install, install_mastery):
 
 
 def _verify_applied_schema(conn, migration_id):
-    if migration_id == LEARNER_STORE_CORE_MIGRATION_ID:
+    if migration_id == TUTOR_EVIDENCE_MIGRATION_ID:
+        _verify_tutor_evidence(conn)
+    elif migration_id == LEARNER_STORE_CORE_MIGRATION_ID:
         _reconcile_attempt_question_ids(conn)
         for table, ddl, columns in (
             ("learner", LEARNER_STORE_LEARNER_DDL, LEARNER_STORE_LEARNER_COLUMNS),
@@ -2024,6 +2114,7 @@ def require_tutor_schema(database_path):
             REGISTRY_BOOTSTRAP_ID,
             "source.001.learner_events.v2",
             LEARNER_STORE_CORE_MIGRATION_ID,
+            TUTOR_EVIDENCE_MIGRATION_ID,
         )
         missing = [
             migration_id for migration_id in required_ids
