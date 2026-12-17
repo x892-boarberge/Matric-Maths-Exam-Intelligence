@@ -23,7 +23,8 @@ import sqlite3
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from collections import Counter, defaultdict
-from math import sqrt
+from math import sqrt, isfinite
+from numbers import Integral
 
 
 import numpy as np
@@ -97,10 +98,25 @@ def is_variant(question_id):
 
 
 # ─── STATISTICS ─────────────────────────────────────────────────────────────
+def _validate_counts(k, n):
+    if (isinstance(k, bool) or isinstance(n, bool)
+            or not isinstance(k, Integral) or not isinstance(n, Integral)
+            or not 0 <= k <= n):
+        raise ValueError("Counts must be integers with 0 <= k <= n")
+
+
+def _validate_prior(alpha, beta):
+    if not all(isfinite(x) and x > 0 for x in (alpha, beta)):
+        raise ValueError("Beta prior parameters must be finite and positive")
+
+
 def wilson_ci(k, n, z=1.96):
     """Wilson score interval for binomial proportion."""
+    _validate_counts(k, n)
+    if not isfinite(z) or z <= 0:
+        raise ValueError("z must be finite and positive")
     if n == 0:
-        return (0.0, 0.0, 0.0)
+        return (None, None, None)
     p = k / n
     denom = 1 + z * z / n
     center = (p + z * z / (2 * n)) / denom
@@ -110,17 +126,19 @@ def wilson_ci(k, n, z=1.96):
 
 def beta_p_above(k, n, threshold=0.6, prior_alpha=1, prior_beta=1):
     """P(true rate >= threshold) given Beta posterior."""
-    if n == 0:
-        return 0.5
+    _validate_counts(k, n)
+    _validate_prior(prior_alpha, prior_beta)
+    if not isfinite(threshold) or not 0 <= threshold <= 1:
+        raise ValueError("Threshold must be in [0, 1]")
     alpha = prior_alpha + k
     beta = prior_beta + (n - k)
-    return 1.0 - float(stats.beta.cdf(threshold, alpha, beta))
+    return float(stats.beta.sf(threshold, alpha, beta))
 
 
 def beta_posterior(k, n, prior_alpha=1, prior_beta=1):
     """Beta posterior. Returns (mean, ci_lo, ci_hi)."""
-    if n == 0:
-        return (0.5, 0.0, 1.0)
+    _validate_counts(k, n)
+    _validate_prior(prior_alpha, prior_beta)
     alpha = prior_alpha + k
     beta = prior_beta + (n - k)
     mean = alpha / (alpha + beta)
@@ -130,13 +148,20 @@ def beta_posterior(k, n, prior_alpha=1, prior_beta=1):
 
 
 def trajectory_regression(timestamps, correctness):
-    """Linear regression of rolling accuracy over time. Returns dict."""
+    """Descriptive OLS on per-attempt correctness, not causal evidence."""
+    if len(timestamps) != len(correctness):
+        raise ValueError("Timestamps and correctness must have equal lengths")
+    if not all(isfinite(y) and y in (0, 1) for y in correctness):
+        raise ValueError("Correctness must be binary")
     if len(timestamps) < 5:
         return {"slope": None, "ci": None, "p_value": None,
                 "direction": "insufficient data", "n": len(timestamps)}
     t0 = min(timestamps)
     days = np.array([(t - t0).total_seconds() / 86400.0 for t in timestamps])
     y = np.array(correctness, dtype=float)
+    if np.ptp(days) == 0:
+        return {"slope": None, "ci": None, "p_value": None,
+                "direction": "no time variation", "n": len(timestamps)}
     slope, intercept, r_value, p_value, se = stats.linregress(days, y)
     # 95% CI on slope
     t_crit = stats.t.ppf(0.975, len(days) - 2)
@@ -632,6 +657,8 @@ def build_recommendation(skill_results, misconceptions, trajectory, recovery):
 
 # ─── RENDER ─────────────────────────────────────────────────────────────────
 def fmt_pct(p, ci_lo=None, ci_hi=None):
+    if p is None:
+        return "unavailable"
     if ci_lo is not None:
         return f"{p*100:.0f}% (95% CI {ci_lo*100:.0f}%–{ci_hi*100:.0f}%)"
     return f"{p*100:.0f}%"
@@ -653,11 +680,11 @@ def render_markdown(learner_id, days, skill_results, misconceptions, trajectory,
     A("")
     total_orig = sum(r["originals"] for r in skill_results.values())
     total_orig_correct = sum(r["orig_correct"] for r in skill_results.values())
-    overall_ci = wilson_ci(total_orig_correct, total_orig) if total_orig else (0, 0, 0)
+    overall_ci = wilson_ci(total_orig_correct, total_orig)
     A(f"- **Attempts:** {total_orig} original + "
       f"{sum(r['variants'] for r in skill_results.values())} variant")
     if total_orig:
-        A(f"- **First-try accuracy:** {fmt_pct(*overall_ci)}")
+        A(f"- **Original-attempt accuracy:** {fmt_pct(*overall_ci)}")
     _durable = [s for s, r in skill_results.items() if r["tier"] == "D"]
     _provisional = [s for s, r in skill_results.items() if r["tier"] == "L4-provisional"]
     if _durable:
@@ -720,7 +747,9 @@ def render_markdown(learner_id, days, skill_results, misconceptions, trajectory,
         var = fmt_pct(*r["var_ci"]) if r["var_ci"] else "—"
         mean, lo, hi = r["posterior"]
         post = f"{mean*100:.0f}% ({lo*100:.0f}–{hi*100:.0f})"
-        p60 = beta_p_above(r["orig_correct"], r["originals"], 0.6) if r["originals"] else 0.0
+        p60 = beta_p_above(r["orig_correct"], r["originals"], 0.6)
+        if not r["originals"]:
+            post += " (prior only)"
         _ret = r.get("retention")
         if _ret:
             _ret_str = _retention_labels.get(_ret["status"], _ret["status"])
@@ -806,7 +835,7 @@ def render_markdown(learner_id, days, skill_results, misconceptions, trajectory,
     A("- **Confidence intervals:** Wilson score interval for binomial proportions "
       "(more accurate than Wald at small n and extreme rates).")
     A("- **Bayesian posterior:** Beta(1,1) prior, updated with each attempt. "
-      "Reported as 95% credible interval — the *probability range* for the true skill rate.")
+      "Conditional on independent Bernoulli observations with stable success probability. Repeated or assisted attempts may violate these assumptions. Posterior probabilities are not mastery decisions; zero observations retain the prior.")
     A("- **Trajectory:** Ordinary least squares on per-attempt correctness. "
       "Slope reported with 95% CI and p-value. Non-significant trends are marked.")
     A("- **Cohort comparison:** Chi-square test of homogeneity. "
