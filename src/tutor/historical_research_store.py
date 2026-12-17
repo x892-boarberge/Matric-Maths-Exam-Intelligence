@@ -43,7 +43,7 @@ def analyze_database(path, *, assessment_id, origin="real_learner"):
             conn.rollback()
 
 
-def fit_nested_gaussian(outcomes, paths):
+def fit_nested_gaussian(outcomes, paths, *, province_effect='random'):
     """REML random-intercept model for continuous outcomes, not binary marks.
 
     Optional statsmodels dependency. No fixed-effect causal claims. Reject
@@ -53,6 +53,8 @@ def fit_nested_gaussian(outcomes, paths):
     import pandas as pd
     import statsmodels.formula.api as smf
 
+    if province_effect not in ('random', 'fixed'):
+        raise ValueError('Unknown province effect')
     y = np.asarray(outcomes, dtype=float)
     if y.ndim != 1 or len(y) != len(paths) or not np.isfinite(y).all():
         raise ValueError("Aligned finite continuous outcomes required")
@@ -70,9 +72,15 @@ def fit_nested_gaussian(outcomes, paths):
             raise ValueError("Confounded nested levels")
     if data["classroom"].nunique() >= len(y):
         raise ValueError("No within-classroom replication")
-    model = smf.mixedlm("outcome ~ 1", data, groups=data["province"],
-                        re_formula="1", vc_formula={name: "0 + C(" + name + ")"
-                        for name in names[1:]})
+    if province_effect == 'fixed':
+        model = smf.mixedlm("outcome ~ 0 + C(province)", data,
+                            groups=data["district"], re_formula="1",
+                            vc_formula={name: "0 + C(" + name + ")" for name in names[2:]})
+    else:
+        model = smf.mixedlm("outcome ~ 1", data, groups=data["province"],
+                            re_formula="1", vc_formula={name: "0 + C(" + name + ")"
+                            for name in names[1:]})
+    random_group = 'province' if province_effect == 'random' else 'district'
     from statsmodels.tools.sm_exceptions import ConvergenceWarning
     # Compare independent optimizers on the same restricted likelihood.
     # A boundary optimum is not repaired by forcing a positive variance.
@@ -88,7 +96,7 @@ def fit_nested_gaussian(outcomes, paths):
             diagnostics.append(dict(method=method, converged=bool(trial.converged),
                                     log_likelihood=ll if np.isfinite(ll) else None,
                                     warnings=[str(w.message) for w in caught],
-                                    diagnostic_variances=dict(zip(model.exog_vc.names, map(float, trial.vcomp))) | {'province': float(trial.cov_re.iloc[0,0]), 'residual': float(trial.scale)}))
+                                    diagnostic_variances=dict(zip(model.exog_vc.names, map(float, trial.vcomp))) | {random_group: float(trial.cov_re.iloc[0,0]), 'residual': float(trial.scale)}))
             if trial.converged and np.isfinite(ll):
                 candidates.append((ll, flagged, trial))
         except (ValueError, np.linalg.LinAlgError, FloatingPointError) as exc:
@@ -105,11 +113,13 @@ def fit_nested_gaussian(outcomes, paths):
                     population_claim_authorized=False)
     fit = max(clean, key=lambda c:c[0])[2]
     components = dict(zip(model.exog_vc.names, map(float, fit.vcomp)))
-    components["province"] = float(fit.cov_re.iloc[0, 0])
+    components[random_group] = float(fit.cov_re.iloc[0, 0])
     components["residual"] = float(fit.scale)
     if not all(np.isfinite(v) and v >= 0 for v in components.values()):
         return {"status": "invalid_fit", "population_claim_authorized": False}
     return {"status": "conditional_reml_fit", "n": len(y),
             "variance_components": components, "population_claim_authorized": False,
             "scope": "continuous_outcome_random_intercepts",
-            "optimizer_diagnostics": diagnostics}
+            "optimizer_diagnostics": diagnostics,
+            "province_effect": province_effect,
+            "fixed_province_means": dict(zip(sorted(data["province"].unique()), map(float, fit.fe_params))) if province_effect == "fixed" else None}
