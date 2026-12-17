@@ -794,7 +794,17 @@ def test_variant_route_requires_full_year_paper_question_identity(tmp_path, monk
     exact = pool_dir / exact_pool_filename(2025, "P1", "3.1")
     exact.write_text(json.dumps({"variants": [valid]}), encoding="utf-8")
     _write_test_pool_validation_record(tmp_path, problem.problem_id, exact, 1)
-    assert cli_tutor._load_variant_pool_for_problem(problem) == [valid]
+    digest = hashlib.sha256(exact.read_bytes()).hexdigest()
+    assert cli_tutor._load_variant_pool_for_problem(problem) == [{
+        **valid,
+        "_content_version": {
+            "content_version_id": f"legacy-pool-sha256:{digest}",
+            "pool_sha256": digest,
+            "marking_rule_version": None,
+            "use_scope": "HISTORICAL_SCOPE_NOT_INFERRED",
+            "version_source": "legacy_hash_bound_loader",
+        },
+    }]
 
     wrong_paper = {**valid, "source_paper": "P2", "source_question_id": "2025_P2_Q3"}
     exact.write_text(json.dumps({"variants": [wrong_paper]}), encoding="utf-8")
@@ -848,7 +858,17 @@ def test_variant_route_rejects_stale_validation_hash_without_falling_back(tmp_pa
             "verified_count": 1,
         }}}
     }), encoding="utf-8")
-    assert cli_tutor._load_variant_pool_for_problem(problem) == [item]
+    digest = hashlib.sha256(exact.read_bytes()).hexdigest()
+    assert cli_tutor._load_variant_pool_for_problem(problem) == [{
+        **item,
+        "_content_version": {
+            "content_version_id": f"legacy-pool-sha256:{digest}",
+            "pool_sha256": digest,
+            "marking_rule_version": None,
+            "use_scope": "HISTORICAL_SCOPE_NOT_INFERRED",
+            "version_source": "legacy_hash_bound_loader",
+        },
+    }]
 
     exact.write_text(json.dumps({"variants": [{**item, "expected_answer": "changed"}]}), encoding="utf-8")
     assert cli_tutor._load_variant_pool_for_problem(problem) == []
