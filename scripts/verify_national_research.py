@@ -40,19 +40,48 @@ def export_benchmark(n):
         return dict(n=n,write_seconds=written-start,analysis_seconds=time.perf_counter()-written,result=result)
 
 def main():
-    with tempfile.TemporaryDirectory(prefix="MM-national-") as tmp:
-        result=subprocess.run([sys.executable,"-m","pytest","tests/test_national_research.py",
-          "tests/test_population_statistics.py","tests/test_institutional_association.py",
-          "tests/test_historical_population.py","tests/test_historical_research_store.py",
-          "tests/test_assessment_coverage.py","tests/test_fixed_province_research.py",
-          "-p","no:cacheprovider","--basetemp",tmp+"/pytest"])
-    report=dict(test_exit_code=result.returncode,benchmarks=[benchmark(n) for n in (2000000,5000000,7000000)],
-                export_benchmarks=[export_benchmark(n) for n in (2000000,5000000,7000000)],
-                interval_coverage=[interval_coverage(range(20),mechanism=m,replicates=20) for m in ("MCAR","MAR","MNAR")],
-                synthetic_only=True,population_claim_authorized=False)
-    with open("national-research-verification.json","w",encoding="utf-8") as f:
-        json.dump(report,f,indent=2,allow_nan=False)
-    return result.returncode
+    import argparse
+    import traceback
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--skip-regression",action="store_true")
+    args=parser.parse_args()
+    report=dict(synthetic_only=True,population_claim_authorized=False,stages={})
+    target=Path("national-research-verification.json")
+    def save():
+        temp=target.with_suffix(".tmp")
+        temp.write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
+        temp.replace(target)
+    def stage(name,fn):
+        print("START",name,flush=True)
+        report["stages"][name]={"status":"running"}
+        save()
+        try:
+            result=fn()
+            report["stages"][name]={"status":"completed","result":result}
+        except Exception:
+            report["stages"][name]={"status":"failed","traceback":traceback.format_exc()}
+            print(report["stages"][name]["traceback"],flush=True)
+        save()
+        print(name,report["stages"][name]["status"],flush=True)
+    def regression():
+        with tempfile.TemporaryDirectory(prefix="MM-national-") as tmp:
+            subprocess.run([sys.executable,"-m","pytest","tests/test_national_research.py",
+              "tests/test_population_statistics.py","tests/test_institutional_association.py",
+              "tests/test_historical_population.py","tests/test_historical_research_store.py",
+              "tests/test_assessment_coverage.py","tests/test_fixed_province_research.py",
+              "-p","no:cacheprovider","--basetemp",tmp+"/pytest"],check=True)
+        return {"exit_code":0}
+    if args.skip_regression:
+        report["stages"]["regression"]={"status":"skipped_by_operator"}
+        save()
+    else:
+        stage("regression",regression)
+    for n in (2000000,5000000,7000000):
+        stage(f"likelihood_{n}",lambda:benchmark(n))
+        stage(f"export_{n}",lambda:export_benchmark(n))
+    for mechanism in ("MCAR","MAR","MNAR"):
+        stage("coverage_"+mechanism,lambda:interval_coverage(range(20),mechanism=mechanism,replicates=20))
+    return int(any(s["status"]=="failed" for s in report["stages"].values()))
 
 if __name__=="__main__":
     raise SystemExit(main())
