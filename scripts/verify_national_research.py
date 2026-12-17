@@ -44,14 +44,22 @@ def main():
     import traceback
     parser=argparse.ArgumentParser()
     parser.add_argument("--skip-regression",action="store_true")
+    parser.add_argument("--resume",action="store_true")
     args=parser.parse_args()
     report=dict(synthetic_only=True,population_claim_authorized=False,stages={})
     target=Path("national-research-verification.json")
+    if args.resume:
+        report=json.loads(target.read_text(encoding="utf-8"))
+        if report.get("synthetic_only") is not True or report.get("population_claim_authorized") is not False:
+            raise ValueError("Unexpected report scope")
     def save():
         temp=target.with_suffix(".tmp")
         temp.write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
         temp.replace(target)
     def stage(name,fn):
+        if args.resume and report["stages"].get(name,{}).get("status")=="completed":
+            print("PRESERVED",name,flush=True)
+            return
         print("START",name,flush=True)
         report["stages"][name]={"status":"running"}
         save()
