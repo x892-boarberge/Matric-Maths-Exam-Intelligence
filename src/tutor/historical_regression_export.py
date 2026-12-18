@@ -63,3 +63,20 @@ def fit_historical_export(path, assessment_id, columns, *, origin, province_effe
     return dict(exclusions=extracted["exclusions"],missing_predictor=missing,included=model.n,
                 fit=model.fit() if model.n else None,population_claim_authorized=False,
                 causal_effect_authorized=False)
+
+def create_export_from_learner_store(destination, learner_store, assessments, memberships, predictors=()):
+    """Join audited outcomes to strictly prior recorded practice activity."""
+    from .learner_predictor_source import extract_prior_practice
+    assessments=list(assessments)
+    predictors=list(predictors)
+    seen=set()
+    for a in assessments:
+        key=(a["learner_id"],a["origin"])
+        if key in seen:
+            raise ValueError("One assessment per learner and origin required")
+        seen.add(key)
+        p=extract_prior_practice(learner_store,learner_id=a["learner_id"],
+                                 cutoff=a["timestamp"],origin=a["origin"])
+        if p is not None:
+            predictors.append(p)
+    create_historical_export(destination,assessments,memberships,predictors)
