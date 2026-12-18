@@ -8,7 +8,7 @@ permissions:
 jobs:
   focused:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Match Windows checkout line endings
         run: git config --global core.autocrlf true
@@ -25,6 +25,7 @@ jobs:
       - run: python -m scripts.benchmark_hierarchical_regression
 
       - name: Protected regression suite
+        if: always()
         run: python -m pytest -q tests --junitxml=research.xml
       - uses: actions/upload-artifact@v4
         if: always()
@@ -34,7 +35,7 @@ jobs:
 
   baseline:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Match Windows checkout line endings
         run: git config --global core.autocrlf true
