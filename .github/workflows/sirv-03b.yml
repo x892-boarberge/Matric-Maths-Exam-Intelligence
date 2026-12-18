@@ -15,6 +15,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -e .
+      - run: python -m pip install 'PyMuPDF>=1.24,<2'
+      - name: Restore official exam page assets
+        run: python scripts/restore_exam_page_assets.py --years 2024 2025
       - run: python -m pip check
       - run: python -m pytest -q tests/test_hierarchical_regression.py tests/test_research_predictors.py tests/test_regression_evidence.py tests/test_regression_multivariable.py tests/test_operational_predictors.py tests/test_learner_predictor_source.py
       - run: python -m scripts.benchmark_hierarchical_regression
@@ -38,6 +41,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -e . 'statsmodels>=0.14,<0.15'
+      - run: python -m pip install 'PyMuPDF>=1.24,<2'
+      - name: Restore official exam page assets
+        run: python scripts/restore_exam_page_assets.py --years 2024 2025
       - name: Baseline regression suite
         run: python -m pytest -q tests --junitxml=baseline.xml
       - uses: actions/upload-artifact@v4
