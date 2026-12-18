@@ -1,7 +1,29 @@
 import pytest
 from src.tutor.historical_regression_export import create_historical_export, fit_historical_export
 from src.tutor.operational_predictors import extract_historical_predictors
-from test_regression_evidence import records
+import numpy as np
+
+def records():
+    rng=np.random.default_rng(812)
+    i=0
+    for p in range(3):
+        for d in range(3):
+            district=rng.normal()
+            for s in range(3):
+                school=rng.normal()
+                for c in range(3):
+                    classroom=rng.normal()
+                    for _ in range(12):
+                        i+=1
+                        x=rng.normal()
+                        yield dict(learner_id=str(i),assessment_id="fixture",origin="synthetic",
+                            purpose="independent_reassessment",assisted=False,previously_exposed=False,
+                            mathematically_verified=True,path=list(map(str,(p,d,s,c))),
+                            outcome=20+3*x+p+district+school+classroom+rng.normal(),
+                            outcome_timestamp="2026-02-01T00:00:00+00:00",
+                            predictors={"prior":dict(value=x,available_at="2026-01-01T00:00:00+00:00",source_id="fixture")})
+
+
 
 def test_historical_pipeline(tmp_path):
     rows=list(records())
