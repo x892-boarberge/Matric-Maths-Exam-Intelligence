@@ -1,0 +1,937 @@
+{
+  "design": {
+    "seeds": 5,
+    "replicates": 99,
+    "provinces": 9,
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sources": {
+      "scripts\\research_batch.py": "d69f4e79c543851951e2a3543addb01dab31238eada1e167b0f5bf871e939832",
+      "src\\tutor\\__init__.py": "a8720d0a542c3bc79119c5693be107a997e00d161954a0d20fb9d93c0385d385",
+      "src\\tutor\\analogue_generators.py": "4b90b2ff95c3d3b869a9c000e18d541ee88b09a9df609175b20d8445052052ab",
+      "src\\tutor\\analogue_library.py": "60e008bf9435495bc339d681a37ed6fde37bcb16689394fb906da052fc4cb8fc",
+      "src\\tutor\\analyst.py": "246d880d3832aa682f2e2ddd7b8cb43072d77d29815a3774ab432b8c58eda0d8",
+      "src\\tutor\\answer_matcher.py": "b18222b976e4c36f66ccef5b1b3b8568ef0f5b9963a75ea77cdbeb36e59e7e95",
+      "src\\tutor\\assessment_coverage.py": "0cd4449ed73894168c7a6727a720a7b1159d6ece04f46a11d03768608f477966",
+      "src\\tutor\\brain_quality_gate_2025_p1_q2.py": "3c8d51eb6a0e417913808ac4b8bc2e4e0d0503ec447a3a12164e42ee4ba2b95e",
+      "src\\tutor\\classroom_teacher.py": "44ae5970b36a5b1946bc876ccad944b59d12850241a212445abd45f50659532d",
+      "src\\tutor\\cohort_nodes.py": "5dfaff038228bd5aa75fe1e05e614c489e920f8ad95bda7d63a138ad60f4dc6e",
+      "src\\tutor\\cohort_rebuild_coordinator.py": "fefe0e6441e2a4ef03eb867b551fbea921f780b9fca513cf4a7eb71a1e76ecc8",
+      "src\\tutor\\cohort_rebuild_journal.py": "69d2154b6589771d7412956c571d0cd4eb1910e9ea0dcfc409b4fb2670175abb",
+      "src\\tutor\\content_registry.py": "b73aecae5c76c2f09d9502c7b68a8f84c552079da9720d3931561d4026b5eb15",
+      "src\\tutor\\content_version_registry.py": "4e5c2cc00b61adab2b0c054fc456d039bd3ae657ed35de388a6685d3220a1da7",
+      "src\\tutor\\conversation.py": "1e8c4dc53ad144b7126664d97f173324802ffd3ce48c369e5dc726e6b8455639",
+      "src\\tutor\\dbe_diagnostic_evidence.py": "7a8b5ed1f1239c95264f82a6c4c48fa9470242efe09ce4d1f46d46c94c72d4a3",
+      "src\\tutor\\diagnosis.py": "c9ec0b303016f92651843650202d46c2fc13ecc72a434cebd06601dfdaa44239",
+      "src\\tutor\\diagnosis_battery_algebra.py": "d40cad2989115f5a144a8a4b7d90eb661cbfc7d95511f4d1082476d83e563920",
+      "src\\tutor\\diagnosis_battery_other.py": "ef3d8990507d56a9dea9acbc344cbac8ddb791a7776222a27381c9d0b5d749c8",
+      "src\\tutor\\diagnosis_battery_trig.py": "13d9ebf8c2bd113cdbbfa1428ace723d5091b1d65d6e5cfad25f2b12610487dd",
+      "src\\tutor\\diagram_dispatcher.py": "ccf969c45f06a53688e397f8fb29f6751698dd40290caed98f69d590dfee57ca",
+      "src\\tutor\\discovery_store.py": "2e56a671351b5c32c64d2df17c11d171a12992cfb2ea5e12645def650b74bde2",
+      "src\\tutor\\disengagement.py": "4c6cd255a4f74079fd50b00f0171311e59c4a9223104f99d2e2e9986c0faf181",
+      "src\\tutor\\drill.py": "d3696f06afa217ad095da61b58ab01652384d16bb0bd97cc519a25f87dcdafa7",
+      "src\\tutor\\drill_server.py": "24632b441539a6c0c46485dd3d0c66a19d928253721f57f5241715e97a091b3d",
+      "src\\tutor\\estimator_validation.py": "944b35122a68a62addb7302d9f8c4a7029a7fad4f48b62c041e9765b893f2f00",
+      "src\\tutor\\event_log.py": "43b4c26d72a5b82e877b1a59bdbd8141c77db7085404d9630d1e084ce24e51e8",
+      "src\\tutor\\hint_policy.py": "ccd188891e612fd1649fca6f942f3fc6fcc28e19982a8dcf5475d07e74f6ebca",
+      "src\\tutor\\historical_population.py": "7fd41336ebd6f574148f46cbda7982525076ef8060bc39bc9986a27fb9343d13",
+      "src\\tutor\\historical_research_store.py": "19afbef3b4528a1b39ce9b86218f9dff3d842c9fb82be8307c33f5093112d5d6",
+      "src\\tutor\\hypothesis.py": "ad037b583715397a8d5bfc6a3e8055eef571ff612716e5fc359d09c5ea278562",
+      "src\\tutor\\intervention_selector.py": "e897d14f0e43521909959f4893964c3cd710ddf965b2c9b6d1c9d0105923c6a6",
+      "src\\tutor\\intervention_store.py": "a9c1435620c7080280ba174639f573deb8bef78677f533c34be75104d1a2c84b",
+      "src\\tutor\\learner_store.py": "9f504e79b8c8d8dfa3e3eef479b88cd83505b7b828ea976e2f70de240f4d5dbb",
+      "src\\tutor\\llm_caller.py": "99ac922444d259418752c51b5f0124fdb787a4dc338bb018ce3152879efdef83",
+      "src\\tutor\\llm_config.py": "db0d046a771999914af46a5531bcf74606595e7f6b1e473db48cb059d4c6c521",
+      "src\\tutor\\llm_conversation_prompt.py": "bfe6bacf163983e994f231d2a3e107c629bf046fd50572174e1641c35aa28ce3",
+      "src\\tutor\\llm_diagnoser.py": "d6d810b23fa526648911e2ee705701ad514c9e5de47fe387a3ebe3b8b9e03a16",
+      "src\\tutor\\llm_gate.py": "7a4e48948d257ee8e2b5f6db4efab60e3587940dfa4fc355e43c4c351c4d02b4",
+      "src\\tutor\\llm_phraser.py": "c5ebbeb2a29e01a1bca4aeab7cee22d76f54f1973d028e4c1f9541e844e02d61",
+      "src\\tutor\\mapping_adapter.py": "31797bc320a844f53de9de154252aa0b8513d06ab6f7a417176b61483775bb75",
+      "src\\tutor\\mastery_policy.py": "74de93d9b39db9c17cf2be61d4b1aa4a1885a8aa53efafef520d5f39ea40a53f",
+      "src\\tutor\\math_grader.py": "483332d3b32698464aed7759fc05dcc4c766697bc41ca5fdc4da56c328075030",
+      "src\\tutor\\meta_library.py": "dcab6ecb1001f743de53594f3a68c837c39cb69e427107b72e0236c5904e6d54",
+      "src\\tutor\\meta_prompt.py": "bd6f46763d4e48243867e6ff10a59c712d8a3afd73507934f226eae22d786915",
+      "src\\tutor\\meta_renderer.py": "efc7b5e9b8a17905c5fc5046a2f450ad96a404380523facc22455c97a1776fa4",
+      "src\\tutor\\misconception_hints.py": "0f2bfa5b5bc8d218ed4806f63f648931c293e22670aba367e891c9664122efc1",
+      "src\\tutor\\missingness_validation.py": "87429751957fb55922ef192e332eb9d33af6854e75b9c19fc62c622f43236af2",
+      "src\\tutor\\mmve.py": "adf310f7041dcfd77e9c5ae2ed11cbdae8a97315b6119129f86c646c689e9c41",
+      "src\\tutor\\mmve_b01_sequences.py": "7f095009e5436be38838e964ab4dadc6b28409087f4f824fce31fd5a2834b8c6",
+      "src\\tutor\\mmve_b02.py": "2cd7a9cb0a38d0e27686680e43e17ef1422c35ae60a0e6203bfe387814c80094",
+      "src\\tutor\\mmve_extended.py": "cda13c2151fdc45fa3f06f84de0544423b67711375eb2d138197a57ceb098f65",
+      "src\\tutor\\mmve_symbolic.py": "3270f3e2f08b68e15fc943927e33fda378cb3d6dbe869541884200ecae4a2509",
+      "src\\tutor\\mmve_text.py": "8d6f1b0f8feaf0f36ceaee3ec0f1084c1b38b5a1957312d4e4721390baf16e9e",
+      "src\\tutor\\mmve_v4.py": "c6bcb88a7fc46e212506346a7f745d98587f923a85e052253aef3ed6d7c18a6c",
+      "src\\tutor\\n08_loader.py": "5257bc6e1fe253dc08fbd9c91740e7bfde443daba676b2de03c77f7f83a73619",
+      "src\\tutor\\national_evidence.py": "0942d51dcec20ad66ea9a595adb4c67cf2a9fb2abee5014e43c78cd04c102301",
+      "src\\tutor\\national_research.py": "498bbc42f8e3b01e0908a0f8c9e9f5a1458f9075b9c9996314c8aec3b719ca79",
+      "src\\tutor\\native_math.py": "718c7a3135cc93c5b31f87a47981472849a8db70c6b4329a9e927e6b9286b13d",
+      "src\\tutor\\participation_inference.py": "e534fec75005e5787e8551d9ccd9fccc4e759d8ee83fe837dc57645cfabdb078",
+      "src\\tutor\\plan_runner.py": "57dac8df531473173ff22b364cd416532853b6da9c50372d9bc2cc57ac53be2c",
+      "src\\tutor\\population_statistics.py": "d3b434a9a300277ed54cdfa75eebe08dad0077f382ee3ccdb3aaa9dbe23c2bef",
+      "src\\tutor\\presentation_matcher.py": "2150da5ddd75dde482a81201e23d597470e77f515e8405e54b13420d939317c5",
+      "src\\tutor\\question_classifier.py": "645eb466781f278c409b96f486b0a436526a6327ac6c496ceb23c3e7ed57efc4",
+      "src\\tutor\\question_diagrams.py": "981685cde9e690c040c4ec6622b5abb487616fe1785c9699d853b528130d3aa5",
+      "src\\tutor\\question_diagrams_p2.py": "e3d9f55b74cdc3a43b828f8c0289fd53640424d8834d0d3b51e1c58ff507d46b",
+      "src\\tutor\\question_loader.py": "6a34f5ce0737706f92a6cf4dccb071eb078e435cc34fed4131c67fa11b5f18dd",
+      "src\\tutor\\reml_calibration.py": "8121aa6804a8b392b22c7e05acf0923a95a11715e9ffde08839113ed622cf97b",
+      "src\\tutor\\replay.py": "c6a4707f7f3fcc0affc18b8eab9da958def5cb91d990389b435d09670168c7c6",
+      "src\\tutor\\research_inference.py": "dde871e49b86c96c5758a203e6017936479623ce208a96411c8c02771f00e871",
+      "src\\tutor\\research_outcomes.py": "cbb58e05fe3319252f83005e24aa37bf3e928c5e4300b3338b2262d66d3f2d80",
+      "src\\tutor\\retention_scheduler.py": "42d39fcd9f161867546af4a85ae7a9dedbe66709d4334ae7f3f759c3c94f88d3",
+      "src\\tutor\\s7_h_graph_checks.py": "d8043e2e5e90efe8d9e626890e27fbadf9106d8ba86d6da14b83fcd8611c2745",
+      "src\\tutor\\s7_h_holdouts.py": "3c4c5001e53222cf958debf42396192cd9bfcf7e0800e5fd59153c617fa915c9",
+      "src\\tutor\\salt_check.py": "9b8cc545e0c7fb87b6725c376303b17fb989679e0d0769b4a17694557f1a376f",
+      "src\\tutor\\schema_migrations.py": "871999f9e6a6a46387ff6ed58cf0e4b43e30ef30c00018033a0dc8bd5098df90",
+      "src\\tutor\\schemas.py": "a03c942c54fc16867739f2ff0e6999f42eb6c86f46602ef3abbb8bc230567144",
+      "src\\tutor\\session_open.py": "db604ad65392e2c1fd24db58f762e494edc7c074956b00e03fbca39c2ce6689d",
+      "src\\tutor\\slash_commands.py": "610025523587fcd301af2dfbefa9746e4f70d2ae58b309b363634b9be4862f57",
+      "src\\tutor\\step_grader.py": "ff790e3d7634284b94e2a84af79736cbe5f7b2191f1a4232b53e46d76d484bfd",
+      "src\\tutor\\step_schemes.py": "3b3b455c9f2b9057a18c24c8310eaae1a335d690c73a3b082244d52403d0c724",
+      "src\\tutor\\teaching_objectives.py": "af1601d63a6c27d92200ab9059fdec7003839d4f55a8e0c7560eda810fdcba43",
+      "src\\tutor\\template_jitter.py": "60522585b9c94208619b9aeb0fdd68aa39a19365acea618c4a6e28f2a6f39b6c",
+      "src\\tutor\\template_router.py": "1e392215d4014eee9a248dff29291292ec51ce898e192bfdd3f06fffa7386f5b",
+      "src\\tutor\\tools.py": "49817e76fad1f67844220d876c321782fcdcf838d58c33d258ea3b540a740299",
+      "src\\tutor\\tutor_engine.py": "f94acf3b1ab6e1f44858368a17933e530ad70ebfba12bda87f3fafe0fcf14d23",
+      "src\\tutor\\variant_factory.py": "06299882ce2fb32a47dd36184452fd25e952dc94c807405b085987a7ca911b26",
+      "src\\tutor\\variant_pool_identity.py": "701b560e8c16f91209defe865ec3045b32ff8d47d6fd126bf35943328fe983a9",
+      "src\\tutor\\variants_2024_p1_q2.py": "b4f8c16fe0526d6fb56a8392f14b1b4404c6a54416b88cea6ad2af0dae101462",
+      "src\\tutor\\whole_paper_quality_gate.py": "eb442c6f3f3ad6c5f6875e66916365f71f0ba1491bd3e2597cf2b96689350249",
+      "src\\tutor\\write _diagnosis.py": "c0258b62a2a69f885a9be23b70596339d185d4386dad1bfe0ee7d49290ac120a"
+    }
+  },
+  "runs": {
+    "MCAR:0": {
+      "seed": 0,
+      "mechanism": "MCAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7238955823293173,
+      "mean_selection_bias": 0.26416306856705773,
+      "estimates": {
+        "province": 6.249572636380577,
+        "district": 8.611995434760173,
+        "school": 7.848338145569645,
+        "classroom": 21.46197633847925,
+        "residual": 34.5524705531713
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          17.755343842335467
+        ],
+        "district": [
+          0.0,
+          23.518681165448573
+        ],
+        "school": [
+          0.002421497759962758,
+          17.704298485777777
+        ],
+        "classroom": [
+          14.194386289529355,
+          31.56470265050528
+        ],
+        "residual": [
+          30.35829879962242,
+          38.773816925223024
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MCAR:1": {
+      "seed": 1,
+      "mechanism": "MCAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7299196787148594,
+      "mean_selection_bias": -0.10165958904486416,
+      "estimates": {
+        "province": 7.150996941831085,
+        "district": 14.699753776969446,
+        "school": 18.162985659480235,
+        "classroom": 25.53146351759182,
+        "residual": 36.127510534612064
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          31.627274893721474
+        ],
+        "district": [
+          0.0,
+          31.2285089885533
+        ],
+        "school": [
+          5.8591690456625525,
+          31.14881760131282
+        ],
+        "classroom": [
+          14.104994786539361,
+          38.03199609449902
+        ],
+        "residual": [
+          31.729790953383894,
+          39.890244952406896
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MCAR:2": {
+      "seed": 2,
+      "mechanism": "MCAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7299196787148594,
+      "mean_selection_bias": 0.129363274353409,
+      "estimates": {
+        "province": 4.822850191507205,
+        "district": 1.4174590856151466,
+        "school": 40.84122960175971,
+        "classroom": 25.483494677934736,
+        "residual": 35.86467169330331
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          21.30385305919829
+        ],
+        "district": [
+          0.0,
+          22.67969035402612
+        ],
+        "school": [
+          18.31509956756735,
+          65.39260560608565
+        ],
+        "classroom": [
+          17.208787696210926,
+          36.54514865793727
+        ],
+        "residual": [
+          31.647103941802808,
+          39.93322721255499
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MCAR:3": {
+      "seed": 3,
+      "mechanism": "MCAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7238955823293173,
+      "mean_selection_bias": 0.05984063945125939,
+      "estimates": {
+        "province": 16.65628565388199,
+        "district": 6.342454295646207,
+        "school": 13.106223008883262,
+        "classroom": 20.707923357454344,
+        "residual": 35.893343573118194
+      },
+      "intervals": {
+        "province": [
+          1.4564859875489202,
+          45.043425367085035
+        ],
+        "district": [
+          0.0,
+          14.419539626023425
+        ],
+        "school": [
+          3.027083729932241,
+          25.628623737475333
+        ],
+        "classroom": [
+          12.960120565533376,
+          28.931130603222133
+        ],
+        "residual": [
+          32.195883781609695,
+          39.872759338206876
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MCAR:4": {
+      "seed": 4,
+      "mechanism": "MCAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.748995983935743,
+      "mean_selection_bias": -0.13424766993013293,
+      "estimates": {
+        "province": 3.8493080563307562,
+        "district": 12.572987042268933,
+        "school": 18.67589513759865,
+        "classroom": 26.67484033354074,
+        "residual": 34.486110185842726
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          17.829018409757477
+        ],
+        "district": [
+          0.0,
+          27.625284552730005
+        ],
+        "school": [
+          6.767654743378441,
+          32.92434794883268
+        ],
+        "classroom": [
+          18.4281967980201,
+          35.0846757371976
+        ],
+        "residual": [
+          31.23779148347154,
+          38.77377414719992
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MAR:0": {
+      "seed": 0,
+      "mechanism": "MAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7228915662650602,
+      "mean_selection_bias": 0.13489047369884588,
+      "estimates": {
+        "province": 4.8088133944385305,
+        "district": 9.60543569022577,
+        "school": 5.379317369089707,
+        "classroom": 22.92144112675461,
+        "residual": 35.015875053784306
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          17.205411545331806
+        ],
+        "district": [
+          0.0,
+          21.98545444261706
+        ],
+        "school": [
+          0.0,
+          13.827509914591072
+        ],
+        "classroom": [
+          14.26648633017585,
+          31.994915635950573
+        ],
+        "residual": [
+          31.949100946849104,
+          39.00172498168853
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MAR:1": {
+      "seed": 1,
+      "mechanism": "MAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7389558232931727,
+      "mean_selection_bias": 0.04961896711665048,
+      "estimates": {
+        "province": 6.750410521591216,
+        "district": 15.031368239928607,
+        "school": 16.88149484965941,
+        "classroom": 26.526721445061174,
+        "residual": 35.56957078521462
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          22.354076589013015
+        ],
+        "district": [
+          0.0,
+          29.696284714297807
+        ],
+        "school": [
+          5.243795969024795,
+          34.18975820928279
+        ],
+        "classroom": [
+          16.865786570301587,
+          40.08625889294369
+        ],
+        "residual": [
+          31.18380937838971,
+          41.15344771635017
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MAR:2": {
+      "seed": 2,
+      "mechanism": "MAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7439759036144579,
+      "mean_selection_bias": 0.02287729351085943,
+      "estimates": {
+        "province": 2.9213811030025383,
+        "district": 0.17562529929000903,
+        "school": 42.31480637079666,
+        "classroom": 25.163009376992903,
+        "residual": 35.16533485725998
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          16.022783041482764
+        ],
+        "district": [
+          0.0,
+          16.584215051062515
+        ],
+        "school": [
+          18.359465338035214,
+          64.88424546925658
+        ],
+        "classroom": [
+          15.024934098428554,
+          34.027562802318634
+        ],
+        "residual": [
+          31.670469229762038,
+          38.81284747874879
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MAR:3": {
+      "seed": 3,
+      "mechanism": "MAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7259036144578314,
+      "mean_selection_bias": -0.07067197103567935,
+      "estimates": {
+        "province": 16.337375260117607,
+        "district": 6.323003359219714,
+        "school": 11.24957822911217,
+        "classroom": 21.81438601381083,
+        "residual": 35.58257045517479
+      },
+      "intervals": {
+        "province": [
+          0.8152629532280837,
+          47.98378081326069
+        ],
+        "district": [
+          0.0,
+          21.243465401280954
+        ],
+        "school": [
+          1.6517777570351933,
+          19.69842879885947
+        ],
+        "classroom": [
+          13.510596894264971,
+          30.199654931061595
+        ],
+        "residual": [
+          32.240344219424195,
+          40.27602303642996
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MAR:4": {
+      "seed": 4,
+      "mechanism": "MAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.75,
+      "mean_selection_bias": -0.023981483067863962,
+      "estimates": {
+        "province": 5.3978481287664115,
+        "district": 11.258853373861388,
+        "school": 16.375793609075096,
+        "classroom": 28.65411452588793,
+        "residual": 36.53249988634489
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          21.163359863977536
+        ],
+        "district": [
+          0.0,
+          23.36305572776971
+        ],
+        "school": [
+          1.0679567061535038,
+          29.742781903976194
+        ],
+        "classroom": [
+          18.486919306322818,
+          38.12873840081466
+        ],
+        "residual": [
+          32.386326947091675,
+          39.99628842229653
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MNAR:0": {
+      "seed": 0,
+      "mechanism": "MNAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7429718875502008,
+      "mean_selection_bias": 1.592710557170868,
+      "estimates": {
+        "province": 4.367313447296799,
+        "district": 8.86779313973712,
+        "school": 7.175539463697817,
+        "classroom": 22.81763208134259,
+        "residual": 32.62054726246044
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          14.55702495161652
+        ],
+        "district": [
+          0.0,
+          22.445204391955734
+        ],
+        "school": [
+          0.0,
+          18.293698676425446
+        ],
+        "classroom": [
+          13.921152238040996,
+          35.627664140384454
+        ],
+        "residual": [
+          29.152303592475803,
+          37.04344853135273
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MNAR:1": {
+      "seed": 1,
+      "mechanism": "MNAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7218875502008032,
+      "mean_selection_bias": 1.8850637772873284,
+      "estimates": {
+        "province": 7.949097568756668,
+        "district": 11.962723044766603,
+        "school": 21.481989906155203,
+        "classroom": 24.33098852803138,
+        "residual": 34.56916269268448
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          29.081364015600716
+        ],
+        "district": [
+          0.0,
+          28.47950007836955
+        ],
+        "school": [
+          6.491264795796505,
+          35.05482426563166
+        ],
+        "classroom": [
+          14.788402685250245,
+          34.723242549164034
+        ],
+        "residual": [
+          31.9121198374015,
+          37.82438399314091
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MNAR:2": {
+      "seed": 2,
+      "mechanism": "MNAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7409638554216867,
+      "mean_selection_bias": 1.7619705767746368,
+      "estimates": {
+        "province": 3.5201388802365807,
+        "district": 2.420825667205491,
+        "school": 42.564140893364495,
+        "classroom": 25.598453615638928,
+        "residual": 34.93301634250382
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          13.563574610017426
+        ],
+        "district": [
+          0.0,
+          16.487589832840328
+        ],
+        "school": [
+          22.14785322050279,
+          64.8247586793235
+        ],
+        "classroom": [
+          16.250311013730446,
+          38.02615641253035
+        ],
+        "residual": [
+          31.406676227056813,
+          39.598524715173575
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MNAR:3": {
+      "seed": 3,
+      "mechanism": "MNAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7419678714859438,
+      "mean_selection_bias": 1.5915159367880776,
+      "estimates": {
+        "province": 13.72396838445953,
+        "district": 7.298571564313667,
+        "school": 13.000108201449748,
+        "classroom": 18.93362444917264,
+        "residual": 35.50280240752303
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          33.29925905209254
+        ],
+        "district": [
+          0.0,
+          19.317839980273313
+        ],
+        "school": [
+          2.7689486771080385,
+          24.44416100643391
+        ],
+        "classroom": [
+          11.068224953298074,
+          24.90458621474607
+        ],
+        "residual": [
+          31.58567985368884,
+          39.557344118282586
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    },
+    "MNAR:4": {
+      "seed": 4,
+      "mechanism": "MNAR",
+      "provinces": 9,
+      "replicates": 99,
+      "observed_fraction": 0.7429718875502008,
+      "mean_selection_bias": 1.3752616207496757,
+      "estimates": {
+        "province": 3.3327204632172323,
+        "district": 11.554810137448907,
+        "school": 19.098834086314657,
+        "classroom": 24.597110244157275,
+        "residual": 34.02898717732061
+      },
+      "intervals": {
+        "province": [
+          0.0,
+          15.823976291755162
+        ],
+        "district": [
+          0.0,
+          25.112611613788946
+        ],
+        "school": [
+          7.872367698207828,
+          37.21856349487301
+        ],
+        "classroom": [
+          14.99979356411199,
+          35.719858029602214
+        ],
+        "residual": [
+          30.597516590925004,
+          37.90720476844052
+        ]
+      },
+      "bootstrap_failures": 0,
+      "status": "converged"
+    }
+  },
+  "synthetic_only": true,
+  "population_claim_authorized": false,
+  "summary": {
+    "MCAR": {
+      "total": 5,
+      "components": {
+        "province": {
+          "truth": 4.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": 3.7458026959863227,
+          "rmse": 5.930779305049049,
+          "boundary_rate": 0.0,
+          "mean_width": 26.42048591690976,
+          "unconditional_coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "district": {
+          "truth": 9.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": -0.27107007294801894,
+          "rmse": 4.689593862031033,
+          "boundary_rate": 0.0,
+          "mean_width": 23.894340937356283,
+          "unconditional_coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "school": {
+          "truth": 16.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": 3.7269343106583,
+          "rmse": 11.863803320530694,
+          "boundary_rate": 0.0,
+          "mean_width": 27.765452959036743,
+          "unconditional_coverage": 0.8,
+          "conditional_coverage": 0.8,
+          "coverage_wilson95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "classroom": {
+          "truth": 25.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": -1.028060354999822,
+          "rmse": 2.617664762796941,
+          "boundary_rate": 0.0,
+          "mean_width": 18.65223352150564,
+          "unconditional_coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "residual": {
+          "truth": 36.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": -0.6151786919904823,
+          "rmse": 0.9416105510529286,
+          "boundary_rate": 0.0,
+          "mean_width": 8.01499072314027,
+          "unconditional_coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        }
+      },
+      "population_claim_authorized": false
+    },
+    "MAR": {
+      "total": 5,
+      "components": {
+        "province": {
+          "truth": 4.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": 3.2431656815832612,
+          "rmse": 5.719216092600814,
+          "boundary_rate": 0.0,
+          "mean_width": 24.782829779967543,
+          "unconditional_coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "district": {
+          "truth": 9.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": -0.521142807494902,
+          "rmse": 5.0375048120771675,
+          "boundary_rate": 0.0,
+          "mean_width": 22.57449506740561,
+          "unconditional_coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "school": {
+          "truth": 16.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": 2.4401980855466086,
+          "rmse": 12.874414121714143,
+          "boundary_rate": 0.0,
+          "mean_width": 27.20394570514348,
+          "unconditional_coverage": 0.6,
+          "conditional_coverage": 0.6,
+          "coverage_wilson95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "classroom": {
+          "truth": 25.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": 0.015934497701488935,
+          "rmse": 2.4567680743063103,
+          "boundary_rate": 0.0,
+          "mean_width": 19.256481492719075,
+          "unconditional_coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "residual": {
+          "truth": 36.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": -0.4268297924442834,
+          "rmse": 0.6794469328888489,
+          "boundary_rate": 0.0,
+          "mean_width": 7.962056182799453,
+          "unconditional_coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        }
+      },
+      "population_claim_authorized": false
+    },
+    "MNAR": {
+      "total": 5,
+      "components": {
+        "province": {
+          "truth": 4.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": 2.5786477487933617,
+          "rmse": 4.710867873175027,
+          "boundary_rate": 0.0,
+          "mean_width": 21.265039784216473,
+          "unconditional_coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "district": {
+          "truth": 9.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": -0.5790552893056422,
+          "rmse": 3.5072112840650895,
+          "boundary_rate": 0.0,
+          "mean_width": 22.368549179445573,
+          "unconditional_coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "school": {
+          "truth": 16.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": 4.664122510196384,
+          "rmse": 12.901000131679533,
+          "boundary_rate": 0.0,
+          "mean_width": 28.111114346214475,
+          "unconditional_coverage": 0.8,
+          "conditional_coverage": 0.8,
+          "coverage_wilson95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "classroom": {
+          "truth": 25.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": -1.7444382163314374,
+          "rmse": 2.916562541455985,
+          "boundary_rate": 0.0,
+          "mean_width": 19.594724578399074,
+          "unconditional_coverage": 0.8,
+          "conditional_coverage": 0.8,
+          "coverage_wilson95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "residual": {
+          "truth": 36.0,
+          "accepted": 5,
+          "intervals": 5,
+          "bias": -1.6690968235015249,
+          "rmse": 1.935900169108157,
+          "boundary_rate": 0.0,
+          "mean_width": 7.4553220049684725,
+          "unconditional_coverage": 1.0,
+          "conditional_coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        }
+      },
+      "population_claim_authorized": false
+    }
+  }
+}
