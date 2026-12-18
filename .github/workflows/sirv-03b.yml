@@ -20,4 +20,28 @@ jobs:
       - run: python -m scripts.benchmark_hierarchical_regression
 
       - name: Protected regression suite
-        run: python -m pytest -q tests
+        run: python -m pytest -q tests --junitxml=research.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-regression
+          path: research.xml
+
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '533ca18eb1842b0fa2090a1eff4499706891fd4d'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e . 'statsmodels>=0.14,<0.15'
+      - name: Baseline regression suite
+        run: python -m pytest -q tests --junitxml=baseline.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: baseline-regression
+          path: baseline.xml
