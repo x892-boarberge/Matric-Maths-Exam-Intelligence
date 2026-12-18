@@ -2,6 +2,7 @@
 import json
 import sqlite3
 from pathlib import Path
+from contextlib import closing
 
 def export_synthetic_records(path, records):
     path=Path(path)
@@ -9,7 +10,7 @@ def export_synthetic_records(path, records):
     with path.open("xb"):
         pass
     try:
-        with sqlite3.connect(path) as conn:
+        with closing(sqlite3.connect(path)) as conn, conn:
             conn.execute("CREATE TABLE research_regression_v1 (learner_id TEXT NOT NULL, assessment_id TEXT NOT NULL, origin TEXT NOT NULL, record_json TEXT NOT NULL)")
             for record in records:
                 if record.get("origin")!="synthetic":
