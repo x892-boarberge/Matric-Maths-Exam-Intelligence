@@ -25,9 +25,12 @@ class HierarchicalREML:
         if path not in self.leaves:
             self.leaves[path] = [0, np.zeros((len(z),len(z))), np.zeros(len(z))]
         cell = self.leaves[path]
+        with np.errstate(over="raise", invalid="raise"):
+            cross = cell[1] + np.outer(z,z)
+            sums = cell[2] + z
         cell[0] += 1
-        cell[1] += np.outer(z,z)
-        cell[2] += z
+        cell[1] = cross
+        cell[2] = sums
         self.n += 1
 
     def _design(self):
@@ -78,20 +81,33 @@ class HierarchicalREML:
         if not cells or self.n <= k or counts[0]<2 or any(a>=b for a,b in zip(counts,counts[1:]+[self.n])):
             raise ValueError("Insufficient nested replication")
         cross = sum(c[1] for c in cells.values())
+        # Center and scale the design before optimization; transform inference back.
+        means = cross[0,1:k]/self.n
+        variances = cross.diagonal()[1:k]/self.n-means**2
+        if not np.isfinite(variances).all() or np.any(variances <= 0):
+            raise ValueError("Rank deficient design")
+        transform = np.eye(k+1)
+        transform[0,1:k] = -means/np.sqrt(variances)
+        transform[1:k,1:k] = np.diag(1/np.sqrt(variances))
+        cells = {p:(n,transform.T@c@transform,transform.T@s) for p,(n,c,s) in cells.items()}
+        cross = sum(c[1] for c in cells.values())
         if np.linalg.matrix_rank(cross[:k,:k]) != k:
             raise ValueError("Rank deficient design")
         condition = float(np.linalg.cond(cross[:k,:k]))
+        if not np.isfinite(condition) or condition > 1e10:
+            raise ValueError("Ill-conditioned scaled design")
         scale = max(float((cross[-1,-1]-cross[0,-1]**2/self.n)/self.n),1e-6)
         labels = ["district","school","classroom","residual"]
         if self.province_effect == "random":
             labels.insert(0,"province")
         def objective(v):
             try:
-                return self._evaluate(v,cells,k)[0]
+                value = self._evaluate(v*scale,cells,k)[0]
+                return value if np.isfinite(value) else np.inf
             except np.linalg.LinAlgError:
                 return np.inf
-        fits = [minimize(objective,np.full(len(labels),scale*f),method="L-BFGS-B",
-                         bounds=[(0,None)]*(len(labels)-1)+[(scale*1e-9,None)])
+        fits = [minimize(objective,np.full(len(labels),f),method="L-BFGS-B",
+                         bounds=[(0,None)]*(len(labels)-1)+[(1e-9,None)])
                 for f in (.1,.5)]
         valid = [f for f in fits if f.success and np.isfinite(f.fun)]
         base = dict(population_claim_authorized=False,causal_effect_authorized=False,
@@ -99,12 +115,18 @@ class HierarchicalREML:
         if not valid:
             return dict(base,status="not_converged")
         fit = min(valid,key=lambda f:f.fun)
-        value,beta,info = self._evaluate(fit.x,cells,k)
-        se = np.sqrt(np.diag(np.linalg.inv(info)))
+        value,beta,info = self._evaluate(fit.x*scale,cells,k)
+        back = transform[:k,:k]
+        beta = back@beta
+        covariance = back@np.linalg.solve(info,back.T)
+        se = np.sqrt(np.diag(covariance))
+        if not np.isfinite(beta).all() or not np.isfinite(se).all():
+            return dict(base,status="invalid_inference")
+        value -= np.linalg.slogdet(back)[1]
         z = norm.ppf(.975)
         return dict(base,status="conditional_reml_fit",restricted_log_likelihood=-float(value),
-                    variance_components=dict(zip(labels,map(float,fit.x))),
-                    boundary=bool(min(fit.x[:-1])<scale*1e-6),
+                    variance_components=dict(zip(labels,map(float,fit.x*scale))),
+                    boundary=bool(min(fit.x[:-1])<1e-6),
                     coefficients={name:dict(estimate=float(b),standard_error=float(s),
                     interval95=[float(b-z*s),float(b+z*s)]) for name,b,s in zip(names,beta,se)},
                     uncertainty="plug_in_asymptotic_normal_conditional_on_fitted_variances")
