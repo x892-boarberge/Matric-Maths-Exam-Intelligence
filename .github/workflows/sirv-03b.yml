@@ -16,8 +16,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -e .
-      - run: python -m pip install 'PyMuPDF>=1.24,<2'
+      - run: Copy-Item requirements-analytics.txt analytics-ci.txt
+      - run: python -m pip install -e . -r analytics-ci.txt statsmodels==0.14.6 PyMuPDF==1.28.2
+      - run: python -m pip check
+      - run: python -m pip freeze --all
       - name: Restore official exam page assets
         run: python scripts/restore_exam_page_assets.py --years 2024 2025
       - run: python -m pip check
@@ -45,8 +47,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -e . 'statsmodels>=0.14,<0.15'
-      - run: python -m pip install 'PyMuPDF>=1.24,<2'
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: ci-requirements
+      - run: Copy-Item ci-requirements/requirements-analytics.txt analytics-ci.txt
+      - run: Remove-Item -Recurse -Force ci-requirements
+      - run: python -m pip install -e . -r analytics-ci.txt statsmodels==0.14.6 PyMuPDF==1.28.2
+      - run: python -m pip check
+      - run: python -m pip freeze --all
       - name: Restore official exam page assets
         run: python scripts/restore_exam_page_assets.py --years 2024 2025
       - name: Baseline regression suite
