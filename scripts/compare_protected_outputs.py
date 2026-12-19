@@ -1,6 +1,7 @@
 """Fixed fixture output capture; no live LLM, no learner database."""
 import ast, dataclasses, enum, json, os, pathlib, sys
-from unittest.mock import patch
+from unittest.mock import patch, Mock
+from types import ModuleType
 os.environ["USE_LLM_FALLBACK"]="true"
 sys.path.insert(0,str(pathlib.Path.cwd()))
 from src.tutor.step_grader import grade_steps
@@ -23,7 +24,10 @@ save("marking",mark)
 save("answer_matching",[dict(id=i,learner=a,expected=b,output=grade(a,b)) for i,(a,b) in enumerate(cases("scripts/test_grader_all.py"))])
 diag=[]
 # Mock fallback to abstain deterministically, including explicit call count.
-with patch("src.tutor.llm_diagnoser.diagnose_unknown",return_value=None) as llm:
+stub = ModuleType("src.tutor.llm_diagnoser")
+stub.diagnose_unknown = Mock(return_value=None)
+llm = stub.diagnose_unknown
+with patch.dict(sys.modules, {"src.tutor.llm_diagnoser": stub}):
     for i,(skill,response,expected,want) in enumerate(cases("tests/test_diagnosis_v1_2.py")):
         before=llm.call_count
         result=diagnose(skill,response,expected)
@@ -39,3 +43,4 @@ with patch("src.tutor.llm_diagnoser.diagnose_unknown",return_value=None) as llm:
     for name in ("test_supported_geometric_as_arithmetic_error_requires_explicit_working","test_infinite_series_error_patterns_and_correct_solution","test_term_difference_error_is_not_confused_with_valid_method","test_sigma_endpoint_error_and_equivalent_inclusive_count","test_valid_alternative_2025_answers_are_not_diagnosed"):
         fn=ns[name]; fn.__globals__["_diagnose"]=capture; fn()
 save("diagnosis",diag)
+assert llm.call_count > 0, "LLM mock was never invoked"
