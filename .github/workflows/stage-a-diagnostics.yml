@@ -1,0 +1,53 @@
+name: Stage A isolated diagnostics
+on:
+  push:
+    branches: [diagnostics/gdr-001-stage-a]
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 533ca18eb1842b0fa2090a1eff4499706891fd4d
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - shell: pwsh
+        run: |
+          git rev-parse HEAD
+          git config core.autocrlf true
+          python -m pip install -e . pytest statsmodels==0.14.6 PyMuPDF==1.28.2
+          python -m pip check
+      - shell: pwsh
+        run: |
+          @'
+          import sys, pytest, pathlib, traceback
+          def trace(frame, event, arg):
+              path = frame.f_code.co_filename.replace(chr(92), '/')
+              name = frame.f_code.co_name
+              if event == 'exception' and path.endswith('/learner_store.py') and name == 'log_event':
+                  print('STAGE_A_STORAGE_EXCEPTION', arg[0].__name__, str(arg[1]), file=sys.stderr, flush=True)
+                  traceback.print_exception(*arg)
+              if event == 'line' and path.endswith('/scripts/cli_tutor.py') and frame.f_lineno in (1370,1381,1401,1411,1413,1414):
+                  print('STAGE_A_ROUTE', frame.f_lineno, 'attempts=',frame.f_locals.get('attempts'), file=sys.stderr, flush=True)
+              return trace
+          sys.settrace(trace)
+          try:
+              code = pytest.main(['-s','-vv','--tb=long','--basetemp='+str(pathlib.Path('stage-a-temp').resolve()),'--junitxml=stage-a.xml','tests/test_2024_p1_q2_content.py::test_cli_question_flow_diagnoses_teaches_and_records_the_delivered_2024_lesson','tests/test_brain_quality_gate_2025_p1_q2.py::test_actual_cli_picker_and_single_anchor_flow_use_temp_synthetic_store','tests/test_brain_quality_gate_s2.py::test_actual_cli_delivers_and_records_the_2025_infinite_sum_teaching'])
+          finally:
+              sys.settrace(None)
+          sys.exit(code)
+          '@ | Set-Content -Encoding utf8 "$env:RUNNER_TEMP/stage_a_trace.py"
+          $env:PYTHONPATH = (Get-Location).Path
+          python "$env:RUNNER_TEMP/stage_a_trace.py" 2>&1 | Tee-Object stage-a.log
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-a-diagnostic-evidence
+          path: |
+            stage-a.log
+            stage-a.xml
