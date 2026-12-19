@@ -47,3 +47,7 @@ Run 50481466655: baseline 1059 passed, research 1091 passed; both 10 failed and 
 10. Whole-paper CLI teaching smoke failure.
 
 Exact IDs and raw log pointers: results/phase_c_regression_50481466655.md. Marking and diagnosis output comparisons remain not assessed.
+
+### Dedicated output comparison scope and execution finding
+Marking scope: fixed cases from tests/test_step_grader.py and scripts/test_grader_all.py only; counts pending. Diagnosis scope: tests/test_diagnosis_v1_2.py and selected question-specific evidence fixtures; deterministic rule-based path with mocked abstention only, not live LLM behavior. Compare fresh freeze inventories; PYTHONHASHSEED=0 does not seed NumPy/PyTorch. Investigate any differences before assigning status.
+Run 50509962034 failed in Capture both revisions, baseline mock target import resolution (AttributeError); field comparison skipped. Partial artifact 17318248163, CI SHA256 00c6a37d44f97b727dd436f24f6194dbd11c7ef01a7666845866b10710c08fd8. Full log results/protected_outputs_job_155851840003.log. Harness-only correction injects a mock module at the import boundary, asserts nonzero calls; no protected source changes. Both rows remain not assessed pending corrected execution.
