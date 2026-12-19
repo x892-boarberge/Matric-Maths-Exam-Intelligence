@@ -301,3 +301,5 @@ ROOT diagnosis_battery_trig REACHABLE MODULES ['src.tutor.diagnosis_battery_trig
 ROOT write _diagnosis REACHABLE MODULES ['src.tutor.write _diagnosis']
 ROOT step_schemes REACHABLE MODULES ['src.tutor.step_schemes']
 ```
+
+`write _diagnosis.py` has no identified loading mechanism and is likely inactive in the protected runtime path; not removed pending authorization.
