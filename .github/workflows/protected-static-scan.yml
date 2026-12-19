@@ -1,0 +1,54 @@
+name: Protected static scan
+on:
+  push:
+    branches: ['research/sirv-03b']
+    paths: ['.github/workflows/protected-static-scan.yml']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '918dd3c3782223a03afeef3d8cc711a65e1472bb'
+      - name: Static references
+        shell: bash
+        run: |
+          git rev-parse HEAD
+          git grep -in statsmodels -- src || test "$?" = 1
+          git grep -in -e historical_research_store -e 'write _diagnosis' -e writer_diagnosis -- src scripts tests || test "$?" = 1
+          git ls-files '*diagnosis.py'
+      - name: Static import graph
+        shell: bash
+        run: |
+          python - <<'PY'
+          import ast, pathlib, collections, importlib.util
+          files={'.'.join(p.with_suffix('').parts):p for p in pathlib.Path('src').rglob('*.py')}
+          roots=['math_grader','step_grader','answer_matcher','diagnosis','llm_diagnoser','mastery_policy','tutor_engine','dbe_diagnostic_evidence','diagnosis_battery_algebra','diagnosis_battery_other','diagnosis_battery_trig','write _diagnosis','step_schemes']
+          graph=collections.defaultdict(set)
+          errors=[]
+          for m,p in files.items():
+              try: tree=ast.parse(p.read_bytes())
+              except (SyntaxError,ValueError) as e:
+                  errors.append((str(p),str(e))); continue
+              for n in ast.walk(tree):
+                  targets=[]
+                  if isinstance(n,ast.Import): targets=[a.name for a in n.names]
+                  elif isinstance(n,ast.ImportFrom):
+                      try: base=importlib.util.resolve_name('.'*n.level+(n.module or ''),m.rsplit('.',1)[0]) if n.level else n.module
+                      except ImportError: continue
+                      if base: targets=[base]+[base+'.'+a.name for a in n.names]
+                  for t in targets:
+                      if t in files: graph[m].add(t)
+          print('PARSE ERRORS',errors)
+          for root in roots:
+              start='src.tutor.'+root
+              seen={start}; queue=collections.deque([(start,[start])])
+              while queue:
+                  m,path=queue.popleft()
+                  if m.endswith('historical_research_store') or (m.endswith('write _diagnosis') and m!=start): print('REACHABLE',path)
+                  for t in sorted(graph[m]-seen):
+                      seen.add(t); queue.append((t,path+[t]))
+              print('ROOT',root,'REACHABLE MODULES',sorted(seen))
+          PY
