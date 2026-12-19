@@ -15,9 +15,9 @@ All gates are mandatory; this document does not certify passage.
 | Artifact integrity | Closed | results/moap_phase_b_blob_integrity.md; Git blob identity supersedes requested field diff |
 | Dependency environments | Not assessed in full | Phase B pinned install; hash locks, license/security review outstanding |
 | Dashboard | Not assessed | No deployment authorized |
-| Protected regression overall | Fail | Existing debt; original criterion unchanged |
+| Protected regression overall | Fail | Only remaining observed regression failure is pre-existing debt; 0 new failures introduced. Dedicated output comparisons pending; original criterion unchanged |
 | Pre-existing unresolved failures | Fail | Run 50270159873: baseline and research each 10 failures, 26 xfailed; predates Phase B |
-| New failures introduced by Phase B | Not assessed | Compare exact failure IDs and dependency versions from jobs 155762350503 and 155762350722, run 50480841313; isolate Phase B range if differences appear |
+| New failures introduced by Phase B | Pass (failure-ID comparison) | Run 50481466655; results/phase_c_regression_50481466655.md; results/phase_c_junit_comparison.md |
 | Marking unchanged | Not assessed | Audit changed paths and transitive marking dependencies against pinned baseline 533ca18eb1842b0fa2090a1eff4499706891fd4d; inspect protected fixture test outcomes; unchanged source alone does not establish unchanged behavior if dependencies differ |
 | Diagnosis unchanged | Not assessed | Same commit-range audit and protected diagnosis fixture outcomes |
 | Scientific validation | Not assessed in full | Synthetic results only |
@@ -31,3 +31,19 @@ Workflow commit 918dd3c3782223a03afeef3d8cc711a65e1472bb: baseline checks out th
 Governance owner: Tanaka. Option 1 (fix existing failures) is recommended, not adopted. If approved, first deliverable is triage of the ten carried-in failures by suite, test ID, observed error and verified cause. No gate amendment or exception authorized.
 
 Named tests: results/phase_b_named_50480841400.log and .xml, three passed. Prior research collection failure: results/phase_c_research_50480841313.log (missing pandera); no full-suite comparison possible for that job. Corrected regression run: 50481466655.
+
+### Corrected regression findings
+Run 50481466655: baseline 1059 passed, research 1091 passed; both 10 failed and 26 xfailed. See results/phase_c_freeze.diff for equivalent installed versions except editable revision. The ten failures span multiple independent areas; these are symptoms, not verified root causes.
+
+1. 2021 Q1–Q3 content fingerprint mismatch.
+2. 2021 Q4–Q6 integration blocker assertion.
+3. 2024 Q2 learner event persistence.
+4. 2025 Q2 missing persisted retry.
+5. 2025 infinite sum learner event persistence.
+6. N08 unregistered diagnosis IDs.
+7. 2024 Q3 CLI teaching/probe/retry assertion.
+8. 2025 Q4.5 content blocked.
+9. Independent holdouts missing validated variant pool.
+10. Whole-paper CLI teaching smoke failure.
+
+Exact IDs and raw log pointers: results/phase_c_regression_50481466655.md. Marking and diagnosis output comparisons remain not assessed.
