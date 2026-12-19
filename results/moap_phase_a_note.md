@@ -1,0 +1,2 @@
+# Pipeline verification, not inferential
+Run 50478301872, seed 42, 80 synthetic learners, 640 training responses, 80 test responses, 240 excluded later responses. Ten epochs. Brier / log loss: constant 0.230334 / 0.653587; logistic 0.205349 / 0.601228; DKT 0.219333 / 0.638877; IRT 0.228038 / 0.712593. Partition tests: 1 passed, 0 failed. Small sample, single seed; no inferential or model promotion claim. JSON reconstructed from printed CI output; original ZIP retained in Actions artifact 17305663528.
