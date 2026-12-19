@@ -1,0 +1,1 @@
+Downloaded artifact 17305663528 and inspected phase-a.json: all original JSON fields and numeric scores match the committed results; the committed file adds provenance and test metadata. IRT log loss 0.712593 versus constant 0.653587 warrants calibration investigation, not a diagnosis of overfitting. One target per learner cannot evaluate within-learner tracing trajectories.
