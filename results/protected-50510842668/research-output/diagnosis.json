@@ -1,0 +1,658 @@
+[
+  {
+    "expected": "x=2 or x=3",
+    "id": 0,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.85,
+      "error_type": "procedural",
+      "explanation": "Factorised form written, but each linear factor not solved for x.",
+      "misconception_id": "M_FACTORISATION_INCOMPLETE",
+      "rule_id": "D_M_FACTORISATION_INCOMPLETE"
+    },
+    "response": "(x-2)(x-3)",
+    "skill": "algebra.quadratic.solve"
+  },
+  {
+    "expected": "x=2 or x=3",
+    "id": 1,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    },
+    "response": "x=2 or x=3",
+    "skill": "algebra.quadratic.solve"
+  },
+  {
+    "expected": "x=2 or x=3",
+    "id": 2,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.85,
+      "error_type": "procedural",
+      "explanation": "Factorised form written, but each linear factor not solved for x.",
+      "misconception_id": "M_FACTORISATION_INCOMPLETE",
+      "rule_id": "D_M_FACTORISATION_INCOMPLETE"
+    },
+    "response": "(x-2)(x-3)=0",
+    "skill": "algebra.quadratic.solve"
+  },
+  {
+    "expected": "vertical x=1; horizontal y=2",
+    "id": 3,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.85,
+      "error_type": "representation",
+      "explanation": "Horizontal and vertical asymptotes swapped or mislabelled.",
+      "misconception_id": "M_ASYMPTOTE_CONFUSION",
+      "rule_id": "D_M_ASYMPTOTE_CONFUSION"
+    },
+    "response": "horizontal asymptote: x=1",
+    "skill": "functions.hyperbola.asymptotes"
+  },
+  {
+    "expected": "vertical x=1; horizontal y=2",
+    "id": 4,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    },
+    "response": "vertical x=1; horizontal y=2",
+    "skill": "functions.hyperbola.asymptotes"
+  },
+  {
+    "expected": "vertical x=1; horizontal y=2",
+    "id": 5,
+    "llm_calls": 1,
+    "output": {
+      "confidence": 0.3,
+      "error_type": "unknown",
+      "explanation": "No matching correct or misconception pattern after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_UNKNOWN"
+    },
+    "response": "x=1, y=2",
+    "skill": "functions.hyperbola.asymptotes"
+  },
+  {
+    "expected": "1",
+    "id": 6,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.85,
+      "error_type": "conceptual",
+      "explanation": "Invalid Pythagorean-form identity applied.",
+      "misconception_id": "M_IDENTITY_MISAPPLY",
+      "rule_id": "D_M_IDENTITY_MISAPPLY"
+    },
+    "response": "sin^2 theta + cos^2 theta = sin^2 theta cos^2 theta",
+    "skill": "trig.identity.simplify"
+  },
+  {
+    "expected": "1",
+    "id": 7,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    },
+    "response": "1",
+    "skill": "trig.identity.simplify"
+  },
+  {
+    "expected": "1",
+    "id": 8,
+    "llm_calls": 1,
+    "output": {
+      "confidence": 0.3,
+      "error_type": "unknown",
+      "explanation": "No matching correct or misconception pattern after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_UNKNOWN"
+    },
+    "response": "sin^2 + cos^2 = 1",
+    "skill": "trig.identity.simplify"
+  },
+  {
+    "expected": "6(2x+1)^2",
+    "id": 9,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.85,
+      "error_type": "procedural",
+      "explanation": "Outer derivative taken, inner derivative factor omitted. (demo-scoped)",
+      "misconception_id": "M_CHAIN_RULE_DROP",
+      "rule_id": "D_M_CHAIN_RULE_DROP"
+    },
+    "response": "3(2x+1)^2",
+    "skill": "calculus.chain_rule"
+  },
+  {
+    "expected": "6(2x+1)^2",
+    "id": 10,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    },
+    "response": "6(2x+1)^2",
+    "skill": "calculus.chain_rule"
+  },
+  {
+    "expected": "6(2x+1)^2",
+    "id": 11,
+    "llm_calls": 1,
+    "output": {
+      "confidence": 0.3,
+      "error_type": "unknown",
+      "explanation": "No matching correct or misconception pattern after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_UNKNOWN"
+    },
+    "response": "3*(2x+1)^2*2",
+    "skill": "calculus.chain_rule"
+  },
+  {
+    "expected": "2 * 3^(n-1)",
+    "id": 12,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.85,
+      "error_type": "procedural",
+      "explanation": "GP term handled with arithmetic thinking OR wrong ratio OR off-by-one exponent.",
+      "misconception_id": "M_GP_COMMON_RATIO",
+      "rule_id": "D_M_GP_COMMON_RATIO"
+    },
+    "response": "2 * 3^n",
+    "skill": "sequences.gp.term"
+  },
+  {
+    "expected": "2 * 3^(n-1)",
+    "id": 13,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    },
+    "response": "2 * 3^(n-1)",
+    "skill": "sequences.gp.term"
+  },
+  {
+    "expected": "2 * 3^(n-1)",
+    "id": 14,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    },
+    "response": "2*3**(n-1)",
+    "skill": "sequences.gp.term"
+  },
+  {
+    "expected": "{2, 5, 8, 12, 20} IQR = 7",
+    "id": 15,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.85,
+      "error_type": "representation",
+      "explanation": "Range used in place of IQR.",
+      "misconception_id": "M_BOXPLOT_IQR",
+      "rule_id": "D_M_BOXPLOT_IQR"
+    },
+    "response": "18",
+    "skill": "statistics.boxplot.iqr"
+  },
+  {
+    "expected": "{2, 5, 8, 12, 20} IQR = 7",
+    "id": 16,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    },
+    "response": "7",
+    "skill": "statistics.boxplot.iqr"
+  },
+  {
+    "expected": "{2, 5, 8, 12, 20} IQR = 7",
+    "id": 17,
+    "llm_calls": 1,
+    "output": {
+      "confidence": 0.3,
+      "error_type": "unknown",
+      "explanation": "No matching correct or misconception pattern after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_UNKNOWN"
+    },
+    "response": "Q3 - Q1 = 12 - 5 = 7",
+    "skill": "statistics.boxplot.iqr"
+  },
+  {
+    "expected": "2:3",
+    "id": 18,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.85,
+      "error_type": "conceptual",
+      "explanation": "Similarity ratio inverted (image:object vs object:image).",
+      "misconception_id": "M_SIMILARITY_RATIO",
+      "rule_id": "D_M_SIMILARITY_RATIO"
+    },
+    "response": "3:2",
+    "skill": "euclidean.similarity.ratio"
+  },
+  {
+    "expected": "2:3",
+    "id": 19,
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    },
+    "response": "2:3",
+    "skill": "euclidean.similarity.ratio"
+  },
+  {
+    "expected": "2:3",
+    "id": 20,
+    "llm_calls": 1,
+    "output": {
+      "confidence": 0.3,
+      "error_type": "unknown",
+      "explanation": "No matching correct or misconception pattern after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_UNKNOWN"
+    },
+    "response": "2/3",
+    "skill": "euclidean.similarity.ratio"
+  },
+  {
+    "id": 21,
+    "inputs": [
+      "2025_P1_Q2.1.1",
+      "sequences.gp.ratio",
+      "t=5",
+      "t=-2",
+      [
+        "Equate adjacent differences",
+        "T2-T1 = T3-T2",
+        "t=5"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.88,
+      "error_type": "conceptual",
+      "explanation": "Your written step equates adjacent differences. The prompt gives a geometric series, so compare consecutive ratios instead.",
+      "misconception_id": "M_SEQ_TYPE_CONFUSION",
+      "rule_id": "D_2025_P1_Q2_M_SEQ_TYPE_CONFUSION"
+    }
+  },
+  {
+    "id": 22,
+    "inputs": [
+      "2025_P1_Q2.1.1",
+      "sequences.gp.ratio",
+      "t=5",
+      "t=-2",
+      [
+        "t=5"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.3,
+      "error_type": "unknown",
+      "explanation": "The incorrect answer does not show enough working to identify a misconception.",
+      "misconception_id": null,
+      "rule_id": "D_2025_P1_Q2_INSUFFICIENT_WORKING"
+    }
+  },
+  {
+    "id": 23,
+    "inputs": [
+      "2025_P1_Q2.1.1",
+      "sequences.gp.ratio",
+      "t=5",
+      "t=-2",
+      [
+        "I multiplied by 2",
+        "t=5"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.3,
+      "error_type": "unknown",
+      "explanation": "The written steps do not establish one of the currently supported 2025 P1 Q2 error patterns.",
+      "misconception_id": null,
+      "rule_id": "D_2025_P1_Q2_NO_SUPPORTED_PATTERN"
+    }
+  },
+  {
+    "id": 24,
+    "inputs": [
+      "2025_P1_Q2.1.3",
+      "sequences.gp.sum_infinity",
+      "S_inf=24",
+      "16/3",
+      [
+        "a=8; r=-2",
+        "S_inf=a/(1-r)",
+        "S_inf=24"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.88,
+      "error_type": "procedural",
+      "explanation": "The written work uses a finite-sum expression or a ratio outside the convergence range for an infinite geometric sum. Check |r| < 1 before using S∞ = a/(1-r).",
+      "misconception_id": "M_SEQ_INFINITY",
+      "rule_id": "D_2025_P1_Q2_M_SEQ_INFINITY"
+    }
+  },
+  {
+    "id": 25,
+    "inputs": [
+      "2025_P1_Q2.1.3",
+      "sequences.gp.sum_infinity",
+      "S_n=8(1-r^n)/(1-r)",
+      "16/3",
+      [
+        "r=-1/2",
+        "S_n=8(1-r^n)/(1-r)",
+        "I used the finite sum formula"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.88,
+      "error_type": "procedural",
+      "explanation": "The written work uses a finite-sum expression or a ratio outside the convergence range for an infinite geometric sum. Check |r| < 1 before using S∞ = a/(1-r).",
+      "misconception_id": "M_SEQ_INFINITY",
+      "rule_id": "D_2025_P1_Q2_M_SEQ_INFINITY"
+    }
+  },
+  {
+    "id": 26,
+    "inputs": [
+      "2025_P1_Q2.1.3",
+      "sequences.gp.sum_infinity",
+      "16/3",
+      "16/3",
+      [
+        "r=-1/2",
+        "S_inf=8/(1-r)=16/3"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    }
+  },
+  {
+    "id": 27,
+    "inputs": [
+      "2025_P1_Q2.1.3",
+      "sequences.gp.sum_infinity",
+      "10",
+      "16/3",
+      [
+        "10"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.3,
+      "error_type": "unknown",
+      "explanation": "The incorrect answer does not show enough working to identify a misconception.",
+      "misconception_id": null,
+      "rule_id": "D_2025_P1_Q2_INSUFFICIENT_WORKING"
+    }
+  },
+  {
+    "id": 28,
+    "inputs": [
+      "2025_P1_Q2.2.1",
+      "sequences.ap.difference",
+      "4",
+      "32",
+      [
+        "d=4",
+        "Therefore answer=4"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.88,
+      "error_type": "procedural",
+      "explanation": "Your working reports the common difference 4, but the question asks for the difference between the two specified terms. Evaluate both terms and subtract.",
+      "misconception_id": "M_SEQ_ARITH_FORMULA",
+      "rule_id": "D_2025_P1_Q2_M_SEQ_ARITH_FORMULA"
+    }
+  },
+  {
+    "id": 29,
+    "inputs": [
+      "2025_P1_Q2.2.1",
+      "sequences.ap.difference",
+      "4",
+      "32",
+      [
+        "4"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.3,
+      "error_type": "unknown",
+      "explanation": "The incorrect answer does not show enough working to identify a misconception.",
+      "misconception_id": null,
+      "rule_id": "D_2025_P1_Q2_INSUFFICIENT_WORKING"
+    }
+  },
+  {
+    "id": 30,
+    "inputs": [
+      "2025_P1_Q2.2.1",
+      "sequences.ap.difference",
+      "32",
+      "32",
+      [
+        "T14=55",
+        "T6=23",
+        "T14-T6=32"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    }
+  },
+  {
+    "id": 31,
+    "inputs": [
+      "2025_P1_Q2.2.2",
+      "sequences.ap.sum",
+      "k=22",
+      "k=21",
+      [
+        "n=117-k",
+        "S_n=n/2[2a+(n-1)d]",
+        "k=22"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.88,
+      "error_type": "procedural",
+      "explanation": "Your term count leaves out one endpoint. From p=k through p=117 inclusive, the number of terms is 117-k+1 = 118-k.",
+      "misconception_id": "M_SEQ_SIGMA_COUNT",
+      "rule_id": "D_2025_P1_Q2_M_SEQ_SIGMA_COUNT"
+    }
+  },
+  {
+    "id": 32,
+    "inputs": [
+      "2025_P1_Q2.2.2",
+      "sequences.ap.sum",
+      "k=20",
+      "k=21",
+      [
+        "n=118-k",
+        "number of terms=117-k+1",
+        "k=20"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.3,
+      "error_type": "unknown",
+      "explanation": "The written steps do not establish one of the currently supported 2025 P1 Q2 error patterns.",
+      "misconception_id": null,
+      "rule_id": "D_2025_P1_Q2_NO_SUPPORTED_PATTERN"
+    }
+  },
+  {
+    "id": 33,
+    "inputs": [
+      "2025_P1_Q2.2.2",
+      "sequences.ap.sum",
+      "k=22",
+      "k=21",
+      [
+        "k=22"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 0.3,
+      "error_type": "unknown",
+      "explanation": "The incorrect answer does not show enough working to identify a misconception.",
+      "misconception_id": null,
+      "rule_id": "D_2025_P1_Q2_INSUFFICIENT_WORKING"
+    }
+  },
+  {
+    "id": 34,
+    "inputs": [
+      "2025_P1_Q2.1.1",
+      "sequences.gp.ratio",
+      "t=-2",
+      "t=-2",
+      [
+        "(t-2)/(t+10)=(t+4)/(t-2)",
+        "(t-2)^2=(t+4)(t+10)",
+        "t=-2"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    }
+  },
+  {
+    "id": 35,
+    "inputs": [
+      "2025_P1_Q2.1.3",
+      "sequences.gp.sum_infinity",
+      "16/3",
+      "16/3",
+      [
+        "|r|=1/2<1",
+        "S_inf=8/(1+1/2)=16/3"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    }
+  },
+  {
+    "id": 36,
+    "inputs": [
+      "2025_P1_Q2.2.1",
+      "sequences.ap.difference",
+      "32",
+      "32",
+      [
+        "T14=55",
+        "T6=23",
+        "T14-T6=32"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    }
+  },
+  {
+    "id": 37,
+    "inputs": [
+      "2025_P1_Q2.2.2",
+      "sequences.ap.sum",
+      "k=21",
+      "k=21",
+      [
+        "n=118-k",
+        "T117=467",
+        "k=21"
+      ]
+    ],
+    "llm_calls": 0,
+    "output": {
+      "confidence": 1.0,
+      "error_type": "none",
+      "explanation": "Response matches expected answer after normalisation.",
+      "misconception_id": null,
+      "rule_id": "D_CORRECT"
+    }
+  }
+]
