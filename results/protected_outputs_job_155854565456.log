@@ -1,0 +1,1032 @@
+﻿2026-12-19T16:43:28.5255993Z Current runner version: '2.338.2'
+2026-12-19T16:43:28.5273970Z ##[group]Runner Image Provisioner
+2026-12-19T16:43:28.5274514Z Hosted Compute Agent
+2026-12-19T16:43:28.5274818Z Version: 20261207.648
+2026-12-19T16:43:28.5275159Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-19T16:43:28.5275549Z Build Date: 2026-12-07T12:11:09Z
+2026-12-19T16:43:28.5275896Z Worker ID: {bce18376-f71a-4759-9959-df266d87c25e}
+2026-12-19T16:43:28.5276245Z Region: centralus
+2026-12-19T16:43:28.5276548Z Cloud: Azure
+2026-12-19T16:43:28.5276811Z ##[endgroup]
+2026-12-19T16:43:28.5277531Z ##[group]Operating System
+2026-12-19T16:43:28.5277887Z Microsoft Windows Server 2025
+2026-12-19T16:43:28.5278183Z 10.0.26100
+2026-12-19T16:43:28.5278473Z Datacenter
+2026-12-19T16:43:28.5278736Z ##[endgroup]
+2026-12-19T16:43:28.5279004Z ##[group]Runner Image
+2026-12-19T16:43:28.5279333Z Image: windows-2025-vs2026
+2026-12-19T16:43:28.5279628Z Version: 20261213.340.1
+2026-12-19T16:43:28.5280442Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-19T16:43:28.5281608Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-19T16:43:28.5282132Z ##[endgroup]
+2026-12-19T16:43:28.5282703Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T16:43:28.5283795Z Contents: read
+2026-12-19T16:43:28.5284075Z Metadata: read
+2026-12-19T16:43:28.5284376Z ##[endgroup]
+2026-12-19T16:43:28.5285643Z Secret source: Actions
+2026-12-19T16:43:28.5286099Z Cache mode: write
+2026-12-19T16:43:28.5286472Z Prepare workflow directory
+2026-12-19T16:43:28.5518891Z Prepare all required actions
+2026-12-19T16:43:28.5553483Z Getting action download info
+2026-12-19T16:43:28.8420586Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-19T16:43:28.9118890Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-19T16:43:28.9943122Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-19T16:43:29.2233968Z Complete job name: compare
+2026-12-19T16:43:29.3206561Z ##[group]Run git config --global core.autocrlf true
+2026-12-19T16:43:29.3207046Z [36;1mgit config --global core.autocrlf true[0m
+2026-12-19T16:43:29.3679222Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T16:43:29.3679698Z env:
+2026-12-19T16:43:29.3679893Z   PYTHONHASHSEED: 0
+2026-12-19T16:43:29.3680111Z   USE_LLM_FALLBACK: true
+2026-12-19T16:43:29.3680334Z ##[endgroup]
+2026-12-19T16:43:30.0655637Z ##[group]Run actions/checkout@v4
+2026-12-19T16:43:30.0656030Z with:
+2026-12-19T16:43:30.0656254Z   path: harness
+2026-12-19T16:43:30.0656571Z   repository: x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T16:43:30.0659185Z   token: ***
+2026-12-19T16:43:30.0659416Z   ssh-strict: true
+2026-12-19T16:43:30.0659650Z   ssh-user: git
+2026-12-19T16:43:30.0659892Z   persist-credentials: true
+2026-12-19T16:43:30.0660182Z   clean: true
+2026-12-19T16:43:30.0660428Z   sparse-checkout-cone-mode: true
+2026-12-19T16:43:30.0660713Z   fetch-depth: 1
+2026-12-19T16:43:30.0660943Z   fetch-tags: false
+2026-12-19T16:43:30.0661181Z   show-progress: true
+2026-12-19T16:43:30.0661424Z   lfs: false
+2026-12-19T16:43:30.0661659Z   submodules: false
+2026-12-19T16:43:30.0661959Z   set-safe-directory: true
+2026-12-19T16:43:30.0662235Z   allow-unsafe-pr-checkout: false
+2026-12-19T16:43:30.0662517Z env:
+2026-12-19T16:43:30.0662733Z   PYTHONHASHSEED: 0
+2026-12-19T16:43:30.0663004Z   USE_LLM_FALLBACK: true
+2026-12-19T16:43:30.0663261Z ##[endgroup]
+2026-12-19T16:43:30.1647011Z Syncing repository: x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T16:43:30.1648143Z ##[group]Getting Git version info
+2026-12-19T16:43:30.1648630Z Working directory is 'D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\harness'
+2026-12-19T16:43:30.2028514Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-19T16:43:30.2262887Z git version 2.56.1.windows.2
+2026-12-19T16:43:30.2291419Z ##[endgroup]
+2026-12-19T16:43:30.2299824Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\93b9ffd5-be19-46cc-b4e2-840bbea45130\.gitconfig'
+2026-12-19T16:43:30.2313897Z Temporarily overriding HOME='D:\a\_temp\93b9ffd5-be19-46cc-b4e2-840bbea45130' before making global git config changes
+2026-12-19T16:43:30.2314924Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:43:30.2320229Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\harness
+2026-12-19T16:43:30.2546216Z ##[group]Initializing the repository
+2026-12-19T16:43:30.2551533Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\harness
+2026-12-19T16:43:30.3182373Z Initialized empty Git repository in D:/a/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence/harness/.git/
+2026-12-19T16:43:30.3208689Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T16:43:30.3777263Z ##[endgroup]
+2026-12-19T16:43:30.3777710Z ##[group]Disabling automatic garbage collection
+2026-12-19T16:43:30.3783009Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-19T16:43:30.4007070Z ##[endgroup]
+2026-12-19T16:43:30.4007525Z ##[group]Setting up auth
+2026-12-19T16:43:30.4015084Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:43:30.4241388Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-19T16:43:31.6776064Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:43:31.7010072Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-19T16:43:32.0778036Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:43:32.1015472Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-19T16:43:32.4693196Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-19T16:43:32.4936606Z ##[endgroup]
+2026-12-19T16:43:32.4936986Z ##[group]Fetching the repository
+2026-12-19T16:43:32.4948181Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1e2bb5d5c20f0c280ccdf8fa26e1a98391d2cbfb:refs/remotes/origin/research/sirv-03b
+2026-12-19T16:43:36.9100905Z From https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T16:43:36.9101654Z  * [new ref]         1e2bb5d5c20f0c280ccdf8fa26e1a98391d2cbfb -> origin/research/sirv-03b
+2026-12-19T16:43:36.9131304Z ##[endgroup]
+2026-12-19T16:43:36.9131582Z ##[group]Determining the checkout info
+2026-12-19T16:43:36.9132546Z ##[endgroup]
+2026-12-19T16:43:36.9141811Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-19T16:43:36.9571614Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-19T16:43:36.9825569Z ##[group]Checking out the ref
+2026-12-19T16:43:36.9832813Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B research/sirv-03b refs/remotes/origin/research/sirv-03b
+2026-12-19T16:43:38.0377724Z Updating files:  22% (1029/4520)
+2026-12-19T16:43:38.0470985Z Updating files:  23% (1040/4520)
+2026-12-19T16:43:38.0548970Z Updating files:  24% (1085/4520)
+2026-12-19T16:43:38.0668755Z Updating files:  25% (1130/4520)
+2026-12-19T16:43:38.1311421Z Updating files:  26% (1176/4520)
+2026-12-19T16:43:38.1817018Z Updating files:  27% (1221/4520)
+2026-12-19T16:43:38.1881288Z Updating files:  28% (1266/4520)
+2026-12-19T16:43:38.1939369Z Updating files:  29% (1311/4520)
+2026-12-19T16:43:38.2016428Z Updating files:  30% (1356/4520)
+2026-12-19T16:43:38.2089313Z Updating files:  31% (1402/4520)
+2026-12-19T16:43:38.2134201Z Updating files:  32% (1447/4520)
+2026-12-19T16:43:38.2176836Z Updating files:  33% (1492/4520)
+2026-12-19T16:43:38.2225476Z Updating files:  34% (1537/4520)
+2026-12-19T16:43:38.2273146Z Updating files:  35% (1582/4520)
+2026-12-19T16:43:38.2318939Z Updating files:  36% (1628/4520)
+2026-12-19T16:43:38.2371507Z Updating files:  37% (1673/4520)
+2026-12-19T16:43:38.2416988Z Updating files:  38% (1718/4520)
+2026-12-19T16:43:38.2463266Z Updating files:  39% (1763/4520)
+2026-12-19T16:43:38.2511152Z Updating files:  40% (1808/4520)
+2026-12-19T16:43:38.2554083Z Updating files:  41% (1854/4520)
+2026-12-19T16:43:38.2598423Z Updating files:  42% (1899/4520)
+2026-12-19T16:43:38.2692471Z Updating files:  43% (1944/4520)
+2026-12-19T16:43:38.2740091Z Updating files:  44% (1989/4520)
+2026-12-19T16:43:38.2785357Z Updating files:  45% (2034/4520)
+2026-12-19T16:43:38.2856681Z Updating files:  46% (2080/4520)
+2026-12-19T16:43:38.2925809Z Updating files:  47% (2125/4520)
+2026-12-19T16:43:38.3014383Z Updating files:  48% (2170/4520)
+2026-12-19T16:43:38.3069861Z Updating files:  49% (2215/4520)
+2026-12-19T16:43:38.3164650Z Updating files:  50% (2260/4520)
+2026-12-19T16:43:38.3267114Z Updating files:  51% (2306/4520)
+2026-12-19T16:43:38.3381746Z Updating files:  52% (2351/4520)
+2026-12-19T16:43:38.3490607Z Updating files:  53% (2396/4520)
+2026-12-19T16:43:38.3604122Z Updating files:  54% (2441/4520)
+2026-12-19T16:43:38.3702806Z Updating files:  55% (2486/4520)
+2026-12-19T16:43:38.3762948Z Updating files:  56% (2532/4520)
+2026-12-19T16:43:38.3825809Z Updating files:  57% (2577/4520)
+2026-12-19T16:43:38.3894174Z Updating files:  58% (2622/4520)
+2026-12-19T16:43:38.3958860Z Updating files:  59% (2667/4520)
+2026-12-19T16:43:38.4040889Z Updating files:  60% (2712/4520)
+2026-12-19T16:43:38.4152891Z Updating files:  61% (2758/4520)
+2026-12-19T16:43:38.4303998Z Updating files:  62% (2803/4520)
+2026-12-19T16:43:38.4474133Z Updating files:  63% (2848/4520)
+2026-12-19T16:43:38.4602491Z Updating files:  64% (2893/4520)
+2026-12-19T16:43:38.4718142Z Updating files:  65% (2938/4520)
+2026-12-19T16:43:38.4772675Z Updating files:  66% (2984/4520)
+2026-12-19T16:43:38.4834483Z Updating files:  67% (3029/4520)
+2026-12-19T16:43:38.4912721Z Updating files:  68% (3074/4520)
+2026-12-19T16:43:38.4982887Z Updating files:  69% (3119/4520)
+2026-12-19T16:43:38.5068146Z Updating files:  70% (3164/4520)
+2026-12-19T16:43:38.5141276Z Updating files:  71% (3210/4520)
+2026-12-19T16:43:38.5206483Z Updating files:  72% (3255/4520)
+2026-12-19T16:43:38.5280846Z Updating files:  73% (3300/4520)
+2026-12-19T16:43:38.5343753Z Updating files:  74% (3345/4520)
+2026-12-19T16:43:38.5399848Z Updating files:  75% (3390/4520)
+2026-12-19T16:43:39.0375843Z Updating files:  76% (3436/4520)
+2026-12-19T16:43:39.0754930Z Updating files:  76% (3471/4520)
+2026-12-19T16:43:39.1681540Z Updating files:  77% (3481/4520)
+2026-12-19T16:43:39.1742047Z Updating files:  78% (3526/4520)
+2026-12-19T16:43:39.1838053Z Updating files:  79% (3571/4520)
+2026-12-19T16:43:39.1913176Z Updating files:  80% (3616/4520)
+2026-12-19T16:43:39.2476087Z Updating files:  81% (3662/4520)
+2026-12-19T16:43:39.2824621Z Updating files:  82% (3707/4520)
+2026-12-19T16:43:39.2918120Z Updating files:  83% (3752/4520)
+2026-12-19T16:43:39.2964313Z Updating files:  84% (3797/4520)
+2026-12-19T16:43:39.3053173Z Updating files:  85% (3842/4520)
+2026-12-19T16:43:39.3100114Z Updating files:  86% (3888/4520)
+2026-12-19T16:43:39.3150183Z Updating files:  87% (3933/4520)
+2026-12-19T16:43:39.3206969Z Updating files:  88% (3978/4520)
+2026-12-19T16:43:39.3258477Z Updating files:  89% (4023/4520)
+2026-12-19T16:43:39.3302967Z Updating files:  90% (4068/4520)
+2026-12-19T16:43:39.3358353Z Updating files:  91% (4114/4520)
+2026-12-19T16:43:39.3408648Z Updating files:  92% (4159/4520)
+2026-12-19T16:43:39.3485598Z Updating files:  93% (4204/4520)
+2026-12-19T16:43:39.3696823Z Updating files:  94% (4249/4520)
+2026-12-19T16:43:39.3791336Z Updating files:  95% (4294/4520)
+2026-12-19T16:43:39.3865444Z Updating files:  96% (4340/4520)
+2026-12-19T16:43:39.3923017Z Updating files:  97% (4385/4520)
+2026-12-19T16:43:39.3968560Z Updating files:  98% (4430/4520)
+2026-12-19T16:43:39.4031803Z Updating files:  99% (4475/4520)
+2026-12-19T16:43:39.4032041Z Updating files: 100% (4520/4520)
+2026-12-19T16:43:39.4032251Z Updating files: 100% (4520/4520), done.
+2026-12-19T16:43:39.4149216Z Switched to a new branch 'research/sirv-03b'
+2026-12-19T16:43:39.4158642Z branch 'research/sirv-03b' set up to track 'origin/research/sirv-03b'.
+2026-12-19T16:43:39.4445732Z ##[endgroup]
+2026-12-19T16:43:39.4708275Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-19T16:43:39.4931227Z 1e2bb5d5c20f0c280ccdf8fa26e1a98391d2cbfb
+2026-12-19T16:43:39.5226709Z ##[group]Run actions/checkout@v4
+2026-12-19T16:43:39.5226890Z with:
+2026-12-19T16:43:39.5227023Z   ref: 533ca18eb1842b0fa2090a1eff4499706891fd4d
+2026-12-19T16:43:39.5227177Z   path: baseline
+2026-12-19T16:43:39.5227327Z   repository: x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T16:43:39.5228923Z   token: ***
+2026-12-19T16:43:39.5229054Z   ssh-strict: true
+2026-12-19T16:43:39.5229157Z   ssh-user: git
+2026-12-19T16:43:39.5229266Z   persist-credentials: true
+2026-12-19T16:43:39.5229385Z   clean: true
+2026-12-19T16:43:39.5229496Z   sparse-checkout-cone-mode: true
+2026-12-19T16:43:39.5229626Z   fetch-depth: 1
+2026-12-19T16:43:39.5229728Z   fetch-tags: false
+2026-12-19T16:43:39.5229830Z   show-progress: true
+2026-12-19T16:43:39.5229947Z   lfs: false
+2026-12-19T16:43:39.5230038Z   submodules: false
+2026-12-19T16:43:39.5230143Z   set-safe-directory: true
+2026-12-19T16:43:39.5230267Z   allow-unsafe-pr-checkout: false
+2026-12-19T16:43:39.5230399Z env:
+2026-12-19T16:43:39.5230687Z   PYTHONHASHSEED: 0
+2026-12-19T16:43:39.5230795Z   USE_LLM_FALLBACK: true
+2026-12-19T16:43:39.5230908Z ##[endgroup]
+2026-12-19T16:43:39.5961005Z Syncing repository: x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T16:43:39.5966458Z ##[group]Getting Git version info
+2026-12-19T16:43:39.5966920Z Working directory is 'D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\baseline'
+2026-12-19T16:43:39.6316380Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-19T16:43:39.6549959Z git version 2.56.1.windows.2
+2026-12-19T16:43:39.6579168Z ##[endgroup]
+2026-12-19T16:43:39.6587111Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\e3c36a28-925a-4287-8918-07d9c81b0ab5\.gitconfig'
+2026-12-19T16:43:39.6601320Z Temporarily overriding HOME='D:\a\_temp\e3c36a28-925a-4287-8918-07d9c81b0ab5' before making global git config changes
+2026-12-19T16:43:39.6601796Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:43:39.6608379Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\baseline
+2026-12-19T16:43:39.6842465Z ##[group]Initializing the repository
+2026-12-19T16:43:39.6848683Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\baseline
+2026-12-19T16:43:39.7143306Z Initialized empty Git repository in D:/a/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence/baseline/.git/
+2026-12-19T16:43:39.7176543Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T16:43:39.7443190Z ##[endgroup]
+2026-12-19T16:43:39.7443662Z ##[group]Disabling automatic garbage collection
+2026-12-19T16:43:39.7451072Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-19T16:43:39.7688325Z ##[endgroup]
+2026-12-19T16:43:39.7688532Z ##[group]Setting up auth
+2026-12-19T16:43:39.7697920Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:43:39.7949651Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-19T16:43:40.1788802Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:43:40.2044664Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-19T16:43:40.6056604Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:43:40.6311079Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-19T16:43:41.0046264Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-19T16:43:41.0285051Z ##[endgroup]
+2026-12-19T16:43:41.0285284Z ##[group]Fetching the repository
+2026-12-19T16:43:41.0292394Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 533ca18eb1842b0fa2090a1eff4499706891fd4d
+2026-12-19T16:43:45.7174670Z From https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T16:43:45.7175522Z  * branch            533ca18eb1842b0fa2090a1eff4499706891fd4d -> FETCH_HEAD
+2026-12-19T16:43:45.7205231Z ##[endgroup]
+2026-12-19T16:43:45.7205735Z ##[group]Determining the checkout info
+2026-12-19T16:43:45.7207071Z ##[endgroup]
+2026-12-19T16:43:45.7214099Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-19T16:43:45.7494164Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-19T16:43:45.7738929Z ##[group]Checking out the ref
+2026-12-19T16:43:45.7746874Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 533ca18eb1842b0fa2090a1eff4499706891fd4d
+2026-12-19T16:43:46.8064214Z Updating files:  27% (1236/4434)
+2026-12-19T16:43:46.8289621Z Updating files:  28% (1242/4434)
+2026-12-19T16:43:46.8348710Z Updating files:  29% (1286/4434)
+2026-12-19T16:43:46.8412160Z Updating files:  30% (1331/4434)
+2026-12-19T16:43:46.8497391Z Updating files:  31% (1375/4434)
+2026-12-19T16:43:46.8556259Z Updating files:  32% (1419/4434)
+2026-12-19T16:43:46.8602585Z Updating files:  33% (1464/4434)
+2026-12-19T16:43:46.8644539Z Updating files:  34% (1508/4434)
+2026-12-19T16:43:46.8690553Z Updating files:  35% (1552/4434)
+2026-12-19T16:43:46.8735555Z Updating files:  36% (1597/4434)
+2026-12-19T16:43:46.8783313Z Updating files:  37% (1641/4434)
+2026-12-19T16:43:46.8840196Z Updating files:  38% (1685/4434)
+2026-12-19T16:43:46.8885484Z Updating files:  39% (1730/4434)
+2026-12-19T16:43:46.8930699Z Updating files:  40% (1774/4434)
+2026-12-19T16:43:46.8976768Z Updating files:  41% (1818/4434)
+2026-12-19T16:43:46.9019711Z Updating files:  42% (1863/4434)
+2026-12-19T16:43:46.9065133Z Updating files:  43% (1907/4434)
+2026-12-19T16:43:46.9107115Z Updating files:  44% (1951/4434)
+2026-12-19T16:43:46.9150471Z Updating files:  45% (1996/4434)
+2026-12-19T16:43:46.9201260Z Updating files:  46% (2040/4434)
+2026-12-19T16:43:46.9270948Z Updating files:  47% (2084/4434)
+2026-12-19T16:43:46.9342117Z Updating files:  48% (2129/4434)
+2026-12-19T16:43:46.9422294Z Updating files:  49% (2173/4434)
+2026-12-19T16:43:46.9479921Z Updating files:  50% (2217/4434)
+2026-12-19T16:43:46.9571863Z Updating files:  51% (2262/4434)
+2026-12-19T16:43:46.9678353Z Updating files:  52% (2306/4434)
+2026-12-19T16:43:46.9784957Z Updating files:  53% (2351/4434)
+2026-12-19T16:43:46.9894590Z Updating files:  54% (2395/4434)
+2026-12-19T16:43:47.0005909Z Updating files:  55% (2439/4434)
+2026-12-19T16:43:47.0092995Z Updating files:  56% (2484/4434)
+2026-12-19T16:43:47.0148757Z Updating files:  57% (2528/4434)
+2026-12-19T16:43:47.0211507Z Updating files:  58% (2572/4434)
+2026-12-19T16:43:47.0282387Z Updating files:  59% (2617/4434)
+2026-12-19T16:43:47.0344631Z Updating files:  60% (2661/4434)
+2026-12-19T16:43:47.0407292Z Updating files:  61% (2705/4434)
+2026-12-19T16:43:47.0484669Z Updating files:  62% (2750/4434)
+2026-12-19T16:43:47.0634038Z Updating files:  63% (2794/4434)
+2026-12-19T16:43:47.0811373Z Updating files:  64% (2838/4434)
+2026-12-19T16:43:47.0943745Z Updating files:  65% (2883/4434)
+2026-12-19T16:43:47.1036963Z Updating files:  66% (2927/4434)
+2026-12-19T16:43:47.1090456Z Updating files:  67% (2971/4434)
+2026-12-19T16:43:47.1151891Z Updating files:  68% (3016/4434)
+2026-12-19T16:43:47.1219334Z Updating files:  69% (3060/4434)
+2026-12-19T16:43:47.1284518Z Updating files:  70% (3104/4434)
+2026-12-19T16:43:47.1353269Z Updating files:  71% (3149/4434)
+2026-12-19T16:43:47.1419125Z Updating files:  72% (3193/4434)
+2026-12-19T16:43:47.1485184Z Updating files:  73% (3237/4434)
+2026-12-19T16:43:47.1552816Z Updating files:  74% (3282/4434)
+2026-12-19T16:43:47.1616469Z Updating files:  75% (3326/4434)
+2026-12-19T16:43:47.1673090Z Updating files:  76% (3370/4434)
+2026-12-19T16:43:47.6930740Z Updating files:  77% (3415/4434)
+2026-12-19T16:43:47.8039087Z Updating files:  78% (3459/4434)
+2026-12-19T16:43:47.8894374Z Updating files:  78% (3468/4434)
+2026-12-19T16:43:47.9116644Z Updating files:  79% (3503/4434)
+2026-12-19T16:43:47.9187665Z Updating files:  80% (3548/4434)
+2026-12-19T16:43:47.9276124Z Updating files:  81% (3592/4434)
+2026-12-19T16:43:47.9339616Z Updating files:  82% (3636/4434)
+2026-12-19T16:43:48.0092681Z Updating files:  83% (3681/4434)
+2026-12-19T16:43:48.0288595Z Updating files:  84% (3725/4434)
+2026-12-19T16:43:48.0342807Z Updating files:  85% (3769/4434)
+2026-12-19T16:43:48.0425682Z Updating files:  86% (3814/4434)
+2026-12-19T16:43:48.0473806Z Updating files:  87% (3858/4434)
+2026-12-19T16:43:48.0532483Z Updating files:  88% (3902/4434)
+2026-12-19T16:43:48.0584885Z Updating files:  89% (3947/4434)
+2026-12-19T16:43:48.0630531Z Updating files:  90% (3991/4434)
+2026-12-19T16:43:48.0678727Z Updating files:  91% (4035/4434)
+2026-12-19T16:43:48.0732729Z Updating files:  92% (4080/4434)
+2026-12-19T16:43:48.0788593Z Updating files:  93% (4124/4434)
+2026-12-19T16:43:48.0897405Z Updating files:  94% (4168/4434)
+2026-12-19T16:43:48.1086597Z Updating files:  95% (4213/4434)
+2026-12-19T16:43:48.1205797Z Updating files:  96% (4257/4434)
+2026-12-19T16:43:48.1268507Z Updating files:  97% (4301/4434)
+2026-12-19T16:43:48.1316305Z Updating files:  98% (4346/4434)
+2026-12-19T16:43:48.1382748Z Updating files:  99% (4390/4434)
+2026-12-19T16:43:48.1382990Z Updating files: 100% (4434/4434)
+2026-12-19T16:43:48.1383197Z Updating files: 100% (4434/4434), done.
+2026-12-19T16:43:48.1482007Z Note: switching to '533ca18eb1842b0fa2090a1eff4499706891fd4d'.
+2026-12-19T16:43:48.1482271Z 
+2026-12-19T16:43:48.1482433Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-19T16:43:48.1482827Z changes and commit them, and you can discard any commits you make in this
+2026-12-19T16:43:48.1483216Z state without impacting any branches by switching back to a branch.
+2026-12-19T16:43:48.1483456Z 
+2026-12-19T16:43:48.1483613Z If you want to create a new branch to retain commits you create, you may
+2026-12-19T16:43:48.1483985Z do so (now or later) by using -c with the switch command. Example:
+2026-12-19T16:43:48.1484195Z 
+2026-12-19T16:43:48.1484352Z   git switch -c <new-branch-name>
+2026-12-19T16:43:48.1484721Z 
+2026-12-19T16:43:48.1484807Z Or undo this operation with:
+2026-12-19T16:43:48.1484940Z 
+2026-12-19T16:43:48.1485002Z   git switch -
+2026-12-19T16:43:48.1485104Z 
+2026-12-19T16:43:48.1485285Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-19T16:43:48.1485561Z 
+2026-12-19T16:43:48.1485673Z HEAD is now at 533ca18 sirvo3 sttatstics implementation
+2026-12-19T16:43:48.1797841Z ##[endgroup]
+2026-12-19T16:43:48.2069012Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-19T16:43:48.2293574Z 533ca18eb1842b0fa2090a1eff4499706891fd4d
+2026-12-19T16:43:48.2577776Z ##[group]Run actions/checkout@v4
+2026-12-19T16:43:48.2577951Z with:
+2026-12-19T16:43:48.2578077Z   ref: 918dd3c3782223a03afeef3d8cc711a65e1472bb
+2026-12-19T16:43:48.2578233Z   path: research
+2026-12-19T16:43:48.2578408Z   repository: x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T16:43:48.2579872Z   token: ***
+2026-12-19T16:43:48.2579983Z   ssh-strict: true
+2026-12-19T16:43:48.2580100Z   ssh-user: git
+2026-12-19T16:43:48.2580215Z   persist-credentials: true
+2026-12-19T16:43:48.2580336Z   clean: true
+2026-12-19T16:43:48.2580454Z   sparse-checkout-cone-mode: true
+2026-12-19T16:43:48.2580589Z   fetch-depth: 1
+2026-12-19T16:43:48.2580699Z   fetch-tags: false
+2026-12-19T16:43:48.2580810Z   show-progress: true
+2026-12-19T16:43:48.2580919Z   lfs: false
+2026-12-19T16:43:48.2581017Z   submodules: false
+2026-12-19T16:43:48.2581130Z   set-safe-directory: true
+2026-12-19T16:43:48.2581264Z   allow-unsafe-pr-checkout: false
+2026-12-19T16:43:48.2581392Z env:
+2026-12-19T16:43:48.2581537Z   PYTHONHASHSEED: 0
+2026-12-19T16:43:48.2581656Z   USE_LLM_FALLBACK: true
+2026-12-19T16:43:48.2581770Z ##[endgroup]
+2026-12-19T16:43:48.3300802Z Syncing repository: x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T16:43:48.3306690Z ##[group]Getting Git version info
+2026-12-19T16:43:48.3307053Z Working directory is 'D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\research'
+2026-12-19T16:43:48.3716254Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-19T16:43:48.3946385Z git version 2.56.1.windows.2
+2026-12-19T16:43:48.3974664Z ##[endgroup]
+2026-12-19T16:43:48.3983004Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\e9b12ca4-4a87-4b81-ae6f-ba73b73e8138\.gitconfig'
+2026-12-19T16:43:48.3996204Z Temporarily overriding HOME='D:\a\_temp\e9b12ca4-4a87-4b81-ae6f-ba73b73e8138' before making global git config changes
+2026-12-19T16:43:48.3996643Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:43:48.4003272Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\research
+2026-12-19T16:43:48.4265526Z ##[group]Initializing the repository
+2026-12-19T16:43:48.4273106Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\research
+2026-12-19T16:43:48.4551270Z Initialized empty Git repository in D:/a/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence/research/.git/
+2026-12-19T16:43:48.4587748Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T16:43:48.4854401Z ##[endgroup]
+2026-12-19T16:43:48.4854640Z ##[group]Disabling automatic garbage collection
+2026-12-19T16:43:48.4863099Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-19T16:43:48.5107372Z ##[endgroup]
+2026-12-19T16:43:48.5107604Z ##[group]Setting up auth
+2026-12-19T16:43:48.5117264Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:43:48.5349042Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-19T16:43:48.9133442Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:43:48.9357073Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-19T16:43:49.3186561Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:43:49.3426714Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-19T16:43:49.7290253Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-19T16:43:49.7524792Z ##[endgroup]
+2026-12-19T16:43:49.7525302Z ##[group]Fetching the repository
+2026-12-19T16:43:49.7532995Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 918dd3c3782223a03afeef3d8cc711a65e1472bb
+2026-12-19T16:43:54.6025969Z From https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T16:43:54.6026294Z  * branch            918dd3c3782223a03afeef3d8cc711a65e1472bb -> FETCH_HEAD
+2026-12-19T16:43:54.6054752Z ##[endgroup]
+2026-12-19T16:43:54.6055041Z ##[group]Determining the checkout info
+2026-12-19T16:43:54.6056508Z ##[endgroup]
+2026-12-19T16:43:54.6064246Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-19T16:43:54.6319251Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-19T16:43:54.6547744Z ##[group]Checking out the ref
+2026-12-19T16:43:54.6554211Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 918dd3c3782223a03afeef3d8cc711a65e1472bb
+2026-12-19T16:43:55.7932127Z Updating files:  30% (1391/4507)
+2026-12-19T16:43:55.8010509Z Updating files:  31% (1398/4507)
+2026-12-19T16:43:55.8057503Z Updating files:  32% (1443/4507)
+2026-12-19T16:43:55.8109346Z Updating files:  33% (1488/4507)
+2026-12-19T16:43:55.8161266Z Updating files:  34% (1533/4507)
+2026-12-19T16:43:55.8210295Z Updating files:  35% (1578/4507)
+2026-12-19T16:43:55.8260712Z Updating files:  36% (1623/4507)
+2026-12-19T16:43:55.8316264Z Updating files:  37% (1668/4507)
+2026-12-19T16:43:55.8362700Z Updating files:  38% (1713/4507)
+2026-12-19T16:43:55.8411729Z Updating files:  39% (1758/4507)
+2026-12-19T16:43:55.8455388Z Updating files:  40% (1803/4507)
+2026-12-19T16:43:55.8498108Z Updating files:  41% (1848/4507)
+2026-12-19T16:43:55.8548245Z Updating files:  42% (1893/4507)
+2026-12-19T16:43:55.8593469Z Updating files:  43% (1939/4507)
+2026-12-19T16:43:55.8637783Z Updating files:  44% (1984/4507)
+2026-12-19T16:43:55.8679439Z Updating files:  45% (2029/4507)
+2026-12-19T16:43:55.8748009Z Updating files:  46% (2074/4507)
+2026-12-19T16:43:55.8821367Z Updating files:  47% (2119/4507)
+2026-12-19T16:43:55.8895922Z Updating files:  48% (2164/4507)
+2026-12-19T16:43:55.8957700Z Updating files:  49% (2209/4507)
+2026-12-19T16:43:55.9042595Z Updating files:  50% (2254/4507)
+2026-12-19T16:43:55.9151182Z Updating files:  51% (2299/4507)
+2026-12-19T16:43:55.9264504Z Updating files:  52% (2344/4507)
+2026-12-19T16:43:55.9379234Z Updating files:  53% (2389/4507)
+2026-12-19T16:43:55.9498423Z Updating files:  54% (2434/4507)
+2026-12-19T16:43:55.9600150Z Updating files:  55% (2479/4507)
+2026-12-19T16:43:55.9664321Z Updating files:  56% (2524/4507)
+2026-12-19T16:43:55.9737585Z Updating files:  57% (2569/4507)
+2026-12-19T16:43:55.9816076Z Updating files:  58% (2615/4507)
+2026-12-19T16:43:55.9881036Z Updating files:  59% (2660/4507)
+2026-12-19T16:43:55.9945839Z Updating files:  60% (2705/4507)
+2026-12-19T16:43:56.0013550Z Updating files:  61% (2750/4507)
+2026-12-19T16:43:56.0177797Z Updating files:  62% (2795/4507)
+2026-12-19T16:43:56.0347629Z Updating files:  63% (2840/4507)
+2026-12-19T16:43:56.0487298Z Updating files:  64% (2885/4507)
+2026-12-19T16:43:56.0581963Z Updating files:  65% (2930/4507)
+2026-12-19T16:43:56.0634611Z Updating files:  66% (2975/4507)
+2026-12-19T16:43:56.0698410Z Updating files:  67% (3020/4507)
+2026-12-19T16:43:56.0766729Z Updating files:  68% (3065/4507)
+2026-12-19T16:43:56.0830498Z Updating files:  69% (3110/4507)
+2026-12-19T16:43:56.0905460Z Updating files:  70% (3155/4507)
+2026-12-19T16:43:56.0972896Z Updating files:  71% (3200/4507)
+2026-12-19T16:43:56.1041118Z Updating files:  72% (3246/4507)
+2026-12-19T16:43:56.1114220Z Updating files:  73% (3291/4507)
+2026-12-19T16:43:56.1183854Z Updating files:  74% (3336/4507)
+2026-12-19T16:43:56.1245436Z Updating files:  75% (3381/4507)
+2026-12-19T16:43:56.6468462Z Updating files:  76% (3426/4507)
+2026-12-19T16:43:56.6825740Z Updating files:  77% (3471/4507)
+2026-12-19T16:43:56.7525668Z Updating files:  77% (3488/4507)
+2026-12-19T16:43:56.7588672Z Updating files:  78% (3516/4507)
+2026-12-19T16:43:56.7677472Z Updating files:  79% (3561/4507)
+2026-12-19T16:43:56.7757898Z Updating files:  80% (3606/4507)
+2026-12-19T16:43:56.7821245Z Updating files:  81% (3651/4507)
+2026-12-19T16:43:56.8607057Z Updating files:  82% (3696/4507)
+2026-12-19T16:43:56.8772173Z Updating files:  83% (3741/4507)
+2026-12-19T16:43:56.8815647Z Updating files:  84% (3786/4507)
+2026-12-19T16:43:56.8898268Z Updating files:  85% (3831/4507)
+2026-12-19T16:43:56.8949846Z Updating files:  86% (3877/4507)
+2026-12-19T16:43:56.9000281Z Updating files:  87% (3922/4507)
+2026-12-19T16:43:56.9056169Z Updating files:  88% (3967/4507)
+2026-12-19T16:43:56.9104523Z Updating files:  89% (4012/4507)
+2026-12-19T16:43:56.9147885Z Updating files:  90% (4057/4507)
+2026-12-19T16:43:56.9202421Z Updating files:  91% (4102/4507)
+2026-12-19T16:43:56.9254064Z Updating files:  92% (4147/4507)
+2026-12-19T16:43:56.9334249Z Updating files:  93% (4192/4507)
+2026-12-19T16:43:56.9537831Z Updating files:  94% (4237/4507)
+2026-12-19T16:43:56.9630004Z Updating files:  95% (4282/4507)
+2026-12-19T16:43:56.9702692Z Updating files:  96% (4327/4507)
+2026-12-19T16:43:56.9764058Z Updating files:  97% (4372/4507)
+2026-12-19T16:43:56.9811384Z Updating files:  98% (4417/4507)
+2026-12-19T16:43:56.9875992Z Updating files:  99% (4462/4507)
+2026-12-19T16:43:56.9876221Z Updating files: 100% (4507/4507)
+2026-12-19T16:43:56.9876442Z Updating files: 100% (4507/4507), done.
+2026-12-19T16:43:56.9977914Z Note: switching to '918dd3c3782223a03afeef3d8cc711a65e1472bb'.
+2026-12-19T16:43:56.9978177Z 
+2026-12-19T16:43:56.9978380Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-19T16:43:56.9978773Z changes and commit them, and you can discard any commits you make in this
+2026-12-19T16:43:56.9979170Z state without impacting any branches by switching back to a branch.
+2026-12-19T16:43:56.9979406Z 
+2026-12-19T16:43:56.9979560Z If you want to create a new branch to retain commits you create, you may
+2026-12-19T16:43:56.9979923Z do so (now or later) by using -c with the switch command. Example:
+2026-12-19T16:43:56.9980156Z 
+2026-12-19T16:43:56.9980246Z   git switch -c <new-branch-name>
+2026-12-19T16:43:56.9980386Z 
+2026-12-19T16:43:56.9980469Z Or undo this operation with:
+2026-12-19T16:43:56.9980600Z 
+2026-12-19T16:43:56.9980664Z   git switch -
+2026-12-19T16:43:56.9980761Z 
+2026-12-19T16:43:56.9980939Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-19T16:43:56.9981205Z 
+2026-12-19T16:43:56.9981472Z HEAD is now at 918dd3c Install same pinned analytics requirements in both regression jobs and record freeze
+2026-12-19T16:43:57.0307553Z ##[endgroup]
+2026-12-19T16:43:57.0609908Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-19T16:43:57.0890472Z 918dd3c3782223a03afeef3d8cc711a65e1472bb
+2026-12-19T16:43:57.1191074Z ##[group]Run actions/setup-python@v5
+2026-12-19T16:43:57.1191267Z with:
+2026-12-19T16:43:57.1191375Z   python-version: 3.11.9
+2026-12-19T16:43:57.1192007Z   check-latest: false
+2026-12-19T16:43:57.1193545Z   token: ***
+2026-12-19T16:43:57.1193653Z   update-environment: true
+2026-12-19T16:43:57.1193781Z   allow-prereleases: false
+2026-12-19T16:43:57.1193901Z   freethreaded: false
+2026-12-19T16:43:57.1194008Z env:
+2026-12-19T16:43:57.1194104Z   PYTHONHASHSEED: 0
+2026-12-19T16:43:57.1194214Z   USE_LLM_FALLBACK: true
+2026-12-19T16:43:57.1194336Z ##[endgroup]
+2026-12-19T16:43:57.2230797Z ##[group]Installed versions
+2026-12-19T16:43:57.2274265Z (node:8400) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T16:43:57.2274659Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T16:43:57.2275243Z Successfully set up CPython (3.11.9)
+2026-12-19T16:43:57.2276054Z ##[endgroup]
+2026-12-19T16:43:57.2474620Z ##[group]Run $root = Get-Location
+2026-12-19T16:43:57.2474871Z [36;1m$root = Get-Location[0m
+2026-12-19T16:43:57.2475030Z [36;1mforeach ($side in @('baseline','research')) {[0m
+2026-12-19T16:43:57.2475236Z [36;1m  python -m venv "$root/$side-env"[0m
+2026-12-19T16:43:57.2475410Z [36;1m  $py = "$root/$side-env/Scripts/python.exe"[0m
+2026-12-19T16:43:57.2475570Z [36;1m  Push-Location $side[0m
+2026-12-19T16:43:57.2475848Z [36;1m  & $py -m pip install -e . -r "$root/research/requirements-analytics.txt" statsmodels==0.14.6 PyMuPDF==1.28.2[0m
+2026-12-19T16:43:57.2476140Z [36;1m  if ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-19T16:43:57.2476304Z [36;1m  & $py -m pip check[0m
+2026-12-19T16:43:57.2476442Z [36;1m  if ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-19T16:43:57.2476660Z [36;1m  & $py -m pip freeze --all | Out-File "$root/$side-freeze.txt" -Encoding utf8[0m
+2026-12-19T16:43:57.2476941Z [36;1m  & $py scripts/restore_exam_page_assets.py --years 2024 2025[0m
+2026-12-19T16:43:57.2477147Z [36;1m  if ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-19T16:43:57.2477332Z [36;1m  New-Item -ItemType Directory "$root/$side-output"[0m
+2026-12-19T16:43:57.2477584Z [36;1m  & $py "$root/harness/scripts/compare_protected_outputs.py" "$root/$side-output"[0m
+2026-12-19T16:43:57.2477818Z [36;1m  if ($LASTEXITCODE) { exit $LASTEXITCODE }[0m
+2026-12-19T16:43:57.2477971Z [36;1m  Pop-Location[0m
+2026-12-19T16:43:57.2478081Z [36;1m}[0m
+2026-12-19T16:43:57.2572628Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T16:43:57.2572820Z env:
+2026-12-19T16:43:57.2572928Z   PYTHONHASHSEED: 0
+2026-12-19T16:43:57.2573043Z   USE_LLM_FALLBACK: true
+2026-12-19T16:43:57.2573212Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T16:43:57.2573471Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T16:43:57.2573719Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T16:43:57.2573936Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T16:43:57.2574151Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T16:43:57.2574330Z ##[endgroup]
+2026-12-19T16:44:03.3847040Z Obtaining file:///D:/a/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence/baseline
+2026-12-19T16:44:03.3867916Z   Installing build dependencies: started
+2026-12-19T16:44:06.8464030Z   Installing build dependencies: finished with status 'done'
+2026-12-19T16:44:06.8477702Z   Checking if build backend supports build_editable: started
+2026-12-19T16:44:07.0185791Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-19T16:44:07.0201867Z   Getting requirements to build editable: started
+2026-12-19T16:44:07.2543588Z   Getting requirements to build editable: finished with status 'done'
+2026-12-19T16:44:07.2570692Z   Preparing editable metadata (pyproject.toml): started
+2026-12-19T16:44:07.4877630Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-19T16:44:07.7852064Z Collecting statsmodels==0.14.6
+2026-12-19T16:44:07.9598415Z   Downloading statsmodels-0.14.6-cp311-cp311-win_amd64.whl.metadata (9.8 kB)
+2026-12-19T16:44:08.1311719Z Collecting PyMuPDF==1.28.2
+2026-12-19T16:44:08.1479843Z   Downloading pymupdf-1.28.2-cp310-abi3-win_amd64.whl.metadata (26 kB)
+2026-12-19T16:44:08.4355674Z Collecting duckdb==1.5.6 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 1))
+2026-12-19T16:44:08.4533703Z   Downloading duckdb-1.5.6-cp311-cp311-win_amd64.whl.metadata (4.2 kB)
+2026-12-19T16:44:08.5176767Z Collecting pandera==0.29.0 (from pandera[pandas]==0.29.0->-r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 2))
+2026-12-19T16:44:08.5348615Z   Downloading pandera-0.29.0-py3-none-any.whl.metadata (10 kB)
+2026-12-19T16:44:08.5815790Z Collecting annotated-types==0.8.0 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 3))
+2026-12-19T16:44:08.6029771Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-19T16:44:08.6555230Z Collecting mypy-extensions==1.2.0 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 4))
+2026-12-19T16:44:08.6715161Z   Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+2026-12-19T16:44:08.7958984Z Collecting pydantic==2.14.4 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 5))
+2026-12-19T16:44:08.8127426Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-19T16:44:08.8590728Z      -------------------------------------- 144.0/144.0 kB 2.8 MB/s eta 0:00:00
+2026-12-19T16:44:09.4907015Z Collecting pydantic-core==2.50.5 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 6))
+2026-12-19T16:44:09.5075830Z   Downloading pydantic_core-2.50.5-cp311-cp311-win_amd64.whl.metadata (6.7 kB)
+2026-12-19T16:44:09.5679553Z Collecting typeguard==4.7.0 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 7))
+2026-12-19T16:44:09.5852909Z   Downloading typeguard-4.7.0-py3-none-any.whl.metadata (3.8 kB)
+2026-12-19T16:44:09.6350462Z Collecting typing-inspection==0.4.5 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 8))
+2026-12-19T16:44:09.6510528Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-19T16:44:09.7034889Z Collecting typing_extensions==4.16.0 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 9))
+2026-12-19T16:44:09.7232754Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-19T16:44:09.7704592Z Collecting typing_inspect==0.9.0 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 10))
+2026-12-19T16:44:09.7869681Z   Downloading typing_inspect-0.9.0-py3-none-any.whl.metadata (1.5 kB)
+2026-12-19T16:44:10.0170529Z Collecting numpy==2.4.6 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 11))
+2026-12-19T16:44:10.0345468Z   Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl.metadata (6.6 kB)
+2026-12-19T16:44:10.2362086Z Collecting pandas==3.1.2 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 12))
+2026-12-19T16:44:10.2542737Z   Downloading pandas-3.1.2-cp311-cp311-win_amd64.whl.metadata (16 kB)
+2026-12-19T16:44:10.3958711Z Collecting scipy!=1.9.2,>=1.8 (from statsmodels==0.14.6)
+2026-12-19T16:44:10.4139527Z   Downloading scipy-1.17.1-cp311-cp311-win_amd64.whl.metadata (60 kB)
+2026-12-19T16:44:10.4293892Z      ---------------------------------------- 61.0/61.0 kB 3.4 MB/s eta 0:00:00
+2026-12-19T16:44:10.4779125Z Collecting patsy>=0.5.6 (from statsmodels==0.14.6)
+2026-12-19T16:44:10.4954350Z   Downloading patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+2026-12-19T16:44:10.5464444Z Collecting packaging>=21.3 (from statsmodels==0.14.6)
+2026-12-19T16:44:10.5634505Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-19T16:44:10.6801078Z Collecting python-dateutil>=2.9.0 (from pandas==3.1.2->-r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 12))
+2026-12-19T16:44:10.6967196Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-19T16:44:10.7465632Z Collecting tzdata (from pandas==3.1.2->-r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 12))
+2026-12-19T16:44:10.7628562Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-19T16:44:10.9578544Z Collecting matplotlib>=3.8 (from methodmarker==0.1.0)
+2026-12-19T16:44:10.9762431Z   Downloading matplotlib-3.11.2-cp311-cp311-win_amd64.whl.metadata (80 kB)
+2026-12-19T16:44:10.9954255Z      ---------------------------------------- 80.3/80.3 kB 4.4 MB/s eta 0:00:00
+2026-12-19T16:44:11.2105272Z Collecting scikit-learn>=1.4 (from methodmarker==0.1.0)
+2026-12-19T16:44:11.2278146Z   Downloading scikit_learn-1.9.1-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+2026-12-19T16:44:11.2795694Z Collecting pdfplumber>=0.11 (from methodmarker==0.1.0)
+2026-12-19T16:44:11.2955218Z   Downloading pdfplumber-0.11.11-py3-none-any.whl.metadata (43 kB)
+2026-12-19T16:44:11.3120419Z      ---------------------------------------- 43.7/43.7 kB 2.2 MB/s eta 0:00:00
+2026-12-19T16:44:11.3706277Z Collecting pytest>=8.0 (from methodmarker==0.1.0)
+2026-12-19T16:44:11.3871967Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-19T16:44:11.4405437Z Collecting sympy>=1.12 (from methodmarker==0.1.0)
+2026-12-19T16:44:11.4606549Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-19T16:44:11.6400140Z Collecting cryptography>=43 (from methodmarker==0.1.0)
+2026-12-19T16:44:11.6566089Z   Downloading cryptography-51.0.1-cp311-abi3-win_amd64.whl.metadata (4.5 kB)
+2026-12-19T16:44:11.7701590Z Collecting cffi>=2.0.0 (from cryptography>=43->methodmarker==0.1.0)
+2026-12-19T16:44:11.7883715Z   Downloading cffi-2.1.1-cp311-cp311-win_amd64.whl.metadata (2.6 kB)
+2026-12-19T16:44:11.9212266Z Collecting contourpy>=1.0.1 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T16:44:11.9387359Z   Downloading contourpy-1.3.3-cp311-cp311-win_amd64.whl.metadata (5.5 kB)
+2026-12-19T16:44:12.0116271Z Collecting cycler>=0.10 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T16:44:12.0276321Z   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+2026-12-19T16:44:12.3239474Z Collecting fonttools>=4.28.2 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T16:44:12.3415367Z   Downloading fonttools-4.69.1-cp311-cp311-win_amd64.whl.metadata (150 kB)
+2026-12-19T16:44:12.3593803Z      -------------------------------------- 150.5/150.5 kB 9.4 MB/s eta 0:00:00
+2026-12-19T16:44:12.4411849Z Collecting kiwisolver>=1.3.1 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T16:44:12.4608416Z   Downloading kiwisolver-1.5.1-cp311-cp311-win_amd64.whl.metadata (5.2 kB)
+2026-12-19T16:44:12.6257269Z Collecting pillow>=9 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T16:44:12.6419398Z   Downloading pillow-13.0.0-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+2026-12-19T16:44:12.7002437Z Collecting pyparsing>=3 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T16:44:12.7168007Z   Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+2026-12-19T16:44:12.7892140Z Collecting pdfminer.six==20260107 (from pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T16:44:12.8061341Z   Downloading pdfminer_six-20260107-py3-none-any.whl.metadata (4.3 kB)
+2026-12-19T16:44:12.9227512Z Collecting pypdfium2>=5.15.2 (from pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T16:44:12.9399266Z   Downloading pypdfium2-5.15.2-py3-none-win_amd64.whl.metadata (65 kB)
+2026-12-19T16:44:12.9562592Z      ---------------------------------------- 65.3/65.3 kB 3.4 MB/s eta 0:00:00
+2026-12-19T16:44:13.0914103Z Collecting charset-normalizer>=2.0.0 (from pdfminer.six==20260107->pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T16:44:13.1096265Z   Downloading charset_normalizer-3.5.3-cp311-cp311-win_amd64.whl.metadata (44 kB)
+2026-12-19T16:44:13.1234426Z      ---------------------------------------- 44.2/44.2 kB 2.1 MB/s eta 0:00:00
+2026-12-19T16:44:13.1802956Z Collecting colorama>=0.4 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T16:44:13.1969538Z   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+2026-12-19T16:44:13.2431900Z Collecting iniconfig>=2 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T16:44:13.2593308Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-19T16:44:13.3113289Z Collecting pluggy<2,>=1.6 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T16:44:13.3275650Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-19T16:44:13.3990784Z Collecting pygments>=2.15 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T16:44:13.4152968Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T16:44:13.6902292Z Collecting joblib>=1.4.0 (from scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T16:44:13.7201160Z   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-12-19T16:44:13.8017132Z Collecting narwhals>=2.0.1 (from scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T16:44:13.8210877Z   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+2026-12-19T16:44:13.8736016Z Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T16:44:13.8893109Z   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-12-19T16:44:13.9679539Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.12->methodmarker==0.1.0)
+2026-12-19T16:44:13.9837660Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-19T16:44:14.0361768Z Collecting pycparser (from cffi>=2.0.0->cryptography>=43->methodmarker==0.1.0)
+2026-12-19T16:44:14.0517278Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-19T16:44:14.1408138Z Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T16:44:14.1565334Z   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-19T16:44:14.2497632Z Downloading statsmodels-0.14.6-cp311-cp311-win_amd64.whl (9.6 MB)
+2026-12-19T16:44:14.3899228Z    ---------------------------------------- 9.6/9.6 MB 67.9 MB/s eta 0:00:00
+2026-12-19T16:44:14.4076873Z Downloading pymupdf-1.28.2-cp310-abi3-win_amd64.whl (19.8 MB)
+2026-12-19T16:44:14.5990359Z    ---------------------------------------- 19.8/19.8 MB 65.1 MB/s eta 0:00:00
+2026-12-19T16:44:14.6165927Z Downloading duckdb-1.5.6-cp311-cp311-win_amd64.whl (13.2 MB)
+2026-12-19T16:44:14.9992037Z    ---------------------------------------- 13.2/13.2 MB 28.5 MB/s eta 0:00:00
+2026-12-19T16:44:15.0619602Z Downloading pandera-0.29.0-py3-none-any.whl (295 kB)
+2026-12-19T16:44:15.1057171Z    ---------------------------------------- 295.9/295.9 kB 6.1 MB/s eta 0:00:00
+2026-12-19T16:44:15.1221779Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-19T16:44:15.1494676Z Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+2026-12-19T16:44:15.1785906Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-19T16:44:15.2025169Z    --------------------------------------- 494.9/494.9 kB 30.3 MB/s eta 0:00:00
+2026-12-19T16:44:15.2212633Z Downloading pydantic_core-2.50.5-cp311-cp311-win_amd64.whl (2.3 MB)
+2026-12-19T16:44:15.2551392Z    ---------------------------------------- 2.3/2.3 MB 72.9 MB/s eta 0:00:00
+2026-12-19T16:44:15.2716860Z Downloading typeguard-4.7.0-py3-none-any.whl (38 kB)
+2026-12-19T16:44:15.3007541Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-19T16:44:15.3293486Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-19T16:44:15.3449495Z    ---------------------------------------- 45.6/45.6 kB 2.2 MB/s eta 0:00:00
+2026-12-19T16:44:15.3613039Z Downloading typing_inspect-0.9.0-py3-none-any.whl (8.8 kB)
+2026-12-19T16:44:15.3970453Z Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl (12.6 MB)
+2026-12-19T16:44:15.5389621Z    ---------------------------------------- 12.6/12.6 MB 72.5 MB/s eta 0:00:00
+2026-12-19T16:44:15.5589685Z Downloading pandas-3.1.2-cp311-cp311-win_amd64.whl (10.9 MB)
+2026-12-19T16:44:15.6701273Z    ---------------------------------------- 10.9/10.9 MB 92.9 MB/s eta 0:00:00
+2026-12-19T16:44:15.6865680Z Downloading cryptography-51.0.1-cp311-abi3-win_amd64.whl (4.0 MB)
+2026-12-19T16:44:15.7385155Z    ---------------------------------------- 4.0/4.0 MB 84.2 MB/s eta 0:00:00
+2026-12-19T16:44:15.7577038Z Downloading matplotlib-3.11.2-cp311-cp311-win_amd64.whl (9.3 MB)
+2026-12-19T16:44:15.8506530Z    ---------------------------------------- 9.3/9.3 MB 119.5 MB/s eta 0:00:00
+2026-12-19T16:44:15.8669631Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-19T16:44:15.8817387Z    ---------------------------------------- 140.0/140.0 kB 8.1 MB/s eta 0:00:00
+2026-12-19T16:44:15.8973996Z Downloading patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+2026-12-19T16:44:15.9133835Z    --------------------------------------- 233.3/233.3 kB 13.9 MB/s eta 0:00:00
+2026-12-19T16:44:15.9287963Z Downloading pdfplumber-0.11.11-py3-none-any.whl (60 kB)
+2026-12-19T16:44:15.9436915Z    ---------------------------------------- 60.5/60.5 kB ? eta 0:00:00
+2026-12-19T16:44:15.9592271Z Downloading pdfminer_six-20260107-py3-none-any.whl (6.6 MB)
+2026-12-19T16:44:16.0213221Z    ---------------------------------------- 6.6/6.6 MB 140.0 MB/s eta 0:00:00
+2026-12-19T16:44:16.0370706Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-19T16:44:16.0557085Z    --------------------------------------- 411.8/411.8 kB 26.8 MB/s eta 0:00:00
+2026-12-19T16:44:16.0712947Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-19T16:44:16.0949649Z    ---------------------------------------- 92.9/92.9 kB 5.2 MB/s eta 0:00:00
+2026-12-19T16:44:16.1112326Z Downloading scikit_learn-1.9.1-cp311-cp311-win_amd64.whl (8.3 MB)
+2026-12-19T16:44:16.3942310Z    ---------------------------------------- 8.3/8.3 MB 29.5 MB/s eta 0:00:00
+2026-12-19T16:44:16.4138448Z Downloading scipy-1.17.1-cp311-cp311-win_amd64.whl (36.6 MB)
+2026-12-19T16:44:16.8520236Z    ---------------------------------------- 36.6/36.6 MB 31.2 MB/s eta 0:00:00
+2026-12-19T16:44:16.8684249Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-19T16:44:16.9351172Z    ---------------------------------------- 6.3/6.3 MB 101.4 MB/s eta 0:00:00
+2026-12-19T16:44:16.9513806Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-19T16:44:16.9706014Z    --------------------------------------- 348.2/348.2 kB 21.1 MB/s eta 0:00:00
+2026-12-19T16:44:16.9872474Z Downloading cffi-2.1.1-cp311-cp311-win_amd64.whl (185 kB)
+2026-12-19T16:44:17.0049284Z    --------------------------------------- 185.1/185.1 kB 10.9 MB/s eta 0:00:00
+2026-12-19T16:44:17.0201415Z Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+2026-12-19T16:44:17.0499324Z Downloading contourpy-1.3.3-cp311-cp311-win_amd64.whl (225 kB)
+2026-12-19T16:44:17.0669785Z    --------------------------------------- 225.2/225.2 kB 14.3 MB/s eta 0:00:00
+2026-12-19T16:44:17.0823105Z Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+2026-12-19T16:44:17.1173686Z Downloading fonttools-4.69.1-cp311-cp311-win_amd64.whl (1.9 MB)
+2026-12-19T16:44:17.1436080Z    ---------------------------------------- 1.9/1.9 MB 115.8 MB/s eta 0:00:00
+2026-12-19T16:44:17.1673177Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-19T16:44:17.1937989Z Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-12-19T16:44:17.2111841Z    --------------------------------------- 306.1/306.1 kB 18.5 MB/s eta 0:00:00
+2026-12-19T16:44:17.2288505Z Downloading kiwisolver-1.5.1-cp311-cp311-win_amd64.whl (70 kB)
+2026-12-19T16:44:17.2461879Z    ---------------------------------------- 70.7/70.7 kB 3.8 MB/s eta 0:00:00
+2026-12-19T16:44:17.2622531Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-19T16:44:17.2817200Z    --------------------------------------- 536.2/536.2 kB 35.1 MB/s eta 0:00:00
+2026-12-19T16:44:17.2979034Z Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+2026-12-19T16:44:17.3228990Z    --------------------------------------- 510.6/510.6 kB 16.1 MB/s eta 0:00:00
+2026-12-19T16:44:17.3393660Z Downloading pillow-13.0.0-cp311-cp311-win_amd64.whl (7.3 MB)
+2026-12-19T16:44:17.4058104Z    ---------------------------------------- 7.3/7.3 MB 117.2 MB/s eta 0:00:00
+2026-12-19T16:44:17.4219060Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-19T16:44:17.4514615Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-19T16:44:17.4765113Z    ---------------------------------------- 1.3/1.3 MB 40.0 MB/s eta 0:00:00
+2026-12-19T16:44:17.4928456Z Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+2026-12-19T16:44:17.8690168Z    ---------------------------------------- 124.8/124.8 kB 7.2 MB/s eta 0:00:00
+2026-12-19T16:44:17.8879074Z Downloading pypdfium2-5.15.2-py3-none-win_amd64.whl (4.2 MB)
+2026-12-19T16:44:17.9352305Z    ---------------------------------------- 4.2/4.2 MB 90.8 MB/s eta 0:00:00
+2026-12-19T16:44:17.9513854Z Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-12-19T16:44:17.9854714Z Downloading charset_normalizer-3.5.3-cp311-cp311-win_amd64.whl (212 kB)
+2026-12-19T16:44:17.9993935Z    --------------------------------------- 212.9/212.9 kB 12.7 MB/s eta 0:00:00
+2026-12-19T16:44:18.0155742Z Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-12-19T16:44:18.0450953Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-19T16:44:18.0599832Z    ---------------------------------------- 62.6/62.6 kB 3.5 MB/s eta 0:00:00
+2026-12-19T16:44:18.2694974Z Building wheels for collected packages: methodmarker
+2026-12-19T16:44:18.2724558Z   Building editable for methodmarker (pyproject.toml): started
+2026-12-19T16:44:18.5581316Z   Building editable for methodmarker (pyproject.toml): finished with status 'done'
+2026-12-19T16:44:18.5597245Z   Created wheel for methodmarker: filename=methodmarker-0.1.0-0.editable-py3-none-any.whl size=3254 sha256=049cc6326e940b53c3d5d1d1003ab80d6f5cb6832f740340e9673edb9206b4a4
+2026-12-19T16:44:18.5598406Z   Stored in directory: C:\Users\runneradmin\AppData\Local\Temp\pip-ephem-wheel-cache-lls0mqyv\wheels\f5\7b\67\569b2d587b6fbb196f43e9cf5832694199d007e8563fcebe5e
+2026-12-19T16:44:18.5630591Z Successfully built methodmarker
+2026-12-19T16:44:18.7575718Z Installing collected packages: mpmath, tzdata, typing_extensions, threadpoolctl, sympy, pypdfium2, pyparsing, PyMuPDF, pygments, pycparser, pluggy, pillow, packaging, numpy, narwhals, mypy-extensions, kiwisolver, iniconfig, fonttools, duckdb, cycler, colorama, cloudpickle, charset-normalizer, annotated-types, typing-inspection, typing_inspect, typeguard, scipy, python-dateutil, pytest, pydantic-core, patsy, joblib, contourpy, cffi, scikit-learn, pydantic, pandas, matplotlib, cryptography, statsmodels, pdfminer.six, pandera, pdfplumber, methodmarker
+2026-12-19T16:44:43.5760803Z Successfully installed PyMuPDF-1.28.2 annotated-types-0.8.0 cffi-2.1.1 charset-normalizer-3.5.3 cloudpickle-3.1.3 colorama-0.4.6 contourpy-1.3.3 cryptography-51.0.1 cycler-0.12.1 duckdb-1.5.6 fonttools-4.69.1 iniconfig-2.3.1 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.11.2 methodmarker-0.1.0 mpmath-1.3.0 mypy-extensions-1.2.0 narwhals-2.31.0 numpy-2.4.6 packaging-26.4 pandas-3.1.2 pandera-0.29.0 patsy-1.0.3 pdfminer.six-20260107 pdfplumber-0.11.11 pillow-13.0.0 pluggy-1.7.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pyparsing-3.3.4 pypdfium2-5.15.2 pytest-9.2.0 python-dateutil-4.0.0 scikit-learn-1.9.1 scipy-1.17.1 statsmodels-0.14.6 sympy-1.14.0 threadpoolctl-3.8.0 typeguard-4.7.0 typing-inspection-0.4.5 typing_extensions-4.16.0 typing_inspect-0.9.0 tzdata-2026.6
+2026-12-19T16:44:44.1283200Z 
+2026-12-19T16:44:44.1283747Z [notice] A new release of pip is available: 24.0 -> 26.3.1
+2026-12-19T16:44:44.1284205Z [notice] To update, run: D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\baseline-env\Scripts\python.exe -m pip install --upgrade pip
+2026-12-19T16:44:45.8602170Z No broken requirements found.
+2026-12-19T16:44:48.7017203Z Restored 51 canonical page images
+2026-12-19T16:44:48.7528345Z 
+2026-12-19T16:44:48.7533007Z     Directory: D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence
+2026-12-19T16:44:48.7533317Z 
+2026-12-19T16:44:48.7534220Z [32;1mMode   [0m[32;1m              LastWriteTime[0m [32;1;3m        Length[0m[32;1m Name[0m
+2026-12-19T16:44:48.7535077Z [32;1m----   [0m [32;1m             -------------[0m [32;1m        ------[0m [32;1m----[0m
+2026-12-19T16:44:48.7627026Z d----          12/19/2026  4:44 PM                [44;1mbaseline-output[0m
+2026-12-19T16:44:49.1489030Z [diagnosis] WARN: no functions.* skill found. Registered under functions.generic. Existing skills with 'function' or 'log': ['functions.parabola.range', 'analytical_geom.parallelogram.prove', 'functions.hyperbola.asymptotes', 'functions.generic', 'functions.log.generic']
+2026-12-19T16:44:49.1489904Z [diagnosis] Log rules registered under: ['functions.parabola.range', 'functions.hyperbola.asymptotes', 'functions.generic', 'functions.log.generic']
+2026-12-19T16:44:49.1490280Z [diagnosis] CREATED functions.log.value with 4 rules
+2026-12-19T16:44:49.1490775Z [diagnosis] DBE-audited teaching units registered under: ['functions.parabola.range', 'functions.hyperbola.asymptotes', 'functions.generic', 'functions.log.generic', 'functions.log.inverse', 'functions.log.value']
+2026-12-19T16:44:49.1491244Z [diagnosis] TEACHINGS dict size: 35
+2026-12-19T16:44:49.1491443Z [diagnosis] Finance rules registered: 22 rule-skill pairs
+2026-12-19T16:44:49.1491682Z [diagnosis] FINANCE_TEACHINGS: 13 teaching units
+2026-12-19T16:44:49.1491907Z [diagnosis] Sequences rules registered: 27
+2026-12-19T16:44:49.1492077Z [diagnosis] SEQ_TEACHINGS: 15
+2026-12-19T16:44:54.8347137Z Obtaining file:///D:/a/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence/research
+2026-12-19T16:44:54.8367775Z   Installing build dependencies: started
+2026-12-19T16:44:56.6428209Z   Installing build dependencies: finished with status 'done'
+2026-12-19T16:44:56.6441060Z   Checking if build backend supports build_editable: started
+2026-12-19T16:44:56.7785782Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-19T16:44:56.7803622Z   Getting requirements to build editable: started
+2026-12-19T16:44:56.9954636Z   Getting requirements to build editable: finished with status 'done'
+2026-12-19T16:44:56.9975529Z   Preparing editable metadata (pyproject.toml): started
+2026-12-19T16:44:57.2171403Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-19T16:44:57.4314101Z Collecting statsmodels==0.14.6
+2026-12-19T16:44:57.4331085Z   Using cached statsmodels-0.14.6-cp311-cp311-win_amd64.whl.metadata (9.8 kB)
+2026-12-19T16:44:57.5494806Z Collecting PyMuPDF==1.28.2
+2026-12-19T16:44:57.5514664Z   Using cached pymupdf-1.28.2-cp310-abi3-win_amd64.whl.metadata (26 kB)
+2026-12-19T16:44:57.7639510Z Collecting duckdb==1.5.6 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 1))
+2026-12-19T16:44:57.7659079Z   Using cached duckdb-1.5.6-cp311-cp311-win_amd64.whl.metadata (4.2 kB)
+2026-12-19T16:44:57.8111146Z Collecting pandera==0.29.0 (from pandera[pandas]==0.29.0->-r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 2))
+2026-12-19T16:44:57.8126610Z   Using cached pandera-0.29.0-py3-none-any.whl.metadata (10 kB)
+2026-12-19T16:44:57.8402786Z Collecting annotated-types==0.8.0 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 3))
+2026-12-19T16:44:57.8416230Z   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-19T16:44:57.8674918Z Collecting mypy-extensions==1.2.0 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 4))
+2026-12-19T16:44:57.8687854Z   Using cached mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+2026-12-19T16:44:57.9699927Z Collecting pydantic==2.14.4 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 5))
+2026-12-19T16:44:57.9717689Z   Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-19T16:44:58.5477522Z Collecting pydantic-core==2.50.5 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 6))
+2026-12-19T16:44:58.5494515Z   Using cached pydantic_core-2.50.5-cp311-cp311-win_amd64.whl.metadata (6.7 kB)
+2026-12-19T16:44:58.5845567Z Collecting typeguard==4.7.0 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 7))
+2026-12-19T16:44:58.5858847Z   Using cached typeguard-4.7.0-py3-none-any.whl.metadata (3.8 kB)
+2026-12-19T16:44:58.6131494Z Collecting typing-inspection==0.4.5 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 8))
+2026-12-19T16:44:58.6144974Z   Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-19T16:44:58.6489381Z Collecting typing_extensions==4.16.0 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 9))
+2026-12-19T16:44:58.6503911Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-19T16:44:58.6765176Z Collecting typing_inspect==0.9.0 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 10))
+2026-12-19T16:44:58.6777851Z   Using cached typing_inspect-0.9.0-py3-none-any.whl.metadata (1.5 kB)
+2026-12-19T16:44:58.8348682Z Collecting numpy==2.4.6 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 11))
+2026-12-19T16:44:58.8369507Z   Using cached numpy-2.4.6-cp311-cp311-win_amd64.whl.metadata (6.6 kB)
+2026-12-19T16:44:59.0248373Z Collecting pandas==3.1.2 (from -r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 12))
+2026-12-19T16:44:59.0267542Z   Using cached pandas-3.1.2-cp311-cp311-win_amd64.whl.metadata (16 kB)
+2026-12-19T16:44:59.1488057Z Collecting scipy!=1.9.2,>=1.8 (from statsmodels==0.14.6)
+2026-12-19T16:44:59.1505977Z   Using cached scipy-1.17.1-cp311-cp311-win_amd64.whl.metadata (60 kB)
+2026-12-19T16:44:59.1881031Z Collecting patsy>=0.5.6 (from statsmodels==0.14.6)
+2026-12-19T16:44:59.1897071Z   Using cached patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+2026-12-19T16:44:59.2232638Z Collecting packaging>=21.3 (from statsmodels==0.14.6)
+2026-12-19T16:44:59.2248869Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-19T16:44:59.3197298Z Collecting python-dateutil>=2.9.0 (from pandas==3.1.2->-r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 12))
+2026-12-19T16:44:59.3213867Z   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-19T16:44:59.3516292Z Collecting tzdata (from pandas==3.1.2->-r D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence/research/requirements-analytics.txt (line 12))
+2026-12-19T16:44:59.3531231Z   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-19T16:44:59.5013888Z Collecting matplotlib>=3.8 (from methodmarker==0.1.0)
+2026-12-19T16:44:59.5031508Z   Using cached matplotlib-3.11.2-cp311-cp311-win_amd64.whl.metadata (80 kB)
+2026-12-19T16:44:59.7236906Z Collecting scikit-learn>=1.4 (from methodmarker==0.1.0)
+2026-12-19T16:44:59.7259215Z   Using cached scikit_learn-1.9.1-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+2026-12-19T16:44:59.7598054Z Collecting pdfplumber>=0.11 (from methodmarker==0.1.0)
+2026-12-19T16:44:59.7613959Z   Using cached pdfplumber-0.11.11-py3-none-any.whl.metadata (43 kB)
+2026-12-19T16:44:59.8159381Z Collecting pytest>=8.0 (from methodmarker==0.1.0)
+2026-12-19T16:44:59.8178232Z   Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-19T16:44:59.8529851Z Collecting sympy>=1.12 (from methodmarker==0.1.0)
+2026-12-19T16:44:59.8545489Z   Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-19T16:45:00.0092030Z Collecting cryptography>=43 (from methodmarker==0.1.0)
+2026-12-19T16:45:00.0111638Z   Using cached cryptography-51.0.1-cp311-abi3-win_amd64.whl.metadata (4.5 kB)
+2026-12-19T16:45:00.1046997Z Collecting cffi>=2.0.0 (from cryptography>=43->methodmarker==0.1.0)
+2026-12-19T16:45:00.1064341Z   Using cached cffi-2.1.1-cp311-cp311-win_amd64.whl.metadata (2.6 kB)
+2026-12-19T16:45:00.1754485Z Collecting contourpy>=1.0.1 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T16:45:00.1771711Z   Using cached contourpy-1.3.3-cp311-cp311-win_amd64.whl.metadata (5.5 kB)
+2026-12-19T16:45:00.2073040Z Collecting cycler>=0.10 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T16:45:00.2087657Z   Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+2026-12-19T16:45:00.4696991Z Collecting fonttools>=4.28.2 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T16:45:00.4715783Z   Using cached fonttools-4.69.1-cp311-cp311-win_amd64.whl.metadata (150 kB)
+2026-12-19T16:45:00.5404921Z Collecting kiwisolver>=1.3.1 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T16:45:00.5422090Z   Using cached kiwisolver-1.5.1-cp311-cp311-win_amd64.whl.metadata (5.2 kB)
+2026-12-19T16:45:00.6811354Z Collecting pillow>=9 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T16:45:00.6829413Z   Using cached pillow-13.0.0-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+2026-12-19T16:45:00.7276259Z Collecting pyparsing>=3 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T16:45:00.7291721Z   Using cached pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+2026-12-19T16:45:00.7734320Z Collecting pdfminer.six==20260107 (from pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T16:45:00.7748021Z   Using cached pdfminer_six-20260107-py3-none-any.whl.metadata (4.3 kB)
+2026-12-19T16:45:00.8712722Z Collecting pypdfium2>=5.15.2 (from pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T16:45:00.8730314Z   Using cached pypdfium2-5.15.2-py3-none-win_amd64.whl.metadata (65 kB)
+2026-12-19T16:45:00.9945175Z Collecting charset-normalizer>=2.0.0 (from pdfminer.six==20260107->pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T16:45:00.9963461Z   Using cached charset_normalizer-3.5.3-cp311-cp311-win_amd64.whl.metadata (44 kB)
+2026-12-19T16:45:01.0468143Z Collecting colorama>=0.4 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T16:45:01.0482379Z   Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+2026-12-19T16:45:01.0753213Z Collecting iniconfig>=2 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T16:45:01.0765937Z   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-19T16:45:01.1096174Z Collecting pluggy<2,>=1.6 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T16:45:01.1110436Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-19T16:45:01.1459587Z Collecting pygments>=2.15 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T16:45:01.1475043Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T16:45:01.3553348Z Collecting joblib>=1.4.0 (from scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T16:45:01.3573616Z   Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-12-19T16:45:01.4149882Z Collecting narwhals>=2.0.1 (from scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T16:45:01.4166912Z   Using cached narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+2026-12-19T16:45:01.4471963Z Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T16:45:01.4485825Z   Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-12-19T16:45:01.5066407Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.12->methodmarker==0.1.0)
+2026-12-19T16:45:01.5080965Z   Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-19T16:45:01.5717107Z Collecting pycparser (from cffi>=2.0.0->cryptography>=43->methodmarker==0.1.0)
+2026-12-19T16:45:01.5732204Z   Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-19T16:45:01.6578360Z Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T16:45:01.6594295Z   Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-19T16:45:01.7553272Z Using cached statsmodels-0.14.6-cp311-cp311-win_amd64.whl (9.6 MB)
+2026-12-19T16:45:01.7686729Z Using cached pymupdf-1.28.2-cp310-abi3-win_amd64.whl (19.8 MB)
+2026-12-19T16:45:01.7964060Z Using cached duckdb-1.5.6-cp311-cp311-win_amd64.whl (13.2 MB)
+2026-12-19T16:45:01.8147034Z Using cached pandera-0.29.0-py3-none-any.whl (295 kB)
+2026-12-19T16:45:01.8166779Z Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-19T16:45:01.8182125Z Using cached mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+2026-12-19T16:45:01.8196273Z Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-19T16:45:01.8216799Z Using cached pydantic_core-2.50.5-cp311-cp311-win_amd64.whl (2.3 MB)
+2026-12-19T16:45:01.8260407Z Using cached typeguard-4.7.0-py3-none-any.whl (38 kB)
+2026-12-19T16:45:01.8274508Z Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-19T16:45:01.8288587Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-19T16:45:01.8303379Z Using cached typing_inspect-0.9.0-py3-none-any.whl (8.8 kB)
+2026-12-19T16:45:01.8316548Z Using cached numpy-2.4.6-cp311-cp311-win_amd64.whl (12.6 MB)
+2026-12-19T16:45:01.8489512Z Using cached pandas-3.1.2-cp311-cp311-win_amd64.whl (10.9 MB)
+2026-12-19T16:45:01.8634593Z Using cached cryptography-51.0.1-cp311-abi3-win_amd64.whl (4.0 MB)
+2026-12-19T16:45:01.8711011Z Using cached matplotlib-3.11.2-cp311-cp311-win_amd64.whl (9.3 MB)
+2026-12-19T16:45:01.8838119Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-19T16:45:01.8854482Z Using cached patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+2026-12-19T16:45:01.8870781Z Using cached pdfplumber-0.11.11-py3-none-any.whl (60 kB)
+2026-12-19T16:45:01.8884595Z Using cached pdfminer_six-20260107-py3-none-any.whl (6.6 MB)
+2026-12-19T16:45:01.8978136Z Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-19T16:45:01.8995995Z Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-19T16:45:01.9009887Z Using cached scikit_learn-1.9.1-cp311-cp311-win_amd64.whl (8.3 MB)
+2026-12-19T16:45:01.9116281Z Using cached scipy-1.17.1-cp311-cp311-win_amd64.whl (36.6 MB)
+2026-12-19T16:45:01.9567034Z Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-19T16:45:01.9660514Z Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-19T16:45:01.9681152Z Using cached cffi-2.1.1-cp311-cp311-win_amd64.whl (185 kB)
+2026-12-19T16:45:01.9698335Z Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+2026-12-19T16:45:01.9714481Z Using cached contourpy-1.3.3-cp311-cp311-win_amd64.whl (225 kB)
+2026-12-19T16:45:01.9748174Z Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+2026-12-19T16:45:01.9761738Z Using cached fonttools-4.69.1-cp311-cp311-win_amd64.whl (1.9 MB)
+2026-12-19T16:45:01.9797661Z Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-19T16:45:01.9810286Z Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-12-19T16:45:01.9826730Z Using cached kiwisolver-1.5.1-cp311-cp311-win_amd64.whl (70 kB)
+2026-12-19T16:45:01.9840039Z Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-19T16:45:01.9858802Z Using cached narwhals-2.31.0-py3-none-any.whl (510 kB)
+2026-12-19T16:45:01.9905489Z Using cached pillow-13.0.0-cp311-cp311-win_amd64.whl (7.3 MB)
+2026-12-19T16:45:02.0002598Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-19T16:45:02.0015363Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-19T16:45:02.0042679Z Using cached pyparsing-3.3.4-py3-none-any.whl (124 kB)
+2026-12-19T16:45:02.0056739Z Using cached pypdfium2-5.15.2-py3-none-win_amd64.whl (4.2 MB)
+2026-12-19T16:45:02.0129851Z Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-12-19T16:45:02.0143246Z Using cached charset_normalizer-3.5.3-cp311-cp311-win_amd64.whl (212 kB)
+2026-12-19T16:45:02.0158177Z Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-12-19T16:45:02.0171114Z Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-19T16:45:02.2133929Z Building wheels for collected packages: methodmarker
+2026-12-19T16:45:02.2158902Z   Building editable for methodmarker (pyproject.toml): started
+2026-12-19T16:45:02.4971495Z   Building editable for methodmarker (pyproject.toml): finished with status 'done'
+2026-12-19T16:45:02.4986456Z   Created wheel for methodmarker: filename=methodmarker-0.1.0-0.editable-py3-none-any.whl size=3269 sha256=e859f042e74885d9ed1da0ba9be674a0671ee9392270d2177a9445e6f8052e5a
+2026-12-19T16:45:02.4987642Z   Stored in directory: C:\Users\runneradmin\AppData\Local\Temp\pip-ephem-wheel-cache-rgnrev0p\wheels\b4\93\b3\1169c73cab4f848d1e1334170c80e4f398b1fd1cca052847f7
+2026-12-19T16:45:02.5021207Z Successfully built methodmarker
+2026-12-19T16:45:02.6942637Z Installing collected packages: mpmath, tzdata, typing_extensions, threadpoolctl, sympy, pypdfium2, pyparsing, PyMuPDF, pygments, pycparser, pluggy, pillow, packaging, numpy, narwhals, mypy-extensions, kiwisolver, iniconfig, fonttools, duckdb, cycler, colorama, cloudpickle, charset-normalizer, annotated-types, typing-inspection, typing_inspect, typeguard, scipy, python-dateutil, pytest, pydantic-core, patsy, joblib, contourpy, cffi, scikit-learn, pydantic, pandas, matplotlib, cryptography, statsmodels, pdfminer.six, pandera, pdfplumber, methodmarker
+2026-12-19T16:45:25.8904430Z Successfully installed PyMuPDF-1.28.2 annotated-types-0.8.0 cffi-2.1.1 charset-normalizer-3.5.3 cloudpickle-3.1.3 colorama-0.4.6 contourpy-1.3.3 cryptography-51.0.1 cycler-0.12.1 duckdb-1.5.6 fonttools-4.69.1 iniconfig-2.3.1 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.11.2 methodmarker-0.1.0 mpmath-1.3.0 mypy-extensions-1.2.0 narwhals-2.31.0 numpy-2.4.6 packaging-26.4 pandas-3.1.2 pandera-0.29.0 patsy-1.0.3 pdfminer.six-20260107 pdfplumber-0.11.11 pillow-13.0.0 pluggy-1.7.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pyparsing-3.3.4 pypdfium2-5.15.2 pytest-9.2.0 python-dateutil-4.0.0 scikit-learn-1.9.1 scipy-1.17.1 statsmodels-0.14.6 sympy-1.14.0 threadpoolctl-3.8.0 typeguard-4.7.0 typing-inspection-0.4.5 typing_extensions-4.16.0 typing_inspect-0.9.0 tzdata-2026.6
+2026-12-19T16:45:25.9773932Z 
+2026-12-19T16:45:25.9774897Z [notice] A new release of pip is available: 24.0 -> 26.3.1
+2026-12-19T16:45:25.9775500Z [notice] To update, run: D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\research-env\Scripts\python.exe -m pip install --upgrade pip
+2026-12-19T16:45:27.6799477Z No broken requirements found.
+2026-12-19T16:45:30.4049427Z Restored 51 canonical page images
+2026-12-19T16:45:30.4384948Z d----          12/19/2026  4:45 PM                [44;1mresearch-output[0m
+2026-12-19T16:45:30.7334969Z [diagnosis] WARN: no functions.* skill found. Registered under functions.generic. Existing skills with 'function' or 'log': ['functions.parabola.range', 'analytical_geom.parallelogram.prove', 'functions.hyperbola.asymptotes', 'functions.generic', 'functions.log.generic']
+2026-12-19T16:45:30.7337485Z [diagnosis] Log rules registered under: ['functions.parabola.range', 'functions.hyperbola.asymptotes', 'functions.generic', 'functions.log.generic']
+2026-12-19T16:45:30.7338153Z [diagnosis] CREATED functions.log.value with 4 rules
+2026-12-19T16:45:30.7338935Z [diagnosis] DBE-audited teaching units registered under: ['functions.parabola.range', 'functions.hyperbola.asymptotes', 'functions.generic', 'functions.log.generic', 'functions.log.inverse', 'functions.log.value']
+2026-12-19T16:45:30.7339979Z [diagnosis] TEACHINGS dict size: 35
+2026-12-19T16:45:30.7340253Z [diagnosis] Finance rules registered: 22 rule-skill pairs
+2026-12-19T16:45:30.7340539Z [diagnosis] FINANCE_TEACHINGS: 13 teaching units
+2026-12-19T16:45:30.7340796Z [diagnosis] Sequences rules registered: 27
+2026-12-19T16:45:30.7341053Z [diagnosis] SEQ_TEACHINGS: 15
+2026-12-19T16:45:32.3062500Z 
+2026-12-19T16:45:32.3354963Z ##[group]Run import json, pathlib, difflib
+2026-12-19T16:45:32.3355694Z [36;1mimport json, pathlib, difflib[0m
+2026-12-19T16:45:32.3355885Z [36;1mreport={}[0m
+2026-12-19T16:45:32.3356101Z [36;1mfor name in ('marking','answer_matching','diagnosis'):[0m
+2026-12-19T16:45:32.3356777Z [36;1m    a=pathlib.Path('baseline-output',name+'.json').read_text(encoding='utf-8')[0m
+2026-12-19T16:45:32.3357302Z [36;1m    b=pathlib.Path('research-output',name+'.json').read_text(encoding='utf-8')[0m
+2026-12-19T16:45:32.3358244Z [36;1m    report[name]={'baseline_n':len(json.loads(a)),'research_n':len(json.loads(b)),'equal':json.loads(a)==json.loads(b),'diff':list(difflib.unified_diff(a.splitlines(),b.splitlines(),fromfile='baseline',tofile='research'))}[0m
+2026-12-19T16:45:32.3359233Z [36;1mpathlib.Path('output-diff.json').write_text(json.dumps(report,indent=2),encoding='utf-8')[0m
+2026-12-19T16:45:32.3359667Z [36;1mprint(json.dumps(report))[0m
+2026-12-19T16:45:32.3359980Z [36;1massert all(x['equal'] for x in report.values())[0m
+2026-12-19T16:45:32.3363319Z shell: C:\hostedtoolcache\windows\Python\3.11.9\x64\python.EXE {0}
+2026-12-19T16:45:32.3363625Z env:
+2026-12-19T16:45:32.3363790Z   PYTHONHASHSEED: 0
+2026-12-19T16:45:32.3363972Z   USE_LLM_FALLBACK: true
+2026-12-19T16:45:32.3364238Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T16:45:32.3364646Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T16:45:32.3365053Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T16:45:32.3365429Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T16:45:32.3365804Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T16:45:32.3366098Z ##[endgroup]
+2026-12-19T16:45:32.4746227Z {"marking": {"baseline_n": 1097, "research_n": 1097, "equal": true, "diff": []}, "answer_matching": {"baseline_n": 31, "research_n": 31, "equal": true, "diff": []}, "diagnosis": {"baseline_n": 38, "research_n": 38, "equal": true, "diff": []}}
+2026-12-19T16:45:32.4916810Z ##[group]Run actions/upload-artifact@v4
+2026-12-19T16:45:32.4917004Z with:
+2026-12-19T16:45:32.4917128Z   name: protected-output-evidence
+2026-12-19T16:45:32.4917441Z   path: baseline-output/*.json
+research-output/*.json
+output-diff.json
+baseline-freeze.txt
+research-freeze.txt
+
+2026-12-19T16:45:32.4917724Z   if-no-files-found: warn
+2026-12-19T16:45:32.4917859Z   compression-level: 6
+2026-12-19T16:45:32.4917980Z   overwrite: false
+2026-12-19T16:45:32.4918113Z   include-hidden-files: false
+2026-12-19T16:45:32.4918243Z env:
+2026-12-19T16:45:32.4918346Z   PYTHONHASHSEED: 0
+2026-12-19T16:45:32.4918461Z   USE_LLM_FALLBACK: true
+2026-12-19T16:45:32.4918623Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T16:45:32.4918863Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T16:45:32.4919102Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T16:45:32.4919349Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T16:45:32.4919561Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T16:45:32.4919735Z ##[endgroup]
+2026-12-19T16:45:32.6143196Z (node:8016) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T16:45:32.6143586Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T16:45:32.6205862Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-19T16:45:32.6208353Z The least common ancestor is D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence. This will be the root directory of the artifact
+2026-12-19T16:45:32.6208825Z With the provided path, there will be 9 files uploaded
+2026-12-19T16:45:32.6211669Z Artifact name is valid!
+2026-12-19T16:45:32.6212561Z Root directory input is valid!
+2026-12-19T16:45:32.8947443Z Beginning upload of artifact content to blob storage
+2026-12-19T16:45:32.9358048Z (node:8016) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-19T16:45:33.1579882Z Uploaded bytes 170537
+2026-12-19T16:45:33.1945512Z Finished uploading artifact content to blob storage!
+2026-12-19T16:45:33.1946112Z SHA256 digest of uploaded artifact zip is 189523483e55f72b327e6a650b95971133863b210487b576f6a5e418a0f3a939
+2026-12-19T16:45:33.1947818Z Finalizing artifact upload
+2026-12-19T16:45:33.5538190Z Artifact protected-output-evidence.zip successfully finalized. Artifact ID 17319144770
+2026-12-19T16:45:33.5538942Z Artifact protected-output-evidence has been successfully uploaded! Final size is 170537 bytes. Artifact ID is 17319144770
+2026-12-19T16:45:33.5549362Z Artifact download URL: https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence/actions/runs/50510842668/artifacts/17319144770
+2026-12-19T16:45:33.5834544Z Post job cleanup.
+2026-12-19T16:45:33.6808493Z (node:832) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T16:45:33.6808889Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T16:45:33.7027404Z Post job cleanup.
+2026-12-19T16:45:33.8135911Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-19T16:45:33.8389261Z git version 2.56.1.windows.2
+2026-12-19T16:45:33.8437757Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\35f8ec51-a815-4058-b6d0-8f12b520ec55\.gitconfig'
+2026-12-19T16:45:33.8456239Z Temporarily overriding HOME='D:\a\_temp\35f8ec51-a815-4058-b6d0-8f12b520ec55' before making global git config changes
+2026-12-19T16:45:33.8457200Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:45:33.8464918Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\research
+2026-12-19T16:45:33.8750976Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:45:33.9031097Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-19T16:45:34.2913449Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:45:34.3135738Z http.https://github.com/.extraheader
+2026-12-19T16:45:34.3166621Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T16:45:34.3411011Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-19T16:45:34.7191421Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:45:34.7434410Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-19T16:45:35.1655598Z Post job cleanup.
+2026-12-19T16:45:35.2660138Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-19T16:45:35.2895595Z git version 2.56.1.windows.2
+2026-12-19T16:45:35.2939628Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\677dccc6-ea23-4c05-9ac0-0ee3b02fcae7\.gitconfig'
+2026-12-19T16:45:35.2955409Z Temporarily overriding HOME='D:\a\_temp\677dccc6-ea23-4c05-9ac0-0ee3b02fcae7' before making global git config changes
+2026-12-19T16:45:35.2956278Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:45:35.2966171Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\baseline
+2026-12-19T16:45:35.3248767Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:45:35.3507469Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-19T16:45:35.7695166Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:45:35.7908399Z http.https://github.com/.extraheader
+2026-12-19T16:45:35.7938975Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T16:45:35.8184327Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-19T16:45:36.2037434Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:45:36.2413138Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-19T16:45:36.6698639Z Post job cleanup.
+2026-12-19T16:45:36.7804488Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-19T16:45:36.8049859Z git version 2.56.1.windows.2
+2026-12-19T16:45:36.8090784Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\568536bc-26ec-4d16-bdfd-b5f465b59c88\.gitconfig'
+2026-12-19T16:45:36.8105951Z Temporarily overriding HOME='D:\a\_temp\568536bc-26ec-4d16-bdfd-b5f465b59c88' before making global git config changes
+2026-12-19T16:45:36.8106603Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:45:36.8113798Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence\harness
+2026-12-19T16:45:36.8384069Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:45:36.8637677Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-19T16:45:37.3266687Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:45:37.3482588Z http.https://github.com/.extraheader
+2026-12-19T16:45:37.3513793Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T16:45:37.3761146Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-19T16:45:37.7673389Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:45:37.7915204Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-19T16:45:38.1791431Z Cleaning up orphan processes
+2026-12-19T16:45:38.1856175Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
