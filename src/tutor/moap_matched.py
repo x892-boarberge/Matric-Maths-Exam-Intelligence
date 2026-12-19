@@ -30,12 +30,30 @@ def partitions(events, cutoff):
         raise ValueError("Both classes required")
     return train,test,len(future)
 
-def benchmark(events, cutoff, *, epochs=10, seed=42, max_cells=1000000):
+def calibration_partitions(events, cutoff, test_start):
+    train, calibration, _ = partitions(events, cutoff)
+    cutoff, test_start = pd.Timestamp(cutoff), pd.Timestamp(test_start)
+    if test_start.tzinfo is None or test_start <= cutoff:
+        raise ValueError("Invalid calibration boundary")
+    calibration = calibration[calibration.timestamp < test_start]
+    # Remove calibration responses before computing any test history.
+    times = pd.to_datetime(events.timestamp, utc=True)
+    frozen = events[(times < cutoff) | (times >= test_start)]
+    _, test, future_n = partitions(frozen, cutoff)
+    if calibration.correct.nunique() != 2:
+        raise ValueError("Both calibration classes required")
+    return train, calibration, test, future_n
+
+def benchmark(events, cutoff, *, test_start=None, epochs=10, seed=42, max_cells=1000000):
     import torch
     from pykt.models.dkt import DKT
     from EduCDM import EMIRT
     from EduCDM.IRT.irt import irt3pl
-    train,test,future_n=partitions(events,cutoff)
+    calibration=None
+    if test_start is None:
+        train,test,future_n=partitions(events,cutoff)
+    else:
+        train,calibration,test,future_n=calibration_partitions(events,cutoff,test_start)
     users={v:i for i,v in enumerate(sorted(train.learner_id.unique()))}
     items={v:i for i,v in enumerate(sorted(train.item_id.unique()))}
     skills={v:i for i,v in enumerate(sorted(train.skill_id.unique()))}
@@ -76,10 +94,13 @@ def benchmark(events, cutoff, *, epochs=10, seed=42, max_cells=1000000):
             q,y=sequences[row.learner_id]
             dp.append(float(dkt(q[None,:],y[None,:])[0,-1,skills[row.skill_id]]))
     predictions={"constant":np.full(len(test),train.correct.mean()),"logistic":logistic.predict_proba(test[FEATURES])[:,1],"dkt":dp,"irt":[ip[users[r.learner_id],items[r.item_id]] for r in test.itertuples()]}
+    if calibration is not None:
+        calibrator=LogisticRegression(max_iter=1000).fit(logistic.decision_function(calibration[FEATURES]).reshape(-1,1),calibration.correct)
+        predictions["calibrated_logistic"]=calibrator.predict_proba(logistic.decision_function(test[FEATURES]).reshape(-1,1))[:,1]
     metrics={}
     for name,p in predictions.items():
         p=np.asarray(p)
         if not np.isfinite(p).all() or ((p<0)|(p>1)).any():
             raise ValueError("Invalid probabilities: "+name)
-        metrics[name]={"brier":float(brier_score_loss(test.correct,p)),"log_loss":float(log_loss(test.correct,p,labels=[0,1]))}
-    return {"origin":"synthetic","train_n":len(train),"test_n":len(test),"excluded_future_n":future_n-len(test),"seed":seed,"models":metrics,"population_claim_authorized":False,"mastery_decision_authorized":False}
+        metrics[name]={"test_n":len(test),"excluded_n":future_n-len(test),"brier":float(brier_score_loss(test.correct,p)),"log_loss":float(log_loss(test.correct,p,labels=[0,1]))}
+    return {"origin":"synthetic","train_n":len(train),"calibration_n":0 if calibration is None else len(calibration),"test_n":len(test),"excluded_future_n":future_n-len(test),"seed":seed,"models":metrics,"population_claim_authorized":False,"mastery_decision_authorized":False}
