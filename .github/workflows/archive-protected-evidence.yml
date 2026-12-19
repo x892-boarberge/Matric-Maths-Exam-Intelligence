@@ -1,0 +1,50 @@
+name: Archive protected fixture evidence
+on:
+  push:
+    branches: [research/sirv-03b]
+    paths: [.github/workflows/archive-protected-evidence.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/sirv-03b
+      - name: Download exact artifact and verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/17319144770/zip > /tmp/evidence.zip
+          echo '189523483e55f72b327e6a650b95971133863b210487b576f6a5e418a0f3a939  /tmp/evidence.zip' | sha256sum -c -
+          mkdir -p results/protected-50510842668
+          unzip /tmp/evidence.zip -d results/protected-50510842668
+      - name: Verify and archive
+        run: |
+          python - <<'PY'
+          import pathlib,json,difflib,hashlib
+          p=pathlib.Path('results/protected-50510842668')
+          report=json.loads((p/'output-diff.json').read_text())
+          counts={}
+          for name in ('marking','answer_matching','diagnosis'):
+              a=(p/'baseline-output'/f'{name}.json').read_bytes()
+              b=(p/'research-output'/f'{name}.json').read_bytes()
+              assert a==b and report[name]['equal'] and not report[name]['diff']
+              rows=json.loads(a)
+              assert len(rows)==report[name]['baseline_n']==report[name]['research_n']
+              counts[name]=len(rows)
+          calls=[sum(x['llm_calls'] for x in json.loads((p/s/'diagnosis.json').read_text())) for s in ('baseline-output','research-output')]
+          assert calls[0]==calls[1]>0
+          a=(p/'baseline-freeze.txt').read_text(encoding='utf-8-sig').splitlines()
+          b=(p/'research-freeze.txt').read_text(encoding='utf-8-sig').splitlines()
+          (p/'freeze.diff').write_text('\n'.join(difflib.unified_diff(a,b,fromfile='baseline-freeze.txt',tofile='research-freeze.txt',lineterm=''))+'\n')
+          assert [x for x in a if not x.startswith('-e ')]==[x for x in b if not x.startswith('-e ')]
+          (p/'verification.json').write_text(json.dumps(dict(run=50510842668,artifact=17319144770,sha256=hashlib.sha256(pathlib.Path('/tmp/evidence.zip').read_bytes()).hexdigest(),counts=counts,llm_calls=dict(baseline=calls[0],research=calls[1]),byte_identical=True),indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -c core.autocrlf=false add results/protected-50510842668
+          git commit -m 'Archive same-run protected fixture outputs and verified comparison'
+          git push origin HEAD:research/sirv-03b
