@@ -1,0 +1,23 @@
+name: MOAP verification
+on:
+  push:
+    branches: ['research/sirv-03b']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e . -r requirements-analytics.txt
+      - run: python -m pip check
+      - run: python -m pytest -q tests/test_moap_statsmodels_reference.py tests/test_analytics_projection.py
