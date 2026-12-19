@@ -269,3 +269,35 @@ Unchanged means research-tip equals baseline, not never-touched.
 Statsmodels scan at 918dd3c: no direct references in math_grader, step_grader, answer_matcher, diagnosis, llm_diagnoser, mastery_policy, tutor_engine, dbe_diagnostic_evidence, diagnosis_battery_algebra, diagnosis_battery_other, diagnosis_battery_trig, write _diagnosis or step_schemes; not observed in these direct call-path modules, but full transitive/dynamic call-path absence is not established; fixture comparison remains load-bearing.
 
 Repository-wide search for statsmodels under src returned zero indexed results, but direct pinned-ref inspection of src/tutor/historical_research_store.py returned: ["    Optional statsmodels dependency. No fixed-effect causal claims. Reject","    import statsmodels.formula.api as smf","    from statsmodels.tools.sm_exceptions import ConvergenceWarning"]. Therefore indexed search is not reliable as a branch-wide grep; no claim of zero static references across src. The literal tracked filename is `src/tutor/write _diagnosis.py` (space before underscore), confirmed by the pinned Git tree; it is not `writer_diagnosis.py`. Preserve the actual path in the audit.
+
+## Completed checkout-based scan
+Run 50482652695, job 155767870489, success; raw log results/phase_c_job_155767870489.log (commit a7d75b33de224c2c083781fa17aec09c59a7596b). Exact checkout 918dd3c3782223a03afeef3d8cc711a65e1472bb.
+
+Full statsmodels reference list:
+```
+src/tutor/historical_research_store.py:49:    Optional statsmodels dependency. No fixed-effect causal claims. Reject
+src/tutor/historical_research_store.py:54:    import statsmodels.formula.api as smf
+src/tutor/historical_research_store.py:84:    from statsmodels.tools.sm_exceptions import ConvergenceWarning
+src/tutor/research_inference.py:4:from statsmodels.genmod.bayes_mixed_glm import BinomialBayesMixedGLM
+```
+
+Static verdict: not reachable from protected modules (historical_research_store and research_inference absent from all 13 traversals). reml_calibration imports historical_research_store but is not reached. No parse errors. Dynamic imports and implicit package initialization are not fully modeled.
+
+The tracked filename `src/tutor/write _diagnosis.py` contains a space and cannot be imported using ordinary dotted import syntax. Literal grep in src/scripts/tests found only inventory_data.ipynb:38228 listing the filename, not a loader. No static path from other protected roots; no loading mechanism identified, not referenced in scanned executable sources by literal name. Dynamic constructed paths cannot be excluded.
+
+```
+PARSE ERRORS []
+ROOT math_grader REACHABLE MODULES ['src.tutor.math_grader']
+ROOT step_grader REACHABLE MODULES ['src.tutor.question_loader', 'src.tutor.schemas', 'src.tutor.step_grader']
+ROOT answer_matcher REACHABLE MODULES ['src.tutor.answer_matcher']
+ROOT diagnosis REACHABLE MODULES ['src.tutor.answer_matcher', 'src.tutor.diagnosis', 'src.tutor.llm_diagnoser', 'src.tutor.math_grader', 'src.tutor.schemas']
+ROOT llm_diagnoser REACHABLE MODULES ['src.tutor.llm_diagnoser']
+ROOT mastery_policy REACHABLE MODULES ['src.tutor.mastery_policy']
+ROOT tutor_engine REACHABLE MODULES ['src.tutor.analogue_generators', 'src.tutor.analogue_library', 'src.tutor.answer_matcher', 'src.tutor.diagnosis', 'src.tutor.disengagement', 'src.tutor.event_log', 'src.tutor.hint_policy', 'src.tutor.intervention_selector', 'src.tutor.llm_config', 'src.tutor.llm_diagnoser', 'src.tutor.llm_gate', 'src.tutor.llm_phraser', 'src.tutor.math_grader', 'src.tutor.meta_library', 'src.tutor.meta_prompt', 'src.tutor.meta_renderer', 'src.tutor.misconception_hints', 'src.tutor.n08_loader', 'src.tutor.salt_check', 'src.tutor.schemas', 'src.tutor.tutor_engine']
+ROOT dbe_diagnostic_evidence REACHABLE MODULES ['src.tutor.dbe_diagnostic_evidence']
+ROOT diagnosis_battery_algebra REACHABLE MODULES ['src.tutor.diagnosis_battery_algebra']
+ROOT diagnosis_battery_other REACHABLE MODULES ['src.tutor.diagnosis_battery_other']
+ROOT diagnosis_battery_trig REACHABLE MODULES ['src.tutor.diagnosis_battery_trig']
+ROOT write _diagnosis REACHABLE MODULES ['src.tutor.write _diagnosis']
+ROOT step_schemes REACHABLE MODULES ['src.tutor.step_schemes']
+```
