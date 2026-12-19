@@ -1,0 +1,1 @@
+Artifact 17306434142 downloaded and opened; ZIP SHA256 29e23aa62fd398175c978f34adb2eff74a249efafe41fa8de304b503b2e1fac2 matches CI. Parsed JSON compact serialization has matching FNV-1a 32-bit checksum 526506658 in artifact and committed JSON; this is a checksum comparison, not a literal byte diff. Artifact pytest output: 3 passed in 1.20s.
