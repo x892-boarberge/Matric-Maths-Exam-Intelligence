@@ -1,0 +1,73 @@
+name: Protected output comparison
+on:
+  push:
+    branches: [research/sirv-03b]
+    paths: [.github/workflows/protected-outputs.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      PYTHONHASHSEED: '0'
+      USE_LLM_FALLBACK: 'true'
+    steps:
+      - run: git config --global core.autocrlf true
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          ref: 533ca18eb1842b0fa2090a1eff4499706891fd4d
+          path: baseline
+      - uses: actions/checkout@v4
+        with:
+          ref: 918dd3c3782223a03afeef3d8cc711a65e1472bb
+          path: research
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - name: Capture both revisions
+        shell: pwsh
+        run: |
+          $root = Get-Location
+          foreach ($side in @('baseline','research')) {
+            python -m venv "$root/$side-env"
+            $py = "$root/$side-env/Scripts/python.exe"
+            Push-Location $side
+            & $py -m pip install -e . -r "$root/research/requirements-analytics.txt" statsmodels==0.14.6 PyMuPDF==1.28.2
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            & $py -m pip check
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            & $py -m pip freeze --all | Out-File "$root/$side-freeze.txt" -Encoding utf8
+            & $py scripts/restore_exam_page_assets.py --years 2024 2025
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            New-Item -ItemType Directory "$root/$side-output"
+            & $py "$root/harness/scripts/compare_protected_outputs.py" "$root/$side-output"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            Pop-Location
+          }
+      - name: Field comparison
+        shell: python
+        run: |
+          import json, pathlib, difflib
+          report={}
+          for name in ('marking','answer_matching','diagnosis'):
+              a=pathlib.Path('baseline-output',name+'.json').read_text(encoding='utf-8')
+              b=pathlib.Path('research-output',name+'.json').read_text(encoding='utf-8')
+              report[name]={'baseline_n':len(json.loads(a)),'research_n':len(json.loads(b)),'equal':json.loads(a)==json.loads(b),'diff':list(difflib.unified_diff(a.splitlines(),b.splitlines(),fromfile='baseline',tofile='research'))}
+          pathlib.Path('output-diff.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+          print(json.dumps(report))
+          assert all(x['equal'] for x in report.values())
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: protected-output-evidence
+          path: |
+            baseline-output/*.json
+            research-output/*.json
+            output-diff.json
+            baseline-freeze.txt
+            research-freeze.txt
