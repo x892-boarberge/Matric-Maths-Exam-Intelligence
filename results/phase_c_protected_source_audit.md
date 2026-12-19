@@ -263,3 +263,7 @@ Existing-file patches:
 ```
 
 Finding: no existing marking, diagnosis, CLI, content or protected fixture source file changed at either endpoint. Packaging changes and new research modules remain potential indirect influences; runtime equivalence is NOT assessed. Phase B range starts at the last Phase A evidence commit. Compare shared protected fixture IDs and outcomes in corrected run 50481466655, with dependency inventories; distinguish added research tests. No claim of unchanged behavior until that comparison. Existing failures remain unresolved.
+
+Unchanged means research-tip equals baseline, not never-touched.
+
+Statsmodels scan at 918dd3c: no direct references in math_grader, step_grader, answer_matcher, diagnosis, llm_diagnoser, mastery_policy, tutor_engine, dbe_diagnostic_evidence, diagnosis_battery_algebra, diagnosis_battery_other, diagnosis_battery_trig, write _diagnosis or step_schemes; not observed in these direct call-path modules, but full transitive/dynamic call-path absence is not established; fixture comparison remains load-bearing.
