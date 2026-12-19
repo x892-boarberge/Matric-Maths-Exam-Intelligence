@@ -1,0 +1,721 @@
+﻿2026-12-19T10:55:53.9405988Z Current runner version: '2.338.2'
+2026-12-19T10:55:53.9421807Z ##[group]Runner Image Provisioner
+2026-12-19T10:55:53.9422434Z Hosted Compute Agent
+2026-12-19T10:55:53.9423186Z Version: 20261207.648
+2026-12-19T10:55:53.9423639Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-19T10:55:53.9424166Z Build Date: 2026-12-07T12:11:09Z
+2026-12-19T10:55:53.9424704Z Worker ID: {5bee4874-ff59-492b-94ba-eae093ccfc4f}
+2026-12-19T10:55:53.9425213Z Region: us-west-2
+2026-12-19T10:55:53.9425606Z Cloud: AWS
+2026-12-19T10:55:53.9425987Z ##[endgroup]
+2026-12-19T10:55:53.9426958Z ##[group]Operating System
+2026-12-19T10:55:53.9427418Z Ubuntu
+2026-12-19T10:55:53.9427789Z 26.04.1
+2026-12-19T10:55:53.9428153Z LTS
+2026-12-19T10:55:53.9428523Z ##[endgroup]
+2026-12-19T10:55:53.9428929Z ##[group]Runner Image
+2026-12-19T10:55:53.9429361Z Image: ubuntu-26.04
+2026-12-19T10:55:53.9429763Z Version: 20261214.36.1
+2026-12-19T10:55:53.9430659Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-19T10:55:53.9431791Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-19T10:55:53.9432472Z ##[endgroup]
+2026-12-19T10:55:53.9433446Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T10:55:53.9435175Z Contents: read
+2026-12-19T10:55:53.9435598Z Metadata: read
+2026-12-19T10:55:53.9436080Z ##[endgroup]
+2026-12-19T10:55:53.9437483Z Secret source: Actions
+2026-12-19T10:55:53.9438082Z Cache mode: write
+2026-12-19T10:55:53.9438596Z Prepare workflow directory
+2026-12-19T10:55:53.9697818Z Prepare all required actions
+2026-12-19T10:55:53.9733747Z Getting action download info
+2026-12-19T10:55:54.3871280Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-19T10:55:55.5032498Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-19T10:55:55.6254057Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-19T10:55:55.8611158Z Complete job name: benchmark
+2026-12-19T10:55:55.9421744Z ##[group]Run actions/checkout@v4
+2026-12-19T10:55:55.9423057Z with:
+2026-12-19T10:55:55.9424079Z   repository: x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T10:55:55.9430586Z   token: ***
+2026-12-19T10:55:55.9431349Z   ssh-strict: true
+2026-12-19T10:55:55.9432146Z   ssh-user: git
+2026-12-19T10:55:55.9433084Z   persist-credentials: true
+2026-12-19T10:55:55.9433970Z   clean: true
+2026-12-19T10:55:55.9434773Z   sparse-checkout-cone-mode: true
+2026-12-19T10:55:55.9435716Z   fetch-depth: 1
+2026-12-19T10:55:55.9436497Z   fetch-tags: false
+2026-12-19T10:55:55.9437284Z   show-progress: true
+2026-12-19T10:55:55.9438074Z   lfs: false
+2026-12-19T10:55:55.9438862Z   submodules: false
+2026-12-19T10:55:55.9439694Z   set-safe-directory: true
+2026-12-19T10:55:55.9440610Z   allow-unsafe-pr-checkout: false
+2026-12-19T10:55:55.9441688Z env:
+2026-12-19T10:55:55.9442378Z   OMP_NUM_THREADS: 1
+2026-12-19T10:55:55.9443529Z   MKL_NUM_THREADS: 1
+2026-12-19T10:55:55.9444349Z ##[endgroup]
+2026-12-19T10:55:56.0211765Z Syncing repository: x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T10:55:56.0215211Z ##[group]Getting Git version info
+2026-12-19T10:55:56.0216945Z Working directory is '/home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence'
+2026-12-19T10:55:56.0235633Z [command]/usr/bin/git version
+2026-12-19T10:55:56.0270106Z git version 2.56.1
+2026-12-19T10:55:56.0285302Z ##[endgroup]
+2026-12-19T10:55:56.0305779Z Temporarily overriding HOME='/home/runner/work/_temp/a11f3cbc-5418-4ebc-a9b8-7a533c3f90b2' before making global git config changes
+2026-12-19T10:55:56.0309289Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T10:55:56.0312572Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence
+2026-12-19T10:55:56.0755086Z Deleting the contents of '/home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence'
+2026-12-19T10:55:56.0763546Z ##[group]Initializing the repository
+2026-12-19T10:55:56.0766580Z [command]/usr/bin/git init /home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence
+2026-12-19T10:55:56.1558868Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T10:55:56.1560523Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T10:55:56.1562156Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T10:55:56.1563636Z hint: call:
+2026-12-19T10:55:56.1564360Z hint:
+2026-12-19T10:55:56.1565227Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T10:55:56.1566219Z hint:
+2026-12-19T10:55:56.1567226Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T10:55:56.1568731Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T10:55:56.1569945Z hint:
+2026-12-19T10:55:56.1570726Z hint: 	git branch -m <name>
+2026-12-19T10:55:56.1571547Z hint:
+2026-12-19T10:55:56.1572613Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T10:55:56.1583208Z Initialized empty Git repository in /home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence/.git/
+2026-12-19T10:55:56.1589967Z [command]/usr/bin/git remote add origin https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T10:55:56.1644259Z ##[endgroup]
+2026-12-19T10:55:56.1645675Z ##[group]Disabling automatic garbage collection
+2026-12-19T10:55:56.1646887Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-19T10:55:56.1665875Z ##[endgroup]
+2026-12-19T10:55:56.1667197Z ##[group]Setting up auth
+2026-12-19T10:55:56.1668934Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T10:55:56.1693784Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T10:55:56.5291381Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T10:55:56.5315981Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T10:55:56.5484889Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T10:55:56.5505721Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T10:55:56.5670516Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T10:55:56.5693400Z ##[endgroup]
+2026-12-19T10:55:56.5694841Z ##[group]Fetching the repository
+2026-12-19T10:55:56.5699677Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +366fab61d6782aadc6b7b21101aa4c68f93916dc:refs/remotes/origin/research/sirv-03b
+2026-12-19T10:56:01.4361009Z From https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T10:56:01.4362426Z  * [new ref]         366fab61d6782aadc6b7b21101aa4c68f93916dc -> origin/research/sirv-03b
+2026-12-19T10:56:01.4364802Z ##[endgroup]
+2026-12-19T10:56:01.4365438Z ##[group]Determining the checkout info
+2026-12-19T10:56:01.4366021Z ##[endgroup]
+2026-12-19T10:56:01.4370254Z [command]/usr/bin/git sparse-checkout disable
+2026-12-19T10:56:01.4417431Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T10:56:01.4445191Z ##[group]Checking out the ref
+2026-12-19T10:56:01.4448078Z [command]/usr/bin/git checkout --progress --force -B research/sirv-03b refs/remotes/origin/research/sirv-03b
+2026-12-19T10:56:02.7285853Z Updating files:  77% (3458/4488)
+2026-12-19T10:56:02.7545378Z Updating files:  78% (3501/4488)
+2026-12-19T10:56:02.7558760Z Updating files:  79% (3546/4488)
+2026-12-19T10:56:02.7602623Z Updating files:  80% (3591/4488)
+2026-12-19T10:56:02.7621091Z Updating files:  81% (3636/4488)
+2026-12-19T10:56:02.8029974Z Updating files:  82% (3681/4488)
+2026-12-19T10:56:02.8088385Z Updating files:  83% (3726/4488)
+2026-12-19T10:56:02.8097633Z Updating files:  84% (3770/4488)
+2026-12-19T10:56:02.8130400Z Updating files:  85% (3815/4488)
+2026-12-19T10:56:02.8140725Z Updating files:  86% (3860/4488)
+2026-12-19T10:56:02.8155688Z Updating files:  87% (3905/4488)
+2026-12-19T10:56:02.8174299Z Updating files:  88% (3950/4488)
+2026-12-19T10:56:02.8187194Z Updating files:  89% (3995/4488)
+2026-12-19T10:56:02.8197749Z Updating files:  90% (4040/4488)
+2026-12-19T10:56:02.8216085Z Updating files:  91% (4085/4488)
+2026-12-19T10:56:02.8230230Z Updating files:  92% (4129/4488)
+2026-12-19T10:56:02.8260503Z Updating files:  93% (4174/4488)
+2026-12-19T10:56:02.8388269Z Updating files:  94% (4219/4488)
+2026-12-19T10:56:02.8428849Z Updating files:  95% (4264/4488)
+2026-12-19T10:56:02.8456626Z Updating files:  96% (4309/4488)
+2026-12-19T10:56:02.8476832Z Updating files:  97% (4354/4488)
+2026-12-19T10:56:02.8486569Z Updating files:  98% (4399/4488)
+2026-12-19T10:56:02.8510658Z Updating files:  99% (4444/4488)
+2026-12-19T10:56:02.8511267Z Updating files: 100% (4488/4488)
+2026-12-19T10:56:02.8511786Z Updating files: 100% (4488/4488), done.
+2026-12-19T10:56:02.8552216Z Switched to a new branch 'research/sirv-03b'
+2026-12-19T10:56:02.8560210Z branch 'research/sirv-03b' set up to track 'origin/research/sirv-03b'.
+2026-12-19T10:56:02.8594953Z ##[endgroup]
+2026-12-19T10:56:02.8644264Z [command]/usr/bin/git log -1 --format=%H
+2026-12-19T10:56:02.8663104Z 366fab61d6782aadc6b7b21101aa4c68f93916dc
+2026-12-19T10:56:02.8855301Z ##[group]Run actions/setup-python@v5
+2026-12-19T10:56:02.8855623Z with:
+2026-12-19T10:56:02.8855850Z   python-version: 3.11
+2026-12-19T10:56:02.8856080Z   check-latest: false
+2026-12-19T10:56:02.8857905Z   token: ***
+2026-12-19T10:56:02.8858252Z   update-environment: true
+2026-12-19T10:56:02.8858588Z   allow-prereleases: false
+2026-12-19T10:56:02.8858839Z   freethreaded: false
+2026-12-19T10:56:02.8859057Z env:
+2026-12-19T10:56:02.8859342Z   OMP_NUM_THREADS: 1
+2026-12-19T10:56:02.8859580Z   MKL_NUM_THREADS: 1
+2026-12-19T10:56:02.8859820Z ##[endgroup]
+2026-12-19T10:56:02.9848149Z ##[group]Installed versions
+2026-12-19T10:56:03.1286659Z (node:2294) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T10:56:03.1287365Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T10:56:03.1287962Z Successfully set up CPython (3.11.18)
+2026-12-19T10:56:03.1303835Z ##[endgroup]
+2026-12-19T10:56:03.1434764Z ##[group]Run python -m pip install -e .
+2026-12-19T10:56:03.1435128Z [36;1mpython -m pip install -e .[0m
+2026-12-19T10:56:03.4630853Z shell: /usr/bin/bash -e {0}
+2026-12-19T10:56:03.4631155Z env:
+2026-12-19T10:56:03.4631453Z   OMP_NUM_THREADS: 1
+2026-12-19T10:56:03.4631725Z   MKL_NUM_THREADS: 1
+2026-12-19T10:56:03.4632021Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:56:03.4632483Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-19T10:56:03.4633109Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:56:03.4633496Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:56:03.4633857Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:56:03.4634209Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-19T10:56:03.4634538Z ##[endgroup]
+2026-12-19T10:56:07.4611934Z Obtaining file:///home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence
+2026-12-19T10:56:07.4622389Z   Installing build dependencies: started
+2026-12-19T10:56:08.7322567Z   Installing build dependencies: finished with status 'done'
+2026-12-19T10:56:08.7327109Z   Checking if build backend supports build_editable: started
+2026-12-19T10:56:09.0756080Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-19T10:56:09.0761427Z   Getting requirements to build editable: started
+2026-12-19T10:56:09.2846440Z   Getting requirements to build editable: finished with status 'done'
+2026-12-19T10:56:09.2853180Z   Preparing editable metadata (pyproject.toml): started
+2026-12-19T10:56:09.4155292Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-19T10:56:09.5837989Z Collecting numpy>=1.26 (from methodmarker==0.1.0)
+2026-12-19T10:56:09.6151895Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-19T10:56:09.6871415Z Collecting pandas>=2.0 (from methodmarker==0.1.0)
+2026-12-19T10:56:09.6948813Z   Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-19T10:56:09.7757050Z Collecting matplotlib>=3.8 (from methodmarker==0.1.0)
+2026-12-19T10:56:09.7839349Z   Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+2026-12-19T10:56:09.8817233Z Collecting scipy>=1.11 (from methodmarker==0.1.0)
+2026-12-19T10:56:09.8898903Z   Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-19T10:56:09.9295834Z Collecting statsmodels<0.15,>=0.14 (from methodmarker==0.1.0)
+2026-12-19T10:56:09.9383723Z   Downloading statsmodels-0.14.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.5 kB)
+2026-12-19T10:56:09.9903569Z Collecting scikit-learn>=1.4 (from methodmarker==0.1.0)
+2026-12-19T10:56:09.9980212Z   Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+2026-12-19T10:56:10.0135503Z Collecting pdfplumber>=0.11 (from methodmarker==0.1.0)
+2026-12-19T10:56:10.0214054Z   Downloading pdfplumber-0.11.11-py3-none-any.whl.metadata (43 kB)
+2026-12-19T10:56:10.0423427Z Collecting pytest>=8.0 (from methodmarker==0.1.0)
+2026-12-19T10:56:10.0500173Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-19T10:56:10.0665914Z Collecting sympy>=1.12 (from methodmarker==0.1.0)
+2026-12-19T10:56:10.0750135Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-19T10:56:10.1970134Z Collecting cryptography>=43 (from methodmarker==0.1.0)
+2026-12-19T10:56:10.2053649Z   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+2026-12-19T10:56:10.2230807Z Collecting patsy>=0.5.6 (from statsmodels<0.15,>=0.14->methodmarker==0.1.0)
+2026-12-19T10:56:10.2313117Z   Downloading patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+2026-12-19T10:56:10.2453628Z Collecting packaging>=21.3 (from statsmodels<0.15,>=0.14->methodmarker==0.1.0)
+2026-12-19T10:56:10.2531901Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-19T10:56:10.3136917Z Collecting cffi>=2.0.0 (from cryptography>=43->methodmarker==0.1.0)
+2026-12-19T10:56:10.3216308Z   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-19T10:56:10.3348442Z Collecting pycparser (from cffi>=2.0.0->cryptography>=43->methodmarker==0.1.0)
+2026-12-19T10:56:10.3431002Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-19T10:56:10.3818095Z Collecting contourpy>=1.0.1 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T10:56:10.3899099Z   Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+2026-12-19T10:56:10.4023915Z Collecting cycler>=0.10 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T10:56:10.4103038Z   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+2026-12-19T10:56:10.4924502Z Collecting fonttools>=4.28.2 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T10:56:10.5009210Z   Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+2026-12-19T10:56:10.5556506Z Collecting kiwisolver>=1.3.1 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T10:56:10.5636960Z   Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+2026-12-19T10:56:10.6793059Z Collecting pillow>=9 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T10:56:10.6874865Z   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-12-19T10:56:10.7078585Z Collecting pyparsing>=3 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T10:56:10.7159447Z   Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+2026-12-19T10:56:10.7290263Z Collecting python-dateutil>=2.7 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T10:56:10.7373375Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-19T10:56:10.7555908Z Collecting pdfminer.six==20260107 (from pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T10:56:10.7633251Z   Downloading pdfminer_six-20260107-py3-none-any.whl.metadata (4.3 kB)
+2026-12-19T10:56:10.8181239Z Collecting pypdfium2>=5.15.2 (from pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T10:56:10.8259352Z   Downloading pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (64 kB)
+2026-12-19T10:56:10.9034818Z Collecting charset-normalizer>=2.0.0 (from pdfminer.six==20260107->pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T10:56:10.9113463Z   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-19T10:56:10.9324819Z Collecting iniconfig>=2 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T10:56:10.9404691Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-19T10:56:10.9531696Z Collecting pluggy<2,>=1.6 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T10:56:10.9612078Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-19T10:56:10.9771640Z Collecting pygments>=2.15 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T10:56:10.9849029Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T10:56:11.0000131Z Collecting tzdata (from python-dateutil>=2.7->matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T10:56:11.0077988Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-19T10:56:11.0254326Z Collecting joblib>=1.4.0 (from scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T10:56:11.0334109Z   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-12-19T10:56:11.0587393Z Collecting narwhals>=2.0.1 (from scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T10:56:11.0667630Z   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+2026-12-19T10:56:11.1049896Z Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T10:56:11.1127486Z   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-12-19T10:56:11.1278701Z Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T10:56:11.1357008Z   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-19T10:56:11.1531479Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.12->methodmarker==0.1.0)
+2026-12-19T10:56:11.1612151Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-19T10:56:11.1754893Z Downloading statsmodels-0.14.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (10.4 MB)
+2026-12-19T10:56:11.2460972Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.4/10.4 MB 158.6 MB/s  0:00:00
+2026-12-19T10:56:11.2544215Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-19T10:56:11.3069590Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 328.3 MB/s  0:00:00
+2026-12-19T10:56:11.3147826Z Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+2026-12-19T10:56:11.3324240Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 297.0 MB/s  0:00:00
+2026-12-19T10:56:11.3400381Z Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+2026-12-19T10:56:11.3498640Z Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+2026-12-19T10:56:11.3814365Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 317.8 MB/s  0:00:00
+2026-12-19T10:56:11.3890103Z Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+2026-12-19T10:56:11.3987871Z Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+2026-12-19T10:56:11.4075073Z Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+2026-12-19T10:56:11.4311036Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 297.7 MB/s  0:00:00
+2026-12-19T10:56:11.4389277Z Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+2026-12-19T10:56:11.4449957Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 250.7 MB/s  0:00:00
+2026-12-19T10:56:11.4527186Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-19T10:56:11.4616032Z Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+2026-12-19T10:56:11.4992813Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 335.6 MB/s  0:00:00
+2026-12-19T10:56:11.5073413Z Downloading patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+2026-12-19T10:56:11.5175085Z Downloading pdfplumber-0.11.11-py3-none-any.whl (60 kB)
+2026-12-19T10:56:11.5265598Z Downloading pdfminer_six-20260107-py3-none-any.whl (6.6 MB)
+2026-12-19T10:56:11.5478161Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 319.8 MB/s  0:00:00
+2026-12-19T10:56:11.5555501Z Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-19T10:56:11.5647893Z Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2026-12-19T10:56:11.5888223Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 310.3 MB/s  0:00:00
+2026-12-19T10:56:11.5963755Z Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+2026-12-19T10:56:11.6051731Z Downloading pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.0 MB)
+2026-12-19T10:56:11.6198113Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 284.6 MB/s  0:00:00
+2026-12-19T10:56:11.6279820Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-19T10:56:11.6379051Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-19T10:56:11.6474510Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-19T10:56:11.6561087Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-19T10:56:11.6616085Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 233.8 MB/s  0:00:00
+2026-12-19T10:56:11.6693293Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-19T10:56:11.6781999Z Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+2026-12-19T10:56:11.7168798Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 243.4 MB/s  0:00:00
+2026-12-19T10:56:11.7247267Z Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-12-19T10:56:11.7343711Z Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-12-19T10:56:11.7430110Z Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+2026-12-19T10:56:11.7537540Z Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-19T10:56:11.8764650Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 289.3 MB/s  0:00:00
+2026-12-19T10:56:11.8841215Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-19T10:56:11.9052191Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 309.1 MB/s  0:00:00
+2026-12-19T10:56:11.9135099Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-19T10:56:11.9166579Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 156.1 MB/s  0:00:00
+2026-12-19T10:56:11.9245310Z Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-12-19T10:56:11.9331835Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-19T10:56:11.9418203Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-19T10:56:12.1372291Z Building wheels for collected packages: methodmarker
+2026-12-19T10:56:12.1376009Z   Building editable for methodmarker (pyproject.toml): started
+2026-12-19T10:56:12.2892767Z   Building editable for methodmarker (pyproject.toml): finished with status 'done'
+2026-12-19T10:56:12.2899135Z   /tmp/pip-build-env-u2fwl3ar/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+2026-12-19T10:56:12.2899899Z   !!
+2026-12-19T10:56:12.2900146Z   
+2026-12-19T10:56:12.2900513Z           ********************************************************************************
+2026-12-19T10:56:12.2901072Z           Please be careful with folders in your working directory with the same
+2026-12-19T10:56:12.2901651Z           name as your package as they may take precedence during imports.
+2026-12-19T10:56:12.2902136Z           ********************************************************************************
+2026-12-19T10:56:12.2902503Z   
+2026-12-19T10:56:12.2902947Z   !!
+2026-12-19T10:56:12.2903322Z     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+2026-12-19T10:56:12.2904300Z   Created wheel for methodmarker: filename=methodmarker-0.1.0-0.editable-py3-none-any.whl size=3256 sha256=7ed263be28d4066bb14c337bb870740bb0071e9f9f98a07aa1a531ebbd3dd0ce
+2026-12-19T10:56:12.2905476Z   Stored in directory: /tmp/pip-ephem-wheel-cache-rw8k_g78/wheels/85/46/e4/e4ba2fb33cad94dd481634228e960e918324d040406a736956
+2026-12-19T10:56:12.2911625Z Successfully built methodmarker
+2026-12-19T10:56:12.3760357Z Installing collected packages: mpmath, tzdata, threadpoolctl, sympy, pypdfium2, pyparsing, pygments, pycparser, pluggy, pillow, packaging, numpy, narwhals, kiwisolver, iniconfig, fonttools, cycler, cloudpickle, charset-normalizer, scipy, python-dateutil, pytest, patsy, joblib, contourpy, cffi, scikit-learn, pandas, matplotlib, cryptography, statsmodels, pdfminer.six, pdfplumber, methodmarker
+2026-12-19T10:56:28.1728623Z 
+2026-12-19T10:56:28.1742150Z Successfully installed cffi-2.1.1 charset-normalizer-3.5.3 cloudpickle-3.1.3 contourpy-1.3.3 cryptography-51.0.1 cycler-0.12.1 fonttools-4.69.1 iniconfig-2.3.1 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.11.2 methodmarker-0.1.0 mpmath-1.3.0 narwhals-2.31.0 numpy-2.4.6 packaging-26.4 pandas-3.1.2 patsy-1.0.3 pdfminer.six-20260107 pdfplumber-0.11.11 pillow-13.0.0 pluggy-1.7.0 pycparser-3.12 pygments-2.21.0 pyparsing-3.3.4 pypdfium2-5.15.2 pytest-9.2.0 python-dateutil-4.0.0 scikit-learn-1.9.1 scipy-1.17.1 statsmodels-0.14.6 sympy-1.14.0 threadpoolctl-3.8.0 tzdata-2026.6
+2026-12-19T10:56:28.2865479Z ##[group]Run set -o pipefail
+2026-12-19T10:56:28.2865816Z [36;1mset -o pipefail[0m
+2026-12-19T10:56:28.2866244Z [36;1mpython -m pip install -r requirements-moap-education.txt 2>&1 | tee dependency-install.log[0m
+2026-12-19T10:56:28.2895185Z shell: /usr/bin/bash -e {0}
+2026-12-19T10:56:28.2895467Z env:
+2026-12-19T10:56:28.2895742Z   OMP_NUM_THREADS: 1
+2026-12-19T10:56:28.2896009Z   MKL_NUM_THREADS: 1
+2026-12-19T10:56:28.2896407Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:56:28.2896818Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-19T10:56:28.2897194Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:56:28.2897566Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:56:28.2897932Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:56:28.2898362Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-19T10:56:28.2898796Z ##[endgroup]
+2026-12-19T10:56:29.0452423Z Collecting torch>=2.2 (from -r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.0759772Z   Downloading torch-2.16.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (29 kB)
+2026-12-19T10:56:29.2396237Z Collecting pykt-toolkit (from -r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:29.2496808Z   Downloading pykt_toolkit-0.0.38-py3-none-any.whl.metadata (742 bytes)
+2026-12-19T10:56:29.3319387Z Collecting EduCDM (from -r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:29.4042266Z   Downloading EduCDM-1.0.1-py3-none-any.whl.metadata (542 bytes)
+2026-12-19T10:56:29.6027776Z Collecting SQLAlchemy<3,>=2 (from -r requirements-moap-education.txt (line 5))
+2026-12-19T10:56:29.6113525Z   Downloading sqlalchemy-2.1.10-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+2026-12-19T10:56:29.6291885Z Collecting typing-extensions>=4.6.0 (from SQLAlchemy<3,>=2->-r requirements-moap-education.txt (line 5))
+2026-12-19T10:56:29.6370718Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-19T10:56:29.6595265Z Collecting filelock (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.6676616Z   Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)
+2026-12-19T10:56:29.6701899Z Requirement already satisfied: setuptools>=77.0.3 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from torch>=2.2->-r requirements-moap-education.txt (line 2)) (79.0.1)
+2026-12-19T10:56:29.6704145Z Requirement already satisfied: sympy>=1.13.3 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from torch>=2.2->-r requirements-moap-education.txt (line 2)) (1.14.0)
+2026-12-19T10:56:29.6854929Z Collecting networkx>=2.5.1 (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.6931125Z   Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+2026-12-19T10:56:29.7092319Z Collecting jinja2 (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.7165772Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-19T10:56:29.7328867Z Collecting fsspec>=0.8.5 (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.7405901Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+2026-12-19T10:56:29.7610755Z Collecting cuda-toolkit==13.2.2 (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.7685490Z   Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl.metadata (20 kB)
+2026-12-19T10:56:29.8057631Z Collecting nvidia-cublas==13.4.3.11 (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.8132129Z   Downloading nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+2026-12-19T10:56:29.8270840Z Collecting nvidia-cusolver==12.2.0.11 (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.8347202Z   Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+2026-12-19T10:56:29.8637016Z Collecting cuda-bindings<14,>=13.0.3 (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.8714135Z   Downloading cuda_bindings-13.5.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+2026-12-19T10:56:29.8865054Z Collecting nvidia-cudnn-cu13==9.28.1.4 (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.8938907Z   Downloading nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+2026-12-19T10:56:29.9063714Z Collecting nvidia-cusparselt-cu13==0.8.1.post1 (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.9137534Z   Downloading nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_x86_64.whl.metadata (12 kB)
+2026-12-19T10:56:29.9269402Z Collecting nvidia-nccl-cu13==2.32.3 (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.9358032Z   Downloading nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+2026-12-19T10:56:29.9489926Z Collecting nvidia-nvshmem-cu13==3.8.0 (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.9564056Z   Downloading nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.2 kB)
+2026-12-19T10:56:29.9744968Z Collecting triton~=3.9.0 (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:29.9820166Z   Downloading triton-3.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (978 bytes)
+2026-12-19T10:56:29.9985798Z Collecting nvidia-cuda-runtime==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:30.0064345Z   Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+2026-12-19T10:56:30.0189442Z Collecting nvidia-cufft==12.2.0.57.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:30.0265309Z   Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+2026-12-19T10:56:30.0409027Z Collecting nvidia-nvjitlink<14,>=13.2.86 (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:30.0485748Z   Downloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (968 bytes)
+2026-12-19T10:56:30.0609348Z Collecting nvidia-cufile==1.17.1.22.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:30.0686146Z   Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+2026-12-19T10:56:30.0820629Z Collecting nvidia-cuda-cupti==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:30.0897184Z   Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl.metadata (1.8 kB)
+2026-12-19T10:56:30.1029235Z Collecting nvidia-cusparse==12.7.10.12.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:30.1107147Z   Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+2026-12-19T10:56:30.1245354Z Collecting nvidia-cuda-nvrtc==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:30.1319625Z   Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+2026-12-19T10:56:30.1456244Z Collecting nvidia-nvtx==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:30.1531174Z   Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.9 kB)
+2026-12-19T10:56:30.1690589Z Collecting nvidia-cuda-cccl (from nvidia-nvshmem-cu13==3.8.0->torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:30.1768376Z   Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+2026-12-19T10:56:30.1897201Z Collecting cuda-pathfinder>=1.4.2 (from cuda-bindings<14,>=13.0.3->torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:30.1972833Z   Downloading cuda_pathfinder-1.10.1-py3-none-any.whl.metadata (2.7 kB)
+2026-12-19T10:56:30.2017068Z Requirement already satisfied: numpy>=1.17.2 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pykt-toolkit->-r requirements-moap-education.txt (line 3)) (2.4.6)
+2026-12-19T10:56:30.2018683Z Requirement already satisfied: pandas>=1.1.5 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pykt-toolkit->-r requirements-moap-education.txt (line 3)) (3.1.2)
+2026-12-19T10:56:30.2020337Z Requirement already satisfied: scikit-learn in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pykt-toolkit->-r requirements-moap-education.txt (line 3)) (1.9.1)
+2026-12-19T10:56:30.2613635Z Collecting wandb>=0.12.9 (from pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:30.2686224Z   Downloading wandb-0.32.0-py3-none-manylinux_2_28_x86_64.whl.metadata (12 kB)
+2026-12-19T10:56:30.2931356Z Collecting tqdm (from EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:30.3024228Z   Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+2026-12-19T10:56:30.3864508Z Collecting longling>=1.3.33 (from EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:30.4666008Z   Downloading longling-1.4.3-py3-none-any.whl.metadata (5.0 kB)
+2026-12-19T10:56:30.5432535Z   Downloading longling-1.3.36-py3-none-any.whl.metadata (5.6 kB)
+2026-12-19T10:56:30.6224943Z Collecting PyBaize>=0.0.7 (from EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:30.6925833Z   Downloading PyBaize-0.0.7-py3-none-any.whl.metadata (1.2 kB)
+2026-12-19T10:56:30.7066531Z Collecting fire (from EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:30.7140861Z   Downloading fire-0.7.1-py3-none-any.whl.metadata (5.8 kB)
+2026-12-19T10:56:30.7172170Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from longling>=1.3.33->EduCDM->-r requirements-moap-education.txt (line 4)) (26.3.1)
+2026-12-19T10:56:30.7440155Z Collecting PyYAML>=5.1 (from longling>=1.3.33->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:30.7518341Z   Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-19T10:56:30.7637992Z Collecting toml (from longling>=1.3.33->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:30.7713896Z   Downloading toml-0.10.2-py2.py3-none-any.whl.metadata (7.1 kB)
+2026-12-19T10:56:30.7881465Z Collecting multiprocess (from longling>=1.3.33->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:30.7961700Z   Downloading multiprocess-0.70.19-py311-none-any.whl.metadata (7.5 kB)
+2026-12-19T10:56:30.8009304Z Requirement already satisfied: python-dateutil>=2.9.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas>=1.1.5->pykt-toolkit->-r requirements-moap-education.txt (line 3)) (4.0.0)
+2026-12-19T10:56:30.8842842Z Collecting nni>=1.8 (from PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:30.8957056Z   Downloading nni-3.0-py3-none-manylinux1_x86_64.whl.metadata (19 kB)
+2026-12-19T10:56:30.9004128Z Requirement already satisfied: scipy in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from longling[ml]>=1.3.35->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4)) (1.17.1)
+2026-12-19T10:56:30.9135823Z Collecting astor (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:30.9212348Z   Downloading astor-0.8.1-py2.py3-none-any.whl.metadata (4.2 kB)
+2026-12-19T10:56:30.9231881Z Requirement already satisfied: cloudpickle in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4)) (3.1.3)
+2026-12-19T10:56:30.9348530Z Collecting colorama (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:30.9424532Z   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+2026-12-19T10:56:30.9460243Z Collecting filelock (from torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:30.9546127Z   Downloading filelock-3.11.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T10:56:30.9699028Z Collecting json-tricks>=3.15.5 (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:30.9847798Z   Downloading json_tricks-3.20.0-py2.py3-none-any.whl.metadata (16 kB)
+2026-12-19T10:56:30.9999354Z Collecting nvidia-ml-py (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:31.0076104Z   Downloading nvidia_ml_py-13.620.70-py3-none-any.whl.metadata (9.7 kB)
+2026-12-19T10:56:31.0096349Z Requirement already satisfied: packaging in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4)) (26.4)
+2026-12-19T10:56:31.0216047Z Collecting prettytable (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:31.0290071Z   Downloading prettytable-3.19.0-py3-none-any.whl.metadata (37 kB)
+2026-12-19T10:56:31.0712368Z Collecting psutil (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:31.0786644Z   Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+2026-12-19T10:56:31.1568354Z Collecting PythonWebHDFS (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:31.1658438Z   Downloading PythonWebHDFS-0.2.3-py3-none-any.whl.metadata (717 bytes)
+2026-12-19T10:56:31.1847779Z Collecting requests (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:31.1922941Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-19T10:56:31.2077852Z Collecting responses (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:31.2155519Z   Downloading responses-0.26.3-py3-none-any.whl.metadata (48 kB)
+2026-12-19T10:56:31.2304371Z Collecting schema (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:31.2394550Z   Downloading schema-0.7.8-py2.py3-none-any.whl.metadata (34 kB)
+2026-12-19T10:56:31.2564614Z Collecting typeguard<4.1.3,>=3.0.0 (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:31.2644058Z   Downloading typeguard-4.1.2-py3-none-any.whl.metadata (3.7 kB)
+2026-12-19T10:56:31.3604610Z Collecting websockets>=10.1 (from nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:31.3680243Z   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-12-19T10:56:31.3722890Z Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from python-dateutil>=2.9.0->pandas>=1.1.5->pykt-toolkit->-r requirements-moap-education.txt (line 3)) (2026.6)
+2026-12-19T10:56:31.3735373Z Requirement already satisfied: joblib>=1.4.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn->pykt-toolkit->-r requirements-moap-education.txt (line 3)) (1.6.0)
+2026-12-19T10:56:31.3736968Z Requirement already satisfied: narwhals>=2.0.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn->pykt-toolkit->-r requirements-moap-education.txt (line 3)) (2.31.0)
+2026-12-19T10:56:31.3738590Z Requirement already satisfied: threadpoolctl>=3.5.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from scikit-learn->pykt-toolkit->-r requirements-moap-education.txt (line 3)) (3.8.0)
+2026-12-19T10:56:31.3826423Z Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from sympy>=1.13.3->torch>=2.2->-r requirements-moap-education.txt (line 2)) (1.3.0)
+2026-12-19T10:56:31.3974826Z Collecting click>=8.2.0 (from wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.4052087Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-19T10:56:31.4189699Z Collecting cwevals==0.0.1b3 (from wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.4266741Z   Downloading cwevals-0.0.1b3-py3-none-any.whl.metadata (13 kB)
+2026-12-19T10:56:31.4423309Z Collecting opentelemetry-api>=1.43.0 (from wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.4503839Z   Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+2026-12-19T10:56:31.4630213Z Collecting opentelemetry-exporter-otlp-proto-common>=1.43.0 (from wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.4710208Z   Downloading opentelemetry_exporter_otlp_proto_common-1.46.2-py3-none-any.whl.metadata (1.9 kB)
+2026-12-19T10:56:31.4859144Z Collecting opentelemetry-sdk>=1.43.0 (from wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.4936564Z   Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl.metadata (1.7 kB)
+2026-12-19T10:56:31.5113961Z Collecting platformdirs (from wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.5192871Z   Downloading platformdirs-4.16.0-py3-none-any.whl.metadata (5.7 kB)
+2026-12-19T10:56:31.6036641Z Collecting protobuf!=5.28.0,!=5.29.0,<8,>=5 (from wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.6116853Z   Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+2026-12-19T10:56:31.6707807Z Collecting pydantic<3,>=2.6 (from wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.6789671Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-19T10:56:31.8274466Z Collecting xxhash>=3.0.0 (from wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.8360070Z   Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+2026-12-19T10:56:31.8528160Z Collecting anyio<5,>=3.5.0 (from cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.8606674Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-19T10:56:31.8732461Z Collecting distro<2,>=1.7.0 (from cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.8809461Z   Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-19T10:56:31.8958020Z Collecting httpx<1,>=0.23.0 (from cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.9038105Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-19T10:56:31.9177113Z Collecting sniffio (from cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.9253875Z   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+2026-12-19T10:56:31.9397077Z Collecting idna>=2.8 (from anyio<5,>=3.5.0->cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.9474927Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-19T10:56:31.9653881Z Collecting certifi (from httpx<1,>=0.23.0->cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.9730742Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T10:56:31.9864941Z Collecting httpcore==1.* (from httpx<1,>=0.23.0->cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:31.9944337Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-19T10:56:32.0075255Z Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.23.0->cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:32.0152529Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-19T10:56:32.0284284Z Collecting annotated-types>=0.6.0 (from pydantic<3,>=2.6->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:32.0359790Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-19T10:56:32.4701253Z Collecting pydantic-core==2.50.5 (from pydantic<3,>=2.6->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:32.4780172Z   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-19T10:56:32.4902235Z Collecting typing-inspection>=0.4.4 (from pydantic<3,>=2.6->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:32.4981856Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-19T10:56:32.5014786Z Requirement already satisfied: charset_normalizer<4,>=2 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from requests->nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4)) (3.5.3)
+2026-12-19T10:56:32.5171003Z Collecting urllib3<3,>=1.26 (from requests->nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:32.5250528Z   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+2026-12-19T10:56:32.5466839Z Collecting opentelemetry-proto==1.46.2 (from opentelemetry-exporter-otlp-proto-common>=1.43.0->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:32.5543808Z   Downloading opentelemetry_proto-1.46.2-py3-none-any.whl.metadata (2.4 kB)
+2026-12-19T10:56:32.5709268Z Collecting opentelemetry-semantic-conventions==0.67b2 (from opentelemetry-sdk>=1.43.0->wandb>=0.12.9->pykt-toolkit->-r requirements-moap-education.txt (line 3))
+2026-12-19T10:56:32.5783060Z   Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T10:56:32.5951476Z Collecting termcolor (from fire->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:32.6028015Z   Downloading termcolor-3.4.0-py3-none-any.whl.metadata (8.1 kB)
+2026-12-19T10:56:32.6385122Z Collecting MarkupSafe>=2.0 (from jinja2->torch>=2.2->-r requirements-moap-education.txt (line 2))
+2026-12-19T10:56:32.6465396Z   Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-19T10:56:32.6594215Z Collecting dill>=0.4.1 (from multiprocess->longling>=1.3.33->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:32.6670994Z   Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+2026-12-19T10:56:32.6888943Z Collecting wcwidth>=0.3.5 (from prettytable->nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:32.6966785Z   Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)
+2026-12-19T10:56:32.7578809Z Collecting simplejson (from PythonWebHDFS->nni>=1.8->PyBaize>=0.0.7->EduCDM->-r requirements-moap-education.txt (line 4))
+2026-12-19T10:56:32.7655177Z   Downloading simplejson-4.3.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.8 kB)
+2026-12-19T10:56:32.7833958Z Downloading sqlalchemy-2.1.10-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.7 MB)
+2026-12-19T10:56:32.8231087Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 148.9 MB/s  0:00:00
+2026-12-19T10:56:32.8311520Z Downloading torch-2.16.0-cp311-cp311-manylinux_2_28_x86_64.whl (547.1 MB)
+2026-12-19T10:56:37.8680246Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 547.1/547.1 MB 62.1 MB/s  0:00:05
+2026-12-19T10:56:37.8768151Z Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl (2.6 kB)
+2026-12-19T10:56:37.8862000Z Downloading nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_x86_64.whl (404.9 MB)
+2026-12-19T10:56:42.3452372Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 404.9/404.9 MB 64.7 MB/s  0:00:04
+2026-12-19T10:56:42.3536335Z Downloading nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_x86_64.whl (516.8 MB)
+2026-12-19T10:56:47.8394488Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 516.8/516.8 MB 54.4 MB/s  0:00:05
+2026-12-19T10:56:47.8505464Z Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl (227.9 MB)
+2026-12-19T10:56:48.9009564Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 227.9/227.9 MB 217.2 MB/s  0:00:01
+2026-12-19T10:56:48.9089502Z Downloading nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_x86_64.whl (170.1 MB)
+2026-12-19T10:56:49.6283449Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.1/170.1 MB 237.2 MB/s  0:00:00
+2026-12-19T10:56:49.6370180Z Downloading nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_x86_64.whl (305.1 MB)
+2026-12-19T10:56:52.8533947Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 305.1/305.1 MB 85.1 MB/s  0:00:03
+2026-12-19T10:56:52.8619451Z Downloading nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (182.1 MB)
+2026-12-19T10:56:54.1499283Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 182.1/182.1 MB 141.5 MB/s  0:00:01
+2026-12-19T10:56:54.1601776Z Downloading cuda_bindings-13.5.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (8.4 MB)
+2026-12-19T10:56:54.1908890Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 280.5 MB/s  0:00:00
+2026-12-19T10:56:54.1986628Z Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl (12.0 MB)
+2026-12-19T10:56:54.2629086Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 189.7 MB/s  0:00:00
+2026-12-19T10:56:54.2710042Z Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.0 MB)
+2026-12-19T10:56:54.4759282Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.0/47.0 MB 231.5 MB/s  0:00:00
+2026-12-19T10:56:54.4839007Z Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-19T10:56:54.4970848Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 270.6 MB/s  0:00:00
+2026-12-19T10:56:54.5047420Z Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218.3 MB)
+2026-12-19T10:56:56.6088689Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.3/218.3 MB 103.7 MB/s  0:00:02
+2026-12-19T10:56:56.6169582Z Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl (1.4 MB)
+2026-12-19T10:56:56.6266584Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 163.8 MB/s  0:00:00
+2026-12-19T10:56:56.6343296Z Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (151.0 MB)
+2026-12-19T10:56:57.9527701Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 151.0/151.0 MB 114.6 MB/s  0:00:01
+2026-12-19T10:56:57.9615126Z Downloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.3 MB)
+2026-12-19T10:56:58.7666624Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.3/47.3 MB 58.7 MB/s  0:00:00
+2026-12-19T10:56:58.7750991Z Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (153 kB)
+2026-12-19T10:56:58.8848940Z Downloading triton-3.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (285.8 MB)
+2026-12-19T10:57:02.2976003Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 285.8/285.8 MB 78.7 MB/s  0:00:03
+2026-12-19T10:57:02.3067643Z Downloading pykt_toolkit-0.0.38-py3-none-any.whl (114 kB)
+2026-12-19T10:57:02.3793479Z Downloading EduCDM-1.0.1-py3-none-any.whl (64 kB)
+2026-12-19T10:57:02.4523646Z Downloading longling-1.3.36-py3-none-any.whl (206 kB)
+2026-12-19T10:57:02.4619756Z Downloading cuda_pathfinder-1.10.1-py3-none-any.whl (65 kB)
+2026-12-19T10:57:02.4710918Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+2026-12-19T10:57:02.4801351Z Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+2026-12-19T10:57:02.4983783Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 112.2 MB/s  0:00:00
+2026-12-19T10:57:02.5736349Z Downloading PyBaize-0.0.7-py3-none-any.whl (29 kB)
+2026-12-19T10:57:02.5840353Z Downloading nni-3.0-py3-none-manylinux1_x86_64.whl (61.4 MB)
+2026-12-19T10:57:03.4894285Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.4/61.4 MB 67.8 MB/s  0:00:00
+2026-12-19T10:57:03.4980147Z Downloading filelock-3.11.0-py3-none-any.whl (10.0 kB)
+2026-12-19T10:57:03.5082464Z Downloading typeguard-4.1.2-py3-none-any.whl (33 kB)
+2026-12-19T10:57:03.5180489Z Downloading json_tricks-3.20.0-py2.py3-none-any.whl (27 kB)
+2026-12-19T10:57:03.5268249Z Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+2026-12-19T10:57:03.5338612Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.8/828.8 kB 113.6 MB/s  0:00:00
+2026-12-19T10:57:03.5414097Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-19T10:57:03.5524234Z Downloading wandb-0.32.0-py3-none-manylinux_2_28_x86_64.whl (21.5 MB)
+2026-12-19T10:57:03.7183642Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.5/21.5 MB 129.2 MB/s  0:00:00
+2026-12-19T10:57:03.7261605Z Downloading cwevals-0.0.1b3-py3-none-any.whl (261 kB)
+2026-12-19T10:57:03.7362901Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-19T10:57:03.7453818Z Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+2026-12-19T10:57:03.7547403Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-19T10:57:03.7635482Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-19T10:57:03.7723219Z Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+2026-12-19T10:57:03.7824105Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-19T10:57:03.7943810Z Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-19T10:57:03.8130341Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 119.6 MB/s  0:00:00
+2026-12-19T10:57:03.8206502Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-19T10:57:03.8292901Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-19T10:57:03.8383352Z Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+2026-12-19T10:57:03.8471030Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-19T10:57:03.8555620Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-19T10:57:03.8644705Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-19T10:57:03.8738645Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-19T10:57:03.8827861Z Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+2026-12-19T10:57:03.8913985Z Downloading opentelemetry_exporter_otlp_proto_common-1.46.2-py3-none-any.whl (15 kB)
+2026-12-19T10:57:03.9001929Z Downloading opentelemetry_proto-1.46.2-py3-none-any.whl (72 kB)
+2026-12-19T10:57:03.9091366Z Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl (143 kB)
+2026-12-19T10:57:03.9184057Z Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl (223 kB)
+2026-12-19T10:57:03.9280377Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-19T10:57:03.9365448Z Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-12-19T10:57:03.9457800Z Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (471 kB)
+2026-12-19T10:57:03.9568907Z Downloading astor-0.8.1-py2.py3-none-any.whl (27 kB)
+2026-12-19T10:57:03.9657030Z Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+2026-12-19T10:57:03.9744585Z Downloading fire-0.7.1-py3-none-any.whl (115 kB)
+2026-12-19T10:57:03.9832300Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-19T10:57:03.9924479Z Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-19T10:57:04.0009946Z Downloading multiprocess-0.70.19-py311-none-any.whl (144 kB)
+2026-12-19T10:57:04.0104877Z Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+2026-12-19T10:57:04.0199511Z Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.1 MB)
+2026-12-19T10:57:04.0522182Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 128.1 MB/s  0:00:00
+2026-12-19T10:57:04.0597400Z Downloading nvidia_ml_py-13.620.70-py3-none-any.whl (58 kB)
+2026-12-19T10:57:04.0682211Z Downloading platformdirs-4.16.0-py3-none-any.whl (95 kB)
+2026-12-19T10:57:04.0767718Z Downloading prettytable-3.19.0-py3-none-any.whl (37 kB)
+2026-12-19T10:57:04.0852275Z Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)
+2026-12-19T10:57:04.0918355Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 827.3/827.3 kB 128.7 MB/s  0:00:00
+2026-12-19T10:57:04.0993986Z Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+2026-12-19T10:57:04.1097266Z Downloading PythonWebHDFS-0.2.3-py3-none-any.whl (10 kB)
+2026-12-19T10:57:04.1183916Z Downloading responses-0.26.3-py3-none-any.whl (36 kB)
+2026-12-19T10:57:04.1270770Z Downloading schema-0.7.8-py2.py3-none-any.whl (19 kB)
+2026-12-19T10:57:04.1355710Z Downloading simplejson-4.3.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (205 kB)
+2026-12-19T10:57:04.1451956Z Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+2026-12-19T10:57:04.1539483Z Downloading termcolor-3.4.0-py3-none-any.whl (11 kB)
+2026-12-19T10:57:04.1624476Z Downloading toml-0.10.2-py2.py3-none-any.whl (16 kB)
+2026-12-19T10:57:04.1713138Z Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+2026-12-19T10:57:06.6311698Z Installing collected packages: schema, nvidia-nvjitlink, nvidia-ml-py, nvidia-cusparselt-cu13, json-tricks, cuda-toolkit, xxhash, websockets, wcwidth, urllib3, typing-extensions, triton, tqdm, toml, termcolor, sniffio, simplejson, PyYAML, psutil, protobuf, platformdirs, nvidia-nvtx, nvidia-nccl-cu13, nvidia-cusparse, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, networkx, MarkupSafe, idna, h11, fsspec, filelock, distro, dill, cuda-pathfinder, colorama, click, certifi, astor, annotated-types, typing-inspection, typeguard, SQLAlchemy, requests, pydantic-core, prettytable, opentelemetry-proto, opentelemetry-api, nvidia-nvshmem-cu13, nvidia-cublas, multiprocess, jinja2, httpcore, fire, cuda-bindings, anyio, responses, PythonWebHDFS, pydantic, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, nvidia-cusolver, nvidia-cudnn-cu13, longling, httpx, torch, opentelemetry-sdk, nni, cwevals, wandb, PyBaize, pykt-toolkit, EduCDM
+2026-12-19T10:57:34.9743180Z 
+2026-12-19T10:57:34.9771552Z Successfully installed EduCDM-1.0.1 MarkupSafe-3.0.4 PyBaize-0.0.7 PyYAML-6.0.5 PythonWebHDFS-0.2.3 SQLAlchemy-2.1.10 annotated-types-0.8.0 anyio-4.16.0 astor-0.8.1 certifi-2026.11.20 click-8.5.1 colorama-0.4.6 cuda-bindings-13.5.1 cuda-pathfinder-1.10.1 cuda-toolkit-13.2.2 cwevals-0.0.1b3 dill-0.4.1 distro-1.9.0 filelock-3.11.0 fire-0.7.1 fsspec-2026.9.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 jinja2-3.1.6 json-tricks-3.20.0 longling-1.3.36 multiprocess-0.70.19 networkx-3.6.1 nni-3.0 nvidia-cublas-13.4.3.11 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.28.1.4 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1.post1 nvidia-ml-py-13.620.70 nvidia-nccl-cu13-2.32.3 nvidia-nvjitlink-13.5.79 nvidia-nvshmem-cu13-3.8.0 nvidia-nvtx-13.2.86 opentelemetry-api-1.46.2 opentelemetry-exporter-otlp-proto-common-1.46.2 opentelemetry-proto-1.46.2 opentelemetry-sdk-1.46.2 opentelemetry-semantic-conventions-0.67b2 platformdirs-4.16.0 prettytable-3.19.0 protobuf-7.37.1 psutil-7.2.2 pydantic-2.14.4 pydantic-core-2.50.5 pykt-toolkit-0.0.38 requests-2.34.2 responses-0.26.3 schema-0.7.8 simplejson-4.3.0 sniffio-1.3.1 termcolor-3.4.0 toml-0.10.2 torch-2.16.0 tqdm-4.70.2 triton-3.9.0 typeguard-4.1.2 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.1 wandb-0.32.0 wcwidth-0.9.6 websockets-17.4 xxhash-4.1.0
+2026-12-19T10:57:35.2435695Z ##[group]Run python -m scripts.run_moap_matched phase-a.json
+2026-12-19T10:57:35.2436179Z [36;1mpython -m scripts.run_moap_matched phase-a.json[0m
+2026-12-19T10:57:35.2532094Z shell: /usr/bin/bash -e {0}
+2026-12-19T10:57:35.2532397Z env:
+2026-12-19T10:57:35.2532626Z   OMP_NUM_THREADS: 1
+2026-12-19T10:57:35.2533029Z   MKL_NUM_THREADS: 1
+2026-12-19T10:57:35.2533314Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:57:35.2533707Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-19T10:57:35.2534130Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:57:35.2534483Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:57:35.2534840Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:57:35.2535191Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-19T10:57:35.2535497Z ##[endgroup]
+2026-12-19T10:57:39.8243352Z {
+2026-12-19T10:57:39.8244414Z   "seed": 42,
+2026-12-19T10:57:39.8244753Z   "origin": "synthetic",
+2026-12-19T10:57:39.8245162Z   "cutoff": "2026-01-09T00:00:00Z",
+2026-12-19T10:57:39.8245474Z   "epochs": 10,
+2026-12-19T10:57:39.8245758Z   "versions": {
+2026-12-19T10:57:39.8246061Z     "torch": "2.16.0",
+2026-12-19T10:57:39.8246380Z     "pykt-toolkit": "0.0.38",
+2026-12-19T10:57:39.8246944Z     "EduCDM": "1.0.1",
+2026-12-19T10:57:39.8247174Z     "numpy": "2.4.6",
+2026-12-19T10:57:39.8247419Z     "pandas": "3.1.2",
+2026-12-19T10:57:39.8247680Z     "scikit-learn": "1.9.1"
+2026-12-19T10:57:39.8247907Z   },
+2026-12-19T10:57:39.8248136Z   "train_n": 640,
+2026-12-19T10:57:39.8248357Z   "test_n": 80,
+2026-12-19T10:57:39.8248587Z   "excluded_future_n": 240,
+2026-12-19T10:57:39.8248849Z   "models": {
+2026-12-19T10:57:39.8249081Z     "constant": {
+2026-12-19T10:57:39.8249331Z       "brier": 0.23033447265625,
+2026-12-19T10:57:39.8249583Z       "log_loss": 0.6535868559439002
+2026-12-19T10:57:39.8249835Z     },
+2026-12-19T10:57:39.8250066Z     "logistic": {
+2026-12-19T10:57:39.8250297Z       "brier": 0.20534934791031087,
+2026-12-19T10:57:39.8250580Z       "log_loss": 0.6012284852306273
+2026-12-19T10:57:39.8250819Z     },
+2026-12-19T10:57:39.8251011Z     "dkt": {
+2026-12-19T10:57:39.8251303Z       "brier": 0.21933349377978825,
+2026-12-19T10:57:39.8251563Z       "log_loss": 0.638876992981016
+2026-12-19T10:57:39.8251808Z     },
+2026-12-19T10:57:39.8252006Z     "irt": {
+2026-12-19T10:57:39.8252216Z       "brier": 0.2280379176022894,
+2026-12-19T10:57:39.8252502Z       "log_loss": 0.7125928886298937
+2026-12-19T10:57:39.8252929Z     }
+2026-12-19T10:57:39.8253148Z   },
+2026-12-19T10:57:39.8253384Z   "population_claim_authorized": false,
+2026-12-19T10:57:39.8253666Z   "mastery_decision_authorized": false,
+2026-12-19T10:57:39.8253990Z   "status": "completed"
+2026-12-19T10:57:39.8254221Z }
+2026-12-19T10:57:40.3999819Z ##[group]Run set -o pipefail
+2026-12-19T10:57:40.4000254Z [36;1mset -o pipefail[0m
+2026-12-19T10:57:40.4000708Z [36;1mpython -m pytest -q tests/test_moap_matched.py 2>&1 | tee phase-a-tests.log[0m
+2026-12-19T10:57:40.4040145Z shell: /usr/bin/bash -e {0}
+2026-12-19T10:57:40.4040659Z env:
+2026-12-19T10:57:40.4040990Z   OMP_NUM_THREADS: 1
+2026-12-19T10:57:40.4041295Z   MKL_NUM_THREADS: 1
+2026-12-19T10:57:40.4041729Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:57:40.4042351Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-19T10:57:40.4043131Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:57:40.4043643Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:57:40.4044120Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:57:40.4044587Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-19T10:57:40.4044993Z ##[endgroup]
+2026-12-19T10:57:41.4713949Z .                                                                        [100%]
+2026-12-19T10:57:41.4714487Z 1 passed in 0.68s
+2026-12-19T10:57:41.6045561Z ##[group]Run actions/upload-artifact@v4
+2026-12-19T10:57:41.6046003Z with:
+2026-12-19T10:57:41.6046316Z   name: phase-a-evidence
+2026-12-19T10:57:41.6046768Z   path: phase-a.json
+dependency-install.log
+phase-a-tests.log
+
+2026-12-19T10:57:41.6047274Z   if-no-files-found: warn
+2026-12-19T10:57:41.6047618Z   compression-level: 6
+2026-12-19T10:57:41.6047982Z   overwrite: false
+2026-12-19T10:57:41.6048294Z   include-hidden-files: false
+2026-12-19T10:57:41.6048669Z env:
+2026-12-19T10:57:41.6048937Z   OMP_NUM_THREADS: 1
+2026-12-19T10:57:41.6049228Z   MKL_NUM_THREADS: 1
+2026-12-19T10:57:41.6049607Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:57:41.6050115Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-19T10:57:41.6050624Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:57:41.6051134Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:57:41.6051713Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T10:57:41.6052243Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-19T10:57:41.6052869Z ##[endgroup]
+2026-12-19T10:57:41.8018426Z (node:2435) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T10:57:41.8019183Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T10:57:41.8086049Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-19T10:57:41.8095238Z The least common ancestor is /home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence. This will be the root directory of the artifact
+2026-12-19T10:57:41.8096054Z With the provided path, there will be 3 files uploaded
+2026-12-19T10:57:41.8096585Z Artifact name is valid!
+2026-12-19T10:57:41.8096879Z Root directory input is valid!
+2026-12-19T10:57:42.2021905Z Beginning upload of artifact content to blob storage
+2026-12-19T10:57:42.2202243Z (node:2435) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-19T10:57:42.5861909Z Uploaded bytes 5045
+2026-12-19T10:57:42.6768685Z Finished uploading artifact content to blob storage!
+2026-12-19T10:57:42.6769432Z SHA256 digest of uploaded artifact zip is 46a68cc1fc76a4a4a78baada8b3e418ec467de8805ea9a2673c50df0291ea8da
+2026-12-19T10:57:42.6770033Z Finalizing artifact upload
+2026-12-19T10:57:43.0363674Z Artifact phase-a-evidence.zip successfully finalized. Artifact ID 17305663528
+2026-12-19T10:57:43.0364294Z Artifact phase-a-evidence has been successfully uploaded! Final size is 5045 bytes. Artifact ID is 17305663528
+2026-12-19T10:57:43.0368671Z Artifact download URL: https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence/actions/runs/50478301872/artifacts/17305663528
+2026-12-19T10:57:43.0527482Z Post job cleanup.
+2026-12-19T10:57:43.1432388Z (node:2447) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T10:57:43.1433094Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T10:57:43.1535177Z Post job cleanup.
+2026-12-19T10:57:43.2224695Z [command]/usr/bin/git version
+2026-12-19T10:57:43.2261238Z git version 2.56.1
+2026-12-19T10:57:43.2287465Z Temporarily overriding HOME='/home/runner/work/_temp/5a7039b9-badf-4de0-8def-b2efb0bb6f1f' before making global git config changes
+2026-12-19T10:57:43.2288388Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T10:57:43.2292999Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence
+2026-12-19T10:57:43.2328711Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T10:57:43.2355071Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T10:57:43.2585637Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T10:57:43.2600937Z http.https://github.com/.extraheader
+2026-12-19T10:57:43.2611999Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T10:57:43.2635724Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T10:57:43.2853283Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T10:57:43.2854727Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T10:57:43.3157345Z Cleaning up orphan processes
+2026-12-19T10:57:43.3440997Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
