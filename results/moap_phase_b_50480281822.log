@@ -1,0 +1,1148 @@
+﻿2026-12-19T11:12:34.7244505Z Current runner version: '2.338.2'
+2026-12-19T11:12:34.7265523Z ##[group]Runner Image Provisioner
+2026-12-19T11:12:34.7266255Z Hosted Compute Agent
+2026-12-19T11:12:34.7266875Z Version: 20261207.648
+2026-12-19T11:12:34.7267443Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-19T11:12:34.7268056Z Build Date: 2026-12-07T12:11:09Z
+2026-12-19T11:12:34.7268677Z Worker ID: {7ccdbc71-ab0b-42ca-9356-dfc0010d7094}
+2026-12-19T11:12:34.7269283Z Region: westcentralus
+2026-12-19T11:12:34.7269777Z Cloud: Azure
+2026-12-19T11:12:34.7270282Z ##[endgroup]
+2026-12-19T11:12:34.7271358Z ##[group]Operating System
+2026-12-19T11:12:34.7271923Z Ubuntu
+2026-12-19T11:12:34.7272376Z 26.04.1
+2026-12-19T11:12:34.7272869Z LTS
+2026-12-19T11:12:34.7273368Z ##[endgroup]
+2026-12-19T11:12:34.7273833Z ##[group]Runner Image
+2026-12-19T11:12:34.7274375Z Image: ubuntu-26.04
+2026-12-19T11:12:34.7274867Z Version: 20261214.36.1
+2026-12-19T11:12:34.7276251Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-19T11:12:34.7277495Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-19T11:12:34.7278305Z ##[endgroup]
+2026-12-19T11:12:34.7279276Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T11:12:34.7281253Z Contents: read
+2026-12-19T11:12:34.7281762Z Metadata: read
+2026-12-19T11:12:34.7282229Z ##[endgroup]
+2026-12-19T11:12:34.7284031Z Secret source: Actions
+2026-12-19T11:12:34.7284838Z Cache mode: write
+2026-12-19T11:12:34.7285626Z Prepare workflow directory
+2026-12-19T11:12:34.7635546Z Prepare all required actions
+2026-12-19T11:12:34.7674135Z Getting action download info
+2026-12-19T11:12:35.1528366Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-19T11:12:35.3423636Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-19T11:12:35.5025876Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-19T11:12:35.6882948Z Complete job name: benchmark
+2026-12-19T11:12:35.7576035Z ##[group]Run actions/checkout@v4
+2026-12-19T11:12:35.7577152Z with:
+2026-12-19T11:12:35.7577666Z   repository: x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T11:12:35.7581127Z   token: ***
+2026-12-19T11:12:35.7581523Z   ssh-strict: true
+2026-12-19T11:12:35.7581917Z   ssh-user: git
+2026-12-19T11:12:35.7582316Z   persist-credentials: true
+2026-12-19T11:12:35.7582744Z   clean: true
+2026-12-19T11:12:35.7583136Z   sparse-checkout-cone-mode: true
+2026-12-19T11:12:35.7583590Z   fetch-depth: 1
+2026-12-19T11:12:35.7583973Z   fetch-tags: false
+2026-12-19T11:12:35.7584383Z   show-progress: true
+2026-12-19T11:12:35.7584777Z   lfs: false
+2026-12-19T11:12:35.7585136Z   submodules: false
+2026-12-19T11:12:35.7585661Z   set-safe-directory: true
+2026-12-19T11:12:35.7586125Z   allow-unsafe-pr-checkout: false
+2026-12-19T11:12:35.7586942Z env:
+2026-12-19T11:12:35.7587304Z   OMP_NUM_THREADS: 1
+2026-12-19T11:12:35.7587718Z   MKL_NUM_THREADS: 1
+2026-12-19T11:12:35.7588115Z ##[endgroup]
+2026-12-19T11:12:35.8398303Z Syncing repository: x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T11:12:35.8400513Z ##[group]Getting Git version info
+2026-12-19T11:12:35.8401501Z Working directory is '/home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence'
+2026-12-19T11:12:35.8402751Z [command]/usr/bin/git version
+2026-12-19T11:12:35.8420594Z git version 2.56.1
+2026-12-19T11:12:35.8437082Z ##[endgroup]
+2026-12-19T11:12:35.8449519Z Temporarily overriding HOME='/home/runner/work/_temp/2da50579-5b22-433a-b810-78795790b5d8' before making global git config changes
+2026-12-19T11:12:35.8451546Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T11:12:35.8454362Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence
+2026-12-19T11:12:35.8507321Z Deleting the contents of '/home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence'
+2026-12-19T11:12:35.8513181Z ##[group]Initializing the repository
+2026-12-19T11:12:35.8517174Z [command]/usr/bin/git init /home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence
+2026-12-19T11:12:35.8598395Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T11:12:35.8599986Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T11:12:35.8600853Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T11:12:35.8601599Z hint: call:
+2026-12-19T11:12:35.8602262Z hint:
+2026-12-19T11:12:35.8603053Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T11:12:35.8603967Z hint:
+2026-12-19T11:12:35.8604932Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T11:12:35.8606847Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T11:12:35.8608266Z hint:
+2026-12-19T11:12:35.8608917Z hint: 	git branch -m <name>
+2026-12-19T11:12:35.8609662Z hint:
+2026-12-19T11:12:35.8610597Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T11:12:35.8619726Z Initialized empty Git repository in /home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence/.git/
+2026-12-19T11:12:35.8629384Z [command]/usr/bin/git remote add origin https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T11:12:35.8681630Z ##[endgroup]
+2026-12-19T11:12:35.8687467Z ##[group]Disabling automatic garbage collection
+2026-12-19T11:12:35.8688102Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-19T11:12:35.8723422Z ##[endgroup]
+2026-12-19T11:12:35.8725494Z ##[group]Setting up auth
+2026-12-19T11:12:35.8727045Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T11:12:35.8790231Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T11:12:35.9144659Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T11:12:35.9171559Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T11:12:35.9403627Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T11:12:35.9433144Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T11:12:35.9664941Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T11:12:35.9699419Z ##[endgroup]
+2026-12-19T11:12:35.9706379Z ##[group]Fetching the repository
+2026-12-19T11:12:35.9707903Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f39931c9f6cc4a8a65f5f73e50f115561d0a61ab:refs/remotes/origin/research/sirv-03b
+2026-12-19T11:12:42.2808469Z From https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T11:12:42.2809133Z  * [new ref]         f39931c9f6cc4a8a65f5f73e50f115561d0a61ab -> origin/research/sirv-03b
+2026-12-19T11:12:42.2812186Z ##[endgroup]
+2026-12-19T11:12:42.2812581Z ##[group]Determining the checkout info
+2026-12-19T11:12:42.2814542Z ##[endgroup]
+2026-12-19T11:12:42.2820230Z [command]/usr/bin/git sparse-checkout disable
+2026-12-19T11:12:42.2863022Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T11:12:42.2888866Z ##[group]Checking out the ref
+2026-12-19T11:12:42.2892137Z [command]/usr/bin/git checkout --progress --force -B research/sirv-03b refs/remotes/origin/research/sirv-03b
+2026-12-19T11:12:43.4112687Z Updating files:  77% (3464/4496)
+2026-12-19T11:12:43.4234914Z Updating files:  78% (3507/4496)
+2026-12-19T11:12:43.4261305Z Updating files:  79% (3552/4496)
+2026-12-19T11:12:43.4303773Z Updating files:  80% (3597/4496)
+2026-12-19T11:12:43.4327385Z Updating files:  81% (3642/4496)
+2026-12-19T11:12:43.4712747Z Updating files:  82% (3687/4496)
+2026-12-19T11:12:43.4760061Z Updating files:  83% (3732/4496)
+2026-12-19T11:12:43.4774078Z Updating files:  84% (3777/4496)
+2026-12-19T11:12:43.4809561Z Updating files:  85% (3822/4496)
+2026-12-19T11:12:43.4827277Z Updating files:  86% (3867/4496)
+2026-12-19T11:12:43.4848105Z Updating files:  87% (3912/4496)
+2026-12-19T11:12:43.4872140Z Updating files:  88% (3957/4496)
+2026-12-19T11:12:43.4891049Z Updating files:  89% (4002/4496)
+2026-12-19T11:12:43.4907567Z Updating files:  90% (4047/4496)
+2026-12-19T11:12:43.4929785Z Updating files:  91% (4092/4496)
+2026-12-19T11:12:43.4950091Z Updating files:  92% (4137/4496)
+2026-12-19T11:12:43.4988806Z Updating files:  93% (4182/4496)
+2026-12-19T11:12:43.5106006Z Updating files:  94% (4227/4496)
+2026-12-19T11:12:43.5152328Z Updating files:  95% (4272/4496)
+2026-12-19T11:12:43.5186009Z Updating files:  96% (4317/4496)
+2026-12-19T11:12:43.5209149Z Updating files:  97% (4362/4496)
+2026-12-19T11:12:43.5224534Z Updating files:  98% (4407/4496)
+2026-12-19T11:12:43.5253411Z Updating files:  99% (4452/4496)
+2026-12-19T11:12:43.5254044Z Updating files: 100% (4496/4496)
+2026-12-19T11:12:43.5254762Z Updating files: 100% (4496/4496), done.
+2026-12-19T11:12:43.5295974Z Switched to a new branch 'research/sirv-03b'
+2026-12-19T11:12:43.5306054Z branch 'research/sirv-03b' set up to track 'origin/research/sirv-03b'.
+2026-12-19T11:12:43.5377049Z ##[endgroup]
+2026-12-19T11:12:43.5411375Z [command]/usr/bin/git log -1 --format=%H
+2026-12-19T11:12:43.5436454Z f39931c9f6cc4a8a65f5f73e50f115561d0a61ab
+2026-12-19T11:12:43.5717352Z ##[group]Run actions/setup-python@v5
+2026-12-19T11:12:43.5717724Z with:
+2026-12-19T11:12:43.5717977Z   python-version: 3.11.18
+2026-12-19T11:12:43.5718284Z   check-latest: false
+2026-12-19T11:12:43.5722050Z   token: ***
+2026-12-19T11:12:43.5722373Z   update-environment: true
+2026-12-19T11:12:43.5722705Z   allow-prereleases: false
+2026-12-19T11:12:43.5723031Z   freethreaded: false
+2026-12-19T11:12:43.5723291Z env:
+2026-12-19T11:12:43.5723524Z   OMP_NUM_THREADS: 1
+2026-12-19T11:12:43.5723799Z   MKL_NUM_THREADS: 1
+2026-12-19T11:12:43.5724058Z ##[endgroup]
+2026-12-19T11:12:43.6832422Z ##[group]Installed versions
+2026-12-19T11:12:43.6861449Z (node:2187) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T11:12:43.6862275Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T11:12:43.6862823Z Successfully set up CPython (3.11.18)
+2026-12-19T11:12:43.6868730Z ##[endgroup]
+2026-12-19T11:12:43.7017729Z ##[group]Run python -m pip install -e . torch==2.16.0 pykt-toolkit==0.0.38 EduCDM==1.0.1 numpy==2.4.6 pandas==3.1.2 scikit-learn==1.9.1
+2026-12-19T11:12:43.7018923Z [36;1mpython -m pip install -e . torch==2.16.0 pykt-toolkit==0.0.38 EduCDM==1.0.1 numpy==2.4.6 pandas==3.1.2 scikit-learn==1.9.1[0m
+2026-12-19T11:12:43.7082729Z shell: /usr/bin/bash -e {0}
+2026-12-19T11:12:43.7082969Z env:
+2026-12-19T11:12:43.7083153Z   OMP_NUM_THREADS: 1
+2026-12-19T11:12:43.7083342Z   MKL_NUM_THREADS: 1
+2026-12-19T11:12:43.7083592Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:12:43.7083972Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-19T11:12:43.7084319Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:12:43.7084628Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:12:43.7084933Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:12:43.7085528Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-19T11:12:43.7085872Z ##[endgroup]
+2026-12-19T11:12:44.4355866Z Obtaining file:///home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence
+2026-12-19T11:12:44.4372536Z   Installing build dependencies: started
+2026-12-19T11:12:45.1148050Z   Installing build dependencies: finished with status 'done'
+2026-12-19T11:12:45.1153173Z   Checking if build backend supports build_editable: started
+2026-12-19T11:12:45.3849980Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-19T11:12:45.3855868Z   Getting requirements to build editable: started
+2026-12-19T11:12:45.6488070Z   Getting requirements to build editable: finished with status 'done'
+2026-12-19T11:12:45.6496571Z   Preparing editable metadata (pyproject.toml): started
+2026-12-19T11:12:45.7994760Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-19T11:12:45.9353301Z Collecting torch==2.16.0
+2026-12-19T11:12:45.9989092Z   Downloading torch-2.16.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (29 kB)
+2026-12-19T11:12:46.0678382Z Collecting pykt-toolkit==0.0.38
+2026-12-19T11:12:46.1194593Z   Downloading pykt_toolkit-0.0.38-py3-none-any.whl.metadata (742 bytes)
+2026-12-19T11:12:46.1774262Z Collecting EduCDM==1.0.1
+2026-12-19T11:12:46.2363717Z   Downloading EduCDM-1.0.1-py3-none-any.whl.metadata (542 bytes)
+2026-12-19T11:12:46.4018535Z Collecting numpy==2.4.6
+2026-12-19T11:12:46.4207232Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-19T11:12:46.5130211Z Collecting pandas==3.1.2
+2026-12-19T11:12:46.5320001Z   Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-19T11:12:46.6183306Z Collecting scikit-learn==1.9.1
+2026-12-19T11:12:46.6369284Z   Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+2026-12-19T11:12:46.7375100Z Collecting matplotlib>=3.8 (from methodmarker==0.1.0)
+2026-12-19T11:12:46.7564766Z   Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+2026-12-19T11:12:46.8789075Z Collecting scipy>=1.11 (from methodmarker==0.1.0)
+2026-12-19T11:12:46.8976433Z   Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-19T11:12:46.9552813Z Collecting statsmodels<0.15,>=0.14 (from methodmarker==0.1.0)
+2026-12-19T11:12:46.9748836Z   Downloading statsmodels-0.14.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.5 kB)
+2026-12-19T11:12:47.0755443Z Collecting pdfplumber>=0.11 (from methodmarker==0.1.0)
+2026-12-19T11:12:47.0939240Z   Downloading pdfplumber-0.11.11-py3-none-any.whl.metadata (43 kB)
+2026-12-19T11:12:47.1310003Z Collecting pytest>=8.0 (from methodmarker==0.1.0)
+2026-12-19T11:12:47.1495786Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-19T11:12:47.1772773Z Collecting sympy>=1.12 (from methodmarker==0.1.0)
+2026-12-19T11:12:47.1960284Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-19T11:12:47.3452981Z Collecting cryptography>=43 (from methodmarker==0.1.0)
+2026-12-19T11:12:47.3640378Z   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+2026-12-19T11:12:47.3990233Z Collecting filelock (from torch==2.16.0)
+2026-12-19T11:12:47.4174358Z   Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)
+2026-12-19T11:12:47.4686207Z Collecting typing-extensions>=4.15.0 (from torch==2.16.0)
+2026-12-19T11:12:47.4870346Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-19T11:12:47.4895245Z Requirement already satisfied: setuptools>=77.0.3 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from torch==2.16.0) (79.0.1)
+2026-12-19T11:12:47.5171625Z Collecting networkx>=2.5.1 (from torch==2.16.0)
+2026-12-19T11:12:47.5357742Z   Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+2026-12-19T11:12:47.5649309Z Collecting jinja2 (from torch==2.16.0)
+2026-12-19T11:12:47.5830789Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-19T11:12:47.6124636Z Collecting fsspec>=0.8.5 (from torch==2.16.0)
+2026-12-19T11:12:47.6309988Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+2026-12-19T11:12:47.6635008Z Collecting cuda-toolkit==13.2.2 (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch==2.16.0)
+2026-12-19T11:12:47.6818768Z   Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl.metadata (20 kB)
+2026-12-19T11:12:47.7192848Z Collecting nvidia-cublas==13.4.3.11 (from torch==2.16.0)
+2026-12-19T11:12:47.7391924Z   Downloading nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+2026-12-19T11:12:47.7661607Z Collecting nvidia-cusolver==12.2.0.11 (from torch==2.16.0)
+2026-12-19T11:12:47.7865016Z   Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+2026-12-19T11:12:47.8288520Z Collecting cuda-bindings<14,>=13.0.3 (from torch==2.16.0)
+2026-12-19T11:12:47.8473568Z   Downloading cuda_bindings-13.5.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+2026-12-19T11:12:47.8814671Z Collecting nvidia-cudnn-cu13==9.28.1.4 (from torch==2.16.0)
+2026-12-19T11:12:47.8998031Z   Downloading nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+2026-12-19T11:12:47.9241339Z Collecting nvidia-cusparselt-cu13==0.8.1.post1 (from torch==2.16.0)
+2026-12-19T11:12:47.9424867Z   Downloading nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_x86_64.whl.metadata (12 kB)
+2026-12-19T11:12:47.9673986Z Collecting nvidia-nccl-cu13==2.32.3 (from torch==2.16.0)
+2026-12-19T11:12:47.9860322Z   Downloading nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_x86_64.whl.metadata (2.1 kB)
+2026-12-19T11:12:48.0102357Z Collecting nvidia-nvshmem-cu13==3.8.0 (from torch==2.16.0)
+2026-12-19T11:12:48.0285952Z   Downloading nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.2 kB)
+2026-12-19T11:12:48.0580795Z Collecting triton~=3.9.0 (from torch==2.16.0)
+2026-12-19T11:12:48.0766475Z   Downloading triton-3.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (978 bytes)
+2026-12-19T11:12:48.1412003Z Collecting wandb>=0.12.9 (from pykt-toolkit==0.0.38)
+2026-12-19T11:12:48.1599663Z   Downloading wandb-0.32.0-py3-none-manylinux_2_28_x86_64.whl.metadata (12 kB)
+2026-12-19T11:12:48.2000623Z Collecting tqdm (from EduCDM==1.0.1)
+2026-12-19T11:12:48.2188465Z   Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+2026-12-19T11:12:48.2836295Z Collecting longling>=1.3.33 (from EduCDM==1.0.1)
+2026-12-19T11:12:48.3384939Z   Downloading longling-1.4.3-py3-none-any.whl.metadata (5.0 kB)
+2026-12-19T11:12:48.3984494Z   Downloading longling-1.3.36-py3-none-any.whl.metadata (5.6 kB)
+2026-12-19T11:12:48.4585044Z Collecting PyBaize>=0.0.7 (from EduCDM==1.0.1)
+2026-12-19T11:12:48.5163666Z   Downloading PyBaize-0.0.7-py3-none-any.whl.metadata (1.2 kB)
+2026-12-19T11:12:48.5409140Z Collecting fire (from EduCDM==1.0.1)
+2026-12-19T11:12:48.5600019Z   Downloading fire-0.7.1-py3-none-any.whl.metadata (5.8 kB)
+2026-12-19T11:12:48.5979173Z Collecting python-dateutil>=2.9.0 (from pandas==3.1.2)
+2026-12-19T11:12:48.6169914Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-19T11:12:48.6482155Z Collecting joblib>=1.4.0 (from scikit-learn==1.9.1)
+2026-12-19T11:12:48.6666885Z   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-12-19T11:12:48.7052510Z Collecting narwhals>=2.0.1 (from scikit-learn==1.9.1)
+2026-12-19T11:12:48.7243718Z   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+2026-12-19T11:12:48.7516198Z Collecting threadpoolctl>=3.5.0 (from scikit-learn==1.9.1)
+2026-12-19T11:12:48.7700195Z   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-12-19T11:12:48.7998858Z Collecting nvidia-cuda-runtime==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch==2.16.0)
+2026-12-19T11:12:48.8185202Z   Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+2026-12-19T11:12:48.8448495Z Collecting nvidia-cufft==12.2.0.57.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch==2.16.0)
+2026-12-19T11:12:48.8632641Z   Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+2026-12-19T11:12:48.8895833Z Collecting nvidia-nvjitlink<14,>=13.2.86 (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch==2.16.0)
+2026-12-19T11:12:48.9079607Z   Downloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (968 bytes)
+2026-12-19T11:12:48.9332115Z Collecting nvidia-cufile==1.17.1.22.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch==2.16.0)
+2026-12-19T11:12:48.9517103Z   Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+2026-12-19T11:12:48.9781462Z Collecting nvidia-cuda-cupti==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch==2.16.0)
+2026-12-19T11:12:48.9966314Z   Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl.metadata (1.8 kB)
+2026-12-19T11:12:49.0223251Z Collecting nvidia-cusparse==12.7.10.12.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch==2.16.0)
+2026-12-19T11:12:49.0410625Z   Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+2026-12-19T11:12:49.0685616Z Collecting nvidia-cuda-nvrtc==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch==2.16.0)
+2026-12-19T11:12:49.0867922Z   Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+2026-12-19T11:12:49.1129623Z Collecting nvidia-nvtx==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch==2.16.0)
+2026-12-19T11:12:49.1313473Z   Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.9 kB)
+2026-12-19T11:12:49.1708334Z Collecting nvidia-cuda-cccl (from nvidia-nvshmem-cu13==3.8.0->torch==2.16.0)
+2026-12-19T11:12:49.1893632Z   Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+2026-12-19T11:12:49.2151644Z Collecting cuda-pathfinder>=1.4.2 (from cuda-bindings<14,>=13.0.3->torch==2.16.0)
+2026-12-19T11:12:49.2336931Z   Downloading cuda_pathfinder-1.10.1-py3-none-any.whl.metadata (2.7 kB)
+2026-12-19T11:12:49.2368364Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from longling>=1.3.33->EduCDM==1.0.1) (26.3.1)
+2026-12-19T11:12:49.3022771Z Collecting PyYAML>=5.1 (from longling>=1.3.33->EduCDM==1.0.1)
+2026-12-19T11:12:49.3211648Z   Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-19T11:12:49.3454425Z Collecting toml (from longling>=1.3.33->EduCDM==1.0.1)
+2026-12-19T11:12:49.3638165Z   Downloading toml-0.10.2-py2.py3-none-any.whl.metadata (7.1 kB)
+2026-12-19T11:12:49.3937641Z Collecting multiprocess (from longling>=1.3.33->EduCDM==1.0.1)
+2026-12-19T11:12:49.4123187Z   Downloading multiprocess-0.70.19-py311-none-any.whl.metadata (7.5 kB)
+2026-12-19T11:12:49.4439086Z Collecting patsy>=0.5.6 (from statsmodels<0.15,>=0.14->methodmarker==0.1.0)
+2026-12-19T11:12:49.4624046Z   Downloading patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+2026-12-19T11:12:49.4893994Z Collecting packaging>=21.3 (from statsmodels<0.15,>=0.14->methodmarker==0.1.0)
+2026-12-19T11:12:49.5077905Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-19T11:12:49.6844755Z Collecting cffi>=2.0.0 (from cryptography>=43->methodmarker==0.1.0)
+2026-12-19T11:12:49.7031007Z   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-19T11:12:49.7285018Z Collecting pycparser (from cffi>=2.0.0->cryptography>=43->methodmarker==0.1.0)
+2026-12-19T11:12:49.7471331Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-19T11:12:49.8697458Z Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn==1.9.1)
+2026-12-19T11:12:49.8883558Z   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-19T11:12:50.1322566Z Collecting contourpy>=1.0.1 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T11:12:50.1510397Z   Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+2026-12-19T11:12:50.2196860Z Collecting cycler>=0.10 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T11:12:50.2384151Z   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+2026-12-19T11:12:50.4156383Z Collecting fonttools>=4.28.2 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T11:12:50.4346001Z   Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+2026-12-19T11:12:50.6016615Z Collecting kiwisolver>=1.3.1 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T11:12:50.6203971Z   Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+2026-12-19T11:12:50.9303465Z Collecting pillow>=9 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T11:12:50.9492825Z   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-12-19T11:12:51.0502731Z Collecting pyparsing>=3 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T11:12:51.0692331Z   Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+2026-12-19T11:12:51.1579748Z Collecting pdfminer.six==20260107 (from pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T11:12:51.1770442Z   Downloading pdfminer_six-20260107-py3-none-any.whl.metadata (4.3 kB)
+2026-12-19T11:12:51.3257566Z Collecting pypdfium2>=5.15.2 (from pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T11:12:51.3444802Z   Downloading pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (64 kB)
+2026-12-19T11:12:51.5866040Z Collecting charset-normalizer>=2.0.0 (from pdfminer.six==20260107->pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T11:12:51.6055048Z   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-19T11:12:51.7034718Z Collecting nni>=1.8 (from PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:51.7226214Z   Downloading nni-3.0-py3-none-manylinux1_x86_64.whl.metadata (19 kB)
+2026-12-19T11:12:51.7823945Z Collecting astor (from nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:51.8006331Z   Downloading astor-0.8.1-py2.py3-none-any.whl.metadata (4.2 kB)
+2026-12-19T11:12:51.8273177Z Collecting colorama (from nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:51.8457178Z   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+2026-12-19T11:12:51.8505242Z Collecting filelock (from torch==2.16.0)
+2026-12-19T11:12:51.8698565Z   Downloading filelock-3.11.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T11:12:51.8972948Z Collecting json-tricks>=3.15.5 (from nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:51.9172285Z   Downloading json_tricks-3.20.0-py2.py3-none-any.whl.metadata (16 kB)
+2026-12-19T11:12:51.9446116Z Collecting nvidia-ml-py (from nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:51.9629968Z   Downloading nvidia_ml_py-13.620.70-py3-none-any.whl.metadata (9.7 kB)
+2026-12-19T11:12:51.9900926Z Collecting prettytable (from nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:52.0086154Z   Downloading prettytable-3.19.0-py3-none-any.whl.metadata (37 kB)
+2026-12-19T11:12:52.1306404Z Collecting psutil (from nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:52.1492929Z   Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+2026-12-19T11:12:52.4372711Z Collecting PythonWebHDFS (from nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:52.4565091Z   Downloading PythonWebHDFS-0.2.3-py3-none-any.whl.metadata (717 bytes)
+2026-12-19T11:12:52.4885541Z Collecting requests (from nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:52.5070851Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-19T11:12:52.5359408Z Collecting responses (from nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:52.5543864Z   Downloading responses-0.26.3-py3-none-any.whl.metadata (48 kB)
+2026-12-19T11:12:52.5837715Z Collecting schema (from nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:52.6027911Z   Downloading schema-0.7.8-py2.py3-none-any.whl.metadata (34 kB)
+2026-12-19T11:12:52.6330743Z Collecting typeguard<4.1.3,>=3.0.0 (from nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:52.6527440Z   Downloading typeguard-4.1.2-py3-none-any.whl.metadata (3.7 kB)
+2026-12-19T11:12:52.7512151Z Collecting websockets>=10.1 (from nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:52.7698770Z   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-12-19T11:12:52.8061703Z Collecting iniconfig>=2 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T11:12:52.8245511Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-19T11:12:52.8501383Z Collecting pluggy<2,>=1.6 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T11:12:52.8684679Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-19T11:12:52.8968216Z Collecting pygments>=2.15 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T11:12:52.9154013Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T11:12:52.9438926Z Collecting tzdata (from python-dateutil>=2.9.0->pandas==3.1.2)
+2026-12-19T11:12:52.9621938Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-19T11:12:52.9924708Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.12->methodmarker==0.1.0)
+2026-12-19T11:12:53.0112486Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-19T11:12:53.0478107Z Collecting click>=8.2.0 (from wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.0662347Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-19T11:12:53.0914689Z Collecting cwevals==0.0.1b3 (from wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.1101334Z   Downloading cwevals-0.0.1b3-py3-none-any.whl.metadata (13 kB)
+2026-12-19T11:12:53.1410069Z Collecting opentelemetry-api>=1.43.0 (from wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.1596791Z   Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+2026-12-19T11:12:53.1861432Z Collecting opentelemetry-exporter-otlp-proto-common>=1.43.0 (from wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.2047858Z   Downloading opentelemetry_exporter_otlp_proto_common-1.46.2-py3-none-any.whl.metadata (1.9 kB)
+2026-12-19T11:12:53.2343542Z Collecting opentelemetry-sdk>=1.43.0 (from wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.2530088Z   Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl.metadata (1.7 kB)
+2026-12-19T11:12:53.2906211Z Collecting platformdirs (from wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.3097878Z   Downloading platformdirs-4.16.0-py3-none-any.whl.metadata (5.7 kB)
+2026-12-19T11:12:53.4576379Z Collecting protobuf!=5.28.0,!=5.29.0,<8,>=5 (from wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.4767063Z   Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+2026-12-19T11:12:53.5652272Z Collecting pydantic<3,>=2.6 (from wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.5844366Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-19T11:12:53.7379269Z Collecting xxhash>=3.0.0 (from wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.7568244Z   Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+2026-12-19T11:12:53.7872021Z Collecting anyio<5,>=3.5.0 (from cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.8058618Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-19T11:12:53.8307522Z Collecting distro<2,>=1.7.0 (from cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.8495151Z   Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-19T11:12:53.9210276Z Collecting httpx<1,>=0.23.0 (from cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.9398473Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-19T11:12:53.9669935Z Collecting sniffio (from cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:53.9852066Z   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+2026-12-19T11:12:54.0129967Z Collecting idna>=2.8 (from anyio<5,>=3.5.0->cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:54.0314783Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-19T11:12:54.0636397Z Collecting certifi (from httpx<1,>=0.23.0->cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:54.0822003Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T11:12:54.1087859Z Collecting httpcore==1.* (from httpx<1,>=0.23.0->cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:54.1285945Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-19T11:12:54.1547247Z Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.23.0->cwevals==0.0.1b3->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:54.1732769Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-19T11:12:54.2143354Z Collecting annotated-types>=0.6.0 (from pydantic<3,>=2.6->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:54.2329920Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-19T11:12:54.8172608Z Collecting pydantic-core==2.50.5 (from pydantic<3,>=2.6->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:54.8361374Z   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-19T11:12:54.8611117Z Collecting typing-inspection>=0.4.4 (from pydantic<3,>=2.6->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:54.8796995Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-19T11:12:54.9229313Z Collecting urllib3<3,>=1.26 (from requests->nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:54.9414605Z   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+2026-12-19T11:12:54.9755926Z Collecting opentelemetry-proto==1.46.2 (from opentelemetry-exporter-otlp-proto-common>=1.43.0->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:54.9940181Z   Downloading opentelemetry_proto-1.46.2-py3-none-any.whl.metadata (2.4 kB)
+2026-12-19T11:12:55.0231765Z Collecting opentelemetry-semantic-conventions==0.67b2 (from opentelemetry-sdk>=1.43.0->wandb>=0.12.9->pykt-toolkit==0.0.38)
+2026-12-19T11:12:55.0416583Z   Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T11:12:55.0704378Z Collecting termcolor (from fire->EduCDM==1.0.1)
+2026-12-19T11:12:55.0895047Z   Downloading termcolor-3.4.0-py3-none-any.whl.metadata (8.1 kB)
+2026-12-19T11:12:55.1421480Z Collecting MarkupSafe>=2.0 (from jinja2->torch==2.16.0)
+2026-12-19T11:12:55.1609249Z   Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-19T11:12:55.1871206Z Collecting dill>=0.4.1 (from multiprocess->longling>=1.3.33->EduCDM==1.0.1)
+2026-12-19T11:12:55.2057739Z   Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+2026-12-19T11:12:55.2412123Z Collecting wcwidth>=0.3.5 (from prettytable->nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:55.2598672Z   Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)
+2026-12-19T11:12:55.3445606Z Collecting simplejson (from PythonWebHDFS->nni>=1.8->PyBaize>=0.0.7->EduCDM==1.0.1)
+2026-12-19T11:12:55.3633079Z   Downloading simplejson-4.3.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.8 kB)
+2026-12-19T11:12:55.3962609Z Downloading torch-2.16.0-cp311-cp311-manylinux_2_28_x86_64.whl (547.1 MB)
+2026-12-19T11:13:00.8288135Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 547.1/547.1 MB 58.7 MB/s  0:00:05
+2026-12-19T11:13:00.8818520Z Downloading pykt_toolkit-0.0.38-py3-none-any.whl (114 kB)
+2026-12-19T11:13:00.9996327Z Downloading EduCDM-1.0.1-py3-none-any.whl (64 kB)
+2026-12-19T11:13:01.0388373Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-19T11:13:01.5881366Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 30.5 MB/s  0:00:00
+2026-12-19T11:13:01.6070726Z Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+2026-12-19T11:13:01.9416700Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 36.4 MB/s  0:00:00
+2026-12-19T11:13:01.9610740Z Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+2026-12-19T11:13:02.0263719Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 143.2 MB/s  0:00:00
+2026-12-19T11:13:02.0451648Z Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl (2.6 kB)
+2026-12-19T11:13:02.0654935Z Downloading nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_x86_64.whl (404.9 MB)
+2026-12-19T11:13:06.9335074Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 404.9/404.9 MB 56.9 MB/s  0:00:04
+2026-12-19T11:13:06.9524238Z Downloading nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_x86_64.whl (516.8 MB)
+2026-12-19T11:13:14.3387549Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 516.8/516.8 MB 38.0 MB/s  0:00:07
+2026-12-19T11:13:14.3576819Z Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl (227.9 MB)
+2026-12-19T11:13:15.9450962Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 227.9/227.9 MB 143.6 MB/s  0:00:01
+2026-12-19T11:13:15.9639327Z Downloading nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_x86_64.whl (170.1 MB)
+2026-12-19T11:13:18.4974014Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.1/170.1 MB 67.1 MB/s  0:00:02
+2026-12-19T11:13:18.5161219Z Downloading nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_x86_64.whl (305.1 MB)
+2026-12-19T11:13:23.4269671Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 305.1/305.1 MB 54.3 MB/s  0:00:04
+2026-12-19T11:13:23.4457135Z Downloading nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (182.1 MB)
+2026-12-19T11:13:24.7372583Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 182.1/182.1 MB 141.0 MB/s  0:00:01
+2026-12-19T11:13:24.7580736Z Downloading cuda_bindings-13.5.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (8.4 MB)
+2026-12-19T11:13:24.8264880Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 122.1 MB/s  0:00:00
+2026-12-19T11:13:24.8817930Z Downloading longling-1.3.36-py3-none-any.whl (206 kB)
+2026-12-19T11:13:24.9021977Z Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl (12.0 MB)
+2026-12-19T11:13:24.9997068Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 123.5 MB/s  0:00:00
+2026-12-19T11:13:25.0184653Z Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.0 MB)
+2026-12-19T11:13:25.3508889Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.0/47.0 MB 141.5 MB/s  0:00:00
+2026-12-19T11:13:25.3697980Z Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-19T11:13:25.4396651Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 30.5 MB/s  0:00:00
+2026-12-19T11:13:25.4585027Z Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218.3 MB)
+2026-12-19T11:13:29.0330185Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.3/218.3 MB 61.0 MB/s  0:00:03
+2026-12-19T11:13:29.0522130Z Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl (1.4 MB)
+2026-12-19T11:13:29.0634372Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 124.5 MB/s  0:00:00
+2026-12-19T11:13:29.0823268Z Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (151.0 MB)
+2026-12-19T11:13:30.1783546Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 151.0/151.0 MB 137.8 MB/s  0:00:01
+2026-12-19T11:13:30.1975681Z Downloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.3 MB)
+2026-12-19T11:13:30.5275127Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.3/47.3 MB 143.5 MB/s  0:00:00
+2026-12-19T11:13:30.5463749Z Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (153 kB)
+2026-12-19T11:13:30.5687713Z Downloading statsmodels-0.14.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (10.4 MB)
+2026-12-19T11:13:30.6721093Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.4/10.4 MB 100.1 MB/s  0:00:00
+2026-12-19T11:13:30.6939766Z Downloading triton-3.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (285.8 MB)
+2026-12-19T11:13:35.0106955Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 285.8/285.8 MB 61.7 MB/s  0:00:04
+2026-12-19T11:13:35.0297493Z Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+2026-12-19T11:13:35.0635874Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 146.2 MB/s  0:00:00
+2026-12-19T11:13:35.0823686Z Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+2026-12-19T11:13:35.1028966Z Downloading cuda_pathfinder-1.10.1-py3-none-any.whl (65 kB)
+2026-12-19T11:13:35.1235173Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+2026-12-19T11:13:35.1443130Z Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-12-19T11:13:35.1647880Z Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-12-19T11:13:35.1850540Z Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+2026-12-19T11:13:35.2527951Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 146.4 MB/s  0:00:00
+2026-12-19T11:13:35.2715396Z Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+2026-12-19T11:13:35.2925729Z Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+2026-12-19T11:13:35.3128677Z Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+2026-12-19T11:13:35.3596888Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 145.8 MB/s  0:00:00
+2026-12-19T11:13:35.3790898Z Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+2026-12-19T11:13:35.3912377Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 117.6 MB/s  0:00:00
+2026-12-19T11:13:35.4098711Z Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+2026-12-19T11:13:35.4509386Z Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+2026-12-19T11:13:35.4653603Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 144.1 MB/s  0:00:00
+2026-12-19T11:13:35.4840561Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-19T11:13:35.5046253Z Downloading patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+2026-12-19T11:13:35.5251123Z Downloading pdfplumber-0.11.11-py3-none-any.whl (60 kB)
+2026-12-19T11:13:35.5453316Z Downloading pdfminer_six-20260107-py3-none-any.whl (6.6 MB)
+2026-12-19T11:13:35.5897782Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 149.3 MB/s  0:00:00
+2026-12-19T11:13:35.6086457Z Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-19T11:13:35.6317719Z Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2026-12-19T11:13:35.6799812Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 149.3 MB/s  0:00:00
+2026-12-19T11:13:35.7337333Z Downloading PyBaize-0.0.7-py3-none-any.whl (29 kB)
+2026-12-19T11:13:35.7548055Z Downloading nni-3.0-py3-none-manylinux1_x86_64.whl (61.4 MB)
+2026-12-19T11:13:36.5932020Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.4/61.4 MB 73.2 MB/s  0:00:00
+2026-12-19T11:13:36.6131660Z Downloading filelock-3.11.0-py3-none-any.whl (10.0 kB)
+2026-12-19T11:13:36.6343165Z Downloading typeguard-4.1.2-py3-none-any.whl (33 kB)
+2026-12-19T11:13:36.6567561Z Downloading json_tricks-3.20.0-py2.py3-none-any.whl (27 kB)
+2026-12-19T11:13:36.6771083Z Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+2026-12-19T11:13:36.6976025Z Downloading pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.0 MB)
+2026-12-19T11:13:36.7257349Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 144.0 MB/s  0:00:00
+2026-12-19T11:13:36.7445981Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-19T11:13:36.7665488Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-19T11:13:36.7864664Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-19T11:13:36.8063793Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-19T11:13:36.8151179Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 145.8 MB/s  0:00:00
+2026-12-19T11:13:36.8336050Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-19T11:13:36.8592674Z Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+2026-12-19T11:13:36.8650045Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.8/828.8 kB 143.0 MB/s  0:00:00
+2026-12-19T11:13:36.8835075Z Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-19T11:13:37.1296728Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 143.9 MB/s  0:00:00
+2026-12-19T11:13:37.1484369Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-19T11:13:37.1900743Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 151.8 MB/s  0:00:00
+2026-12-19T11:13:37.2089006Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-19T11:13:37.2129199Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 112.4 MB/s  0:00:00
+2026-12-19T11:13:37.2314397Z Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-12-19T11:13:37.2513554Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-19T11:13:37.2715024Z Downloading wandb-0.32.0-py3-none-manylinux_2_28_x86_64.whl (21.5 MB)
+2026-12-19T11:13:37.4251235Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.5/21.5 MB 139.8 MB/s  0:00:00
+2026-12-19T11:13:37.4445829Z Downloading cwevals-0.0.1b3-py3-none-any.whl (261 kB)
+2026-12-19T11:13:37.4651053Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-19T11:13:37.4852662Z Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+2026-12-19T11:13:37.5050219Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-19T11:13:37.5251971Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-19T11:13:37.5585847Z Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+2026-12-19T11:13:37.5812489Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-19T11:13:37.6028946Z Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-19T11:13:37.6193294Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 138.7 MB/s  0:00:00
+2026-12-19T11:13:37.6378891Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-19T11:13:37.6581733Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-19T11:13:37.6781963Z Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+2026-12-19T11:13:37.6984184Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-19T11:13:37.7183227Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-19T11:13:37.7384894Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-19T11:13:37.7587517Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-19T11:13:37.7787635Z Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+2026-12-19T11:13:37.7990336Z Downloading opentelemetry_exporter_otlp_proto_common-1.46.2-py3-none-any.whl (15 kB)
+2026-12-19T11:13:37.8193911Z Downloading opentelemetry_proto-1.46.2-py3-none-any.whl (72 kB)
+2026-12-19T11:13:37.8393768Z Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl (143 kB)
+2026-12-19T11:13:37.8601579Z Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl (223 kB)
+2026-12-19T11:13:37.8804183Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-19T11:13:37.9002584Z Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-12-19T11:13:37.9209549Z Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (471 kB)
+2026-12-19T11:13:37.9426351Z Downloading astor-0.8.1-py2.py3-none-any.whl (27 kB)
+2026-12-19T11:13:37.9626839Z Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+2026-12-19T11:13:37.9826137Z Downloading fire-0.7.1-py3-none-any.whl (115 kB)
+2026-12-19T11:13:38.0027802Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-19T11:13:38.0230923Z Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-19T11:13:38.0431682Z Downloading multiprocess-0.70.19-py311-none-any.whl (144 kB)
+2026-12-19T11:13:38.0632952Z Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+2026-12-19T11:13:38.0837225Z Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.1 MB)
+2026-12-19T11:13:38.1118332Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 147.8 MB/s  0:00:00
+2026-12-19T11:13:38.1305808Z Downloading nvidia_ml_py-13.620.70-py3-none-any.whl (58 kB)
+2026-12-19T11:13:38.1508262Z Downloading platformdirs-4.16.0-py3-none-any.whl (95 kB)
+2026-12-19T11:13:38.1707741Z Downloading prettytable-3.19.0-py3-none-any.whl (37 kB)
+2026-12-19T11:13:38.1908414Z Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)
+2026-12-19T11:13:38.1951660Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 827.3/827.3 kB 208.7 MB/s  0:00:00
+2026-12-19T11:13:38.2139263Z Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+2026-12-19T11:13:38.2339837Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-19T11:13:38.2653683Z Downloading PythonWebHDFS-0.2.3-py3-none-any.whl (10 kB)
+2026-12-19T11:13:38.2853692Z Downloading responses-0.26.3-py3-none-any.whl (36 kB)
+2026-12-19T11:13:38.3061241Z Downloading schema-0.7.8-py2.py3-none-any.whl (19 kB)
+2026-12-19T11:13:38.3263134Z Downloading simplejson-4.3.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (205 kB)
+2026-12-19T11:13:38.3464467Z Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+2026-12-19T11:13:38.3663389Z Downloading termcolor-3.4.0-py3-none-any.whl (11 kB)
+2026-12-19T11:13:38.3862726Z Downloading toml-0.10.2-py2.py3-none-any.whl (16 kB)
+2026-12-19T11:13:38.4061338Z Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+2026-12-19T11:13:38.4263914Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-19T11:13:40.8464355Z Building wheels for collected packages: methodmarker
+2026-12-19T11:13:40.8470615Z   Building editable for methodmarker (pyproject.toml): started
+2026-12-19T11:13:41.2718116Z   Building editable for methodmarker (pyproject.toml): finished with status 'done'
+2026-12-19T11:13:41.2726565Z   /tmp/pip-build-env-0gukjra1/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+2026-12-19T11:13:41.2727510Z   !!
+2026-12-19T11:13:41.2727756Z   
+2026-12-19T11:13:41.2728075Z           ********************************************************************************
+2026-12-19T11:13:41.2728671Z           Please be careful with folders in your working directory with the same
+2026-12-19T11:13:41.2729298Z           name as your package as they may take precedence during imports.
+2026-12-19T11:13:41.2729837Z           ********************************************************************************
+2026-12-19T11:13:41.2730210Z   
+2026-12-19T11:13:41.2730405Z   !!
+2026-12-19T11:13:41.2730722Z     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+2026-12-19T11:13:41.2737290Z   Created wheel for methodmarker: filename=methodmarker-0.1.0-0.editable-py3-none-any.whl size=3259 sha256=171c9b29ae436ab0b3e343d8874ae7bca0c5e62bfbd5087f5ecc4a199e518cbd
+2026-12-19T11:13:41.2738158Z   Stored in directory: /tmp/pip-ephem-wheel-cache-_hbs0zak/wheels/85/46/e4/e4ba2fb33cad94dd481634228e960e918324d040406a736956
+2026-12-19T11:13:41.2740911Z Successfully built methodmarker
+2026-12-19T11:13:41.5197700Z Installing collected packages: schema, nvidia-nvjitlink, nvidia-ml-py, nvidia-cusparselt-cu13, mpmath, json-tricks, cuda-toolkit, xxhash, websockets, wcwidth, urllib3, tzdata, typing-extensions, triton, tqdm, toml, threadpoolctl, termcolor, sympy, sniffio, simplejson, PyYAML, pypdfium2, pyparsing, pygments, pycparser, psutil, protobuf, pluggy, platformdirs, pillow, packaging, nvidia-nvtx, nvidia-nccl-cu13, nvidia-cusparse, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, narwhals, MarkupSafe, kiwisolver, iniconfig, idna, h11, fsspec, fonttools, filelock, distro, dill, cycler, cuda-pathfinder, colorama, cloudpickle, click, charset-normalizer, certifi, astor, annotated-types, typing-inspection, typeguard, scipy, requests, python-dateutil, pytest, pydantic-core, prettytable, patsy, opentelemetry-proto, opentelemetry-api, nvidia-nvshmem-cu13, nvidia-cublas, multiprocess, joblib, jinja2, httpcore, fire, cuda-bindings, contourpy, cffi, anyio, scikit-learn, responses, PythonWebHDFS, pydantic, pandas, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, nvidia-cusolver, nvidia-cudnn-cu13, matplotlib, longling, httpx, cryptography, torch, statsmodels, pdfminer.six, opentelemetry-sdk, nni, cwevals, wandb, PyBaize, pdfplumber, pykt-toolkit, methodmarker, EduCDM
+2026-12-19T11:14:34.7595993Z 
+2026-12-19T11:14:34.7632928Z Successfully installed EduCDM-1.0.1 MarkupSafe-3.0.4 PyBaize-0.0.7 PyYAML-6.0.5 PythonWebHDFS-0.2.3 annotated-types-0.8.0 anyio-4.16.0 astor-0.8.1 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 colorama-0.4.6 contourpy-1.3.3 cryptography-51.0.1 cuda-bindings-13.5.1 cuda-pathfinder-1.10.1 cuda-toolkit-13.2.2 cwevals-0.0.1b3 cycler-0.12.1 dill-0.4.1 distro-1.9.0 filelock-3.11.0 fire-0.7.1 fonttools-4.69.1 fsspec-2026.9.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 jinja2-3.1.6 joblib-1.6.0 json-tricks-3.20.0 kiwisolver-1.5.1 longling-1.3.36 matplotlib-3.11.2 methodmarker-0.1.0 mpmath-1.3.0 multiprocess-0.70.19 narwhals-2.31.0 networkx-3.6.1 nni-3.0 numpy-2.4.6 nvidia-cublas-13.4.3.11 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.28.1.4 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1.post1 nvidia-ml-py-13.620.70 nvidia-nccl-cu13-2.32.3 nvidia-nvjitlink-13.5.79 nvidia-nvshmem-cu13-3.8.0 nvidia-nvtx-13.2.86 opentelemetry-api-1.46.2 opentelemetry-exporter-otlp-proto-common-1.46.2 opentelemetry-proto-1.46.2 opentelemetry-sdk-1.46.2 opentelemetry-semantic-conventions-0.67b2 packaging-26.4 pandas-3.1.2 patsy-1.0.3 pdfminer.six-20260107 pdfplumber-0.11.11 pillow-13.0.0 platformdirs-4.16.0 pluggy-1.7.0 prettytable-3.19.0 protobuf-7.37.1 psutil-7.2.2 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pykt-toolkit-0.0.38 pyparsing-3.3.4 pypdfium2-5.15.2 pytest-9.2.0 python-dateutil-4.0.0 requests-2.34.2 responses-0.26.3 schema-0.7.8 scikit-learn-1.9.1 scipy-1.17.1 simplejson-4.3.0 sniffio-1.3.1 statsmodels-0.14.6 sympy-1.14.0 termcolor-3.4.0 threadpoolctl-3.8.0 toml-0.10.2 torch-2.16.0 tqdm-4.70.2 triton-3.9.0 typeguard-4.1.2 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.1 wandb-0.32.0 wcwidth-0.9.6 websockets-17.4 xxhash-4.1.0
+2026-12-19T11:14:35.2907858Z ##[group]Run python -m pytest -q tests/test_moap_matched.py tests/test_moap_calibration_partition.py | tee phase-b-tests.log
+2026-12-19T11:14:35.2908580Z [36;1mpython -m pytest -q tests/test_moap_matched.py tests/test_moap_calibration_partition.py | tee phase-b-tests.log[0m
+2026-12-19T11:14:35.2964755Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-19T11:14:35.2965050Z env:
+2026-12-19T11:14:35.2965229Z   OMP_NUM_THREADS: 1
+2026-12-19T11:14:35.2965603Z   MKL_NUM_THREADS: 1
+2026-12-19T11:14:35.2965847Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:14:35.2966204Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-19T11:14:35.2966549Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:14:35.2966861Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:14:35.2967176Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:14:35.2967542Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-19T11:14:35.2967818Z ##[endgroup]
+2026-12-19T11:14:36.9793771Z ...                                                                      [100%]
+2026-12-19T11:14:36.9794259Z 3 passed in 1.20s
+2026-12-19T11:14:37.1233799Z ##[group]Run python -m scripts.run_moap_phase_b phase-b.json
+2026-12-19T11:14:37.1234176Z [36;1mpython -m scripts.run_moap_phase_b phase-b.json[0m
+2026-12-19T11:14:37.1266949Z shell: /usr/bin/bash -e {0}
+2026-12-19T11:14:37.1267166Z env:
+2026-12-19T11:14:37.1267338Z   OMP_NUM_THREADS: 1
+2026-12-19T11:14:37.1267525Z   MKL_NUM_THREADS: 1
+2026-12-19T11:14:37.1267760Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:14:37.1268127Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-19T11:14:37.1268467Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:14:37.1268780Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:14:37.1269085Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:14:37.1269412Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-19T11:14:37.1269676Z ##[endgroup]
+2026-12-19T11:14:47.5548752Z {
+2026-12-19T11:14:47.5549671Z   "classification": "pipeline verification, not inferential",
+2026-12-19T11:14:47.5550107Z   "seeds": [
+2026-12-19T11:14:47.5550326Z     42,
+2026-12-19T11:14:47.5550534Z     43,
+2026-12-19T11:14:47.5550732Z     44,
+2026-12-19T11:14:47.5550927Z     45,
+2026-12-19T11:14:47.5551136Z     46,
+2026-12-19T11:14:47.5551340Z     47,
+2026-12-19T11:14:47.5551529Z     48,
+2026-12-19T11:14:47.5551730Z     49,
+2026-12-19T11:14:47.5551919Z     50,
+2026-12-19T11:14:47.5552115Z     51
+2026-12-19T11:14:47.5552322Z   ],
+2026-12-19T11:14:47.5552537Z   "learners_per_seed": 80,
+2026-12-19T11:14:47.5552804Z   "epochs": 10,
+2026-12-19T11:14:47.5553046Z   "train_cutoff": "2026-01-07T00:00:00Z",
+2026-12-19T11:14:47.5553359Z   "test_start": "2026-01-09T00:00:00Z",
+2026-12-19T11:14:47.5553655Z   "versions": {
+2026-12-19T11:14:47.5553900Z     "torch": "2.16.0",
+2026-12-19T11:14:47.5554168Z     "pykt-toolkit": "0.0.38",
+2026-12-19T11:14:47.5554458Z     "EduCDM": "1.0.1",
+2026-12-19T11:14:47.5554727Z     "numpy": "2.4.6",
+2026-12-19T11:14:47.5555011Z     "pandas": "3.1.2",
+2026-12-19T11:14:47.5555534Z     "scikit-learn": "1.9.1"
+2026-12-19T11:14:47.5555811Z   },
+2026-12-19T11:14:47.5556024Z   "runs": [
+2026-12-19T11:14:47.5556241Z     {
+2026-12-19T11:14:47.5556475Z       "origin": "synthetic",
+2026-12-19T11:14:47.5556762Z       "train_n": 480,
+2026-12-19T11:14:47.5557044Z       "calibration_n": 80,
+2026-12-19T11:14:47.5557339Z       "test_n": 80,
+2026-12-19T11:14:47.5557617Z       "excluded_future_n": 240,
+2026-12-19T11:14:47.5557930Z       "seed": 42,
+2026-12-19T11:14:47.5558169Z       "models": {
+2026-12-19T11:14:47.5558335Z         "constant": {
+2026-12-19T11:14:47.5558508Z           "test_n": 80,
+2026-12-19T11:14:47.5558694Z           "excluded_n": 240,
+2026-12-19T11:14:47.5558891Z           "brier": 0.2360590277777778,
+2026-12-19T11:14:47.5559114Z           "log_loss": 0.6651926684567424
+2026-12-19T11:14:47.5559327Z         },
+2026-12-19T11:14:47.5559491Z         "logistic": {
+2026-12-19T11:14:47.5559670Z           "test_n": 80,
+2026-12-19T11:14:47.5559870Z           "excluded_n": 240,
+2026-12-19T11:14:47.5560081Z           "brier": 0.2138096829246901,
+2026-12-19T11:14:47.5560293Z           "log_loss": 0.6185387570984305
+2026-12-19T11:14:47.5560496Z         },
+2026-12-19T11:14:47.5560649Z         "dkt": {
+2026-12-19T11:14:47.5560817Z           "test_n": 80,
+2026-12-19T11:14:47.5561003Z           "excluded_n": 240,
+2026-12-19T11:14:47.5561197Z           "brier": 0.22582288899635197,
+2026-12-19T11:14:47.5561406Z           "log_loss": 0.6455896665764025
+2026-12-19T11:14:47.5561605Z         },
+2026-12-19T11:14:47.5561756Z         "irt": {
+2026-12-19T11:14:47.5561923Z           "test_n": 80,
+2026-12-19T11:14:47.5562104Z           "excluded_n": 240,
+2026-12-19T11:14:47.5562292Z           "brier": 0.26905098009403666,
+2026-12-19T11:14:47.5562498Z           "log_loss": 0.7802307531163784
+2026-12-19T11:14:47.5562691Z         },
+2026-12-19T11:14:47.5562863Z         "calibrated_logistic": {
+2026-12-19T11:14:47.5563071Z           "test_n": 80,
+2026-12-19T11:14:47.5563536Z           "excluded_n": 240,
+2026-12-19T11:14:47.5563737Z           "brier": 0.21238917708856947,
+2026-12-19T11:14:47.5563943Z           "log_loss": 0.6150994038416242
+2026-12-19T11:14:47.5564144Z         }
+2026-12-19T11:14:47.5564364Z       },
+2026-12-19T11:14:47.5564572Z       "population_claim_authorized": false,
+2026-12-19T11:14:47.5564818Z       "mastery_decision_authorized": false
+2026-12-19T11:14:47.5565033Z     },
+2026-12-19T11:14:47.5565182Z     {
+2026-12-19T11:14:47.5565538Z       "origin": "synthetic",
+2026-12-19T11:14:47.5565771Z       "train_n": 480,
+2026-12-19T11:14:47.5565958Z       "calibration_n": 80,
+2026-12-19T11:14:47.5566146Z       "test_n": 80,
+2026-12-19T11:14:47.5566337Z       "excluded_future_n": 240,
+2026-12-19T11:14:47.5566530Z       "seed": 43,
+2026-12-19T11:14:47.5566695Z       "models": {
+2026-12-19T11:14:47.5566857Z         "constant": {
+2026-12-19T11:14:47.5567028Z           "test_n": 80,
+2026-12-19T11:14:47.5567205Z           "excluded_n": 240,
+2026-12-19T11:14:47.5567744Z           "brier": 0.25210069444444444,
+2026-12-19T11:14:47.5568069Z           "log_loss": 0.6973663206268438
+2026-12-19T11:14:47.5568407Z         },
+2026-12-19T11:14:47.5568635Z         "logistic": {
+2026-12-19T11:14:47.5568903Z           "test_n": 80,
+2026-12-19T11:14:47.5569194Z           "excluded_n": 240,
+2026-12-19T11:14:47.5569461Z           "brier": 0.27067424397510453,
+2026-12-19T11:14:47.5569680Z           "log_loss": 0.7536666227191327
+2026-12-19T11:14:47.5569886Z         },
+2026-12-19T11:14:47.5570049Z         "dkt": {
+2026-12-19T11:14:47.5570223Z           "test_n": 80,
+2026-12-19T11:14:47.5570406Z           "excluded_n": 240,
+2026-12-19T11:14:47.5570605Z           "brier": 0.24973221558742625,
+2026-12-19T11:14:47.5570817Z           "log_loss": 0.6950391091258997
+2026-12-19T11:14:47.5571017Z         },
+2026-12-19T11:14:47.5571174Z         "irt": {
+2026-12-19T11:14:47.5571348Z           "test_n": 80,
+2026-12-19T11:14:47.5571528Z           "excluded_n": 240,
+2026-12-19T11:14:47.5571733Z           "brier": 0.25948981782964015,
+2026-12-19T11:14:47.5571942Z           "log_loss": 0.787009848390784
+2026-12-19T11:14:47.5572138Z         },
+2026-12-19T11:14:47.5572302Z         "calibrated_logistic": {
+2026-12-19T11:14:47.5572498Z           "test_n": 80,
+2026-12-19T11:14:47.5572675Z           "excluded_n": 240,
+2026-12-19T11:14:47.5572872Z           "brier": 0.2623669114188433,
+2026-12-19T11:14:47.5573080Z           "log_loss": 0.7226204626272039
+2026-12-19T11:14:47.5573287Z         }
+2026-12-19T11:14:47.5573441Z       },
+2026-12-19T11:14:47.5573616Z       "population_claim_authorized": false,
+2026-12-19T11:14:47.5573857Z       "mastery_decision_authorized": false
+2026-12-19T11:14:47.5574071Z     },
+2026-12-19T11:14:47.5574224Z     {
+2026-12-19T11:14:47.5574385Z       "origin": "synthetic",
+2026-12-19T11:14:47.5574579Z       "train_n": 480,
+2026-12-19T11:14:47.5574759Z       "calibration_n": 80,
+2026-12-19T11:14:47.5574949Z       "test_n": 80,
+2026-12-19T11:14:47.5575139Z       "excluded_future_n": 240,
+2026-12-19T11:14:47.5575632Z       "seed": 44,
+2026-12-19T11:14:47.5575807Z       "models": {
+2026-12-19T11:14:47.5575970Z         "constant": {
+2026-12-19T11:14:47.5576164Z           "test_n": 80,
+2026-12-19T11:14:47.5576346Z           "excluded_n": 240,
+2026-12-19T11:14:47.5576538Z           "brier": 0.23359375,
+2026-12-19T11:14:47.5576745Z           "log_loss": 0.6600735475521201
+2026-12-19T11:14:47.5576949Z         },
+2026-12-19T11:14:47.5577109Z         "logistic": {
+2026-12-19T11:14:47.5577278Z           "test_n": 80,
+2026-12-19T11:14:47.5577456Z           "excluded_n": 240,
+2026-12-19T11:14:47.5577643Z           "brier": 0.21380630053033878,
+2026-12-19T11:14:47.5577852Z           "log_loss": 0.6244925979389767
+2026-12-19T11:14:47.5578049Z         },
+2026-12-19T11:14:47.5578198Z         "dkt": {
+2026-12-19T11:14:47.5578366Z           "test_n": 80,
+2026-12-19T11:14:47.5578543Z           "excluded_n": 240,
+2026-12-19T11:14:47.5578736Z           "brier": 0.19012121828225978,
+2026-12-19T11:14:47.5579121Z           "log_loss": 0.568437032170196
+2026-12-19T11:14:47.5579320Z         },
+2026-12-19T11:14:47.5579469Z         "irt": {
+2026-12-19T11:14:47.5579632Z           "test_n": 80,
+2026-12-19T11:14:47.5579807Z           "excluded_n": 240,
+2026-12-19T11:14:47.5579997Z           "brier": 0.20367743321315884,
+2026-12-19T11:14:47.5580198Z           "log_loss": 0.6318931155389385
+2026-12-19T11:14:47.5580396Z         },
+2026-12-19T11:14:47.5580562Z         "calibrated_logistic": {
+2026-12-19T11:14:47.5580763Z           "test_n": 80,
+2026-12-19T11:14:47.5580945Z           "excluded_n": 240,
+2026-12-19T11:14:47.5581135Z           "brier": 0.20833585773500074,
+2026-12-19T11:14:47.5581338Z           "log_loss": 0.6066117447269609
+2026-12-19T11:14:47.5581534Z         }
+2026-12-19T11:14:47.5581688Z       },
+2026-12-19T11:14:47.5581864Z       "population_claim_authorized": false,
+2026-12-19T11:14:47.5582100Z       "mastery_decision_authorized": false
+2026-12-19T11:14:47.5582314Z     },
+2026-12-19T11:14:47.5582577Z     {
+2026-12-19T11:14:47.5582740Z       "origin": "synthetic",
+2026-12-19T11:14:47.5582937Z       "train_n": 480,
+2026-12-19T11:14:47.5583125Z       "calibration_n": 80,
+2026-12-19T11:14:47.5583311Z       "test_n": 80,
+2026-12-19T11:14:47.5583487Z       "excluded_future_n": 240,
+2026-12-19T11:14:47.5583679Z       "seed": 45,
+2026-12-19T11:14:47.5583841Z       "models": {
+2026-12-19T11:14:47.5584003Z         "constant": {
+2026-12-19T11:14:47.5584170Z           "test_n": 80,
+2026-12-19T11:14:47.5584343Z           "excluded_n": 240,
+2026-12-19T11:14:47.5584532Z           "brier": 0.24907986111111113,
+2026-12-19T11:14:47.5584743Z           "log_loss": 0.6913068605832696
+2026-12-19T11:14:47.5584941Z         },
+2026-12-19T11:14:47.5585099Z         "logistic": {
+2026-12-19T11:14:47.5585389Z           "test_n": 80,
+2026-12-19T11:14:47.5585622Z           "excluded_n": 240,
+2026-12-19T11:14:47.5585813Z           "brier": 0.22159812164324974,
+2026-12-19T11:14:47.5586019Z           "log_loss": 0.6447674804793779
+2026-12-19T11:14:47.5586224Z         },
+2026-12-19T11:14:47.5586374Z         "dkt": {
+2026-12-19T11:14:47.5586536Z           "test_n": 80,
+2026-12-19T11:14:47.5586709Z           "excluded_n": 240,
+2026-12-19T11:14:47.5586895Z           "brier": 0.2308312769748742,
+2026-12-19T11:14:47.5587102Z           "log_loss": 0.657711897058126
+2026-12-19T11:14:47.5587301Z         },
+2026-12-19T11:14:47.5587454Z         "irt": {
+2026-12-19T11:14:47.5587614Z           "test_n": 80,
+2026-12-19T11:14:47.5587786Z           "excluded_n": 240,
+2026-12-19T11:14:47.5587974Z           "brier": 0.22331436278519842,
+2026-12-19T11:14:47.5588181Z           "log_loss": 0.7673318532899293
+2026-12-19T11:14:47.5588376Z         },
+2026-12-19T11:14:47.5588539Z         "calibrated_logistic": {
+2026-12-19T11:14:47.5588736Z           "test_n": 80,
+2026-12-19T11:14:47.5588914Z           "excluded_n": 240,
+2026-12-19T11:14:47.5589098Z           "brier": 0.20998669134725018,
+2026-12-19T11:14:47.5589310Z           "log_loss": 0.6097472422588706
+2026-12-19T11:14:47.5589511Z         }
+2026-12-19T11:14:47.5589660Z       },
+2026-12-19T11:14:47.5589835Z       "population_claim_authorized": false,
+2026-12-19T11:14:47.5590092Z       "mastery_decision_authorized": false
+2026-12-19T11:14:47.5590308Z     },
+2026-12-19T11:14:47.5590456Z     {
+2026-12-19T11:14:47.5590611Z       "origin": "synthetic",
+2026-12-19T11:14:47.5590796Z       "train_n": 480,
+2026-12-19T11:14:47.5590975Z       "calibration_n": 80,
+2026-12-19T11:14:47.5591157Z       "test_n": 80,
+2026-12-19T11:14:47.5591330Z       "excluded_future_n": 240,
+2026-12-19T11:14:47.5591520Z       "seed": 46,
+2026-12-19T11:14:47.5591684Z       "models": {
+2026-12-19T11:14:47.5591845Z         "constant": {
+2026-12-19T11:14:47.5592018Z           "test_n": 80,
+2026-12-19T11:14:47.5592197Z           "excluded_n": 240,
+2026-12-19T11:14:47.5592434Z           "brier": 0.24099392361111108,
+2026-12-19T11:14:47.5592640Z           "log_loss": 0.6750793495859064
+2026-12-19T11:14:47.5592835Z         },
+2026-12-19T11:14:47.5593236Z         "logistic": {
+2026-12-19T11:14:47.5593505Z           "test_n": 80,
+2026-12-19T11:14:47.5593769Z           "excluded_n": 240,
+2026-12-19T11:14:47.5594057Z           "brier": 0.2305824848843144,
+2026-12-19T11:14:47.5594377Z           "log_loss": 0.6536551511844362
+2026-12-19T11:14:47.5594692Z         },
+2026-12-19T11:14:47.5594927Z         "dkt": {
+2026-12-19T11:14:47.5595191Z           "test_n": 80,
+2026-12-19T11:14:47.5595645Z           "excluded_n": 240,
+2026-12-19T11:14:47.5595950Z           "brier": 0.2685710690108983,
+2026-12-19T11:14:47.5596271Z           "log_loss": 0.7418021943390458
+2026-12-19T11:14:47.5596536Z         },
+2026-12-19T11:14:47.5596688Z         "irt": {
+2026-12-19T11:14:47.5596854Z           "test_n": 80,
+2026-12-19T11:14:47.5597032Z           "excluded_n": 240,
+2026-12-19T11:14:47.5597217Z           "brier": 0.21663766578968321,
+2026-12-19T11:14:47.5597428Z           "log_loss": 0.732103597026557
+2026-12-19T11:14:47.5597629Z         },
+2026-12-19T11:14:47.5597976Z         "calibrated_logistic": {
+2026-12-19T11:14:47.5598176Z           "test_n": 80,
+2026-12-19T11:14:47.5598357Z           "excluded_n": 240,
+2026-12-19T11:14:47.5598547Z           "brier": 0.2262511259275493,
+2026-12-19T11:14:47.5598764Z           "log_loss": 0.6431242017892425
+2026-12-19T11:14:47.5598961Z         }
+2026-12-19T11:14:47.5599114Z       },
+2026-12-19T11:14:47.5599288Z       "population_claim_authorized": false,
+2026-12-19T11:14:47.5599528Z       "mastery_decision_authorized": false
+2026-12-19T11:14:47.5599739Z     },
+2026-12-19T11:14:47.5599898Z     {
+2026-12-19T11:14:47.5600060Z       "origin": "synthetic",
+2026-12-19T11:14:47.5600249Z       "train_n": 480,
+2026-12-19T11:14:47.5600430Z       "calibration_n": 80,
+2026-12-19T11:14:47.5600613Z       "test_n": 80,
+2026-12-19T11:14:47.5600790Z       "excluded_future_n": 240,
+2026-12-19T11:14:47.5600984Z       "seed": 47,
+2026-12-19T11:14:47.5601147Z       "models": {
+2026-12-19T11:14:47.5601308Z         "constant": {
+2026-12-19T11:14:47.5601490Z           "test_n": 80,
+2026-12-19T11:14:47.5601671Z           "excluded_n": 240,
+2026-12-19T11:14:47.5601870Z           "brier": 0.24124999999999996,
+2026-12-19T11:14:47.5602076Z           "log_loss": 0.6755968952472042
+2026-12-19T11:14:47.5602274Z         },
+2026-12-19T11:14:47.5602427Z         "logistic": {
+2026-12-19T11:14:47.5602598Z           "test_n": 80,
+2026-12-19T11:14:47.5602773Z           "excluded_n": 240,
+2026-12-19T11:14:47.5602959Z           "brier": 0.21332250627744836,
+2026-12-19T11:14:47.5603160Z           "log_loss": 0.6212532363046215
+2026-12-19T11:14:47.5603357Z         },
+2026-12-19T11:14:47.5603511Z         "dkt": {
+2026-12-19T11:14:47.5603674Z           "test_n": 80,
+2026-12-19T11:14:47.5603858Z           "excluded_n": 240,
+2026-12-19T11:14:47.5604046Z           "brier": 0.21263922812508712,
+2026-12-19T11:14:47.5604252Z           "log_loss": 0.6161445286282109
+2026-12-19T11:14:47.5604449Z         },
+2026-12-19T11:14:47.5604595Z         "irt": {
+2026-12-19T11:14:47.5604756Z           "test_n": 80,
+2026-12-19T11:14:47.5604939Z           "excluded_n": 240,
+2026-12-19T11:14:47.5605126Z           "brier": 0.23074249983497336,
+2026-12-19T11:14:47.5605513Z           "log_loss": 0.706549234043956
+2026-12-19T11:14:47.5605719Z         },
+2026-12-19T11:14:47.5605889Z         "calibrated_logistic": {
+2026-12-19T11:14:47.5606093Z           "test_n": 80,
+2026-12-19T11:14:47.5606271Z           "excluded_n": 240,
+2026-12-19T11:14:47.5606457Z           "brier": 0.21510275973902965,
+2026-12-19T11:14:47.5606659Z           "log_loss": 0.6205874116336331
+2026-12-19T11:14:47.5606855Z         }
+2026-12-19T11:14:47.5607002Z       },
+2026-12-19T11:14:47.5607170Z       "population_claim_authorized": false,
+2026-12-19T11:14:47.5607400Z       "mastery_decision_authorized": false
+2026-12-19T11:14:47.5607607Z     },
+2026-12-19T11:14:47.5607755Z     {
+2026-12-19T11:14:47.5607917Z       "origin": "synthetic",
+2026-12-19T11:14:47.5608109Z       "train_n": 480,
+2026-12-19T11:14:47.5608282Z       "calibration_n": 80,
+2026-12-19T11:14:47.5608590Z       "test_n": 80,
+2026-12-19T11:14:47.5608780Z       "excluded_future_n": 240,
+2026-12-19T11:14:47.5608974Z       "seed": 48,
+2026-12-19T11:14:47.5609138Z       "models": {
+2026-12-19T11:14:47.5609311Z         "constant": {
+2026-12-19T11:14:47.5609488Z           "test_n": 80,
+2026-12-19T11:14:47.5609666Z           "excluded_n": 240,
+2026-12-19T11:14:47.5609859Z           "brier": 0.24062934027777777,
+2026-12-19T11:14:47.5610066Z           "log_loss": 0.6743765287090021
+2026-12-19T11:14:47.5610275Z         },
+2026-12-19T11:14:47.5610433Z         "logistic": {
+2026-12-19T11:14:47.5610606Z           "test_n": 80,
+2026-12-19T11:14:47.5610783Z           "excluded_n": 240,
+2026-12-19T11:14:47.5610973Z           "brier": 0.2570219742045072,
+2026-12-19T11:14:47.5611183Z           "log_loss": 0.7122754770664208
+2026-12-19T11:14:47.5611377Z         },
+2026-12-19T11:14:47.5611534Z         "dkt": {
+2026-12-19T11:14:47.5611703Z           "test_n": 80,
+2026-12-19T11:14:47.5611879Z           "excluded_n": 240,
+2026-12-19T11:14:47.5612179Z           "brier": 0.24130023322753574,
+2026-12-19T11:14:47.5612394Z           "log_loss": 0.6806397152000672
+2026-12-19T11:14:47.5612594Z         },
+2026-12-19T11:14:47.5612741Z         "irt": {
+2026-12-19T11:14:47.5612902Z           "test_n": 80,
+2026-12-19T11:14:47.5613080Z           "excluded_n": 240,
+2026-12-19T11:14:47.5613268Z           "brier": 0.2767786151446744,
+2026-12-19T11:14:47.5613471Z           "log_loss": 0.8894921196557786
+2026-12-19T11:14:47.5613667Z         },
+2026-12-19T11:14:47.5613829Z         "calibrated_logistic": {
+2026-12-19T11:14:47.5614033Z           "test_n": 80,
+2026-12-19T11:14:47.5614210Z           "excluded_n": 240,
+2026-12-19T11:14:47.5614408Z           "brier": 0.226040255303611,
+2026-12-19T11:14:47.5614614Z           "log_loss": 0.6454601589859029
+2026-12-19T11:14:47.5614814Z         }
+2026-12-19T11:14:47.5614968Z       },
+2026-12-19T11:14:47.5615142Z       "population_claim_authorized": false,
+2026-12-19T11:14:47.5615554Z       "mastery_decision_authorized": false
+2026-12-19T11:14:47.5615856Z     },
+2026-12-19T11:14:47.5616026Z     {
+2026-12-19T11:14:47.5616188Z       "origin": "synthetic",
+2026-12-19T11:14:47.5616387Z       "train_n": 480,
+2026-12-19T11:14:47.5616566Z       "calibration_n": 80,
+2026-12-19T11:14:47.5616756Z       "test_n": 80,
+2026-12-19T11:14:47.5616930Z       "excluded_future_n": 240,
+2026-12-19T11:14:47.5617119Z       "seed": 49,
+2026-12-19T11:14:47.5617281Z       "models": {
+2026-12-19T11:14:47.5617445Z         "constant": {
+2026-12-19T11:14:47.5617614Z           "test_n": 80,
+2026-12-19T11:14:47.5617792Z           "excluded_n": 240,
+2026-12-19T11:14:47.5617980Z           "brier": 0.22855902777777773,
+2026-12-19T11:14:47.5618189Z           "log_loss": 0.6499548505053652
+2026-12-19T11:14:47.5618386Z         },
+2026-12-19T11:14:47.5618546Z         "logistic": {
+2026-12-19T11:14:47.5618727Z           "test_n": 80,
+2026-12-19T11:14:47.5618899Z           "excluded_n": 240,
+2026-12-19T11:14:47.5619088Z           "brier": 0.24403866622933518,
+2026-12-19T11:14:47.5619304Z           "log_loss": 0.6862535507579619
+2026-12-19T11:14:47.5619504Z         },
+2026-12-19T11:14:47.5619660Z         "dkt": {
+2026-12-19T11:14:47.5619823Z           "test_n": 80,
+2026-12-19T11:14:47.5619999Z           "excluded_n": 240,
+2026-12-19T11:14:47.5620187Z           "brier": 0.23700997768508789,
+2026-12-19T11:14:47.5620393Z           "log_loss": 0.6671671139752804
+2026-12-19T11:14:47.5620591Z         },
+2026-12-19T11:14:47.5620750Z         "irt": {
+2026-12-19T11:14:47.5620911Z           "test_n": 80,
+2026-12-19T11:14:47.5621089Z           "excluded_n": 240,
+2026-12-19T11:14:47.5621276Z           "brier": 0.25288628768323146,
+2026-12-19T11:14:47.5621477Z           "log_loss": 0.7595542522197392
+2026-12-19T11:14:47.5621670Z         },
+2026-12-19T11:14:47.5621867Z         "calibrated_logistic": {
+2026-12-19T11:14:47.5622073Z           "test_n": 80,
+2026-12-19T11:14:47.5622254Z           "excluded_n": 240,
+2026-12-19T11:14:47.5622444Z           "brier": 0.23047982071314266,
+2026-12-19T11:14:47.5622771Z           "log_loss": 0.6603871636645705
+2026-12-19T11:14:47.5622976Z         }
+2026-12-19T11:14:47.5623126Z       },
+2026-12-19T11:14:47.5623303Z       "population_claim_authorized": false,
+2026-12-19T11:14:47.5623531Z       "mastery_decision_authorized": false
+2026-12-19T11:14:47.5623740Z     },
+2026-12-19T11:14:47.5623887Z     {
+2026-12-19T11:14:47.5624045Z       "origin": "synthetic",
+2026-12-19T11:14:47.5624227Z       "train_n": 480,
+2026-12-19T11:14:47.5624402Z       "calibration_n": 80,
+2026-12-19T11:14:47.5624587Z       "test_n": 80,
+2026-12-19T11:14:47.5624759Z       "excluded_future_n": 240,
+2026-12-19T11:14:47.5624956Z       "seed": 50,
+2026-12-19T11:14:47.5625118Z       "models": {
+2026-12-19T11:14:47.5625429Z         "constant": {
+2026-12-19T11:14:47.5625656Z           "test_n": 80,
+2026-12-19T11:14:47.5625840Z           "excluded_n": 240,
+2026-12-19T11:14:47.5626034Z           "brier": 0.23859809027777779,
+2026-12-19T11:14:47.5626246Z           "log_loss": 0.6702080644834992
+2026-12-19T11:14:47.5626570Z         },
+2026-12-19T11:14:47.5626731Z         "logistic": {
+2026-12-19T11:14:47.5626913Z           "test_n": 80,
+2026-12-19T11:14:47.5627096Z           "excluded_n": 240,
+2026-12-19T11:14:47.5627294Z           "brier": 0.21673082186910136,
+2026-12-19T11:14:47.5627504Z           "log_loss": 0.625225405469846
+2026-12-19T11:14:47.5627697Z         },
+2026-12-19T11:14:47.5627849Z         "dkt": {
+2026-12-19T11:14:47.5628018Z           "test_n": 80,
+2026-12-19T11:14:47.5628201Z           "excluded_n": 240,
+2026-12-19T11:14:47.5628395Z           "brier": 0.22887036949594353,
+2026-12-19T11:14:47.5628597Z           "log_loss": 0.657719199815735
+2026-12-19T11:14:47.5628798Z         },
+2026-12-19T11:14:47.5628948Z         "irt": {
+2026-12-19T11:14:47.5629116Z           "test_n": 80,
+2026-12-19T11:14:47.5629295Z           "excluded_n": 240,
+2026-12-19T11:14:47.5629480Z           "brier": 0.22613523646106914,
+2026-12-19T11:14:47.5629683Z           "log_loss": 0.673823541514262
+2026-12-19T11:14:47.5629889Z         },
+2026-12-19T11:14:47.5630061Z         "calibrated_logistic": {
+2026-12-19T11:14:47.5630262Z           "test_n": 80,
+2026-12-19T11:14:47.5630436Z           "excluded_n": 240,
+2026-12-19T11:14:47.5630626Z           "brier": 0.22295360558936794,
+2026-12-19T11:14:47.5630831Z           "log_loss": 0.6372835255637732
+2026-12-19T11:14:47.5631032Z         }
+2026-12-19T11:14:47.5631190Z       },
+2026-12-19T11:14:47.5631361Z       "population_claim_authorized": false,
+2026-12-19T11:14:47.5631592Z       "mastery_decision_authorized": false
+2026-12-19T11:14:47.5631803Z     },
+2026-12-19T11:14:47.5631954Z     {
+2026-12-19T11:14:47.5632114Z       "origin": "synthetic",
+2026-12-19T11:14:47.5632311Z       "train_n": 480,
+2026-12-19T11:14:47.5632488Z       "calibration_n": 80,
+2026-12-19T11:14:47.5632674Z       "test_n": 80,
+2026-12-19T11:14:47.5632856Z       "excluded_future_n": 240,
+2026-12-19T11:14:47.5633055Z       "seed": 51,
+2026-12-19T11:14:47.5633228Z       "models": {
+2026-12-19T11:14:47.5633401Z         "constant": {
+2026-12-19T11:14:47.5633583Z           "test_n": 80,
+2026-12-19T11:14:47.5633769Z           "excluded_n": 240,
+2026-12-19T11:14:47.5633961Z           "brier": 0.24647569444444448,
+2026-12-19T11:14:47.5634178Z           "log_loss": 0.6860915256755564
+2026-12-19T11:14:47.5634380Z         },
+2026-12-19T11:14:47.5634540Z         "logistic": {
+2026-12-19T11:14:47.5634712Z           "test_n": 80,
+2026-12-19T11:14:47.5634891Z           "excluded_n": 240,
+2026-12-19T11:14:47.5635082Z           "brier": 0.24439739546090644,
+2026-12-19T11:14:47.5635382Z           "log_loss": 0.6795136769946135
+2026-12-19T11:14:47.5635583Z         },
+2026-12-19T11:14:47.5635739Z         "dkt": {
+2026-12-19T11:14:47.5635909Z           "test_n": 80,
+2026-12-19T11:14:47.5636087Z           "excluded_n": 240,
+2026-12-19T11:14:47.5636278Z           "brier": 0.25041402998903395,
+2026-12-19T11:14:47.5636481Z           "log_loss": 0.6949442693752719
+2026-12-19T11:14:47.5636674Z         },
+2026-12-19T11:14:47.5636937Z         "irt": {
+2026-12-19T11:14:47.5637100Z           "test_n": 80,
+2026-12-19T11:14:47.5637274Z           "excluded_n": 240,
+2026-12-19T11:14:47.5637474Z           "brier": 0.236387252491084,
+2026-12-19T11:14:47.5637684Z           "log_loss": 0.6810652528759166
+2026-12-19T11:14:47.5637879Z         },
+2026-12-19T11:14:47.5638044Z         "calibrated_logistic": {
+2026-12-19T11:14:47.5638249Z           "test_n": 80,
+2026-12-19T11:14:47.5638424Z           "excluded_n": 240,
+2026-12-19T11:14:47.5638611Z           "brier": 0.24421831054275595,
+2026-12-19T11:14:47.5638813Z           "log_loss": 0.6805519676228151
+2026-12-19T11:14:47.5639007Z         }
+2026-12-19T11:14:47.5639161Z       },
+2026-12-19T11:14:47.5639331Z       "population_claim_authorized": false,
+2026-12-19T11:14:47.5639571Z       "mastery_decision_authorized": false
+2026-12-19T11:14:47.5639782Z     }
+2026-12-19T11:14:47.5639932Z   ],
+2026-12-19T11:14:47.5640083Z   "summary": {
+2026-12-19T11:14:47.5640421Z     "constant": {
+2026-12-19T11:14:47.5640819Z       "brier": {
+2026-12-19T11:14:47.5641206Z         "mean": 0.24073394097222223,
+2026-12-19T11:14:47.5641517Z         "sd": 0.007132068108770947
+2026-12-19T11:14:47.5641806Z       },
+2026-12-19T11:14:47.5642090Z       "log_loss": {
+2026-12-19T11:14:47.5642414Z         "mean": 0.6745246611425509,
+2026-12-19T11:14:47.5689421Z         "sd": 0.014363861530503128
+2026-12-19T11:14:47.5689727Z       }
+2026-12-19T11:14:47.5689936Z     },
+2026-12-19T11:14:47.5690142Z     "logistic": {
+2026-12-19T11:14:47.5690371Z       "brier": {
+2026-12-19T11:14:47.5690607Z         "mean": 0.2325982197998996,
+2026-12-19T11:14:47.5690890Z         "sd": 0.02046934265984678
+2026-12-19T11:14:47.5691145Z       },
+2026-12-19T11:14:47.5691361Z       "log_loss": {
+2026-12-19T11:14:47.5691629Z         "mean": 0.6619641956013818,
+2026-12-19T11:14:47.5691837Z         "sd": 0.045338596178437766
+2026-12-19T11:14:47.5692030Z       }
+2026-12-19T11:14:47.5692184Z     },
+2026-12-19T11:14:47.5692331Z     "dkt": {
+2026-12-19T11:14:47.5692504Z       "brier": {
+2026-12-19T11:14:47.5692680Z         "mean": 0.23353125073744987,
+2026-12-19T11:14:47.5692895Z         "sd": 0.021748785487586398
+2026-12-19T11:14:47.5693083Z       },
+2026-12-19T11:14:47.5693234Z       "log_loss": {
+2026-12-19T11:14:47.5693404Z         "mean": 0.6625194726264235,
+2026-12-19T11:14:47.5693610Z         "sd": 0.04723405397390601
+2026-12-19T11:14:47.5693808Z       }
+2026-12-19T11:14:47.5693953Z     },
+2026-12-19T11:14:47.5694092Z     "irt": {
+2026-12-19T11:14:47.5694245Z       "brier": {
+2026-12-19T11:14:47.5694413Z         "mean": 0.23951001513267497,
+2026-12-19T11:14:47.5694616Z         "sd": 0.02397836400413189
+2026-12-19T11:14:47.5694792Z       },
+2026-12-19T11:14:47.5694938Z       "log_loss": {
+2026-12-19T11:14:47.5695106Z         "mean": 0.7409053567672239,
+2026-12-19T11:14:47.5695467Z         "sd": 0.07304379882700936
+2026-12-19T11:14:47.5695655Z       }
+2026-12-19T11:14:47.5695806Z     },
+2026-12-19T11:14:47.5695973Z     "calibrated_logistic": {
+2026-12-19T11:14:47.5696175Z       "brier": {
+2026-12-19T11:14:47.5696341Z         "mean": 0.22581245154051202,
+2026-12-19T11:14:47.5696539Z         "sd": 0.016852212712538218
+2026-12-19T11:14:47.5696726Z       },
+2026-12-19T11:14:47.5696872Z       "log_loss": {
+2026-12-19T11:14:47.5697036Z         "mean": 0.6441473282714597,
+2026-12-19T11:14:47.5697230Z         "sd": 0.036190978726700004
+2026-12-19T11:14:47.5697410Z       }
+2026-12-19T11:14:47.5697557Z     }
+2026-12-19T11:14:47.5697706Z   },
+2026-12-19T11:14:47.5697876Z   "population_claim_authorized": false
+2026-12-19T11:14:47.5698103Z }
+2026-12-19T11:14:48.3372643Z ##[group]Run actions/upload-artifact@v4
+2026-12-19T11:14:48.3372892Z with:
+2026-12-19T11:14:48.3373071Z   name: phase-b-evidence
+2026-12-19T11:14:48.3373313Z   path: phase-b.json
+phase-b-tests.log
+
+2026-12-19T11:14:48.3373557Z   if-no-files-found: warn
+2026-12-19T11:14:48.3373756Z   compression-level: 6
+2026-12-19T11:14:48.3373942Z   overwrite: false
+2026-12-19T11:14:48.3374131Z   include-hidden-files: false
+2026-12-19T11:14:48.3374357Z env:
+2026-12-19T11:14:48.3374521Z   OMP_NUM_THREADS: 1
+2026-12-19T11:14:48.3374699Z   MKL_NUM_THREADS: 1
+2026-12-19T11:14:48.3374921Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:14:48.3375262Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-19T11:14:48.3375946Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:14:48.3376257Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:14:48.3376584Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-19T11:14:48.3376889Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-19T11:14:48.3377155Z ##[endgroup]
+2026-12-19T11:14:48.5729558Z (node:2334) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T11:14:48.5730498Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T11:14:48.5781846Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-19T11:14:48.5796621Z The least common ancestor is /home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence. This will be the root directory of the artifact
+2026-12-19T11:14:48.5804617Z With the provided path, there will be 2 files uploaded
+2026-12-19T11:14:48.5806049Z Artifact name is valid!
+2026-12-19T11:14:48.5806530Z Root directory input is valid!
+2026-12-19T11:14:48.8911693Z Beginning upload of artifact content to blob storage
+2026-12-19T11:14:48.9091639Z (node:2334) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-19T11:14:49.1375877Z Uploaded bytes 2177
+2026-12-19T11:14:49.2012612Z Finished uploading artifact content to blob storage!
+2026-12-19T11:14:49.2013295Z SHA256 digest of uploaded artifact zip is 29e23aa62fd398175c978f34adb2eff74a249efafe41fa8de304b503b2e1fac2
+2026-12-19T11:14:49.2014145Z Finalizing artifact upload
+2026-12-19T11:14:49.5296715Z Artifact phase-b-evidence.zip successfully finalized. Artifact ID 17306434142
+2026-12-19T11:14:49.5297351Z Artifact phase-b-evidence has been successfully uploaded! Final size is 2177 bytes. Artifact ID is 17306434142
+2026-12-19T11:14:49.5303207Z Artifact download URL: https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence/actions/runs/50480281822/artifacts/17306434142
+2026-12-19T11:14:49.5570056Z Post job cleanup.
+2026-12-19T11:14:49.6563139Z (node:2347) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T11:14:49.6563746Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T11:14:49.6689142Z Post job cleanup.
+2026-12-19T11:14:49.7443627Z [command]/usr/bin/git version
+2026-12-19T11:14:49.7487091Z git version 2.56.1
+2026-12-19T11:14:49.7520597Z Temporarily overriding HOME='/home/runner/work/_temp/289fb920-e8b7-463f-b535-ff365a5fe28f' before making global git config changes
+2026-12-19T11:14:49.7521844Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T11:14:49.7525430Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence
+2026-12-19T11:14:49.7580124Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T11:14:49.7638513Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T11:14:49.8019125Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T11:14:49.8070662Z http.https://github.com/.extraheader
+2026-12-19T11:14:49.8077843Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T11:14:49.8139523Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T11:14:49.8498460Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T11:14:49.8538930Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T11:14:49.8933511Z Cleaning up orphan processes
+2026-12-19T11:14:49.9308987Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
