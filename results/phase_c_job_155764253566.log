@@ -1,0 +1,1310 @@
+﻿2026-12-19T11:41:25.2260908Z Current runner version: '2.338.2'
+2026-12-19T11:41:25.2288319Z ##[group]Runner Image Provisioner
+2026-12-19T11:41:25.2289913Z Hosted Compute Agent
+2026-12-19T11:41:25.2290503Z Version: 20261207.648
+2026-12-19T11:41:25.2291120Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-19T11:41:25.2291858Z Build Date: 2026-12-07T12:11:09Z
+2026-12-19T11:41:25.2292515Z Worker ID: {de8db130-83f6-43a7-9072-4d266e78515b}
+2026-12-19T11:41:25.2293217Z Region: eastus2
+2026-12-19T11:41:25.2293775Z Cloud: Azure
+2026-12-19T11:41:25.2294275Z ##[endgroup]
+2026-12-19T11:41:25.2295846Z ##[group]Operating System
+2026-12-19T11:41:25.2296626Z Microsoft Windows Server 2025
+2026-12-19T11:41:25.2297228Z 10.0.26100
+2026-12-19T11:41:25.2297724Z Datacenter
+2026-12-19T11:41:25.2298395Z ##[endgroup]
+2026-12-19T11:41:25.2299185Z ##[group]Runner Image
+2026-12-19T11:41:25.2299767Z Image: windows-2025-vs2026
+2026-12-19T11:41:25.2300648Z Version: 20261213.340.1
+2026-12-19T11:41:25.2302318Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-19T11:41:25.2303970Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-19T11:41:25.2304945Z ##[endgroup]
+2026-12-19T11:41:25.2306084Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T11:41:25.2308322Z Contents: read
+2026-12-19T11:41:25.2308879Z Metadata: read
+2026-12-19T11:41:25.2309463Z ##[endgroup]
+2026-12-19T11:41:25.2311552Z Secret source: Actions
+2026-12-19T11:41:25.2312439Z Cache mode: write
+2026-12-19T11:41:25.2313162Z Prepare workflow directory
+2026-12-19T11:41:25.2648807Z Prepare all required actions
+2026-12-19T11:41:25.2700175Z Getting action download info
+2026-12-19T11:41:25.5544060Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-19T11:41:25.6616387Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-19T11:41:25.7866658Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-19T11:41:26.1041120Z Complete job name: focused
+2026-12-19T11:41:26.2669987Z ##[group]Run git config --global core.autocrlf true
+2026-12-19T11:41:26.2671799Z [36;1mgit config --global core.autocrlf true[0m
+2026-12-19T11:41:26.3221196Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T11:41:26.3222655Z ##[endgroup]
+2026-12-19T11:41:27.2537227Z ##[group]Run actions/checkout@v4
+2026-12-19T11:41:27.2538199Z with:
+2026-12-19T11:41:27.2538927Z   repository: x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T11:41:27.2544796Z   token: ***
+2026-12-19T11:41:27.2545339Z   ssh-strict: true
+2026-12-19T11:41:27.2545873Z   ssh-user: git
+2026-12-19T11:41:27.2546395Z   persist-credentials: true
+2026-12-19T11:41:27.2546997Z   clean: true
+2026-12-19T11:41:27.2547523Z   sparse-checkout-cone-mode: true
+2026-12-19T11:41:27.2548133Z   fetch-depth: 1
+2026-12-19T11:41:27.2548776Z   fetch-tags: false
+2026-12-19T11:41:27.2549306Z   show-progress: true
+2026-12-19T11:41:27.2549831Z   lfs: false
+2026-12-19T11:41:27.2550315Z   submodules: false
+2026-12-19T11:41:27.2550825Z   set-safe-directory: true
+2026-12-19T11:41:27.2551456Z   allow-unsafe-pr-checkout: false
+2026-12-19T11:41:27.2552088Z ##[endgroup]
+2026-12-19T11:41:27.4161132Z Syncing repository: x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T11:41:27.4167519Z ##[group]Getting Git version info
+2026-12-19T11:41:27.4169571Z Working directory is 'D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence'
+2026-12-19T11:41:27.4883274Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-19T11:41:27.5299139Z git version 2.56.1.windows.2
+2026-12-19T11:41:27.5350223Z ##[endgroup]
+2026-12-19T11:41:27.5365809Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\accb0868-63ca-463e-9e84-12a148526886\.gitconfig'
+2026-12-19T11:41:27.5389317Z Temporarily overriding HOME='D:\a\_temp\accb0868-63ca-463e-9e84-12a148526886' before making global git config changes
+2026-12-19T11:41:27.5394504Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T11:41:27.5402696Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence
+2026-12-19T11:41:27.5820550Z Deleting the contents of 'D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence'
+2026-12-19T11:41:27.5826989Z ##[group]Initializing the repository
+2026-12-19T11:41:27.5838855Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence
+2026-12-19T11:41:27.6627206Z Initialized empty Git repository in D:/a/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence/.git/
+2026-12-19T11:41:27.6684667Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T11:41:27.7390988Z ##[endgroup]
+2026-12-19T11:41:27.7392141Z ##[group]Disabling automatic garbage collection
+2026-12-19T11:41:27.7405813Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-19T11:41:27.7865249Z ##[endgroup]
+2026-12-19T11:41:27.7866179Z ##[group]Setting up auth
+2026-12-19T11:41:27.7882573Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T11:41:27.8289201Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-19T11:41:29.2113830Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T11:41:29.2549074Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-19T11:41:29.8295260Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T11:41:29.8730420Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-19T11:41:30.4514173Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-19T11:41:30.4906801Z ##[endgroup]
+2026-12-19T11:41:30.4907465Z ##[group]Fetching the repository
+2026-12-19T11:41:30.4918521Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +918dd3c3782223a03afeef3d8cc711a65e1472bb:refs/remotes/origin/research/sirv-03b
+2026-12-19T11:41:36.6802012Z From https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence
+2026-12-19T11:41:36.6808045Z  * [new ref]         918dd3c3782223a03afeef3d8cc711a65e1472bb -> origin/research/sirv-03b
+2026-12-19T11:41:36.6855207Z ##[endgroup]
+2026-12-19T11:41:36.6856182Z ##[group]Determining the checkout info
+2026-12-19T11:41:36.6862193Z ##[endgroup]
+2026-12-19T11:41:36.6872026Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-19T11:41:36.7419755Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-19T11:41:36.7794881Z ##[group]Checking out the ref
+2026-12-19T11:41:36.7807951Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B research/sirv-03b refs/remotes/origin/research/sirv-03b
+2026-12-19T11:41:37.9246458Z Updating files:  10% (490/4507)
+2026-12-19T11:41:38.5017975Z Updating files:  11% (496/4507)
+2026-12-19T11:41:38.5625572Z Updating files:  12% (541/4507)
+2026-12-19T11:41:38.6291010Z Updating files:  13% (586/4507)
+2026-12-19T11:41:38.7011656Z Updating files:  14% (631/4507)
+2026-12-19T11:41:38.7364876Z Updating files:  15% (677/4507)
+2026-12-19T11:41:38.7428426Z Updating files:  16% (722/4507)
+2026-12-19T11:41:38.7538329Z Updating files:  17% (767/4507)
+2026-12-19T11:41:38.7611463Z Updating files:  18% (812/4507)
+2026-12-19T11:41:38.7668092Z Updating files:  19% (857/4507)
+2026-12-19T11:41:38.7722313Z Updating files:  20% (902/4507)
+2026-12-19T11:41:38.7814080Z Updating files:  21% (947/4507)
+2026-12-19T11:41:38.8242892Z Updating files:  22% (992/4507)
+2026-12-19T11:41:38.8407641Z Updating files:  23% (1037/4507)
+2026-12-19T11:41:38.8452356Z Updating files:  23% (1066/4507)
+2026-12-19T11:41:38.8626078Z Updating files:  24% (1082/4507)
+2026-12-19T11:41:38.8851404Z Updating files:  25% (1127/4507)
+2026-12-19T11:41:39.0095391Z Updating files:  26% (1172/4507)
+2026-12-19T11:41:39.1120815Z Updating files:  27% (1217/4507)
+2026-12-19T11:41:39.1254977Z Updating files:  28% (1262/4507)
+2026-12-19T11:41:39.1365481Z Updating files:  29% (1308/4507)
+2026-12-19T11:41:39.1495274Z Updating files:  30% (1353/4507)
+2026-12-19T11:41:39.1628390Z Updating files:  31% (1398/4507)
+2026-12-19T11:41:39.1712787Z Updating files:  32% (1443/4507)
+2026-12-19T11:41:39.1781028Z Updating files:  33% (1488/4507)
+2026-12-19T11:41:39.1851830Z Updating files:  34% (1533/4507)
+2026-12-19T11:41:39.1924291Z Updating files:  35% (1578/4507)
+2026-12-19T11:41:39.1989729Z Updating files:  36% (1623/4507)
+2026-12-19T11:41:39.2069643Z Updating files:  37% (1668/4507)
+2026-12-19T11:41:39.2179065Z Updating files:  38% (1713/4507)
+2026-12-19T11:41:39.2255922Z Updating files:  39% (1758/4507)
+2026-12-19T11:41:39.2323886Z Updating files:  40% (1803/4507)
+2026-12-19T11:41:39.2386902Z Updating files:  41% (1848/4507)
+2026-12-19T11:41:39.2468117Z Updating files:  42% (1893/4507)
+2026-12-19T11:41:39.2536327Z Updating files:  43% (1939/4507)
+2026-12-19T11:41:39.2598205Z Updating files:  44% (1984/4507)
+2026-12-19T11:41:39.2662879Z Updating files:  45% (2029/4507)
+2026-12-19T11:41:39.2785948Z Updating files:  46% (2074/4507)
+2026-12-19T11:41:39.2903467Z Updating files:  47% (2119/4507)
+2026-12-19T11:41:39.3043982Z Updating files:  48% (2164/4507)
+2026-12-19T11:41:39.3160252Z Updating files:  49% (2209/4507)
+2026-12-19T11:41:39.3306068Z Updating files:  50% (2254/4507)
+2026-12-19T11:41:39.3505615Z Updating files:  51% (2299/4507)
+2026-12-19T11:41:39.6734730Z Updating files:  52% (2344/4507)
+2026-12-19T11:41:39.6940440Z Updating files:  53% (2389/4507)
+2026-12-19T11:41:39.7130455Z Updating files:  54% (2434/4507)
+2026-12-19T11:41:39.7293451Z Updating files:  55% (2479/4507)
+2026-12-19T11:41:39.7399649Z Updating files:  56% (2524/4507)
+2026-12-19T11:41:39.7520619Z Updating files:  57% (2569/4507)
+2026-12-19T11:41:39.7645746Z Updating files:  58% (2615/4507)
+2026-12-19T11:41:39.7757580Z Updating files:  59% (2660/4507)
+2026-12-19T11:41:39.7869468Z Updating files:  60% (2705/4507)
+2026-12-19T11:41:39.7992581Z Updating files:  61% (2750/4507)
+2026-12-19T11:41:39.8323505Z Updating files:  62% (2795/4507)
+2026-12-19T11:41:39.8420960Z Updating files:  63% (2840/4507)
+2026-12-19T11:41:39.8731640Z Updating files:  63% (2855/4507)
+2026-12-19T11:41:39.9029405Z Updating files:  64% (2885/4507)
+2026-12-19T11:41:39.9217780Z Updating files:  65% (2930/4507)
+2026-12-19T11:41:39.9307704Z Updating files:  66% (2975/4507)
+2026-12-19T11:41:39.9438083Z Updating files:  67% (3020/4507)
+2026-12-19T11:41:39.9618914Z Updating files:  68% (3065/4507)
+2026-12-19T11:41:39.9811676Z Updating files:  69% (3110/4507)
+2026-12-19T11:41:39.9963642Z Updating files:  70% (3155/4507)
+2026-12-19T11:41:40.0105832Z Updating files:  71% (3200/4507)
+2026-12-19T11:41:40.0287986Z Updating files:  72% (3246/4507)
+2026-12-19T11:41:40.0435407Z Updating files:  73% (3291/4507)
+2026-12-19T11:41:40.0590798Z Updating files:  74% (3336/4507)
+2026-12-19T11:41:40.0696583Z Updating files:  75% (3381/4507)
+2026-12-19T11:41:40.8518609Z Updating files:  76% (3426/4507)
+2026-12-19T11:41:41.2329609Z Updating files:  76% (3462/4507)
+2026-12-19T11:41:41.4669536Z Updating files:  77% (3471/4507)
+2026-12-19T11:41:41.4784548Z Updating files:  78% (3516/4507)
+2026-12-19T11:41:41.4942692Z Updating files:  79% (3561/4507)
+2026-12-19T11:41:41.5182673Z Updating files:  80% (3606/4507)
+2026-12-19T11:41:41.5281333Z Updating files:  81% (3651/4507)
+2026-12-19T11:41:41.7031757Z Updating files:  82% (3696/4507)
+2026-12-19T11:41:41.7399994Z Updating files:  83% (3741/4507)
+2026-12-19T11:41:41.7480721Z Updating files:  84% (3786/4507)
+2026-12-19T11:41:41.7665053Z Updating files:  85% (3831/4507)
+2026-12-19T11:41:41.7757575Z Updating files:  86% (3877/4507)
+2026-12-19T11:41:41.7861521Z Updating files:  87% (3922/4507)
+2026-12-19T11:41:41.7969528Z Updating files:  88% (3967/4507)
+2026-12-19T11:41:41.8116658Z Updating files:  89% (4012/4507)
+2026-12-19T11:41:41.8226796Z Updating files:  90% (4057/4507)
+2026-12-19T11:41:41.8348307Z Updating files:  91% (4102/4507)
+2026-12-19T11:41:41.8446882Z Updating files:  92% (4147/4507)
+2026-12-19T11:41:41.8608239Z Updating files:  93% (4192/4507)
+2026-12-19T11:41:41.8614632Z Updating files:  93% (4236/4507)
+2026-12-19T11:41:41.9128111Z Updating files:  94% (4237/4507)
+2026-12-19T11:41:41.9350900Z Updating files:  95% (4282/4507)
+2026-12-19T11:41:41.9483019Z Updating files:  96% (4327/4507)
+2026-12-19T11:41:41.9586555Z Updating files:  97% (4372/4507)
+2026-12-19T11:41:41.9658323Z Updating files:  98% (4417/4507)
+2026-12-19T11:41:41.9768445Z Updating files:  99% (4462/4507)
+2026-12-19T11:41:41.9769034Z Updating files: 100% (4507/4507)
+2026-12-19T11:41:41.9769496Z Updating files: 100% (4507/4507), done.
+2026-12-19T11:41:41.9944511Z Switched to a new branch 'research/sirv-03b'
+2026-12-19T11:41:41.9961897Z branch 'research/sirv-03b' set up to track 'origin/research/sirv-03b'.
+2026-12-19T11:41:42.0381330Z ##[endgroup]
+2026-12-19T11:41:42.0816817Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-19T11:41:42.1200391Z 918dd3c3782223a03afeef3d8cc711a65e1472bb
+2026-12-19T11:41:42.1664518Z ##[group]Run actions/setup-python@v5
+2026-12-19T11:41:42.1665228Z with:
+2026-12-19T11:41:42.1665652Z   python-version: 3.11
+2026-12-19T11:41:42.1666126Z   check-latest: false
+2026-12-19T11:41:42.1669139Z   token: ***
+2026-12-19T11:41:42.1669463Z   update-environment: true
+2026-12-19T11:41:42.1670648Z   allow-prereleases: false
+2026-12-19T11:41:42.1671040Z   freethreaded: false
+2026-12-19T11:41:42.1671336Z ##[endgroup]
+2026-12-19T11:41:42.3408285Z ##[group]Installed versions
+2026-12-19T11:41:42.6529440Z (node:7756) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T11:41:42.6531033Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T11:41:42.6532208Z Successfully set up CPython (3.11.9)
+2026-12-19T11:41:42.6533206Z ##[endgroup]
+2026-12-19T11:41:42.6956676Z ##[group]Run Copy-Item requirements-analytics.txt analytics-ci.txt
+2026-12-19T11:41:42.6957365Z [36;1mCopy-Item requirements-analytics.txt analytics-ci.txt[0m
+2026-12-19T11:41:42.7268639Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T11:41:42.7269490Z env:
+2026-12-19T11:41:42.7270207Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:41:42.7271202Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T11:41:42.7272204Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:41:42.7273057Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:41:42.7273907Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:41:42.7274624Z ##[endgroup]
+2026-12-19T11:41:43.1215105Z ##[group]Run python -m pip install -e . -r analytics-ci.txt statsmodels==0.14.6 PyMuPDF==1.28.2
+2026-12-19T11:41:43.1215881Z [36;1mpython -m pip install -e . -r analytics-ci.txt statsmodels==0.14.6 PyMuPDF==1.28.2[0m
+2026-12-19T11:41:43.1280917Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T11:41:43.1281460Z env:
+2026-12-19T11:41:43.1282078Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:41:43.1282944Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T11:41:43.1283481Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:41:43.1283952Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:41:43.1284452Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:41:43.1284866Z ##[endgroup]
+2026-12-19T11:41:47.7252802Z Obtaining file:///D:/a/Matric-Maths-Exam-Intelligence/Matric-Maths-Exam-Intelligence
+2026-12-19T11:41:47.7281158Z   Installing build dependencies: started
+2026-12-19T11:41:50.2382650Z   Installing build dependencies: finished with status 'done'
+2026-12-19T11:41:50.2398625Z   Checking if build backend supports build_editable: started
+2026-12-19T11:41:50.7055852Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-19T11:41:50.7087837Z   Getting requirements to build editable: started
+2026-12-19T11:41:51.1986703Z   Getting requirements to build editable: finished with status 'done'
+2026-12-19T11:41:51.2014991Z   Preparing editable metadata (pyproject.toml): started
+2026-12-19T11:41:51.5281811Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-19T11:41:51.8613306Z Collecting statsmodels==0.14.6
+2026-12-19T11:41:52.0633071Z   Downloading statsmodels-0.14.6-cp311-cp311-win_amd64.whl.metadata (9.8 kB)
+2026-12-19T11:41:52.5464758Z Collecting PyMuPDF==1.28.2
+2026-12-19T11:41:52.5615825Z   Downloading pymupdf-1.28.2-cp310-abi3-win_amd64.whl.metadata (26 kB)
+2026-12-19T11:41:52.9105152Z Collecting duckdb==1.5.6 (from -r analytics-ci.txt (line 1))
+2026-12-19T11:41:52.9213284Z   Downloading duckdb-1.5.6-cp311-cp311-win_amd64.whl.metadata (4.2 kB)
+2026-12-19T11:41:53.1235388Z Collecting pandera==0.29.0 (from pandera[pandas]==0.29.0->-r analytics-ci.txt (line 2))
+2026-12-19T11:41:53.1369523Z   Downloading pandera-0.29.0-py3-none-any.whl.metadata (10 kB)
+2026-12-19T11:41:53.1961806Z Collecting annotated-types==0.8.0 (from -r analytics-ci.txt (line 3))
+2026-12-19T11:41:53.2274936Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-19T11:41:53.3291542Z Collecting mypy-extensions==1.2.0 (from -r analytics-ci.txt (line 4))
+2026-12-19T11:41:53.3399279Z   Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+2026-12-19T11:41:53.5045477Z Collecting pydantic==2.14.4 (from -r analytics-ci.txt (line 5))
+2026-12-19T11:41:53.5134759Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-19T11:41:54.2673423Z Collecting pydantic-core==2.50.5 (from -r analytics-ci.txt (line 6))
+2026-12-19T11:41:54.2772690Z   Downloading pydantic_core-2.50.5-cp311-cp311-win_amd64.whl.metadata (6.7 kB)
+2026-12-19T11:41:54.3290665Z Collecting typeguard==4.7.0 (from -r analytics-ci.txt (line 7))
+2026-12-19T11:41:54.3390970Z   Downloading typeguard-4.7.0-py3-none-any.whl.metadata (3.8 kB)
+2026-12-19T11:41:54.3787091Z Collecting typing-inspection==0.4.5 (from -r analytics-ci.txt (line 8))
+2026-12-19T11:41:54.3902301Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-19T11:41:54.4386904Z Collecting typing_extensions==4.16.0 (from -r analytics-ci.txt (line 9))
+2026-12-19T11:41:54.4621533Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-19T11:41:54.7098311Z Collecting typing_inspect==0.9.0 (from -r analytics-ci.txt (line 10))
+2026-12-19T11:41:54.7468167Z   Downloading typing_inspect-0.9.0-py3-none-any.whl.metadata (1.5 kB)
+2026-12-19T11:41:55.0435932Z Collecting numpy==2.4.6 (from -r analytics-ci.txt (line 11))
+2026-12-19T11:41:55.0660794Z   Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl.metadata (6.6 kB)
+2026-12-19T11:41:55.6678196Z Collecting pandas==3.1.2 (from -r analytics-ci.txt (line 12))
+2026-12-19T11:41:55.6790939Z   Downloading pandas-3.1.2-cp311-cp311-win_amd64.whl.metadata (16 kB)
+2026-12-19T11:41:56.0050443Z Collecting matplotlib>=3.8 (from methodmarker==0.1.0)
+2026-12-19T11:41:56.0147251Z   Downloading matplotlib-3.11.2-cp311-cp311-win_amd64.whl.metadata (80 kB)
+2026-12-19T11:41:56.1881913Z Collecting scipy>=1.11 (from methodmarker==0.1.0)
+2026-12-19T11:41:56.2004434Z   Downloading scipy-1.17.1-cp311-cp311-win_amd64.whl.metadata (60 kB)
+2026-12-19T11:41:56.3243883Z Collecting scikit-learn>=1.4 (from methodmarker==0.1.0)
+2026-12-19T11:41:56.3370390Z   Downloading scikit_learn-1.9.1-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+2026-12-19T11:41:56.3843997Z Collecting pdfplumber>=0.11 (from methodmarker==0.1.0)
+2026-12-19T11:41:56.3932758Z   Downloading pdfplumber-0.11.11-py3-none-any.whl.metadata (43 kB)
+2026-12-19T11:41:56.4551540Z Collecting pytest>=8.0 (from methodmarker==0.1.0)
+2026-12-19T11:41:56.4646872Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-19T11:41:56.5151998Z Collecting sympy>=1.12 (from methodmarker==0.1.0)
+2026-12-19T11:41:56.5245119Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-19T11:41:56.7668498Z Collecting cryptography>=43 (from methodmarker==0.1.0)
+2026-12-19T11:41:56.7766394Z   Downloading cryptography-51.0.1-cp311-abi3-win_amd64.whl.metadata (4.5 kB)
+2026-12-19T11:41:56.8246975Z Collecting patsy>=0.5.6 (from statsmodels==0.14.6)
+2026-12-19T11:41:56.8336803Z   Downloading patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+2026-12-19T11:41:56.8793738Z Collecting packaging>=21.3 (from statsmodels==0.14.6)
+2026-12-19T11:41:56.8882203Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-19T11:41:56.9418367Z Collecting python-dateutil>=2.9.0 (from pandas==3.1.2->-r analytics-ci.txt (line 12))
+2026-12-19T11:41:56.9507313Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-19T11:41:56.9963926Z Collecting tzdata (from pandas==3.1.2->-r analytics-ci.txt (line 12))
+2026-12-19T11:41:57.0056724Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-19T11:41:57.1397141Z Collecting cffi>=2.0.0 (from cryptography>=43->methodmarker==0.1.0)
+2026-12-19T11:41:57.1495940Z   Downloading cffi-2.1.1-cp311-cp311-win_amd64.whl.metadata (2.6 kB)
+2026-12-19T11:41:57.1936751Z Collecting pycparser (from cffi>=2.0.0->cryptography>=43->methodmarker==0.1.0)
+2026-12-19T11:41:57.2028072Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-19T11:41:57.2960226Z Collecting contourpy>=1.0.1 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T11:41:57.3055870Z   Downloading contourpy-1.3.3-cp311-cp311-win_amd64.whl.metadata (5.5 kB)
+2026-12-19T11:41:57.3801815Z Collecting cycler>=0.10 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T11:41:57.3893402Z   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+2026-12-19T11:41:57.5592384Z Collecting fonttools>=4.28.2 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T11:41:57.5706034Z   Downloading fonttools-4.69.1-cp311-cp311-win_amd64.whl.metadata (150 kB)
+2026-12-19T11:41:57.6913030Z Collecting kiwisolver>=1.3.1 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T11:41:57.7036878Z   Downloading kiwisolver-1.5.1-cp311-cp311-win_amd64.whl.metadata (5.2 kB)
+2026-12-19T11:41:57.9269498Z Collecting pillow>=9 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T11:41:57.9369401Z   Downloading pillow-13.0.0-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+2026-12-19T11:41:57.9896150Z Collecting pyparsing>=3 (from matplotlib>=3.8->methodmarker==0.1.0)
+2026-12-19T11:41:57.9988483Z   Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+2026-12-19T11:41:58.0440254Z Collecting pdfminer.six==20260107 (from pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T11:41:58.0529087Z   Downloading pdfminer_six-20260107-py3-none-any.whl.metadata (4.3 kB)
+2026-12-19T11:41:58.1760122Z Collecting pypdfium2>=5.15.2 (from pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T11:41:58.1851226Z   Downloading pypdfium2-5.15.2-py3-none-win_amd64.whl.metadata (65 kB)
+2026-12-19T11:41:58.3542769Z Collecting charset-normalizer>=2.0.0 (from pdfminer.six==20260107->pdfplumber>=0.11->methodmarker==0.1.0)
+2026-12-19T11:41:58.3692158Z   Downloading charset_normalizer-3.5.3-cp311-cp311-win_amd64.whl.metadata (44 kB)
+2026-12-19T11:41:58.4209481Z Collecting colorama>=0.4 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T11:41:58.4325963Z   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+2026-12-19T11:41:58.4747540Z Collecting iniconfig>=2 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T11:41:58.4841373Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-19T11:41:58.5277632Z Collecting pluggy<2,>=1.6 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T11:41:58.5367397Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-19T11:41:58.5843650Z Collecting pygments>=2.15 (from pytest>=8.0->methodmarker==0.1.0)
+2026-12-19T11:41:58.5947597Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-19T11:41:58.6494013Z Collecting joblib>=1.4.0 (from scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T11:41:58.6584184Z   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-12-19T11:41:58.7242790Z Collecting narwhals>=2.0.1 (from scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T11:41:58.7345377Z   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+2026-12-19T11:41:58.8194481Z Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T11:41:58.8286817Z   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-12-19T11:41:58.8794989Z Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.4->methodmarker==0.1.0)
+2026-12-19T11:41:58.8888385Z   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-19T11:41:58.9383442Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.12->methodmarker==0.1.0)
+2026-12-19T11:41:58.9477570Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-19T11:41:58.9843127Z Downloading statsmodels-0.14.6-cp311-cp311-win_amd64.whl (9.6 MB)
+2026-12-19T11:41:59.1345585Z    ---------------------------------------- 9.6/9.6 MB 66.6 MB/s  0:00:00
+2026-12-19T11:41:59.1450478Z Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl (12.6 MB)
+2026-12-19T11:41:59.3306809Z    ---------------------------------------- 12.6/12.6 MB 66.0 MB/s  0:00:00
+2026-12-19T11:41:59.3440975Z Downloading pymupdf-1.28.2-cp310-abi3-win_amd64.whl (19.8 MB)
+2026-12-19T11:41:59.6385204Z    ---------------------------------------- 19.8/19.8 MB 65.9 MB/s  0:00:00
+2026-12-19T11:41:59.6509945Z Downloading duckdb-1.5.6-cp311-cp311-win_amd64.whl (13.2 MB)
+2026-12-19T11:41:59.8252771Z    ---------------------------------------- 13.2/13.2 MB 82.8 MB/s  0:00:00
+2026-12-19T11:41:59.8391360Z Downloading pandera-0.29.0-py3-none-any.whl (295 kB)
+2026-12-19T11:41:59.8674663Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-19T11:41:59.9039516Z Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+2026-12-19T11:41:59.9294498Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-19T11:41:59.9613705Z Downloading pydantic_core-2.50.5-cp311-cp311-win_amd64.whl (2.3 MB)
+2026-12-19T11:42:00.0151502Z    ---------------------------------------- 2.3/2.3 MB 31.9 MB/s  0:00:00
+2026-12-19T11:42:00.0239400Z Downloading typeguard-4.7.0-py3-none-any.whl (38 kB)
+2026-12-19T11:42:00.0490819Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-19T11:42:00.5450344Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-19T11:42:00.5716887Z Downloading typing_inspect-0.9.0-py3-none-any.whl (8.8 kB)
+2026-12-19T11:42:00.5983652Z Downloading pandas-3.1.2-cp311-cp311-win_amd64.whl (10.9 MB)
+2026-12-19T11:42:00.7629030Z    ---------------------------------------- 10.9/10.9 MB 68.2 MB/s  0:00:00
+2026-12-19T11:42:00.7730665Z Downloading cryptography-51.0.1-cp311-abi3-win_amd64.whl (4.0 MB)
+2026-12-19T11:42:00.8425110Z    ---------------------------------------- 4.0/4.0 MB 47.5 MB/s  0:00:00
+2026-12-19T11:42:00.8514332Z Downloading cffi-2.1.1-cp311-cp311-win_amd64.whl (185 kB)
+2026-12-19T11:42:00.8860026Z Downloading matplotlib-3.11.2-cp311-cp311-win_amd64.whl (9.3 MB)
+2026-12-19T11:42:01.0100130Z    ---------------------------------------- 9.3/9.3 MB 83.2 MB/s  0:00:00
+2026-12-19T11:42:01.0205633Z Downloading contourpy-1.3.3-cp311-cp311-win_amd64.whl (225 kB)
+2026-12-19T11:42:01.0461227Z Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+2026-12-19T11:42:01.0734473Z Downloading fonttools-4.69.1-cp311-cp311-win_amd64.whl (1.9 MB)
+2026-12-19T11:42:01.1132349Z    ---------------------------------------- 1.9/1.9 MB 50.0 MB/s  0:00:00
+2026-12-19T11:42:01.1227832Z Downloading kiwisolver-1.5.1-cp311-cp311-win_amd64.whl (70 kB)
+2026-12-19T11:42:01.1491875Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-19T11:42:01.1759225Z Downloading patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+2026-12-19T11:42:01.1988896Z Downloading pdfplumber-0.11.11-py3-none-any.whl (60 kB)
+2026-12-19T11:42:01.2225512Z Downloading pdfminer_six-20260107-py3-none-any.whl (6.6 MB)
+2026-12-19T11:42:01.3161164Z    ---------------------------------------- 6.6/6.6 MB 67.3 MB/s  0:00:00
+2026-12-19T11:42:01.3253167Z Downloading charset_normalizer-3.5.3-cp311-cp311-win_amd64.whl (212 kB)
+2026-12-19T11:42:01.3516698Z Downloading pillow-13.0.0-cp311-cp311-win_amd64.whl (7.3 MB)
+2026-12-19T11:42:01.5217018Z    ---------------------------------------- 7.3/7.3 MB 40.8 MB/s  0:00:00
+2026-12-19T11:42:01.5304593Z Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+2026-12-19T11:42:01.8386750Z Downloading pypdfium2-5.15.2-py3-none-win_amd64.whl (4.2 MB)
+2026-12-19T11:42:01.8998335Z    ---------------------------------------- 4.2/4.2 MB 83.5 MB/s  0:00:00
+2026-12-19T11:42:01.9088408Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-19T11:42:01.9387572Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-19T11:42:01.9632609Z Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+2026-12-19T11:42:01.9919009Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-19T11:42:02.0154408Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-19T11:42:02.0445561Z    ---------------------------------------- 1.3/1.3 MB 31.9 MB/s  0:00:00
+2026-12-19T11:42:02.0534792Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-19T11:42:02.0798219Z Downloading scikit_learn-1.9.1-cp311-cp311-win_amd64.whl (8.3 MB)
+2026-12-19T11:42:02.2131584Z    ---------------------------------------- 8.3/8.3 MB 64.5 MB/s  0:00:00
+2026-12-19T11:42:02.2224787Z Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-12-19T11:42:02.2504933Z Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-12-19T11:42:02.2734115Z Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+2026-12-19T11:42:02.3006175Z Downloading scipy-1.17.1-cp311-cp311-win_amd64.whl (36.6 MB)
+2026-12-19T11:42:03.6175266Z    ---------------------------------------- 36.6/36.6 MB 27.7 MB/s  0:00:01
+2026-12-19T11:42:03.6317130Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-19T11:42:03.7388424Z    ---------------------------------------- 6.3/6.3 MB 54.9 MB/s  0:00:00
+2026-12-19T11:42:03.7490748Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-19T11:42:03.7753106Z    ---------------------------------------- 536.2/536.2 kB 17.1 MB/s  0:00:00
+2026-12-19T11:42:03.7841782Z Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-12-19T11:42:03.8084597Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-19T11:42:03.8314075Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-19T11:42:04.3334848Z Building wheels for collected packages: methodmarker
+2026-12-19T11:42:04.3375591Z   Building editable for methodmarker (pyproject.toml): started
+2026-12-19T11:42:04.7428543Z   Building editable for methodmarker (pyproject.toml): finished with status 'done'
+2026-12-19T11:42:04.7441253Z   C:\Users\runneradmin\AppData\Local\Temp\pip-build-env-w34rqtll\overlay\Lib\site-packages\setuptools\command\editable_wheel.py:354: BuildBackendWarning: Editable installation.
+2026-12-19T11:42:04.7442585Z   !!
+2026-12-19T11:42:04.7442831Z   
+2026-12-19T11:42:04.7443145Z           ********************************************************************************
+2026-12-19T11:42:04.7443615Z           Please be careful with folders in your working directory with the same
+2026-12-19T11:42:04.7444111Z           name as your package as they may take precedence during imports.
+2026-12-19T11:42:04.7444574Z           ********************************************************************************
+2026-12-19T11:42:04.7444907Z   
+2026-12-19T11:42:04.7445144Z   !!
+2026-12-19T11:42:04.7445462Z     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+2026-12-19T11:42:04.7477824Z   Created wheel for methodmarker: filename=methodmarker-0.1.0-0.editable-py3-none-any.whl size=3263 sha256=ca6e91a9e4710932d698ba3f6ab8bc5a1890a0dfff6cb02d1e9825153b750910
+2026-12-19T11:42:04.7478994Z   Stored in directory: C:\Users\runneradmin\AppData\Local\Temp\pip-ephem-wheel-cache-zxsmkd08\wheels\b5\f2\17\bed2cabb3e1b1f8fd54f97df96663139e95638ca8cd830c35e
+2026-12-19T11:42:04.7501868Z Successfully built methodmarker
+2026-12-19T11:42:04.9182722Z Installing collected packages: mpmath, tzdata, typing_extensions, threadpoolctl, sympy, pypdfium2, pyparsing, PyMuPDF, pygments, pycparser, pluggy, pillow, packaging, numpy, narwhals, mypy-extensions, kiwisolver, iniconfig, fonttools, duckdb, cycler, colorama, cloudpickle, charset-normalizer, annotated-types, typing-inspection, typing_inspect, typeguard, scipy, python-dateutil, pytest, pydantic-core, patsy, joblib, contourpy, cffi, scikit-learn, pydantic, pandas, matplotlib, cryptography, statsmodels, pdfminer.six, pandera, pdfplumber, methodmarker
+2026-12-19T11:42:57.3599606Z 
+2026-12-19T11:42:57.3629307Z Successfully installed PyMuPDF-1.28.2 annotated-types-0.8.0 cffi-2.1.1 charset-normalizer-3.5.3 cloudpickle-3.1.3 colorama-0.4.6 contourpy-1.3.3 cryptography-51.0.1 cycler-0.12.1 duckdb-1.5.6 fonttools-4.69.1 iniconfig-2.3.1 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.11.2 methodmarker-0.1.0 mpmath-1.3.0 mypy-extensions-1.2.0 narwhals-2.31.0 numpy-2.4.6 packaging-26.4 pandas-3.1.2 pandera-0.29.0 patsy-1.0.3 pdfminer.six-20260107 pdfplumber-0.11.11 pillow-13.0.0 pluggy-1.7.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pyparsing-3.3.4 pypdfium2-5.15.2 pytest-9.2.0 python-dateutil-4.0.0 scikit-learn-1.9.1 scipy-1.17.1 statsmodels-0.14.6 sympy-1.14.0 threadpoolctl-3.8.0 typeguard-4.7.0 typing-inspection-0.4.5 typing_extensions-4.16.0 typing_inspect-0.9.0 tzdata-2026.6
+2026-12-19T11:42:57.7665323Z ##[group]Run python -m pip check
+2026-12-19T11:42:57.7665808Z [36;1mpython -m pip check[0m
+2026-12-19T11:42:57.7732886Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T11:42:57.7733319Z env:
+2026-12-19T11:42:57.7733737Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:42:57.7734262Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T11:42:57.7734787Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:42:57.7735289Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:42:57.7735776Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:42:57.7736188Z ##[endgroup]
+2026-12-19T11:42:58.3605071Z No broken requirements found.
+2026-12-19T11:42:58.5563834Z ##[group]Run python -m pip freeze --all
+2026-12-19T11:42:58.5564632Z [36;1mpython -m pip freeze --all[0m
+2026-12-19T11:42:58.5651095Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T11:42:58.5651557Z env:
+2026-12-19T11:42:58.5651940Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:42:58.5652527Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T11:42:58.5653053Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:42:58.5653527Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:42:58.5654737Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:42:58.5655121Z ##[endgroup]
+2026-12-19T11:42:59.2671276Z annotated-types==0.8.0
+2026-12-19T11:42:59.2671958Z cffi==2.1.1
+2026-12-19T11:42:59.2672408Z charset-normalizer==3.5.3
+2026-12-19T11:42:59.2672896Z cloudpickle==3.1.3
+2026-12-19T11:42:59.2673528Z colorama==0.4.6
+2026-12-19T11:42:59.2673989Z contourpy==1.3.3
+2026-12-19T11:42:59.2674362Z cryptography==51.0.1
+2026-12-19T11:42:59.2674735Z cycler==0.12.1
+2026-12-19T11:42:59.2675042Z duckdb==1.5.6
+2026-12-19T11:42:59.2675395Z fonttools==4.69.1
+2026-12-19T11:42:59.2675686Z iniconfig==2.3.1
+2026-12-19T11:42:59.2675954Z joblib==1.6.0
+2026-12-19T11:42:59.2676282Z kiwisolver==1.5.1
+2026-12-19T11:42:59.2676603Z matplotlib==3.11.2
+2026-12-19T11:42:59.2677316Z -e git+https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence@918dd3c3782223a03afeef3d8cc711a65e1472bb#egg=methodmarker
+2026-12-19T11:42:59.2678007Z mpmath==1.3.0
+2026-12-19T11:42:59.2678330Z mypy_extensions==1.2.0
+2026-12-19T11:42:59.2678643Z narwhals==2.31.0
+2026-12-19T11:42:59.2678988Z numpy==2.4.6
+2026-12-19T11:42:59.2679282Z packaging==26.4
+2026-12-19T11:42:59.2679599Z pandas==3.1.2
+2026-12-19T11:42:59.2679896Z pandera==0.29.0
+2026-12-19T11:42:59.2680201Z patsy==1.0.3
+2026-12-19T11:42:59.2680509Z pdfminer.six==20260107
+2026-12-19T11:42:59.2680832Z pdfplumber==0.11.11
+2026-12-19T11:42:59.2681162Z pillow==13.0.0
+2026-12-19T11:42:59.2681471Z pip==26.3.1
+2026-12-19T11:42:59.2681754Z pluggy==1.7.0
+2026-12-19T11:42:59.2682080Z pycparser==3.12
+2026-12-19T11:42:59.2682401Z pydantic==2.14.4
+2026-12-19T11:42:59.2682732Z pydantic_core==2.50.5
+2026-12-19T11:42:59.2683044Z Pygments==2.21.0
+2026-12-19T11:42:59.2683371Z pymupdf==1.28.2
+2026-12-19T11:42:59.2683773Z pyparsing==3.3.4
+2026-12-19T11:42:59.2684097Z pypdfium2==5.15.2
+2026-12-19T11:42:59.2684429Z pytest==9.2.0
+2026-12-19T11:42:59.2684752Z python-dateutil==4.0.0
+2026-12-19T11:42:59.2685111Z scikit-learn==1.9.1
+2026-12-19T11:42:59.2685439Z scipy==1.17.1
+2026-12-19T11:42:59.2685732Z setuptools==65.5.0
+2026-12-19T11:42:59.2686043Z statsmodels==0.14.6
+2026-12-19T11:42:59.2686327Z sympy==1.14.0
+2026-12-19T11:42:59.2686592Z threadpoolctl==3.8.0
+2026-12-19T11:42:59.2686924Z typeguard==4.7.0
+2026-12-19T11:42:59.2687213Z typing-inspect==0.9.0
+2026-12-19T11:42:59.2687510Z typing-inspection==0.4.5
+2026-12-19T11:42:59.2687931Z typing_extensions==4.16.0
+2026-12-19T11:42:59.2688596Z tzdata==2026.6
+2026-12-19T11:42:59.4092963Z ##[group]Run python scripts/restore_exam_page_assets.py --years 2024 2025
+2026-12-19T11:42:59.4093857Z [36;1mpython scripts/restore_exam_page_assets.py --years 2024 2025[0m
+2026-12-19T11:42:59.4160766Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T11:42:59.4161197Z env:
+2026-12-19T11:42:59.4161590Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:42:59.4162163Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T11:42:59.4162686Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:42:59.4163158Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:42:59.4163616Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:42:59.4163979Z ##[endgroup]
+2026-12-19T11:43:03.1391122Z Restored 51 canonical page images
+2026-12-19T11:43:03.2895331Z ##[group]Run python -m pip check
+2026-12-19T11:43:03.2895815Z [36;1mpython -m pip check[0m
+2026-12-19T11:43:03.2960127Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T11:43:03.2960624Z env:
+2026-12-19T11:43:03.2960981Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:03.2961478Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T11:43:03.2962000Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:03.2962485Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:03.2963374Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:03.2963760Z ##[endgroup]
+2026-12-19T11:43:03.8817844Z No broken requirements found.
+2026-12-19T11:43:04.0255428Z ##[group]Run python -m pytest -q tests/test_hierarchical_regression.py tests/test_research_predictors.py tests/test_regression_evidence.py tests/test_regression_multivariable.py tests/test_operational_predictors.py tests/test_learner_predictor_source.py
+2026-12-19T11:43:04.0257202Z [36;1mpython -m pytest -q tests/test_hierarchical_regression.py tests/test_research_predictors.py tests/test_regression_evidence.py tests/test_regression_multivariable.py tests/test_operational_predictors.py tests/test_learner_predictor_source.py[0m
+2026-12-19T11:43:04.0324129Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T11:43:04.0324674Z env:
+2026-12-19T11:43:04.0325081Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:04.0325647Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T11:43:04.0326254Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:04.0326887Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:04.0327385Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:04.0327799Z ##[endgroup]
+2026-12-19T11:43:09.0452218Z ..........                                                               [100%]
+2026-12-19T11:43:09.0452846Z 10 passed in 4.09s
+2026-12-19T11:43:09.2620303Z ##[group]Run python -m scripts.benchmark_hierarchical_regression
+2026-12-19T11:43:09.2621098Z [36;1mpython -m scripts.benchmark_hierarchical_regression[0m
+2026-12-19T11:43:09.2686688Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T11:43:09.2687272Z env:
+2026-12-19T11:43:09.2687712Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:09.2688339Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T11:43:09.2688931Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:09.2689483Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:09.2690010Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:09.2690472Z ##[endgroup]
+2026-12-19T11:43:15.6058372Z {"n": 7290, "ingestion_seconds": 1.1014361000000008, "fit_seconds": 4.075402999999994, "python_traced_peak_bytes": 1208380, "fit": {"population_claim_authorized": false, "causal_effect_authorized": false, "n": 7290, "province_effect": "fixed", "design_condition": 9.057864575977016, "status": "conditional_reml_fit", "restricted_log_likelihood": -10779.123100887316, "variance_components": {"district": 0.37058907130785435, "school": 1.1214867635451262, "classroom": 1.2574097626625689, "residual": 0.9819615533747945}, "boundary": false, "coefficients": {"intercept": {"estimate": 49.433872068682, "standard_error": 0.543987857089877, "interval95": [48.36767546075872, 50.50006867660528]}, "prior": {"estimate": 2.0014371711513053, "standard_error": 0.011768282876977959, "interval95": [1.978371760552549, 2.0245025817500615]}, "province:1": {"estimate": 1.9093124714750225, "standard_error": 0.7693154838293766, "interval95": [0.40148183042043795, 3.4171431125296072]}, "province:2": {"estimate": 2.2619009154196177, "standard_error": 0.7693146926402759, "interval95": [0.7540718250671756, 3.7697300057720597]}, "province:3": {"estimate": 3.8429039311028523, "standard_error": 0.7693147831964543, "interval95": [2.335074663263562, 5.350733198942143]}, "province:4": {"estimate": 4.805022789873871, "standard_error": 0.7693144559431425, "interval95": [3.297194163439286, 6.312851416308456]}, "province:5": {"estimate": 5.8621792984033, "standard_error": 0.7693148723015981, "interval95": [4.354349855921137, 7.370008740885463]}, "province:6": {"estimate": 5.8746581496604495, "standard_error": 0.7693148775217797, "interval95": [4.366828696946919, 7.38248760237398]}, "province:7": {"estimate": 8.06582385257448, "standard_error": 0.7693145664071285, "interval95": [6.55799500963446, 9.5736526955145]}, "province:8": {"estimate": 7.531602950653888, "standard_error": 0.7693144673167651, "interval95": [6.023774301927412, 9.039431599380364]}}, "uncertainty": "plug_in_asymptotic_normal_conditional_on_fitted_variances"}}
+2026-12-19T11:43:15.8149914Z ##[group]Run python -m pytest -q tests --junitxml=research.xml
+2026-12-19T11:43:15.8150640Z [36;1mpython -m pytest -q tests --junitxml=research.xml[0m
+2026-12-19T11:43:15.8217534Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-19T11:43:15.8218005Z env:
+2026-12-19T11:43:15.8218360Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:15.8218876Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T11:43:15.8219381Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:15.8219869Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:15.8220390Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T11:43:15.8220766Z ##[endgroup]
+2026-12-19T11:43:28.2086312Z .....F....F...........................................F................. [  6%]
+2026-12-19T11:43:29.5174673Z ........................................................................ [ 12%]
+2026-12-19T11:43:50.5961332Z .................F.................F.................................... [ 19%]
+2026-12-19T11:44:10.1405207Z ........................................................................ [ 25%]
+2026-12-19T11:44:23.7802332Z ........................................................................ [ 31%]
+2026-12-19T11:44:35.8901811Z ........................................................................ [ 38%]
+2026-12-19T11:44:44.8666696Z ........................................................................ [ 44%]
+2026-12-19T11:44:50.3620847Z ........................................................................ [ 51%]
+2026-12-19T11:44:51.7519079Z ..............................F......................................... [ 57%]
+2026-12-19T11:54:18.7802704Z .......................................F................................ [ 63%]
+2026-12-19T11:56:37.4349539Z ....................xxx......xx.......xxx...x...xx......x....xxx........ [ 70%]
+2026-12-19T11:59:16.5953354Z xxx........xxxx..........xx..................xx......................... [ 76%]
+2026-12-19T12:05:18.3949169Z .......F................................................................ [ 83%]
+2026-12-19T12:05:41.7748602Z ....F................................................................... [ 89%]
+2026-12-19T12:05:45.0636841Z ........................................................................ [ 95%]
+2026-12-19T12:09:30.2140206Z ..........................F....................                          [100%]
+2026-12-19T12:09:30.2141028Z ================================== FAILURES ===================================
+2026-12-19T12:09:30.2141937Z _____ test_existing_templates_are_not_misrepresented_as_new_or_activated ______
+2026-12-19T12:09:30.2142401Z 
+2026-12-19T12:09:30.2142718Z     def test_existing_templates_are_not_misrepresented_as_new_or_activated():
+2026-12-19T12:09:30.2143680Z         manifest = read_json(MANIFEST)
+2026-12-19T12:09:30.2144569Z         reused = {entry["path"] for entry in manifest["existing_templates_reused_without_modification"]}
+2026-12-19T12:09:30.2145251Z         assert reused == {
+2026-12-19T12:09:30.2145767Z             "data/processed/tutor/question_templates/template_2021_P1_Q1.json",
+2026-12-19T12:09:30.2146362Z             "data/processed/tutor/question_templates/template_2021_P1_Q2.json",
+2026-12-19T12:09:30.2146945Z             "data/processed/tutor/question_templates/template_2021_P1_Q3.json",
+2026-12-19T12:09:30.2147384Z         }
+2026-12-19T12:09:30.2147786Z         identities = manifest["proposed_variant_pool_identities"]
+2026-12-19T12:09:30.2149318Z         assert sum(item["variant_count"] for item in identities) == 30
+2026-12-19T12:09:30.2149895Z         for identity in identities:
+2026-12-19T12:09:30.2150760Z             pool_path = ROOT / identity["path"]
+2026-12-19T12:09:30.2151628Z >           assert hashlib.sha256(pool_path.read_bytes()).hexdigest().upper() == identity["sha256"]
+2026-12-19T12:09:30.2154558Z E           AssertionError: assert 'B115BFE4443D...A282F53D9272C' == '84866D03E256...3EC5CDB87F0EF'
+2026-12-19T12:09:30.2155838Z E             
+2026-12-19T12:09:30.2156470Z E             - 84866D03E256A24659688A175A90471FAAE4924FD56A11F42723EC5CDB87F0EF
+2026-12-19T12:09:30.2157442Z E             + B115BFE4443D520B78746D182D2CC1167BB6C844AD5BB605418A282F53D9272C
+2026-12-19T12:09:30.2157816Z 
+2026-12-19T12:09:30.2157984Z tests\test_2021_p1_q1_q3_content.py:178: AssertionError
+2026-12-19T12:09:30.2158451Z _______ test_shared_marking_gaps_are_preserved_as_integration_blockers ________
+2026-12-19T12:09:30.2158779Z 
+2026-12-19T12:09:30.2158968Z     def test_shared_marking_gaps_are_preserved_as_integration_blockers():
+2026-12-19T12:09:30.2159434Z         q4 = _load_playbook(4)["integration_blocker"]
+2026-12-19T12:09:30.2159792Z         q5 = _load_playbook(5)["integration_blocker"]
+2026-12-19T12:09:30.2160158Z         q6 = _load_playbook(6)["integration_blocker"]
+2026-12-19T12:09:30.2160515Z >       assert "skill identity" in q4["note"]
+2026-12-19T12:09:30.2161468Z E       assert 'skill identity' in "The existing Q4 template uses skill_id sequences.ap, while the active 2021 P1 shared memo-step rows use sequences.ari...tor before assessment use. Q4.4's existing template also has an unresolved {ans} placeholder and no item-level values."
+2026-12-19T12:09:30.2162318Z 
+2026-12-19T12:09:30.2162462Z tests\test_2021_p1_q4_q6_content.py:105: AssertionError
+2026-12-19T12:09:30.2163033Z _ test_cli_question_flow_diagnoses_teaches_and_records_the_delivered_2024_lesson _
+2026-12-19T12:09:30.2163360Z 
+2026-12-19T12:09:30.2163735Z tmp_path = WindowsPath('C:/Users/runneradmin/AppData/Local/Temp/pytest-of-runneradmin/pytest-1/test_cli_question_flow_diagnos0')
+2026-12-19T12:09:30.2164479Z monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000276768CDC10>
+2026-12-19T12:09:30.2164767Z 
+2026-12-19T12:09:30.2165105Z     def test_cli_question_flow_diagnoses_teaches_and_records_the_delivered_2024_lesson(tmp_path, monkeypatch):
+2026-12-19T12:09:30.2165641Z         import scripts.cli_tutor as cli_tutor
+2026-12-19T12:09:30.2166005Z         from src.tutor.learner_store import open_store
+2026-12-19T12:09:30.2166421Z         from src.tutor.schemas import WorkingStep, WorkingSubmission
+2026-12-19T12:09:30.2166788Z     
+2026-12-19T12:09:30.2167034Z         problem = next(
+2026-12-19T12:09:30.2167382Z             problem for problem in load_year_questions(2024, paper="P1")
+2026-12-19T12:09:30.2167799Z             if problem.problem_id == "2024_P1_Q2.1.1"
+2026-12-19T12:09:30.2168153Z         )
+2026-12-19T12:09:30.2168477Z         store = open_store(tmp_path / "cli-q2-evidence.sqlite")
+2026-12-19T12:09:30.2168856Z         submissions = iter((
+2026-12-19T12:09:30.2169152Z             WorkingSubmission(
+2026-12-19T12:09:30.2169520Z                 steps=[
+2026-12-19T12:09:30.2170057Z                     WorkingStep(index=1, raw_text="T_20=7+19(5)=102"),
+2026-12-19T12:09:30.2170696Z                     WorkingStep(index=2, raw_text="T_20=102"),
+2026-12-19T12:09:30.2171037Z                 ],
+2026-12-19T12:09:30.2171314Z                 final_answer="102",
+2026-12-19T12:09:30.2171608Z             ),
+2026-12-19T12:09:30.2171889Z         ))
+2026-12-19T12:09:30.2172154Z         delivered_objectives = []
+2026-12-19T12:09:30.2172483Z         original_teach = teaching_objectives.teach
+2026-12-19T12:09:30.2172813Z     
+2026-12-19T12:09:30.2173093Z         def teach_with_development_probe(objective):
+2026-12-19T12:09:30.2173496Z             delivered_objectives.append(objective["objective_id"])
+2026-12-19T12:09:30.2174189Z             return original_teach(objective, probe_reader=lambda _prompt: "175")
+2026-12-19T12:09:30.2174589Z     
+2026-12-19T12:09:30.2174849Z         cli_inputs = iter(("skip", "2"))
+2026-12-19T12:09:30.2175341Z         monkeypatch.setattr(cli_tutor, "collect_working", lambda *_args, **_kwargs: next(submissions))
+2026-12-19T12:09:30.2176512Z         monkeypatch.setattr(cli_tutor, "_show_dependencies", lambda *_args, **_kwargs: True)
+2026-12-19T12:09:30.2177118Z         monkeypatch.setattr(teaching_objectives, "teach", teach_with_development_probe)
+2026-12-19T12:09:30.2177669Z         monkeypatch.setattr("builtins.input", lambda *_args: next(cli_inputs))
+2026-12-19T12:09:30.2178084Z         try:
+2026-12-19T12:09:30.2178395Z             store.load_learner("development-learner")
+2026-12-19T12:09:30.2178782Z >           result = cli_tutor._run_single_anchor(
+2026-12-19T12:09:30.2179210Z                 None, store, "development-learner", store.start_session(
+2026-12-19T12:09:30.2179629Z                     "development-learner", problem.skill_id
+2026-12-19T12:09:30.2180051Z                 ), problem, None, skip_diagram=True, skip_dependencies=True,
+2026-12-19T12:09:30.2180431Z             )
+2026-12-19T12:09:30.2180589Z 
+2026-12-19T12:09:30.2180711Z tests\test_2024_p1_q2_content.py:279: 
+2026-12-19T12:09:30.2181077Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+2026-12-19T12:09:30.2181471Z scripts\cli_tutor.py:1381: in _run_single_anchor
+2026-12-19T12:09:30.2181813Z     if not store.log_event(
+2026-12-19T12:09:30.2182197Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+2026-12-19T12:09:30.2182440Z 
+2026-12-19T12:09:30.2182675Z self = <src.tutor.learner_store.LearnerStore object at 0x0000027674AA8C10>
+2026-12-19T12:09:30.2183179Z learner_id = 'development-learner', skill_id = 'sequences.ap.sum'
+2026-12-19T12:09:30.2183634Z question_id = '2024_P1_Q2.1.1', event_type = 'AUTO_VARIANT_SERVED'
+2026-12-19T12:09:30.2184084Z notes = 'System automatically served a variant after failure.'
+2026-12-19T12:09:30.2184525Z session_id = 'sess_0b7979884078', event_id = 'evt_ff997c67bce1'
+2026-12-19T12:09:30.2184792Z 
+2026-12-19T12:09:30.2184996Z     def log_event(self, learner_id, skill_id, question_id, event_type, notes="",
+2026-12-19T12:09:30.2185429Z                   session_id=None, event_id=None):
+2026-12-19T12:09:30.2185893Z         """Log a behavioral event (manual variant, skip, quit, homework, etc.)."""
+2026-12-19T12:09:30.2186314Z         import uuid as _uuid
+2026-12-19T12:09:30.2186657Z         from datetime import datetime as _dt, timezone as _tz
+2026-12-19T12:09:30.2187022Z         if event_id is None:
+2026-12-19T12:09:30.2187340Z             event_id = f"evt_{_uuid.uuid4().hex[:12]}"
+2026-12-19T12:09:30.2187742Z         if not isinstance(event_id, str) or not event_id.strip():
+2026-12-19T12:09:30.2188111Z             return False
+2026-12-19T12:09:30.2188493Z         expected = (learner_id, skill_id, question_id, event_type, notes, session_id)
+2026-12-19T12:09:30.2188923Z         with _SQLITE_LOCK:
+2026-12-19T12:09:30.2189243Z             if self.conn.in_transaction:
+2026-12-19T12:09:30.2189600Z                 return False
+2026-12-19T12:09:30.2189974Z             try:
+2026-12-19T12:09:30.2190290Z                 self.conn.execute("BEGIN IMMEDIATE")
+2026-12-19T12:09:30.2190870Z                 existing = self.conn.execute(
+2026-12-19T12:09:30.2191277Z                     "SELECT learner_id, skill_id, question_id, event_type, notes, "
+2026-12-19T12:09:30.2191727Z                     "session_id FROM learner_events WHERE event_id = ?",
+2026-12-19T12:09:30.2192088Z                     (event_id,),
+2026-12-19T12:09:30.2192379Z                 ).fetchone()
+2026-12-19T12:09:30.2192697Z                 if existing is not None:
+2026-12-19T12:09:30.2193030Z                     same_event = tuple(existing) == expected
+2026-12-19T12:09:30.2193374Z                     self.conn.rollback()
+2026-12-19T12:09:30.2193833Z                     return same_event
+2026-12-19T12:09:30.2194143Z                 self.conn.execute(
+2026-12-19T12:09:30.2194553Z                     "INSERT INTO learner_events "
+2026-12-19T12:09:30.2195110Z                     "(event_id, learner_id, skill_id, question_id, event_type, "
+2026-12-19T12:09:30.2195895Z                     "timestamp, notes, session_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+2026-12-19T12:09:30.2196582Z                     (event_id, learner_id, skill_id, question_id, event_type,
+2026-12-19T12:09:30.2197035Z                      _dt.now(_tz.utc).isoformat(), notes, session_id),
+2026-12-19T12:09:30.2197383Z                 )
+2026-12-19T12:09:30.2197651Z                 self.conn.commit()
+2026-12-19T12:09:30.2197948Z                 return True
+2026-12-19T12:09:30.2198235Z             except Exception:
+2026-12-19T12:09:30.2198530Z                 if self.conn.in_transaction:
+2026-12-19T12:09:30.2198855Z                     self.conn.rollback()
+2026-12-19T12:09:30.2199191Z >               raise LearnerStoreStorageError(
+2026-12-19T12:09:30.2199554Z                     f"Could not persist learner event {event_id}"
+2026-12-19T12:09:30.2199899Z                 ) from None
+2026-12-19T12:09:30.2200408Z E               src.tutor.learner_store.LearnerStoreStorageError: Could not persist learner event evt_ff997c67bce1
+2026-12-19T12:09:30.2200795Z 
+2026-12-19T12:09:30.2200989Z src\tutor\learner_store.py:311: LearnerStoreStorageError
+2026-12-19T12:09:30.2201447Z ---------------------------- Captured stdout call -----------------------------
+2026-12-19T12:09:30.2206713Z \n  grade:  no_match  (answer_label_mismatch)\n  mark:   0/2\n    \u2717 MISSED (1 mark) Substitute into S_n\n      Hint: Check your working for this step.\n    \u2717 MISSED (1 mark) Answer\n      Hint: Check your working for this step.\n\n  Tanaka: Your working finds one term. The question asks for the total, so use S_n.\n\n\n============================================================\n  Let's look at a similar problem together.\n============================================================\n\n  Example: The first term of an arithmetic series is 12. Its common difference is 8, and it contains 21 terms. Calculate its sum.\n\n  Worked Solution:\n            S_21 = 21/2 [2(12) + (21 - 1)(8)]\n            S_21 = 21/2 [184] = 1932\n\n  \U0001f3af THE INSTRUCTION:\n     Write S_n before substituting so the total is not confused with the last term T_n.\n\n  \u26a0\ufe0f  THE TRAP:\n     T_20 is 102, but the question asks for the sum S_20.\n\n  \u2705 PRESENTATION (Memo Rule):\n     Show the sum formula, the substitution, and the final value on separate lines.\n============================================================\n\n\n============================================================\n  Tanaka: let me show you something first.\n============================================================\n\n  T_20 is the single term in position 20. S_20 is the sum of all 20 terms. This question asks for S_20.\n\n  Why it matters: Using the term formula gives T_20=7+19(5)=102, but it omits the other 19 terms.\n\n  Example:  For the 2024 series with a=7, d=5 and n=20, find S_20.\n            S_20 = 20/2[2(7)+(20-1)(5)]\n            S_20 = 10(109) = 1090\n            T_20 = 7+19(5)=102 is only the last term, not the sum.\n\n  Your turn:  Find the sum of the first 10 terms when a=4 and d=3.\n  Hint:       Use S_10=10/2[2(4)+(10-1)(3)].\n\n\n  \u2713 Yes. Now go back and try your original question again.\n\n\n\n  ========================================================\n  Tanaka: Let's solidify this by trying a similar problem.\n  (Type 'skip' at the input prompt to go back to the original question)\n  ========================================================
+2026-12-19T12:09:30.2212466Z ___ test_actual_cli_picker_and_single_anchor_flow_use_temp_synthetic_store ____
+2026-12-19T12:09:30.2212776Z 
+2026-12-19T12:09:30.2213020Z     def test_actual_cli_picker_and_single_anchor_flow_use_temp_synthetic_store():
+2026-12-19T12:09:30.2213466Z >       result = run_cli_smoke(seed=20251102)
+2026-12-19T12:09:30.2213903Z                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-19T12:09:30.2214113Z 
+2026-12-19T12:09:30.2214250Z tests\test_brain_quality_gate_2025_p1_q2.py:87: 
+2026-12-19T12:09:30.2214642Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+2026-12-19T12:09:30.2214904Z 
+2026-12-19T12:09:30.2215036Z seed = 20251102
+2026-12-19T12:09:30.2215254Z 
+2026-12-19T12:09:30.2215397Z     def run_cli_smoke(seed=SEED):
+2026-12-19T12:09:30.2215785Z         """Exercise the CLI paper picker and full five-part Q2 answer-book flow.
+2026-12-19T12:09:30.2216172Z     
+2026-12-19T12:09:30.2216511Z         Top-level ``main`` is not invoked because it pins the learner database to
+2026-12-19T12:09:30.2217083Z         the project data directory and requires the migration ledger. The actual
+2026-12-19T12:09:30.2217579Z         picker and whole-question learner flow run against a temporary store.
+2026-12-19T12:09:30.2217970Z         """
+2026-12-19T12:09:30.2218250Z         from scripts import cli_tutor
+2026-12-19T12:09:30.2218586Z     
+2026-12-19T12:09:30.2218827Z         questions = [
+2026-12-19T12:09:30.2219175Z             problem for problem in load_year_questions(2025, paper="P1")
+2026-12-19T12:09:30.2219575Z             if problem.problem_id in QUESTION_IDS
+2026-12-19T12:09:30.2219885Z         ]
+2026-12-19T12:09:30.2220216Z         if {problem.problem_id for problem in questions} != set(QUESTION_IDS):
+2026-12-19T12:09:30.2220743Z             raise AssertionError("question loader did not supply all five 2025 P1 Q2 items")
+2026-12-19T12:09:30.2221179Z         nav_inputs = iter(("1", "1", "1"))
+2026-12-19T12:09:30.2221624Z         with _patched_attribute(builtins, "input", lambda _prompt="": next(nav_inputs)):
+2026-12-19T12:09:30.2222121Z             group = cli_tutor._pick_paper_question(questions)
+2026-12-19T12:09:30.2222573Z         if not group or {problem.problem_id for problem in group} != set(QUESTION_IDS):
+2026-12-19T12:09:30.2223114Z             raise AssertionError("CLI paper picker did not return the selected 2025 Q2 group")
+2026-12-19T12:09:30.2223822Z         learner_id = "Learner-CLI-0001"
+2026-12-19T12:09:30.2224132Z         work_and_probe = iter((
+2026-12-19T12:09:30.2224437Z             "T2/T1=T3/T2", "(t-2)/(t+10)=(t+4)/(t-2)",
+2026-12-19T12:09:30.2224767Z             "(t-2)^2=(t+4)(t+10)", "t=-2", "done",
+2026-12-19T12:09:30.2225127Z             "a=8; r=-1/2", "T25=8(-1/2)^24", "T25=(1/2)^21", "done",
+2026-12-19T12:09:30.2225520Z             "S_inf=8/(1-(-1/2))", "S_inf=16/3", "done",
+2026-12-19T12:09:30.2225867Z             "d=4", "Therefore answer=4", "done", "28",
+2026-12-19T12:09:30.2226201Z             "T14-T6=4(14-6)", "T14-T6=32", "done", "3",
+2026-12-19T12:09:30.2226520Z             "n=118-k", "T117=467",
+2026-12-19T12:09:30.2226823Z             "S_(118-k)=(118-k)/2[4k-1+467]",
+2026-12-19T12:09:30.2227162Z             "2k^2-3k-819=0", "(k-21)(2k+39)=0", "k=21", "done",
+2026-12-19T12:09:30.2227486Z         ))
+2026-12-19T12:09:30.2227737Z         output = io.StringIO()
+2026-12-19T12:09:30.2228147Z         with tempfile.TemporaryDirectory(prefix="methodmarker-cli-qg-") as temp:
+2026-12-19T12:09:30.2228623Z             store = open_store(Path(temp) / "cli-synthetic.sqlite")
+2026-12-19T12:09:30.2229040Z             session_id = "session-cli-synthetic-q2"
+2026-12-19T12:09:30.2229380Z             store.load_learner(learner_id)
+2026-12-19T12:09:30.2229780Z             store.start_session(learner_id, group[0].skill_id, session_id=session_id)
+2026-12-19T12:09:30.2230395Z             engine = TutorEngine(use_llm_phraser=False)
+2026-12-19T12:09:30.2230894Z             try:
+2026-12-19T12:09:30.2231158Z                 with (
+2026-12-19T12:09:30.2231556Z                     _patched_attribute(builtins, "input", lambda _prompt="": next(work_and_probe)),
+2026-12-19T12:09:30.2232069Z                     _patched_attribute(cli_tutor, "_PLAN_RUNNER_OK", False),
+2026-12-19T12:09:30.2232642Z                     _patched_attribute(cli_tutor, "_load_variant_pool_for_problem", lambda *_args, **_kwargs: []),
+2026-12-19T12:09:30.2233269Z                     contextlib.redirect_stdout(output),
+2026-12-19T12:09:30.2233587Z                 ):
+2026-12-19T12:09:30.2233880Z                     result = cli_tutor._run_whole_question(
+2026-12-19T12:09:30.2234209Z                         engine,
+2026-12-19T12:09:30.2235068Z                         store,
+2026-12-19T12:09:30.2235359Z                         learner_id,
+2026-12-19T12:09:30.2235650Z                         session_id,
+2026-12-19T12:09:30.2235940Z                         group,
+2026-12-19T12:09:30.2236223Z                         logger=None,
+2026-12-19T12:09:30.2236581Z                         source_provenance="synthetic",
+2026-12-19T12:09:30.2236893Z                     )
+2026-12-19T12:09:30.2237168Z                 rows = store.conn.execute(
+2026-12-19T12:09:30.2237595Z                     "SELECT attempt_id, question_id, response, misconception_id, "
+2026-12-19T12:09:30.2238072Z                     "evidence_json FROM attempt WHERE learner_id=? ORDER BY rowid",
+2026-12-19T12:09:30.2238466Z                     (learner_id,),
+2026-12-19T12:09:30.2238761Z                 ).fetchall()
+2026-12-19T12:09:30.2239080Z                 attempt_counts = Counter(row[1] for row in rows)
+2026-12-19T12:09:30.2239518Z                 expected_counts = {question_id: 1 for question_id in QUESTION_IDS}
+2026-12-19T12:09:30.2240087Z                 expected_counts["2025_P1_Q2.2.1"] = 2  # one diagnosed attempt, then the original-question retry
+2026-12-19T12:09:30.2240591Z                 if attempt_counts != expected_counts:
+2026-12-19T12:09:30.2241138Z >                   raise AssertionError(f"CLI whole-question flow did not persist the five anchors and one retry: {attempt_counts}")
+2026-12-19T12:09:30.2242104Z E                   AssertionError: CLI whole-question flow did not persist the five anchors and one retry: Counter({'2025_P1_Q2.1.1': 1, '2025_P1_Q2.1.2': 1, '2025_P1_Q2.1.3': 1, '2025_P1_Q2.2.1': 1, '2025_P1_Q2.2.2': 1})
+2026-12-19T12:09:30.2242686Z 
+2026-12-19T12:09:30.2242880Z src\tutor\brain_quality_gate_2025_p1_q2.py:628: AssertionError
+2026-12-19T12:09:30.2243319Z ---------------------------- Captured stdout call -----------------------------
+2026-12-19T12:09:30.2243599Z 
+2026-12-19T12:09:30.2243719Z ============================================================
+2026-12-19T12:09:30.2244037Z Practice Problem
+2026-12-19T12:09:30.2244315Z ============================================================
+2026-12-19T12:09:30.2244620Z   1. Paper 1
+2026-12-19T12:09:30.2244882Z   2. Paper 2
+2026-12-19T12:09:30.2245122Z   B. Back
+2026-12-19T12:09:30.2245397Z ============================================================
+2026-12-19T12:09:30.2245583Z 
+2026-12-19T12:09:30.2246840Z Paper 1 � Choose a Year
+2026-12-19T12:09:30.2247122Z ============================================================
+2026-12-19T12:09:30.2247424Z   1. 2025
+2026-12-19T12:09:30.2247667Z   B. Back
+2026-12-19T12:09:30.2247930Z ============================================================
+2026-12-19T12:09:30.2248148Z 
+2026-12-19T12:09:30.2248289Z 2025 Paper 1 � Questions
+2026-12-19T12:09:30.2248571Z ============================================================
+2026-12-19T12:09:30.2248939Z    1. Q2    (SEQ) - 5 subquestions
+2026-12-19T12:09:30.2249221Z   B. Back
+2026-12-19T12:09:30.2249469Z ============================================================
+2026-12-19T12:09:30.2249884Z _____ test_actual_cli_delivers_and_records_the_2025_infinite_sum_teaching _____
+2026-12-19T12:09:30.2250338Z 
+2026-12-19T12:09:30.2250786Z tmp_path = WindowsPath('C:/Users/runneradmin/AppData/Local/Temp/pytest-of-runneradmin/pytest-1/test_actual_cli_delivers_and_r0')
+2026-12-19T12:09:30.2251657Z monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000027675327950>
+2026-12-19T12:09:30.2251978Z 
+2026-12-19T12:09:30.2252163Z     def test_actual_cli_delivers_and_records_the_2025_infinite_sum_teaching(
+2026-12-19T12:09:30.2253140Z         tmp_path, monkeypatch,
+2026-12-19T12:09:30.2253418Z     ):
+2026-12-19T12:09:30.2253669Z         from scripts import cli_tutor
+2026-12-19T12:09:30.2253956Z     
+2026-12-19T12:09:30.2254203Z         problem = next(
+2026-12-19T12:09:30.2254532Z             item for item in load_year_questions(2025, paper="P1")
+2026-12-19T12:09:30.2254998Z             if item.problem_id == QUESTION_ID
+2026-12-19T12:09:30.2255295Z         )
+2026-12-19T12:09:30.2255579Z         store = open_store(tmp_path / "synthetic-q213.sqlite")
+2026-12-19T12:09:30.2255943Z         learner_id = "Learner-S2-CLI-0001"
+2026-12-19T12:09:30.2256299Z         session_id = "session-s2-cli-q213"
+2026-12-19T12:09:30.2256611Z         store.load_learner(learner_id)
+2026-12-19T12:09:30.2257012Z         store.start_session(learner_id, problem.skill_id, session_id=session_id)
+2026-12-19T12:09:30.2257408Z         inputs = iter((
+2026-12-19T12:09:30.2257670Z             "a=8; r=-1/2",
+2026-12-19T12:09:30.2258104Z             "S_n=8(1-(-1/2)^n)/(1-(-1/2))",
+2026-12-19T12:09:30.2258467Z             "I used the finite sum formula for this infinite series",
+2026-12-19T12:09:30.2258821Z             "done",
+2026-12-19T12:09:30.2259104Z             "No. r=2, so |r| is not less than 1.",
+2026-12-19T12:09:30.2259426Z             "S_inf=8/(1-(-1/2))",
+2026-12-19T12:09:30.2259746Z             "S_inf=16/3",
+2026-12-19T12:09:30.2260015Z             "done",
+2026-12-19T12:09:30.2260262Z             "3",
+2026-12-19T12:09:30.2260512Z         ))
+2026-12-19T12:09:30.2260862Z         monkeypatch.setattr(builtins, "input", lambda _prompt="": next(inputs))
+2026-12-19T12:09:30.2261324Z         monkeypatch.setattr(cli_tutor, "_PLAN_RUNNER_OK", False)
+2026-12-19T12:09:30.2261834Z         monkeypatch.setattr(cli_tutor, "_load_variant_pool_for_problem", lambda *_args, **_kwargs: [])
+2026-12-19T12:09:30.2262304Z         output = io.StringIO()
+2026-12-19T12:09:30.2262578Z         try:
+2026-12-19T12:09:30.2262886Z             with contextlib.redirect_stdout(output):
+2026-12-19T12:09:30.2263241Z >               cli_tutor._run_single_anchor(
+2026-12-19T12:09:30.2263594Z                     TutorEngine(use_llm_phraser=False),
+2026-12-19T12:09:30.2263920Z                     store,
+2026-12-19T12:09:30.2264191Z                     learner_id,
+2026-12-19T12:09:30.2264470Z                     session_id,
+2026-12-19T12:09:30.2264751Z                     problem,
+2026-12-19T12:09:30.2265027Z                     logger=None,
+2026-12-19T12:09:30.2265314Z                     skip_diagram=True,
+2026-12-19T12:09:30.2265624Z                     skip_dependencies=True,
+2026-12-19T12:09:30.2265990Z                     source_provenance="synthetic",
+2026-12-19T12:09:30.2266293Z                 )
+2026-12-19T12:09:30.2266415Z 
+2026-12-19T12:09:30.2266562Z tests\test_brain_quality_gate_s2.py:329: 
+2026-12-19T12:09:30.2266916Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+2026-12-19T12:09:30.2267294Z scripts\cli_tutor.py:1381: in _run_single_anchor
+2026-12-19T12:09:30.2267620Z     if not store.log_event(
+2026-12-19T12:09:30.2267931Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+2026-12-19T12:09:30.2268177Z 
+2026-12-19T12:09:30.2268365Z self = <src.tutor.learner_store.LearnerStore object at 0x0000027675372750>
+2026-12-19T12:09:30.2268881Z learner_id = 'Learner-S2-CLI-0001', skill_id = 'sequences.gp.sum_infinity'
+2026-12-19T12:09:30.2269340Z question_id = '2025_P1_Q2.1.3', event_type = 'AUTO_VARIANT_SERVED'
+2026-12-19T12:09:30.2269775Z notes = 'System automatically served a variant after failure.'
+2026-12-19T12:09:30.2270201Z session_id = 'session-s2-cli-q213', event_id = 'evt_8cb2c144291b'
+2026-12-19T12:09:30.2270529Z 
+2026-12-19T12:09:30.2270842Z     def log_event(self, learner_id, skill_id, question_id, event_type, notes="",
+2026-12-19T12:09:30.2271454Z                   session_id=None, event_id=None):
+2026-12-19T12:09:30.2271866Z         """Log a behavioral event (manual variant, skip, quit, homework, etc.)."""
+2026-12-19T12:09:30.2272411Z         import uuid as _uuid
+2026-12-19T12:09:30.2272774Z         from datetime import datetime as _dt, timezone as _tz
+2026-12-19T12:09:30.2273127Z         if event_id is None:
+2026-12-19T12:09:30.2273436Z             event_id = f"evt_{_uuid.uuid4().hex[:12]}"
+2026-12-19T12:09:30.2273976Z         if not isinstance(event_id, str) or not event_id.strip():
+2026-12-19T12:09:30.2274340Z             return False
+2026-12-19T12:09:30.2274709Z         expected = (learner_id, skill_id, question_id, event_type, notes, session_id)
+2026-12-19T12:09:30.2275120Z         with _SQLITE_LOCK:
+2026-12-19T12:09:30.2275406Z             if self.conn.in_transaction:
+2026-12-19T12:09:30.2275710Z                 return False
+2026-12-19T12:09:30.2275975Z             try:
+2026-12-19T12:09:30.2276279Z                 self.conn.execute("BEGIN IMMEDIATE")
+2026-12-19T12:09:30.2276620Z                 existing = self.conn.execute(
+2026-12-19T12:09:30.2277014Z                     "SELECT learner_id, skill_id, question_id, event_type, notes, "
+2026-12-19T12:09:30.2277467Z                     "session_id FROM learner_events WHERE event_id = ?",
+2026-12-19T12:09:30.2277839Z                     (event_id,),
+2026-12-19T12:09:30.2278128Z                 ).fetchone()
+2026-12-19T12:09:30.2278416Z                 if existing is not None:
+2026-12-19T12:09:30.2278782Z                     same_event = tuple(existing) == expected
+2026-12-19T12:09:30.2279165Z                     self.conn.rollback()
+2026-12-19T12:09:30.2279511Z                     return same_event
+2026-12-19T12:09:30.2279820Z                 self.conn.execute(
+2026-12-19T12:09:30.2280140Z                     "INSERT INTO learner_events "
+2026-12-19T12:09:30.2280538Z                     "(event_id, learner_id, skill_id, question_id, event_type, "
+2026-12-19T12:09:30.2281034Z                     "timestamp, notes, session_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+2026-12-19T12:09:30.2281521Z                     (event_id, learner_id, skill_id, question_id, event_type,
+2026-12-19T12:09:30.2281989Z                      _dt.now(_tz.utc).isoformat(), notes, session_id),
+2026-12-19T12:09:30.2282355Z                 )
+2026-12-19T12:09:30.2282658Z                 self.conn.commit()
+2026-12-19T12:09:30.2282959Z                 return True
+2026-12-19T12:09:30.2283253Z             except Exception:
+2026-12-19T12:09:30.2283568Z                 if self.conn.in_transaction:
+2026-12-19T12:09:30.2283906Z                     self.conn.rollback()
+2026-12-19T12:09:30.2284241Z >               raise LearnerStoreStorageError(
+2026-12-19T12:09:30.2284620Z                     f"Could not persist learner event {event_id}"
+2026-12-19T12:09:30.2284965Z                 ) from None
+2026-12-19T12:09:30.2285457Z E               src.tutor.learner_store.LearnerStoreStorageError: Could not persist learner event evt_8cb2c144291b
+2026-12-19T12:09:30.2285890Z 
+2026-12-19T12:09:30.2286080Z src\tutor\learner_store.py:311: LearnerStoreStorageError
+2026-12-19T12:09:30.2286530Z ______________________ test_no_unknown_misconception_ids ______________________
+2026-12-19T12:09:30.2286790Z 
+2026-12-19T12:09:30.2286949Z     def test_no_unknown_misconception_ids():
+2026-12-19T12:09:30.2287289Z         lib = get_library(force_reload=True)
+2026-12-19T12:09:30.2287627Z         n08_ids = set(lib.by_misconception.keys())
+2026-12-19T12:09:30.2287985Z         diag_ids = reachable_misconception_ids()
+2026-12-19T12:09:30.2288327Z         extra = diag_ids - n08_ids
+2026-12-19T12:09:30.2288690Z >       assert not extra, f"Diagnosis IDs not in N08 CSV: {extra}"
+2026-12-19T12:09:30.2299423Z E       AssertionError: Diagnosis IDs not in N08 CSV: {'M_2024_P1_Q9_VERTICAL_SHIFT_SIGN', 'M_2024_P1_Q1_115_EXTRANEOUS_SURD_ROOT', 'M_2024_P1_Q8_FRACTIONAL_POWER', 'M_2025_P1_Q1_114_BACK_SUBSTITUTION', 'M_2024_P1_Q5_POLE_SIGN', 'M_2025_P1_Q8_POWER_EXPONENT_NOT_REDUCED', 'M_2024_P1_Q1_113_INEQUALITY_AS_EQUATION', 'M_2024_P1_Q10_MAX_SPEED_STOP_TIME', 'M_2025_P1_Q5_4_VERTEX_SIGN', 'M_2025_P1_Q10_1_USES_CIRCUMFERENCE_AS_RADIUS', 'M_2025_P1_Q5_1_INCLUDES_ASYMPTOTE', 'M_2024_P1_Q12_COUNTING_CONSTRAINTS', 'M_2025_P1_Q8_2_2_INVALID_POWER_REWRITE', 'M_2024_P1_Q8_TANGENT_POINT_VALUE', 'M_2024_P1_Q6_SECANT_SLOPE_REVERSAL', 'M_2024_P1_Q6_TANGENCY_POINT_NOT_CHECKED', 'M_2025_P1_Q5_5_USES_PARABOLA_ROOT_FOR_T', 'M_2024_P1_Q6_VERTEX_SIGN', 'M_2024_P1_Q5_POLE_INCLUDED', 'M_2025_P1_Q1_112_STANDARD_FORM_ROUNDING', 'M_2024_P1_Q8_INVERSE_DOMAIN_UNRESTRICTED', 'M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS', 'M_2025_P1_Q6_3_WRONG_TRANSLATION_DIRECTION', 'M_2025_P1_Q7_3_1_USES_FUTURE_VALUE', 'M_2024_P1_Q11_PAIR_ONLY_AS_TRIPLE', 'M_2024_P1_Q1_3_TELESCOPING_CONCLUSION', 'M_2025_P1_Q10_1_OMITS_SECOND_SIDE', 'M_2024_P1_Q1_2_OMIT_COORDINATE', 'M_2025_P1_Q4_6_REPORTS_X_INTERVAL', 'M_2025_P1_Q1_115_SURD_SQUARING', 'M_2024_P1_Q4_GRAPH_DIRECTION', 'M_2024_P1_Q5_CENTRE_ON_SYMMETRY_LINE', 'M_2025_P1_Q11_3_1_DOES_NOT_BLOCK_ADJACENT_RUNNERS', 'M_2025_P1_Q5_3_1_WRONG_INTERVAL_ENDPOINTS', 'M_2025_P1_Q9_3_INCLUDES_ENDPOINTS', 'M_2025_P1_Q6_1_WRONG_INTERCEPT_SIGN', 'M_2025_P1_Q2_1_2_OFF_BY_ONE_EXPONENT', 'M_2024_P1_Q3_RADIUS_INDEX', 'M_2025_P1_Q3_2_WRONG_FIRST_DIFFERENCE_INDEX', 'M_2024_P1_Q3_DIAMETER_RADIUS', 'M_2025_P1_Q7_2_USES_PRESENT_VALUE', 'M_2025_P1_Q9_4_EQUATES_FUNCTION_TO_TANGENT_LINE', 'M_2025_P1_Q4_4_WRONG_ASYMPTOTE_VARIABLE', 'M_2025_P1_Q8_1_CHANGES_LINEAR_TO_QUADRATIC', 'M_2025_P1_Q3_4_BOTH_ROOTS_NOT_SECOND', 'M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO', 'M_2024_P1_Q7_LUMP_SUM_NOT_SUBTRACTED', 'M_2024_P1_Q9_INFLECTION_Y_AVERAGE', 'M_2024_P1_Q3_AREA_RATIO', 'M_2024_P1_Q4_NEGATIVE_BASE', 'M_2025_P1_Q11_1_1_ASSUMES_TARGET_VALUE', 'M_2024_P1_Q5_Y_INTERCEPT_SIGN', 'M_2025_P1_Q4_2_SWAP_INTERCEPT_COORDINATES', 'M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL', 'M_2024_P1_Q1_112_STANDARD_FORM_SIGN', 'M_2025_P1_Q1_114_FACTORISATION', 'M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS', 'M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT', 'M_2025_P1_Q5_2_EXCLUDES_MAXIMUM', 'M_2025_P1_Q11_1_2_USES_CONDITIONAL_DENOMINATOR', 'M_2024_P1_Q8_POWER_RULE_TERM', 'M_2025_P1_Q1_2_WORD_RELATIONS', 'M_2025_P1_Q7_2_WRONG_DEPOSIT_COUNT', 'M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY', 'M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION', 'M_2025_P1_Q5_6_SECANT_AS_TANGENT_GRADIENT', 'M_2024_P1_Q8_INVERSE_DOMAIN_BOTH_BRANCHES', 'M_2024_P1_Q1_111_MISSING_FACTOR_ROOT', 'M_2025_P1_Q1_113_INTERVALS', 'M_2024_P1_Q4_RANGE_SHIFT', 'M_2024_P1_Q9_FUNCTION_ROOTS_FOR_DERIVATIVE', 'M_2024_P1_Q4_REFLECTION_NOT_SWAPPED', 'M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL', 'M_2024_P1_Q7_SIMPLE_VS_COMPOUND', 'M_2024_P1_Q11_OMIT_TRIPLE_FOR_AT_LEAST_TWO', 'M_2025_P1_Q9_2_REVERSES_CONCAVITY_INTERVAL', 'M_2024_P1_Q6_VERTICAL_DISTANCE_ORDER', 'M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS', 'M_2025_P1_Q9_3_USES_UNESTABLISHED_PRODUCT_EQUATION', 'M_2025_P1_Q6_2_ASSUMES_OTHER_X_COORDINATE', 'M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE', 'M_2025_P1_Q3_3_STOPS_AT_TIME', 'M_2025_P1_Q5_3_2_AND_FOR_DISJOINT_INTERVALS', 'M_2024_P1_Q2_SIGMA_SHIFT', 'M_2024_P1_Q9_MONOTONIC_INTERVAL', 'M_2024_P1_Q8_INVERSE_BRANCH_SIGN', 'M_2024_P1_Q1_114_EXPONENT_LAW_OR_INVALID_ROOT', 'M_2025_P1_Q3_1_DIFFERENCE_SIGN', 'M_2025_P1_Q8_POWER_COEFFICIENT', 'M_2025_P1_Q4_1_RECIPROCAL_LOG', 'M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX', 'M_2024_P1_Q5_TRANSFORM_RANGE_CHANGED', 'M_2025_P1_Q7_2_OMITS_FINAL_QUARTER', 'M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST', 'M_2025_P1_Q4_5_GRAPH_SHAPE', 'M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL', 'M_2024_P1_Q12_FACTORIAL_FOR_CHOICES', 'M_2024_P1_Q12_PERCENT_DENOMINATOR', 'M_2025_P1_Q8_1_MISSING_H_DENOMINATOR', 'M_2025_P1_Q9_1_OMITS_STATIONARY_CONDITION'}
+2026-12-19T12:09:30.2311416Z E       assert not {'M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE', 'M_2024_P1_Q10_MAX_SPEED_STOP_TIME', 'M_2024_P1_Q11_OMIT_TRIPLE_FOR_AT_LEAST_T...024_P1_Q11_PAIR_ONLY_AS_TRIPLE', 'M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION', 'M_2024_P1_Q12_COUNTING_CONSTRAINTS', ...}
+2026-12-19T12:09:30.2312584Z 
+2026-12-19T12:09:30.2312842Z tests\test_n08_coverage.py:24: AssertionError
+2026-12-19T12:09:30.2313550Z _ test_q3_actual_cli_anchor_teaching_probe_and_variant_retry_use_2024_content _
+2026-12-19T12:09:30.2314240Z 
+2026-12-19T12:09:30.2314677Z     def test_q3_actual_cli_anchor_teaching_probe_and_variant_retry_use_2024_content():
+2026-12-19T12:09:30.2315493Z         report = _run_cli_objective_smokes([2024], "P1")
+2026-12-19T12:09:30.2316680Z         q3 = {row["question_id"]: row for row in report["cases"] if row.get("question_id", "").startswith("2024_P1_Q3.")}
+2026-12-19T12:09:30.2317279Z         assert set(q3) == {"2024_P1_Q3.1", "2024_P1_Q3.2", "2024_P1_Q3.3"}
+2026-12-19T12:09:30.2317770Z >       assert all(row["status"] == "PASS" for row in q3.values())
+2026-12-19T12:09:30.2318145Z E       assert False
+2026-12-19T12:09:30.2318791Z E        +  where False = all(<generator object test_q3_actual_cli_anchor_teaching_probe_and_variant_retry_use_2024_content.<locals>.<genexpr> at 0x000002767691E740>)
+2026-12-19T12:09:30.2319330Z 
+2026-12-19T12:09:30.2319504Z tests\test_s7_2024_p1_q3.py:118: AssertionError
+2026-12-19T12:09:30.2319947Z ______ test_q4_5_actual_cli_teaching_probe_and_variant_retry_are_linked _______
+2026-12-19T12:09:30.2320277Z 
+2026-12-19T12:09:30.2320470Z     def test_q4_5_actual_cli_teaching_probe_and_variant_retry_are_linked():
+2026-12-19T12:09:30.2321004Z         report=_run_cli_objective_smokes([2025],"P1",only_question_ids={"2025_P1_Q4.5"})
+2026-12-19T12:09:30.2321517Z         assert len(report["cases"])==1
+2026-12-19T12:09:30.2321852Z         row=report["cases"][0]
+2026-12-19T12:09:30.2322238Z >       assert row["question_id"]=="2025_P1_Q4.5" and row["status"]=="PASS",row
+2026-12-19T12:09:30.2322956Z E       AssertionError: {'year': 2025, 'paper': 'P1', 'question_id': '2025_P1_Q4.5', 'expected_misconception_id': 'M_2025_P1_Q4_5_GRAPH_SHAPE', ...}
+2026-12-19T12:09:30.2323618Z E       assert ('2025_P1_Q4.5' == '2025_P1_Q4.5'
+2026-12-19T12:09:30.2323955Z E         
+2026-12-19T12:09:30.2324263Z E           2025_P1_Q4.5 and 'CONTENT_BLOCKED' == 'PASS'
+2026-12-19T12:09:30.2324609Z E         
+2026-12-19T12:09:30.2324873Z E         - PASS
+2026-12-19T12:09:30.2325179Z E         + CONTENT_BLOCKED)
+2026-12-19T12:09:30.2325399Z 
+2026-12-19T12:09:30.2325579Z tests\test_s7_2025_p1_q4_5.py:83: AssertionError
+2026-12-19T12:09:30.2326074Z _ test_only_hash_bound_validated_exact_year_pools_route_and_known_blocks_fail_closed _
+2026-12-19T12:09:30.2326465Z 
+2026-12-19T12:09:30.2326726Z     def test_only_hash_bound_validated_exact_year_pools_route_and_known_blocks_fail_closed():
+2026-12-19T12:09:30.2327339Z         pool_dir = s7_h_holdouts.ROOT / "data" / "processed" / "tutor" / "variant_pools"
+2026-12-19T12:09:30.2327828Z         seen = set()
+2026-12-19T12:09:30.2328254Z         unavailable = set()
+2026-12-19T12:09:30.2328692Z         total = 0
+2026-12-19T12:09:30.2329450Z         blocked_ids = {"2025_P1_Q2.2.1", "2025_P1_Q2.2.2"}
+2026-12-19T12:09:30.2329848Z         for year in (2024, 2025):
+2026-12-19T12:09:30.2330245Z             for problem in load_year_questions(year, paper="P1"):
+2026-12-19T12:09:30.2330685Z                 pool = load_verified_pool(pool_dir, problem)
+2026-12-19T12:09:30.2331113Z                 if problem.problem_id in blocked_ids:
+2026-12-19T12:09:30.2331516Z                     assert pool == [], problem.problem_id
+2026-12-19T12:09:30.2331924Z                     unavailable.add(problem.problem_id)
+2026-12-19T12:09:30.2332325Z                     continue
+2026-12-19T12:09:30.2332739Z                 expected_pool_size = 10 if problem.problem_id == "2025_P1_Q1.1.1" else 30
+2026-12-19T12:09:30.2333262Z >               assert len(pool) == expected_pool_size, problem.problem_id
+2026-12-19T12:09:30.2333713Z E               AssertionError: 2024_P1_Q3.3
+2026-12-19T12:09:30.2334055Z E               assert 0 == 30
+2026-12-19T12:09:30.2334370Z E                +  where 0 = len([])
+2026-12-19T12:09:30.2334585Z 
+2026-12-19T12:09:30.2334762Z tests\test_s7_h_independent_holdouts.py:44: AssertionError
+2026-12-19T12:09:30.2335286Z _ test_cli_teaching_smoke_runs_in_temp_store_and_checks_delivery_retry_and_probe _
+2026-12-19T12:09:30.2335788Z 
+2026-12-19T12:09:30.2336077Z     def test_cli_teaching_smoke_runs_in_temp_store_and_checks_delivery_retry_and_probe():
+2026-12-19T12:09:30.2336671Z         from src.tutor.whole_paper_quality_gate import _run_cli_objective_smokes
+2026-12-19T12:09:30.2337114Z     
+2026-12-19T12:09:30.2337423Z         result = _run_cli_objective_smokes([2024], "P1")
+2026-12-19T12:09:30.2338295Z         assert result["top_level_main_executed"] is False
+2026-12-19T12:09:30.2338737Z         assert result["production_database_opened"] is False
+2026-12-19T12:09:30.2339125Z         assert result["cases"]
+2026-12-19T12:09:30.2339607Z         assert result["passed"] + result["failed"] + result["content_blocked"] == len(result["cases"])
+2026-12-19T12:09:30.2340115Z         assert result["failed"] == 0
+2026-12-19T12:09:30.2340511Z >       assert result["content_blocked"] == 0
+2026-12-19T12:09:30.2340861Z E       assert 1 == 0
+2026-12-19T12:09:30.2341013Z 
+2026-12-19T12:09:30.2341223Z tests\test_whole_paper_quality_gate.py:286: AssertionError
+2026-12-19T12:09:30.2341672Z ============================== warnings summary ===============================
+2026-12-19T12:09:30.2342244Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\tools\numdiff.py:349
+2026-12-19T12:09:30.2343214Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\tools\numdiff.py:349: Pandas4Warning: Substitution is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2343982Z     @Substitution(
+2026-12-19T12:09:30.2344167Z 
+2026-12-19T12:09:30.2344482Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\tools\numdiff.py:361
+2026-12-19T12:09:30.2345409Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\tools\numdiff.py:361: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2346165Z     @Appender(_hessian_docs)
+2026-12-19T12:09:30.2346343Z 
+2026-12-19T12:09:30.2346655Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\tools\numdiff.py:387
+2026-12-19T12:09:30.2347597Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\tools\numdiff.py:387: Pandas4Warning: Substitution is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2348352Z     @Substitution(
+2026-12-19T12:09:30.2348535Z 
+2026-12-19T12:09:30.2348979Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\tools\numdiff.py:402
+2026-12-19T12:09:30.2350180Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\tools\numdiff.py:402: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2350980Z     @Appender(_hessian_docs)
+2026-12-19T12:09:30.2351166Z 
+2026-12-19T12:09:30.2351467Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\tools\numdiff.py:433
+2026-12-19T12:09:30.2352376Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\tools\numdiff.py:433: Pandas4Warning: Substitution is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2353123Z     @Substitution(
+2026-12-19T12:09:30.2353300Z 
+2026-12-19T12:09:30.2353560Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\tools\numdiff.py:443
+2026-12-19T12:09:30.2354478Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\tools\numdiff.py:443: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2355205Z     @Appender(_hessian_docs)
+2026-12-19T12:09:30.2355372Z 
+2026-12-19T12:09:30.2355707Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\regression\linear_model.py:645
+2026-12-19T12:09:30.2356655Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\regression\linear_model.py:645: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2357543Z     @Appender(_fit_regularized_doc)
+2026-12-19T12:09:30.2357766Z 
+2026-12-19T12:09:30.2358058Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\regression\linear_model.py:834
+2026-12-19T12:09:30.2359368Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\regression\linear_model.py:834: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2360148Z     @Appender(_fit_regularized_doc)
+2026-12-19T12:09:30.2360331Z 
+2026-12-19T12:09:30.2360669Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\regression\linear_model.py:1086
+2026-12-19T12:09:30.2361622Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\regression\linear_model.py:1086: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2362388Z     @Appender(_fit_regularized_doc)
+2026-12-19T12:09:30.2362601Z 
+2026-12-19T12:09:30.2362885Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\regression\linear_model.py:2688
+2026-12-19T12:09:30.2363884Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\regression\linear_model.py:2688: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2364682Z     @Appender(pred.get_prediction.__doc__)
+2026-12-19T12:09:30.2364887Z 
+2026-12-19T12:09:30.2365211Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:229
+2026-12-19T12:09:30.2366144Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:229: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2366941Z     @Appender(base.LikelihoodModel.fit.__doc__)
+2026-12-19T12:09:30.2367204Z 
+2026-12-19T12:09:30.2367528Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:557
+2026-12-19T12:09:30.2368473Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:557: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2369642Z     @Appender(DiscreteModel.fit_regularized.__doc__)
+2026-12-19T12:09:30.2369874Z 
+2026-12-19T12:09:30.2370214Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:793
+2026-12-19T12:09:30.2371141Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:793: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2371909Z     @Appender(DiscreteModel.fit.__doc__)
+2026-12-19T12:09:30.2372143Z 
+2026-12-19T12:09:30.2372476Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:812
+2026-12-19T12:09:30.2373404Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:812: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2374198Z     @Appender(DiscreteModel.fit_regularized.__doc__)
+2026-12-19T12:09:30.2374418Z 
+2026-12-19T12:09:30.2374755Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1151
+2026-12-19T12:09:30.2375715Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1151: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2376518Z     @Appender(DiscreteModel.fit.__doc__)
+2026-12-19T12:09:30.2376765Z 
+2026-12-19T12:09:30.2377102Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1164
+2026-12-19T12:09:30.2378040Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1164: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2378926Z     @Appender(DiscreteModel.fit_regularized.__doc__)
+2026-12-19T12:09:30.2379190Z 
+2026-12-19T12:09:30.2379493Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1333
+2026-12-19T12:09:30.2380761Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1333: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2381521Z     @Appender(_get_start_params_null_docs)
+2026-12-19T12:09:30.2381756Z 
+2026-12-19T12:09:30.2382090Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1341
+2026-12-19T12:09:30.2383004Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1341: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2383745Z     @Appender(DiscreteModel.fit.__doc__)
+2026-12-19T12:09:30.2383980Z 
+2026-12-19T12:09:30.2384259Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1366
+2026-12-19T12:09:30.2385148Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1366: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2385932Z     @Appender(DiscreteModel.fit_regularized.__doc__)
+2026-12-19T12:09:30.2386195Z 
+2026-12-19T12:09:30.2386505Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1869
+2026-12-19T12:09:30.2387399Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1869: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2388151Z     @Appender(_get_start_params_null_docs)
+2026-12-19T12:09:30.2388375Z 
+2026-12-19T12:09:30.2388654Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1891
+2026-12-19T12:09:30.2389867Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1891: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2390604Z     @Appender(
+2026-12-19T12:09:30.2390854Z 
+2026-12-19T12:09:30.2391352Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1900
+2026-12-19T12:09:30.2392259Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1900: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2392992Z     @Appender(DiscreteModel.fit.__doc__)
+2026-12-19T12:09:30.2393205Z 
+2026-12-19T12:09:30.2393472Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1957
+2026-12-19T12:09:30.2394378Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:1957: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2395183Z     @Appender(DiscreteModel.fit_regularized.__doc__)
+2026-12-19T12:09:30.2395390Z 
+2026-12-19T12:09:30.2395710Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:2238
+2026-12-19T12:09:30.2396636Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:2238: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2397433Z     @Appender(Poisson.predict.__doc__)
+2026-12-19T12:09:30.2397643Z 
+2026-12-19T12:09:30.2397932Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:2326
+2026-12-19T12:09:30.2398855Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:2326: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2399762Z     @Appender(Poisson.get_distribution.__doc__)
+2026-12-19T12:09:30.2399964Z 
+2026-12-19T12:09:30.2400282Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:2598
+2026-12-19T12:09:30.2401436Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:2598: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2402208Z     @Appender(DiscreteModel.fit.__doc__)
+2026-12-19T12:09:30.2402429Z 
+2026-12-19T12:09:30.2402714Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:2908
+2026-12-19T12:09:30.2403622Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:2908: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2404409Z     @Appender(DiscreteModel.fit.__doc__)
+2026-12-19T12:09:30.2404596Z 
+2026-12-19T12:09:30.2404898Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:3627
+2026-12-19T12:09:30.2405801Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:3627: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2406515Z     @Appender(Poisson.predict.__doc__)
+2026-12-19T12:09:30.2406723Z 
+2026-12-19T12:09:30.2406988Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:3681
+2026-12-19T12:09:30.2407905Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:3681: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2408662Z     @Appender(_get_start_params_null_docs)
+2026-12-19T12:09:30.2408852Z 
+2026-12-19T12:09:30.2409154Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:3815
+2026-12-19T12:09:30.2410369Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:3815: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2411144Z     @Appender(Poisson.get_distribution.__doc__)
+2026-12-19T12:09:30.2411395Z 
+2026-12-19T12:09:30.2411673Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:4188
+2026-12-19T12:09:30.2412596Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:4188: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2413367Z     @Appender(_get_start_params_null_docs)
+2026-12-19T12:09:30.2413561Z 
+2026-12-19T12:09:30.2413869Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:4209
+2026-12-19T12:09:30.2414772Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:4209: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2415486Z     @Appender(DiscreteModel.fit.__doc__)
+2026-12-19T12:09:30.2415714Z 
+2026-12-19T12:09:30.2415991Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:4269
+2026-12-19T12:09:30.2416885Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:4269: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2417664Z     @Appender(DiscreteModel.fit_regularized.__doc__)
+2026-12-19T12:09:30.2417878Z 
+2026-12-19T12:09:30.2418179Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:4310
+2026-12-19T12:09:30.2419050Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:4310: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2419869Z     @Appender(Poisson.predict.__doc__)
+2026-12-19T12:09:30.2420084Z 
+2026-12-19T12:09:30.2420358Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:4405
+2026-12-19T12:09:30.2421488Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:4405: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2422217Z     @Appender(Poisson.get_distribution.__doc__)
+2026-12-19T12:09:30.2422421Z 
+2026-12-19T12:09:30.2422732Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:5224
+2026-12-19T12:09:30.2423596Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\discrete\discrete_model.py:5224: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2424325Z     @Appender(DiscreteResults.summary.__doc__)
+2026-12-19T12:09:30.2424567Z 
+2026-12-19T12:09:30.2424870Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_linear_model.py:2150
+2026-12-19T12:09:30.2425830Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_linear_model.py:2150: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2426591Z     @Appender(pinfer.score_test.__doc__)
+2026-12-19T12:09:30.2426772Z 
+2026-12-19T12:09:30.2427110Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_linear_model.py:2385
+2026-12-19T12:09:30.2428045Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_linear_model.py:2385: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2428840Z     @Appender(base.LikelihoodModelResults.remove_data.__doc__)
+2026-12-19T12:09:30.2429120Z 
+2026-12-19T12:09:30.2429507Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_linear_model.py:2399
+2026-12-19T12:09:30.2430795Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_linear_model.py:2399: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2431595Z     @Appender(_plot_added_variable_doc % {'extra_params_doc': ''})
+2026-12-19T12:09:30.2431839Z 
+2026-12-19T12:09:30.2432177Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_linear_model.py:2413
+2026-12-19T12:09:30.2433108Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_linear_model.py:2413: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2433921Z     @Appender(_plot_partial_residuals_doc % {'extra_params_doc': ''})
+2026-12-19T12:09:30.2434217Z 
+2026-12-19T12:09:30.2434554Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_linear_model.py:2420
+2026-12-19T12:09:30.2435473Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_linear_model.py:2420: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2436278Z     @Appender(_plot_ceres_residuals_doc % {'extra_params_doc': ''})
+2026-12-19T12:09:30.2436530Z 
+2026-12-19T12:09:30.2436862Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\duration\hazard_regression.py:1197
+2026-12-19T12:09:30.2437775Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\duration\hazard_regression.py:1197: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2438511Z     @Appender(_predict_docstring % {
+2026-12-19T12:09:30.2438832Z 
+2026-12-19T12:09:30.2439177Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\duration\hazard_regression.py:1451
+2026-12-19T12:09:30.2440166Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\duration\hazard_regression.py:1451: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2441321Z     @Appender(_predict_docstring % {'params_doc': '', 'cov_params_doc': ''})
+2026-12-19T12:09:30.2441658Z 
+2026-12-19T12:09:30.2441936Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:200
+2026-12-19T12:09:30.2442862Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:200: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2443630Z     @Appender(CovStruct.update.__doc__)
+2026-12-19T12:09:30.2443903Z 
+2026-12-19T12:09:30.2444219Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:205
+2026-12-19T12:09:30.2445151Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:205: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2445944Z     @Appender(CovStruct.covariance_matrix.__doc__)
+2026-12-19T12:09:30.2446206Z 
+2026-12-19T12:09:30.2446476Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:210
+2026-12-19T12:09:30.2447383Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:210: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2448166Z     @Appender(CovStruct.covariance_matrix_solve.__doc__)
+2026-12-19T12:09:30.2448437Z 
+2026-12-19T12:09:30.2448745Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:253
+2026-12-19T12:09:30.2450207Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:253: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2451013Z     @Appender(CovStruct.covariance_matrix.__doc__)
+2026-12-19T12:09:30.2451283Z 
+2026-12-19T12:09:30.2451575Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:263
+2026-12-19T12:09:30.2452485Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:263: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2453242Z     @Appender(CovStruct.update.__doc__)
+2026-12-19T12:09:30.2453479Z 
+2026-12-19T12:09:30.2453789Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:322
+2026-12-19T12:09:30.2454694Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:322: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2455427Z     @Appender(CovStruct.update.__doc__)
+2026-12-19T12:09:30.2455643Z 
+2026-12-19T12:09:30.2455913Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:360
+2026-12-19T12:09:30.2456804Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:360: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2457543Z     @Appender(CovStruct.covariance_matrix.__doc__)
+2026-12-19T12:09:30.2457778Z 
+2026-12-19T12:09:30.2458072Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:367
+2026-12-19T12:09:30.2458928Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:367: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2459673Z     @Appender(CovStruct.covariance_matrix_solve.__doc__)
+2026-12-19T12:09:30.2460036Z 
+2026-12-19T12:09:30.2460297Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:502
+2026-12-19T12:09:30.2461183Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:502: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2462023Z     @Appender(CovStruct.update.__doc__)
+2026-12-19T12:09:30.2462209Z 
+2026-12-19T12:09:30.2462495Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:544
+2026-12-19T12:09:30.2463327Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:544: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2464035Z     @Appender(CovStruct.covariance_matrix.__doc__)
+2026-12-19T12:09:30.2464276Z 
+2026-12-19T12:09:30.2464536Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:624
+2026-12-19T12:09:30.2465394Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:624: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2466122Z     @Appender(CovStruct.update.__doc__)
+2026-12-19T12:09:30.2466302Z 
+2026-12-19T12:09:30.2466592Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:694
+2026-12-19T12:09:30.2467834Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:694: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2470189Z     @Appender(CovStruct.covariance_matrix.__doc__)
+2026-12-19T12:09:30.2470642Z 
+2026-12-19T12:09:30.2471152Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:721
+2026-12-19T12:09:30.2472753Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:721: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2474172Z     @Appender(CovStruct.covariance_matrix_solve.__doc__)
+2026-12-19T12:09:30.2474564Z 
+2026-12-19T12:09:30.2475071Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:807
+2026-12-19T12:09:30.2476611Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:807: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2477930Z     @Appender(CovStruct.update.__doc__)
+2026-12-19T12:09:30.2478266Z 
+2026-12-19T12:09:30.2478738Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:919
+2026-12-19T12:09:30.2480318Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:919: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2481994Z     @Appender(CovStruct.covariance_matrix.__doc__)
+2026-12-19T12:09:30.2482382Z 
+2026-12-19T12:09:30.2482938Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:928
+2026-12-19T12:09:30.2484812Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:928: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.2486522Z     @Appender(CovStruct.covariance_matrix_solve.__doc__)
+2026-12-19T12:09:30.2486995Z 
+2026-12-19T12:09:30.2487536Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:1124
+2026-12-19T12:09:30.6906059Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:1124: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.6906878Z     @Appender(CovStruct.covariance_matrix.__doc__)
+2026-12-19T12:09:30.6907454Z 
+2026-12-19T12:09:30.6907762Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:1201
+2026-12-19T12:09:30.6908622Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:1201: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.6909479Z     @Appender(CovStruct.update.__doc__)
+2026-12-19T12:09:30.6909711Z 
+2026-12-19T12:09:30.6909974Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:1512
+2026-12-19T12:09:30.6910826Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:1512: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.6911569Z     @Appender(CovStruct.update.__doc__)
+2026-12-19T12:09:30.6911752Z 
+2026-12-19T12:09:30.6912031Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:1549
+2026-12-19T12:09:30.6912918Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\cov_struct.py:1549: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.6913661Z     @Appender(CovStruct.covariance_matrix.__doc__)
+2026-12-19T12:09:30.6913904Z 
+2026-12-19T12:09:30.6914241Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_estimating_equations.py:1233
+2026-12-19T12:09:30.6915245Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_estimating_equations.py:1233: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.6916525Z     @Appender(_gee_fit_doc)
+2026-12-19T12:09:30.6916693Z 
+2026-12-19T12:09:30.6917050Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_estimating_equations.py:1951
+2026-12-19T12:09:30.6918045Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_estimating_equations.py:1951: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.6918878Z     @Appender(_plot_added_variable_doc % {'extra_params_doc': ''})
+2026-12-19T12:09:30.6919160Z 
+2026-12-19T12:09:30.6919486Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_estimating_equations.py:1965
+2026-12-19T12:09:30.6920462Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_estimating_equations.py:1965: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.6921331Z     @Appender(_plot_partial_residuals_doc % {'extra_params_doc': ''})
+2026-12-19T12:09:30.6921581Z 
+2026-12-19T12:09:30.6921942Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_estimating_equations.py:1972
+2026-12-19T12:09:30.6922924Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_estimating_equations.py:1972: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.6923745Z     @Appender(_plot_ceres_residuals_doc % {'extra_params_doc': ''})
+2026-12-19T12:09:30.6924018Z 
+2026-12-19T12:09:30.6924343Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_estimating_equations.py:2428
+2026-12-19T12:09:30.6925347Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_estimating_equations.py:2428: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.6926105Z     @Appender(_gee_fit_doc)
+2026-12-19T12:09:30.6926261Z 
+2026-12-19T12:09:30.6926613Z C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_estimating_equations.py:2813
+2026-12-19T12:09:30.6927571Z   C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\statsmodels\genmod\generalized_estimating_equations.py:2813: Pandas4Warning: Appender is deprecated and will be removed in a future version.
+2026-12-19T12:09:30.6928423Z     @Appender(_gee_fit_doc)
+2026-12-19T12:09:30.6928603Z 
+2026-12-19T12:09:30.6928877Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-12-19T12:09:30.6929467Z =========================== short test summary info ===========================
+2026-12-19T12:09:30.6930438Z FAILED tests/test_2021_p1_q1_q3_content.py::test_existing_templates_are_not_misrepresented_as_new_or_activated - AssertionError: assert 'B115BFE4443D...A282F53D9272C' == '84866D03E256...3EC5CDB87F0EF'
+2026-12-19T12:09:30.6931216Z   
+2026-12-19T12:09:30.6931555Z   - 84866D03E256A24659688A175A90471FAAE4924FD56A11F42723EC5CDB87F0EF
+2026-12-19T12:09:30.6932020Z   + B115BFE4443D520B78746D182D2CC1167BB6C844AD5BB605418A282F53D9272C
+2026-12-19T12:09:30.6933339Z FAILED tests/test_2021_p1_q4_q6_content.py::test_shared_marking_gaps_are_preserved_as_integration_blockers - assert 'skill identity' in "The existing Q4 template uses skill_id sequences.ap, while the active 2021 P1 shared memo-step rows use sequences.ari...tor before assessment use. Q4.4's existing template also has an unresolved {ans} placeholder and no item-level values."
+2026-12-19T12:09:30.6935103Z FAILED tests/test_2024_p1_q2_content.py::test_cli_question_flow_diagnoses_teaches_and_records_the_delivered_2024_lesson - src.tutor.learner_store.LearnerStoreStorageError: Could not persist learner event evt_ff997c67bce1
+2026-12-19T12:09:30.6936926Z FAILED tests/test_brain_quality_gate_2025_p1_q2.py::test_actual_cli_picker_and_single_anchor_flow_use_temp_synthetic_store - AssertionError: CLI whole-question flow did not persist the five anchors and one retry: Counter({'2025_P1_Q2.1.1': 1, '2025_P1_Q2.1.2': 1, '2025_P1_Q2.1.3': 1, '2025_P1_Q2.2.1': 1, '2025_P1_Q2.2.2': 1})
+2026-12-19T12:09:30.6938434Z FAILED tests/test_brain_quality_gate_s2.py::test_actual_cli_delivers_and_records_the_2025_infinite_sum_teaching - src.tutor.learner_store.LearnerStoreStorageError: Could not persist learner event evt_8cb2c144291b
+2026-12-19T12:09:30.6949747Z FAILED tests/test_n08_coverage.py::test_no_unknown_misconception_ids - AssertionError: Diagnosis IDs not in N08 CSV: {'M_2024_P1_Q9_VERTICAL_SHIFT_SIGN', 'M_2024_P1_Q1_115_EXTRANEOUS_SURD_ROOT', 'M_2024_P1_Q8_FRACTIONAL_POWER', 'M_2025_P1_Q1_114_BACK_SUBSTITUTION', 'M_2024_P1_Q5_POLE_SIGN', 'M_2025_P1_Q8_POWER_EXPONENT_NOT_REDUCED', 'M_2024_P1_Q1_113_INEQUALITY_AS_EQUATION', 'M_2024_P1_Q10_MAX_SPEED_STOP_TIME', 'M_2025_P1_Q5_4_VERTEX_SIGN', 'M_2025_P1_Q10_1_USES_CIRCUMFERENCE_AS_RADIUS', 'M_2025_P1_Q5_1_INCLUDES_ASYMPTOTE', 'M_2024_P1_Q12_COUNTING_CONSTRAINTS', 'M_2025_P1_Q8_2_2_INVALID_POWER_REWRITE', 'M_2024_P1_Q8_TANGENT_POINT_VALUE', 'M_2024_P1_Q6_SECANT_SLOPE_REVERSAL', 'M_2024_P1_Q6_TANGENCY_POINT_NOT_CHECKED', 'M_2025_P1_Q5_5_USES_PARABOLA_ROOT_FOR_T', 'M_2024_P1_Q6_VERTEX_SIGN', 'M_2024_P1_Q5_POLE_INCLUDED', 'M_2025_P1_Q1_112_STANDARD_FORM_ROUNDING', 'M_2024_P1_Q8_INVERSE_DOMAIN_UNRESTRICTED', 'M_2025_P1_Q7_3_2_WRONG_BALANCE_PERIODS', 'M_2025_P1_Q6_3_WRONG_TRANSLATION_DIRECTION', 'M_2025_P1_Q7_3_1_USES_FUTURE_VALUE', 'M_2024_P1_Q11_PAIR_ONLY_AS_TRIPLE', 'M_2024_P1_Q1_3_TELESCOPING_CONCLUSION', 'M_2025_P1_Q10_1_OMITS_SECOND_SIDE', 'M_2024_P1_Q1_2_OMIT_COORDINATE', 'M_2025_P1_Q4_6_REPORTS_X_INTERVAL', 'M_2025_P1_Q1_115_SURD_SQUARING', 'M_2024_P1_Q4_GRAPH_DIRECTION', 'M_2024_P1_Q5_CENTRE_ON_SYMMETRY_LINE', 'M_2025_P1_Q11_3_1_DOES_NOT_BLOCK_ADJACENT_RUNNERS', 'M_2025_P1_Q5_3_1_WRONG_INTERVAL_ENDPOINTS', 'M_2025_P1_Q9_3_INCLUDES_ENDPOINTS', 'M_2025_P1_Q6_1_WRONG_INTERCEPT_SIGN', 'M_2025_P1_Q2_1_2_OFF_BY_ONE_EXPONENT', 'M_2024_P1_Q3_RADIUS_INDEX', 'M_2025_P1_Q3_2_WRONG_FIRST_DIFFERENCE_INDEX', 'M_2024_P1_Q3_DIAMETER_RADIUS', 'M_2025_P1_Q7_2_USES_PRESENT_VALUE', 'M_2025_P1_Q9_4_EQUATES_FUNCTION_TO_TANGENT_LINE', 'M_2025_P1_Q4_4_WRONG_ASYMPTOTE_VARIABLE', 'M_2025_P1_Q8_1_CHANGES_LINEAR_TO_QUADRATIC', 'M_2025_P1_Q3_4_BOTH_ROOTS_NOT_SECOND', 'M_2025_P1_Q10_2_SETS_VOLUME_TO_ZERO', 'M_2024_P1_Q7_LUMP_SUM_NOT_SUBTRACTED', 'M_2024_P1_Q9_INFLECTION_Y_AVERAGE', 'M_2024_P1_Q3_AREA_RATIO', 'M_2024_P1_Q4_NEGATIVE_BASE', 'M_2025_P1_Q11_1_1_ASSUMES_TARGET_VALUE', 'M_2024_P1_Q5_Y_INTERCEPT_SIGN', 'M_2025_P1_Q4_2_SWAP_INTERCEPT_COORDINATES', 'M_2024_P1_Q8_FIRST_PRINCIPLES_CANCEL', 'M_2024_P1_Q1_112_STANDARD_FORM_SIGN', 'M_2025_P1_Q1_114_FACTORISATION', 'M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS', 'M_2025_P1_Q10_2_KEEPS_ZERO_CRITICAL_POINT', 'M_2025_P1_Q5_2_EXCLUDES_MAXIMUM', 'M_2025_P1_Q11_1_2_USES_CONDITIONAL_DENOMINATOR', 'M_2024_P1_Q8_POWER_RULE_TERM', 'M_2025_P1_Q1_2_WORD_RELATIONS', 'M_2025_P1_Q7_2_WRONG_DEPOSIT_COUNT', 'M_2025_P1_Q11_3_2_COUNTS_ONE_GAP_ONLY', 'M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION', 'M_2025_P1_Q5_6_SECANT_AS_TANGENT_GRADIENT', 'M_2024_P1_Q8_INVERSE_DOMAIN_BOTH_BRANCHES', 'M_2024_P1_Q1_111_MISSING_FACTOR_ROOT', 'M_2025_P1_Q1_113_INTERVALS', 'M_2024_P1_Q4_RANGE_SHIFT', 'M_2024_P1_Q9_FUNCTION_ROOTS_FOR_DERIVATIVE', 'M_2024_P1_Q4_REFLECTION_NOT_SWAPPED', 'M_2024_P1_Q7_INTEREST_INCLUDES_PRINCIPAL', 'M_2024_P1_Q7_SIMPLE_VS_COMPOUND', 'M_2024_P1_Q11_OMIT_TRIPLE_FOR_AT_LEAST_TWO', 'M_2025_P1_Q9_2_REVERSES_CONCAVITY_INTERVAL', 'M_2024_P1_Q6_VERTICAL_DISTANCE_ORDER', 'M_2025_P1_Q11_2_REVERSES_CONDITIONAL_WEIGHTS', 'M_2025_P1_Q9_3_USES_UNESTABLISHED_PRODUCT_EQUATION', 'M_2025_P1_Q6_2_ASSUMES_OTHER_X_COORDINATE', 'M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE', 'M_2025_P1_Q3_3_STOPS_AT_TIME', 'M_2025_P1_Q5_3_2_AND_FOR_DISJOINT_INTERVALS', 'M_2024_P1_Q2_SIGMA_SHIFT', 'M_2024_P1_Q9_MONOTONIC_INTERVAL', 'M_2024_P1_Q8_INVERSE_BRANCH_SIGN', 'M_2024_P1_Q1_114_EXPONENT_LAW_OR_INVALID_ROOT', 'M_2025_P1_Q3_1_DIFFERENCE_SIGN', 'M_2025_P1_Q8_POWER_COEFFICIENT', 'M_2025_P1_Q4_1_RECIPROCAL_LOG', 'M_2024_P1_Q2_FIRST_DIFFERENCE_INDEX', 'M_2024_P1_Q5_TRANSFORM_RANGE_CHANGED', 'M_2025_P1_Q7_2_OMITS_FINAL_QUARTER', 'M_2025_P1_Q7_3_2_OMITS_FINAL_MONTH_INTEREST', 'M_2025_P1_Q4_5_GRAPH_SHAPE', 'M_2025_P1_Q7_3_1_OMITS_MISSED_MONTHS_FROM_TOTAL', 'M_2024_P1_Q12_FACTORIAL_FOR_CHOICES', 'M_2024_P1_Q12_PERCENT_DENOMINATOR', 'M_2025_P1_Q8_1_MISSING_H_DENOMINATOR', 'M_2025_P1_Q9_1_OMITS_STATIONARY_CONDITION'}
+2026-12-19T12:09:30.6961546Z assert not {'M_2024_P1_Q10_MAX_SPEED_AS_DISTANCE', 'M_2024_P1_Q10_MAX_SPEED_STOP_TIME', 'M_2024_P1_Q11_OMIT_TRIPLE_FOR_AT_LEAST_T...024_P1_Q11_PAIR_ONLY_AS_TRIPLE', 'M_2024_P1_Q11_PAIR_ONLY_FOR_INTERSECTION', 'M_2024_P1_Q12_COUNTING_CONSTRAINTS', ...}
+2026-12-19T12:09:30.6962833Z FAILED tests/test_s7_2024_p1_q3.py::test_q3_actual_cli_anchor_teaching_probe_and_variant_retry_use_2024_content - assert False
+2026-12-19T12:09:30.6963832Z  +  where False = all(<generator object test_q3_actual_cli_anchor_teaching_probe_and_variant_retry_use_2024_content.<locals>.<genexpr> at 0x000002767691E740>)
+2026-12-19T12:09:30.6965118Z FAILED tests/test_s7_2025_p1_q4_5.py::test_q4_5_actual_cli_teaching_probe_and_variant_retry_are_linked - AssertionError: {'year': 2025, 'paper': 'P1', 'question_id': '2025_P1_Q4.5', 'expected_misconception_id': 'M_2025_P1_Q4_5_GRAPH_SHAPE', ...}
+2026-12-19T12:09:30.6966043Z assert ('2025_P1_Q4.5' == '2025_P1_Q4.5'
+2026-12-19T12:09:30.6966414Z   
+2026-12-19T12:09:30.6966711Z     2025_P1_Q4.5 and 'CONTENT_BLOCKED' == 'PASS'
+2026-12-19T12:09:30.6967063Z   
+2026-12-19T12:09:30.6967338Z   - PASS
+2026-12-19T12:09:30.6967629Z   + CONTENT_BLOCKED)
+2026-12-19T12:09:30.6968315Z FAILED tests/test_s7_h_independent_holdouts.py::test_only_hash_bound_validated_exact_year_pools_route_and_known_blocks_fail_closed - AssertionError: 2024_P1_Q3.3
+2026-12-19T12:09:30.6969055Z assert 0 == 30
+2026-12-19T12:09:30.6969346Z  +  where 0 = len([])
+2026-12-19T12:09:30.6969955Z FAILED tests/test_whole_paper_quality_gate.py::test_cli_teaching_smoke_runs_in_temp_store_and_checks_delivery_retry_and_probe - assert 1 == 0
+2026-12-19T12:09:30.6970684Z 10 failed, 1091 passed, 26 xfailed, 69 warnings in 1573.87s (0:26:13)
+2026-12-19T12:09:31.7843133Z ##[error]Process completed with exit code 1.
+2026-12-19T12:09:31.8056806Z ##[group]Run actions/upload-artifact@v4
+2026-12-19T12:09:31.8057527Z with:
+2026-12-19T12:09:31.8057830Z   name: research-regression
+2026-12-19T12:09:31.8058134Z   path: research.xml
+2026-12-19T12:09:31.8058455Z   if-no-files-found: warn
+2026-12-19T12:09:31.8058755Z   compression-level: 6
+2026-12-19T12:09:31.8059037Z   overwrite: false
+2026-12-19T12:09:31.8059324Z   include-hidden-files: false
+2026-12-19T12:09:31.8059629Z env:
+2026-12-19T12:09:31.8059960Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T12:09:31.8060431Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-19T12:09:31.8060906Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T12:09:31.8061339Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T12:09:31.8061775Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-19T12:09:31.8062177Z ##[endgroup]
+2026-12-19T12:09:32.0067957Z (node:6256) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T12:09:32.0069092Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T12:09:32.0122036Z With the provided path, there will be 1 file uploaded
+2026-12-19T12:09:32.0127551Z Artifact name is valid!
+2026-12-19T12:09:32.0129348Z Root directory input is valid!
+2026-12-19T12:09:32.2309619Z Beginning upload of artifact content to blob storage
+2026-12-19T12:09:32.2602681Z (node:6256) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-19T12:09:32.3039916Z Uploaded bytes 32463
+2026-12-19T12:09:32.3229120Z Finished uploading artifact content to blob storage!
+2026-12-19T12:09:32.3230130Z SHA256 digest of uploaded artifact zip is 4083c6268aaa30cd614339c74b05cb04c48ab047e7762b10ef2f0c7722128af3
+2026-12-19T12:09:32.3232293Z Finalizing artifact upload
+2026-12-19T12:09:32.6628640Z Artifact research-regression.zip successfully finalized. Artifact ID 17308762504
+2026-12-19T12:09:32.6629840Z Artifact research-regression has been successfully uploaded! Final size is 32463 bytes. Artifact ID is 17308762504
+2026-12-19T12:09:32.6640483Z Artifact download URL: https://github.com/x892-boarberge/Matric-Maths-Exam-Intelligence/actions/runs/50481466655/artifacts/17308762504
+2026-12-19T12:09:32.7027492Z Post job cleanup.
+2026-12-19T12:09:32.8794696Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-19T12:09:32.9202001Z git version 2.56.1.windows.2
+2026-12-19T12:09:32.9267972Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\d83afa83-2c44-482d-ab56-669fc15aa0d3\.gitconfig'
+2026-12-19T12:09:32.9291115Z Temporarily overriding HOME='D:\a\_temp\d83afa83-2c44-482d-ab56-669fc15aa0d3' before making global git config changes
+2026-12-19T12:09:32.9292104Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T12:09:32.9301764Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Matric-Maths-Exam-Intelligence\Matric-Maths-Exam-Intelligence
+2026-12-19T12:09:32.9693544Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T12:09:33.0078458Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-19T12:09:33.5880822Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T12:09:33.6221804Z http.https://github.com/.extraheader
+2026-12-19T12:09:33.6272581Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T12:09:33.6663041Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-19T12:09:34.2178617Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T12:09:34.2545492Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-19T12:09:34.8265197Z Cleaning up orphan processes
+2026-12-19T12:09:34.8931203Z Terminate orphan process: pid (7592) (mspaint)
+2026-12-19T12:09:34.9228012Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
