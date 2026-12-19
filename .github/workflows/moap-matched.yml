@@ -1,0 +1,42 @@
+name: MOAP matched Phase A
+on:
+  push:
+    branches: ['research/sirv-03b']
+    paths: ['.github/workflows/moap-matched.yml', 'scripts/run_moap_matched.py', 'src/tutor/moap_matched.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install core
+        run: python -m pip install -e .
+      - name: Install experimental dependencies
+        run: |
+          set -o pipefail
+          python -m pip install -r requirements-moap-education.txt 2>&1 | tee dependency-install.log
+      - name: Execute benchmark even after dependency failure
+        if: always()
+        run: python -m scripts.run_moap_matched phase-a.json
+      - name: Test partition contract
+        if: always()
+        run: |
+          set -o pipefail
+          python -m pytest -q tests/test_moap_matched.py 2>&1 | tee phase-a-tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-a-evidence
+          path: |
+            phase-a.json
+            dependency-install.log
+            phase-a-tests.log
