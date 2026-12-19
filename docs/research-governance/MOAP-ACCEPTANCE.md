@@ -24,3 +24,10 @@ All gates are mandatory; this document does not certify passage.
 | Production merge | Fail (not authorized) | Explicit acceptance required |
 
 Named test evidence pending run 50480841400. Governance decision required: fix carried-in failures, explicitly amend gate, or explicitly authorize documented exception. No amendment or exception is granted by this register. Recommend fixing failures; no production merge.
+
+### Regression environment remediation
+Workflow commit 918dd3c3782223a03afeef3d8cc711a65e1472bb: baseline checks out the original pinned code, then checks out the triggering research SHA into ci-requirements, copies requirements-analytics.txt to analytics-ci.txt and removes the temporary checkout. Research copies its own identical requirements file. Both install the same pins, run pip check and pip freeze --all. No baseline code backport. The successful Ubuntu and Windows integration installation lists in run 50480841305 agreed on the analytics pins, including numpy 2.4.6 and pandas 3.1.2. typing-inspection and typing-inspect are distinct distributions. Complete environment equivalence remains pending freeze comparison; not hash locked.
+
+Governance owner: Tanaka. Option 1 (fix existing failures) is recommended, not adopted. If approved, first deliverable is triage of the ten carried-in failures by suite, test ID, observed error and verified cause. No gate amendment or exception authorized.
+
+Named tests: results/phase_b_named_50480841400.log and .xml, three passed. Prior research collection failure: results/phase_c_research_50480841313.log (missing pandera); no full-suite comparison possible for that job. Corrected regression run: 50481466655.
