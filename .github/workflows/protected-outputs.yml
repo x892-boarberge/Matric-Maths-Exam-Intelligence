@@ -2,7 +2,7 @@ name: Protected output comparison
 # Retry: inject deterministic fallback module at import boundary.
 on:
   push:
-    branches: [research/sirv-03b]
+    branches: [research/sirv-03b, b1-remediation]
     paths: [.github/workflows/protected-outputs.yml]
   workflow_dispatch:
 permissions:
@@ -25,7 +25,7 @@ jobs:
           path: baseline
       - uses: actions/checkout@v4
         with:
-          ref: 918dd3c3782223a03afeef3d8cc711a65e1472bb
+          ref: efcd9c4ac5408c1ee9f0c983d48eaa4794974aa4
           path: research
       - uses: actions/setup-python@v5
         with:
@@ -62,6 +62,7 @@ jobs:
           pathlib.Path('output-diff.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
           print(json.dumps(report))
           assert all(x['equal'] for x in report.values())
+          assert sum(x['baseline_n'] for x in report.values()) == sum(x['research_n'] for x in report.values()) == 1166
       - uses: actions/upload-artifact@v4
         if: always()
         with:

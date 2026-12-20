@@ -1,7 +1,7 @@
 name: SIRV-03B verification
 on:
   push:
-    branches: ['research/sirv-03b']
+    branches: ['research/sirv-03b', 'b1-remediation']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,6 +13,8 @@ jobs:
       - name: Match Windows checkout line endings
         run: git config --global core.autocrlf true
       - uses: actions/checkout@v4
+        with:
+          ref: efcd9c4ac5408c1ee9f0c983d48eaa4794974aa4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -26,6 +28,14 @@ jobs:
       - run: python -m pytest -q tests/test_hierarchical_regression.py tests/test_research_predictors.py tests/test_regression_evidence.py tests/test_regression_multivariable.py tests/test_operational_predictors.py tests/test_learner_predictor_source.py
       - run: python -m scripts.benchmark_hierarchical_regression
 
+      - name: Dedicated pool authorization checks
+        continue-on-error: true
+        run: python -m pytest -vv tests/test_s7_h_independent_holdouts.py --junitxml=pool-authorization.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pool-authorization
+          path: pool-authorization.xml
       - name: Protected regression suite
         if: always()
         run: python -m pytest -q tests --junitxml=research.xml
