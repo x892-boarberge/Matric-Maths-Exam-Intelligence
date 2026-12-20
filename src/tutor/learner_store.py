@@ -305,12 +305,12 @@ class LearnerStore:
                 )
                 self.conn.commit()
                 return True
-            except Exception:
+            except Exception as original_exc:
                 if self.conn.in_transaction:
                     self.conn.rollback()
                 raise LearnerStoreStorageError(
                     f"Could not persist learner event {event_id}"
-                ) from None
+                ) from original_exc
 
     def save_attempt(self, session_id: str, learner_id: str, skill_id: str,
                      response: str, diagnosis_rule_id: str,
@@ -530,7 +530,17 @@ def open_store(path: Path) -> LearnerStore:
     Production entrypoints must use open_production_store(), which verifies the
     central versioned schema before opening the SQLite store.
     """
-    return LearnerStore(path)
+    from .schema_migrations import apply_schema_migrations
+
+    store = LearnerStore(path)
+    if str(store.db_path) == ":memory:":
+        return store
+    try:
+        apply_schema_migrations(store.db_path)
+    except Exception:
+        store.close()
+        raise
+    return store
 
 
 def open_test_store(path: Path) -> LearnerStore:

@@ -1,0 +1,38 @@
+name: B1 effective authorization audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [b1-implementation]
+    paths: ['.github/workflows/b1-pool-audit-pass2.yml', 'scripts/pool-audit-pass2.py']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - run: pip install -e . pytest statsmodels==0.14.6 PyMuPDF==1.28.2
+      - shell: bash
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          python -m py_compile scripts/pool-audit-pass2.py && python scripts/pool-audit-pass2.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b1-pool-audit-pass2
+          path: pool-audit-pass2.json
+      - name: Commit verified classification checkpoint
+        if: success()
+        shell: bash
+        run: |
+          mkdir -p results
+          cp pool-audit-pass2.json results/b1-pool-classification.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/b1-pool-classification.json
+          git commit -m "Record verified B1 pool classification checkpoint [skip ci]"
+          git push origin HEAD:b1-implementation
