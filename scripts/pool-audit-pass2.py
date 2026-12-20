@@ -86,7 +86,15 @@ for row in rows:
             assert {'authorized','failing_check','hash'} <= c[state].keys()
     if row['classification']=='no-effective-source':
         assert not any(row['references'].values())
-expected={'authorized-CRLF-exception-needed':89,'authorized-no-exception-needed':1,'Fail-09-class-provenance':9,'no-effective-source':122}
+expected={'authorized-CRLF-exception-needed':89,'authorized-no-exception-needed':1,'Fail-09-class-provenance':8,'no-effective-source':123}
+# Artifact 17358877993 vs 17360649288: identical 89 CRLF paths;
+# 2024_P1_Q7.1_pool.json was wrongly compared to 2024_7.1_pool.json.
 assert report['counts']==expected, report['counts']
+moved=next(r for r in rows if P(r['path']).name=='2024_P1_Q7.1_pool.json')
+assert moved['classification']=='no-effective-source' and not any(moved['references'].values())
+assert L['2024_P1_Q7.1']['exact_pool_file']=='2024_7.1_pool.json'
+report['reconciliation']={'previous_artifact':17358877993,'corrected_artifact':17360649288,'removed_provenance_pool':'2024_P1_Q7.1_pool.json','actual_ledger_filename':'2024_7.1_pool.json','reason':'Previous audit compared a different filename against the ledger fingerprint.','crlf_set_equal':True,'remaining_provenance_set_subset':True}
+report['governance']={'id':'GOV-001','status':'confirmed-open','owner':'Tanaka','source_count':3,'no_effective_source':123,'provenance_discrepancies':8,'separate_from_B1':True}
+P('pool-audit-pass2.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 print('COMPLETE: exact filename source lookup and all required fields verified')
 print('CRLF SET:',json.dumps([r['path'] for r in rows if r['classification']=='authorized-CRLF-exception-needed']))
