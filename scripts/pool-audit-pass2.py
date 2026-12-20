@@ -33,22 +33,8 @@ rows=[]
 for p in sorted(pool.rglob('*_pool.json')):
     raw=p.read_bytes(); lf=raw.replace(b'\r\n',b'\n'); crlf=lf.replace(b'\n',b'\r\n')
     candidates=set(q for q,x in L.items() if x.get('exact_pool_file')==p.name)|set(q for q,x in O.items() if x.get('exact_pool_file')==p.name)|set(q for q,ss in R.items() if any(s['metadata'].get('exact_pool_file')==p.name for s in ss))
-    m=re.fullmatch(r'(\d{4})_(P[12])_Q(.+)_pool.json',p.name)
-    if m: candidates.add(f'{m[1]}_{m[2]}_Q{m[3]}')
-    # Resolve unscoped and legacy filenames against actual corpus identities.
-    if not candidates:
-        payload=json.loads(raw.decode('utf-8-sig'))
-        items=payload.get('variants',[]) if isinstance(payload,dict) else payload
-        for item in items if isinstance(items,list) else []:
-            if not isinstance(item,dict): continue
-            y,pa,sub=(item.get(k) for k in ('source_year','source_paper','source_subquestion'))
-            q=f'{y}_{pa}_Q{sub}'
-            if q in problems: candidates.add(q)
-        stem=p.name.removesuffix('_pool.json')
-        for q in problems:
-            scope=v._scope(q)
-            if scope and stem in (scope[2],f'{scope[0]}_{scope[2]}'): candidates.add(q)
-    row=dict(path=str(p.relative_to(root)),raw=h(raw),lf=h(lf),crlf=h(crlf),questions=sorted(candidates),checks=[])
+    references=dict(ledger=sorted(q for q,x in L.items() if x.get('exact_pool_file')==p.name),override=sorted(q for q,x in O.items() if x.get('exact_pool_file')==p.name),registry=sorted(q for q,ss in R.items() if any(t['metadata'].get('exact_pool_file')==p.name for t in ss)))
+    row=dict(path=str(p.relative_to(root)),raw=h(raw),lf=h(lf),crlf=h(crlf),questions=sorted(candidates),references=references,checks=[])
     for q in sorted(candidates):
         active=[s['metadata'] for s in R[q] if s['status']=='active']
         layer='registry' if R[q] else 'override' if q in O else 'ledger' if L.get(q) else 'none'
@@ -67,7 +53,7 @@ for p in sorted(pool.rglob('*_pool.json')):
         ok=c['current']['authorized'] or c['alternate']['authorized']
         c['classification']=('authorized-CRLF-exception-needed' if c['match']=='CRLF' else 'authorized-no-exception-needed') if ok else 'no-effective-source' if layer=='none' else 'Fail-09-class-provenance' if c['match']=='neither' else 'other-authorization-failure'
     if not row['checks']:
-        row['checks'].append(dict(question=None,layer='none',fingerprint=None,match='none',current=dict(hash=h(raw),authorized=None,failing_check='no_resolvable_question_identity'),alternate=dict(hash=h(crlf if raw==lf else lf),authorized=None,failing_check='no_resolvable_question_identity'),classification='not-assessed'))
+        row['checks'].append(dict(question=None,layer='none',fingerprint=None,match='none',current=dict(hash=h(raw),authorized=False,failing_check='exact_filename_absent_from_all_sources',evaluation='source_lookup_only'),alternate=dict(hash=h(crlf if raw==lf else lf),authorized=False,failing_check='exact_filename_absent_from_all_sources',evaluation='source_lookup_only'),classification='no-effective-source'))
     for c in row['checks']:
         for state in ('current','alternate'):
             if state not in c: c[state]=dict(hash=h(raw if state=='current' else crlf if raw==lf else lf),authorized=None,failing_check=c.get('reason','ambiguous identity'))
@@ -80,6 +66,7 @@ for p in sorted(pool.rglob('*_pool.json')):
                 t['failing_check']=None if t['authorized'] else ('different_pool_selected' if t.get('selected') else f"{chosen['function']}:{chosen['line']}" if chosen else 'no_effective_source_or_scope_rejected')
     cats={c['classification'] for c in row['checks']}
     row['classification']=next(iter(cats)) if len(cats)==1 else 'ambiguous' if cats else 'no-effective-source'
+    if len(candidates)>1: row['classification']='ambiguous'
     rows.append(row)
 report=dict(commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),branch='b1-implementation',sources={str(p.relative_to(root)):p.is_file() for p in [ledger,override,registry]},registry_checkpoint=head,file_count=len(rows),counts=dict(collections.Counter(r['classification'] for r in rows)),rows=rows)
 P('pool-audit-pass2.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
@@ -88,3 +75,18 @@ assert len(rows)==221
 assert all(r['checks'] for r in rows)
 assert not any(r['classification']=='ambiguous' for r in rows), 'Ambiguous classification: review required'
 
+
+assert ledger.is_file() and override.is_file()
+assert head is None and not registry.is_file()
+assert len({r['path'] for r in rows})==221
+for row in rows:
+    for c in row['checks']:
+        assert {'layer','fingerprint','current','alternate','classification'} <= c.keys()
+        for state in ('current','alternate'):
+            assert {'authorized','failing_check','hash'} <= c[state].keys()
+    if row['classification']=='no-effective-source':
+        assert not any(row['references'].values())
+expected={'authorized-CRLF-exception-needed':89,'authorized-no-exception-needed':1,'Fail-09-class-provenance':9,'no-effective-source':122}
+assert report['counts']==expected, report['counts']
+print('COMPLETE: exact filename source lookup and all required fields verified')
+print('CRLF SET:',json.dumps([r['path'] for r in rows if r['classification']=='authorized-CRLF-exception-needed']))
