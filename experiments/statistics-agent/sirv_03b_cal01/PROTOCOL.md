@@ -1,0 +1,28 @@
+# SIRV-03B-CAL01 — pre-specified synthetic interval calibration
+Parent b8fc7209984a0625920dbb5f1e8151a501070d81; prepared 2026-12-20 before study execution. Additive research only; independent review required. No authentic outcomes, operational learner data or causal/population claims. Existing Gaussian REML source and uncertainty policy unchanged.
+
+## Research question
+Do the current conditional-on-fitted-variances nominal 95% normal coefficient intervals cover known synthetic slopes at a useful rate across institutional structure and participation conditions? Compare to GLS intervals using injected true variance components. This comparator uses the already numerically checked streaming covariance calculation, not an independently optimized model; under correctly specified Gaussian complete/MCAR/MAR (selection on observed covariates independent of random effects/residuals), true-variance GLS intervals provide a meaningful reference. For MNAR the selected sample violates the assumed error distribution: the true-variance calculation is only a diagnostic, not a valid 95% oracle.
+
+## Fixed simulation design
+Three independent blocks of 100 seeds. Within a block, paired scenarios reuse exactly the same complete dataset. 700 attempted fits across seven cells, 300 distinct independent generated datasets; never count paired fits as independent. Each generated row is one hypothetical learner and continuous outcome; none represent real provinces, schools, learners or actual teaching effects. True slopes [prior=2, practice=-1.25, classroom_context=.75]; intercept=50. Two correlated normal learner predictors (rho .35), one independent normal classroom-level covariate. Gaussian independent nested intercept effects; no correlation between institution size, latent effects and predictors. Standard variances province=1.5, district=1, school=1, classroom=1, residual=2. High-clustering variances province=4, district=3, school=6, classroom=3, residual=1.5. Institution IDs are simulated local identifiers.
+
+| Scenario | Seeds | Structure | Participation | Model |
+|---|---|---|---|---|
+| balanced_complete | 2026123001–2026123100 | 9 provinces, 2 districts, 2 schools, 2 classes/school, 8 learners/class | complete | fixed province |
+| unequal_complete | 2026124001–2026124100 | 9 provinces, 2 districts, 1–3 schools/district, 1–3 classes/school, variable 3–20 learners/class based on a shared school-size draw | complete | fixed |
+| unequal_MCAR | same unequal draws | same | independent probability .65 | fixed |
+| unequal_MAR | same unequal draws | same | logistic(0.6+1.15*prior−0.7*context + observed province offset) | fixed |
+| unequal_MNAR | same unequal draws | same | logistic(0.6+.5*(y−50)+.18*prior*(y−50)) | fixed |
+| sparse_high_fixed | 2026125001–2026125100 | 4 provinces, 2 districts, 2 schools, 2 classes/school, 3–5 learners/class; high clustering | complete | fixed |
+| sparse_high_random | same sparse draws | same | complete | random province |
+
+Participation masks use reproducible independent RNG stream per scenario/seed. Clip MAR/MNAR probabilities [.03,.97]. All predictors and paths are fully observed; only outcomes are missing, and only included rows reach estimator. These are deliberately constrained scenarios, not universal MAR/MNAR models. Do not extrapolate.
+
+## Metrics, interpretation and gates
+- Every attempt retained, including exceptions, invalid/nonconverged and variance-boundary fits. For each slope: bias, RMSE, mean interval width, empirical SD of estimates, mean estimated SE, interval hit count and Wilson 95% Monte Carlo interval on hit rate. Unconditional coverage over attempted datasets (failed/unavailable interval = miss); conditional coverage among valid intervals. Separately report true-variance GLS comparator, joint all-three coverage (not a 95% simultaneous interval), variance boundary rate and failures; no removal of boundary fits.
+- Nominal 95% reference. Pre-specified exploratory minimum of 90% unconditional coverage: 'supports at least 90%' only if Wilson lower bound >= .90; 'evidence below 90%' if upper < .90; otherwise inconclusive. Also indicate if Wilson interval excludes .95. With 100 repetitions precision is limited (e.g. 95/100 approximately 89–98%); this is a screening criterion, not certification. No multiplicity correction; comparisons descriptive, not family-wise tests.
+- Report structure (generated/sampled sizes, lost schools/classes, participation and min/max per school/class), per scenario independent seed denominator, paired difference in both slopes and marginal hits versus complete unequal baseline, and fixed/random sensitivity on sparse data. A known variance comparator cannot repair informative selection. No ad hoc changing seeds, thresholds, exclusions or alternative interval construction. If any study runs fail, count/report them rather than rerun favorable seeds; unexpected process crash reported as unfinished run, no misleading acceptance.
+- Verify reproducibility, exact known variance GLS against dense matrix reference on a small simulated dataset, selection and shape, summary failure accounting, fixed vs random pairing, finite interval validation. Existing research tests remain green. Record source SHA, versions, code, raw JSON, aggregate, timings. Multi-process execution is a computational choice only; independent randomness is seed-addressed, deterministically sorted. No core modifications or public/production claims.
+
+A follow-up (not this study) may implement bootstrap or other small-sample interval methods under separately approved protocol with fresh independent seeds. First identify whether misspecification, sparse institution effects, or interval estimation actually limits coverage.
