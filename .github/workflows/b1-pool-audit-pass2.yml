@@ -1,0 +1,88 @@
+name: B1 effective authorization audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [b1-implementation]
+    paths: ['.github/workflows/b1-pool-audit-pass2.yml']
+jobs:
+  audit:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - run: pip install -e . pytest statsmodels==0.14.6 PyMuPDF==1.28.2
+      - shell: bash
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          python - <<'PY'
+          import collections, hashlib, json, pathlib, re, subprocess, sys, inspect, linecache
+          from src.tutor import variant_pool_identity as v
+          from src.tutor.question_loader import load_corpus
+          P=pathlib.Path
+          root=P.cwd()
+          pool=root/'data/processed/tutor/variant_pools'
+          ledger=root/'reports/quality-gates/p1-completion-ledger.json'
+          override=root/'reports/quality-gates/formative-variant-pool-overrides.json'
+          registry=v.registry_path(root)
+          def read(p): return json.loads(p.read_text(encoding='utf-8')) if p.is_file() else {}
+          L={q:x.get('variants') or {} for q,x in read(ledger).get('subquestions',{}).items()}
+          O=read(override).get('pools',{})
+          head=v._content_registry.TRUSTED_REGISTRY_HEAD_SHA256
+          _,states=v.read_registry(registry,expected_head_sha256=head,require_checkpoint=head is not None)
+          R=collections.defaultdict(list)
+          for s in states.values(): R[s['metadata']['question_id']].append(s)
+          problems=collections.defaultdict(list)
+          for p in load_corpus(): problems[p.problem_id].append(p)
+          def h(b): return hashlib.sha256(b).hexdigest()
+          def probe(p,q,raw):
+              trace=[]
+              def tracer(f,event,arg):
+                  if event=='return' and f.f_globals.get('__name__') in (v.__name__,v._content_registry.__name__) and (arg is None or arg is False):
+                      trace.append(dict(function=f.f_code.co_name,line=f.f_lineno,source=linecache.getline(f.f_code.co_filename,f.f_lineno).strip(),context=[linecache.getline(f.f_code.co_filename,i).strip() for i in range(max(1,f.f_lineno-12),f.f_lineno)]))
+                  return tracer
+              p.write_bytes(raw)
+              sys.settrace(tracer)
+              try: result=v.verified_pool_path(pool,q)
+              finally: sys.settrace(None)
+              return dict(hash=h(raw),authorized=bool(result and result[0].resolve()==p.resolve()),selected=str(result[0].relative_to(root)) if result else None,rejection_trace=trace if not result else [])
+          rows=[]
+          for p in sorted(pool.rglob('*_pool.json')):
+              raw=p.read_bytes(); lf=raw.replace(b'\r\n',b'\n'); crlf=lf.replace(b'\n',b'\r\n')
+              candidates=set(q for q,x in L.items() if x.get('exact_pool_file')==p.name)|set(q for q,x in O.items() if x.get('exact_pool_file')==p.name)|set(q for q,ss in R.items() if any(s['metadata'].get('exact_pool_file')==p.name for s in ss))
+              m=re.fullmatch(r'(\d{4})_(P[12])_Q(.+)_pool.json',p.name)
+              if m: candidates.add(f'{m[1]}_{m[2]}_Q{m[3]}')
+              row=dict(path=str(p.relative_to(root)),raw=h(raw),lf=h(lf),crlf=h(crlf),questions=sorted(candidates),checks=[])
+              for q in sorted(candidates):
+                  active=[s['metadata'] for s in R[q] if s['status']=='active']
+                  layer='registry' if R[q] else 'override' if q in O else 'ledger' if L.get(q) else 'none'
+                  record=(active[0] if len(active)==1 else {}) if layer=='registry' else O[q] if layer=='override' else L.get(q,{})
+                  expected=record.get('pool_sha256')
+                  c=dict(question=q,layer=layer,fingerprint=expected,match='LF' if expected==h(lf) else 'CRLF' if expected==h(crlf) else 'neither' if expected else 'none')
+                  row['checks'].append(c)
+                  ps=problems[q]
+                  if len(active)>1 or len({x.skill_id for x in ps})>1: c['classification']='ambiguous'; continue
+                  if not ps or (layer!='registry' and not ledger.is_file()): c['classification']='not-assessed'; c['reason']='missing corpus problem or required ledger'; continue
+                  try:
+                      c['skill']=ps[0].skill_id
+                      c['current']=probe(p,ps[0],raw)
+                      c['alternate']=probe(p,ps[0],crlf if raw==lf else lf)
+                  finally: p.write_bytes(raw)
+                  ok=c['current']['authorized'] or c['alternate']['authorized']
+                  c['classification']=('authorized-CRLF-exception-needed' if c['match']=='CRLF' else 'authorized-no-exception-needed') if ok else 'no-effective-source' if layer=='none' else 'Fail-09-class-provenance' if c['match']=='neither' else 'other-authorization-failure'
+              cats={c['classification'] for c in row['checks']}
+              row['classification']=next(iter(cats)) if len(cats)==1 else 'ambiguous' if cats else 'no-effective-source'
+              rows.append(row)
+          report=dict(commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),branch='b1-implementation',sources={str(p.relative_to(root)):p.is_file() for p in [ledger,override,registry]},registry_checkpoint=head,file_count=len(rows),counts=dict(collections.Counter(r['classification'] for r in rows)),rows=rows)
+          P('pool-audit-pass2.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+          print(json.dumps({k:v for k,v in report.items() if k!='rows'},indent=2))
+          assert len(rows)==221
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b1-pool-audit-pass2
+          path: pool-audit-pass2.json
