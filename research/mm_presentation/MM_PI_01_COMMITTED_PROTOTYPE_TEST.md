@@ -33,4 +33,17 @@ Python 3.12.16
 pytest 9.2.0
 ```
 
-No full regression, inventory runtime test, correction of the partial catalogue match, or Tanaka integration was performed. Next: rerun from real branch checkout, reconcile precision/currency and context before integration, then end-to-end tests and protected fixture comparison. The 194 missing explicit presentation predicates remain 194.
+No full regression, correction of the partial catalogue match, or Tanaka integration was performed. Next: rerun from real branch checkout, reconcile precision/currency and context before integration, then end-to-end tests and protected fixture comparison. The 194 missing explicit presentation predicates remain 194.
+
+
+## Static inventory replay
+Fetched the original catalogue and presentation_matcher.py from the same exact source commit into an isolated snapshot with their repository-relative paths. Ran the committed inventory test and audit against that snapshot:
+```
+METHODMARKER_ROOT=../inventory_snapshot python -m unittest -v test_inventory
+test_catalogue_preserved (test_inventory.InventoryTests.test_catalogue_preserved) ... ok
+Ran 1 test in 0.018s
+OK
+{'count': 210, 'unique': 210, 'wired': 16, 'missing': 194, 'extra': 1}
+['PR_SURD_NO_REJECT_LINE']
+```
+This is a static inventory replay, not proof that any rule fires in a learner session. No catalogue or matcher files modified.
