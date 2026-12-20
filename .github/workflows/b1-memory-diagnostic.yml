@@ -2,7 +2,7 @@ name: B1 memory diagnostic
 on:
   push:
     branches: [b1-implementation]
-    paths: ['.github/workflows/b1-memory-diagnostic.yml']
+    paths: ['.github/workflows/b1-memory-diagnostic.yml', 'src/tutor/learner_store.py']
 jobs:
   diagnostic:
     runs-on: windows-latest
@@ -17,8 +17,8 @@ jobs:
       - name: Pool routing evidence
         shell: bash
         run: |
-          git ls-files '*2024_P1_Q2*pool.json' | git check-attr --stdin text eol
-          python -c "from scripts.cli_tutor import _load_variant_pool_for_problem; from src.tutor.problem_loader import load_year_questions; p=next(p for p in load_year_questions(2024,paper='P1') if p.problem_id=='2024_P1_Q2.1.1'); print('POOL COUNT',len(_load_variant_pool_for_problem(p,'2.1.1') or []))"
+          git check-attr text eol -- data/processed/tutor/variant_pools/2024_2.1.1_pool.json
+          python -c "from scripts.cli_tutor import _load_variant_pool_for_problem; from src.tutor.question_loader import load_year_questions; p=next(p for p in load_year_questions(2024,paper='P1') if p.problem_id=='2024_P1_Q2.1.1'); print('POOL COUNT',len(_load_variant_pool_for_problem(p,'2.1.1') or [])); from pathlib import Path; import hashlib; b=Path('data/processed/tutor/variant_pools/2024_2.1.1_pool.json').read_bytes().replace(b'\r\n',b'\n'); print('LF',hashlib.sha256(b).hexdigest(),'CRLF',hashlib.sha256(b.replace(b'\n',b'\r\n')).hexdigest())"
         continue-on-error: true
       - run: python -m pytest -vv --tb=long --junitxml=memory.xml tests/test_brain_quality_gate_2025_p1_q2.py::test_full_gate_records_only_synthetic_attempts_and_reports_failures
       - uses: actions/upload-artifact@v4

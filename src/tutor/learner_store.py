@@ -533,6 +533,8 @@ def open_store(path: Path) -> LearnerStore:
     from .schema_migrations import apply_schema_migrations
 
     store = LearnerStore(path)
+    if str(store.db_path) == ":memory:":
+        return store
     try:
         apply_schema_migrations(store.db_path)
     except Exception:
