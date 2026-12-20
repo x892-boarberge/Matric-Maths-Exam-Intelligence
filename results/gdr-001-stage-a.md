@@ -23,4 +23,7 @@ Diagnostic branch diagnostics/gdr-001-stage-a frozen; workflow-only diagnostic c
 ## Phasing
 B1 8–14h: 01/02/03/04/05/08 and OBS-001/002/003. B2 3–7h: 07/10 verification. B3 26–42h: 06 semantic work. B4 2–6h plus founder decision: 09 provenance. Estimates exclude additional defects and independent corpus audit. Preserve marking, diagnosis, research results, strict tests and production readiness. No production merge.
 
-Stage A deliverable records verified and unresolved findings; investigation is not represented as fully resolved. B1 authorized by founder continuation request; B2–B4 not authorized for implementation. See stage-a-artifact-provenance.md for artifact evidence.
+Stage A deliverable records verified and unresolved findings; investigation is not represented as fully resolved. B1 pending explicit founder approval after Stage A report review; B2–B4 not authorized for implementation. See stage-a-artifact-provenance.md for artifact evidence.
+
+## Authorization correction
+The authorization assumption in commit 8dcf5d086b73238dcce5645104b0f98eac0503e0 is withdrawn. The founder's instructions “lets continue implementation” and “continue then” did not explicitly approve the defined B1 scope after Stage A report review. No B1 implementation is authorized until Tanaka explicitly states: “I approve Stage B1 implementation of the five specified changes and their regression protections. B2, B3 and B4 remain unauthorized. Failure 09 remains subject to my separate governance decision. No production merge is authorized.” Until then, B1 is halted. No other instruction is to be interpreted as B1 authorization.
