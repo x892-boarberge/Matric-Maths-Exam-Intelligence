@@ -1,0 +1,29 @@
+name: B1 focused regression
+on:
+  push:
+    branches: [b1-implementation]
+jobs:
+  focused:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - run: python -m pip install -e . pytest statsmodels==0.14.6 PyMuPDF==1.28.2
+      - name: Audit memory callers
+        shell: bash
+        run: |
+          git grep -n ':memory:' -- tests src > memory-audit.txt || true
+          cat memory-audit.txt
+      - name: Focused tests
+        run: python -m pytest -vv --junitxml=b1-focused.xml tests/test_2021_p1_q1_q3_content.py::test_existing_templates_are_not_misrepresented_as_new_or_activated tests/test_2021_p1_q4_q6_content.py::test_shared_marking_gaps_are_preserved_as_integration_blockers tests/test_2024_p1_q2_content.py::test_cli_question_flow_diagnoses_teaches_and_records_the_delivered_2024_lesson tests/test_brain_quality_gate_2025_p1_q2.py::test_actual_cli_picker_and_single_anchor_flow_use_temp_synthetic_store tests/test_brain_quality_gate_s2.py::test_actual_cli_delivers_and_records_the_2025_infinite_sum_teaching tests/test_s7_2025_p1_q4_5.py::test_q4_5_actual_cli_teaching_probe_and_variant_retry_are_linked tests/test_b1_store_initialization.py::test_open_store_initializes_learner_events
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b1-focused
+          path: |
+            b1-focused.xml
+            memory-audit.txt

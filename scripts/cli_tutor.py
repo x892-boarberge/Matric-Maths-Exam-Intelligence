@@ -1378,13 +1378,6 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
             print("  (Type 'skip' at the input prompt to go back to the original question)")
             print("  " + "=" * 56)
             _variant_practice_done = True
-            if not store.log_event(
-                learner_id, problem.skill_id, problem.problem_id,
-                "AUTO_VARIANT_SERVED",
-                "System automatically served a variant after failure.",
-                session_id,
-            ):
-                print("  ERROR: variant-served outcome could not be persisted.")
         else:
             # ALWAYS auto-fire. No prompt.
             print()
@@ -1398,13 +1391,6 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
             import random as _rv
             _variant_practice_done = True
 
-            if not store.log_event(
-                learner_id, problem.skill_id, problem.problem_id,
-                "MANUAL_VARIANT_REQUEST",
-                "Learner voluntarily asked for a variant.",
-                session_id,
-            ):
-                print("  ERROR: variant-request outcome could not be persisted.")
 
             _parts = problem.problem_id.split("_")
             _sub_id = _parts[2][1:] if len(_parts) >= 3 else problem.problem_id
@@ -1424,6 +1410,13 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                     print("  VARIANT PRACTICE  (attempt " + str(_variant_attempts) + ")")
                     print("=" * 60)
                     print("  " + _var["variant_question"])
+                    if not store.log_event(
+                        learner_id, problem.skill_id, problem.problem_id,
+                        "AUTO_VARIANT_SERVED",
+                        "System automatically served a variant after failure.",
+                        session_id,
+                    ):
+                        print("  ERROR: variant-served outcome could not be persisted.")
                     # variant diagram display (DP-15a, 2026-11-17)
                     _v_dpath = _var.get("diagram_path")
                     if _v_dpath:
@@ -1515,6 +1508,13 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                             else:
                                 return "RETRY"
                         if _ln.lower() == "v":
+                            if not store.log_event(
+                                learner_id, problem.skill_id, problem.problem_id,
+                                "MANUAL_VARIANT_REQUEST",
+                                "Learner voluntarily asked for a variant.",
+                                session_id,
+                            ):
+                                print("  ERROR: variant-request outcome could not be persisted.")
                             print("  Getting a new variant...")
                             break  # Break to outer loop to pick a new variant
                         if _ln.lower() == "done":
