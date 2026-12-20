@@ -595,7 +595,9 @@ def run_cli_smoke(seed=SEED):
     ))
     output = io.StringIO()
     with tempfile.TemporaryDirectory(prefix="methodmarker-cli-qg-") as temp:
+        from src.tutor.schema_migrations import apply_schema_migrations
         store = open_store(Path(temp) / "cli-synthetic.sqlite")
+        apply_schema_migrations(store.db_path)
         session_id = "session-cli-synthetic-q2"
         store.load_learner(learner_id)
         store.start_session(learner_id, group[0].skill_id, session_id=session_id)
