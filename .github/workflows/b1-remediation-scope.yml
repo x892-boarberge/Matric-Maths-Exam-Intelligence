@@ -1,0 +1,37 @@
+name: B1 remediation scope verification
+on:
+  push:
+    branches: [b1-remediation]
+jobs:
+  scope:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify selection manifest scope and bytes
+        shell: bash
+        run: |
+          git grep -n -E 'selection_manifest|active_pool_sha256' -- src scripts tests > selection-references.txt
+          cat selection-references.txt
+          python - <<'PY'
+          import pathlib,json,hashlib
+          paths=list(pathlib.Path('data').rglob('*selection_manifest.json'))
+          assert len(paths)==1,paths
+          m=paths[0]
+          d=json.loads(m.read_text(encoding='utf-8'))
+          p=m.with_name(m.name.replace('_selection_manifest.json','_pool.json'))
+          raw=p.read_bytes()
+          lf=raw.replace(b'\r\n',b'\n')
+          crlf=lf.replace(b'\n',b'\r\n')
+          result={k:hashlib.sha256(v).hexdigest().upper() for k,v in [('raw',raw),('lf',lf),('crlf',crlf)]}
+          result['expected']=d['active_pool_sha256']
+          print(result)
+          pathlib.Path('selection-hashes.json').write_text(json.dumps(result,indent=2))
+          assert result['crlf']==result['expected'] and result['lf']!=result['expected']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b1-selection-scope
+          path: |
+            selection-references.txt
+            selection-hashes.json
