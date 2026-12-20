@@ -1,0 +1,101 @@
+# B1 classification inspection
+
+CI 50614538317 passed the corrected script assertion: 89/1/8/123/0 (221 pools). Report checkpoint 363b430, normalized Git blob 07896ed0028cd81ad0b48ff10d3e5b1e90ab43ce matches downloaded JSON.
+
+Independent local ZIP SHA-256 verification:
+- 17358877993: b84becedb2f1a3d785e24f4489eb3e77795329342caaa96a40725316aaac3d6c
+- 17362010048: 0bee37b22200929a203b853e05e962b3057b551633f3ea759a3e17c1259deccd
+
+Exact path sets: CRLF 89 to 89, zero added or removed; provenance 9 to 8, zero added, sole removal 2024_P1_Q7.1_pool.json. Ledger names 2024_7.1_pool.json instead. Both paths exist in inventory. GOV-001A: 123 housekeeping; B: 8 provenance, individual investigations first; C: Q7.1 identity investigation within A, correction not predetermined. No governance remediation under B1.
+
+## Verified CRLF paths
+
+- `data/processed/tutor/variant_pools/2024_2.1.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_2.1.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_2.2.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_2.2.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_7.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q1.1.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q1.1.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q1.1.3_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q1.1.4_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q1.1.5_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q1.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q1.3_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q10.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q10.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q11.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q11.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q11.3_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q12.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q12.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q12.3_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q3.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q3.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q4.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q4.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q4.3_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q4.4_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q5.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q5.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q5.3_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q5.4_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q5.5_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q6.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q6.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q6.3_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q6.4_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q7.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q7.3.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q7.3.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q8.1.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q8.1.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q8.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q8.3.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q8.3.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q8.3.3_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q9.1_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q9.2_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q9.3_pool.json`
+- `data/processed/tutor/variant_pools/2024_P1_Q9.4_pool.json`
+- `data/processed/tutor/variant_pools/2025_7.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q1.1.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q1.1.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q1.1.3_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q1.1.4_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q1.1.5_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q1.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q10.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q10.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q11.1.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q11.1.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q11.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q11.3.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q11.3.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q2.1.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q2.1.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q2.1.3_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q3.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q3.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q3.3_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q3.4_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q4.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q4.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q4.3_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q4.4_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q4.6_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q5.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q5.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q5.3.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q5.6_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q6.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q6.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q6.3_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q7.3.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q8.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q8.2.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q8.2.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q9.1_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q9.2_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q9.3_pool.json`
+- `data/processed/tutor/variant_pools/2025_P1_Q9.4_pool.json`
