@@ -2,6 +2,7 @@ name: B1 focused regression
 on:
   push:
     branches: [b1-implementation]
+    paths-ignore: ['scripts/pool-audit-pass2.py', '.github/workflows/b1-pool-audit-pass2.yml', '.github/workflows/b1-focused.yml', 'results/**']
 jobs:
   focused:
     runs-on: windows-latest
