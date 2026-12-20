@@ -1,0 +1,192 @@
+{
+  "metadata": {
+    "protocol": "SIRV-03B-MP01",
+    "source_sha": "458c9ffe1a28588ad99b893ba1246aac47399876",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "source_sha256": "f13c615cc9e879686db9d5cb34cc9550203133961eaed5fe3209d9f45e2609ab",
+    "blas_threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "origin": "synthetic",
+    "population_claim_authorized": false,
+    "causal_effect_authorized": false
+  },
+  "benchmark": {
+    "seed": 2026122201,
+    "mechanism": "complete",
+    "mode": "fixed",
+    "selection": {
+      "generated": 9720,
+      "included": 9720,
+      "fraction": 1.0,
+      "classrooms": 243,
+      "classroom_min_observed": 40,
+      "classroom_max_observed": 40,
+      "classrooms_unobserved": 0,
+      "province_counts": {
+        "0": {
+          "generated": 1080,
+          "included": 1080
+        },
+        "1": {
+          "generated": 1080,
+          "included": 1080
+        },
+        "2": {
+          "generated": 1080,
+          "included": 1080
+        },
+        "3": {
+          "generated": 1080,
+          "included": 1080
+        },
+        "4": {
+          "generated": 1080,
+          "included": 1080
+        },
+        "5": {
+          "generated": 1080,
+          "included": 1080
+        },
+        "6": {
+          "generated": 1080,
+          "included": 1080
+        },
+        "7": {
+          "generated": 1080,
+          "included": 1080
+        },
+        "8": {
+          "generated": 1080,
+          "included": 1080
+        }
+      },
+      "mean_outcome_shift": 0.0
+    },
+    "fit": {
+      "population_claim_authorized": false,
+      "causal_effect_authorized": false,
+      "n": 9720,
+      "province_effect": "fixed",
+      "design_condition": 10.768930676819723,
+      "status": "conditional_reml_fit",
+      "restricted_log_likelihood": -17571.174140421288,
+      "variance_components": {
+        "district": 1.0436830914257766,
+        "school": 1.313039671498311,
+        "classroom": 1.1852344007322522,
+        "residual": 1.9798833037458752
+      },
+      "boundary": false,
+      "coefficients": {
+        "intercept": {
+          "estimate": 49.430873538591854,
+          "standard_error": 0.7345246543099974,
+          "interval95": [
+            47.99123167038753,
+            50.87051540679618
+          ]
+        },
+        "prior": {
+          "estimate": 1.9994606898316105,
+          "standard_error": 0.015483619294799912,
+          "interval95": [
+            1.9691133536634733,
+            2.0298080259997477
+          ]
+        },
+        "practice": {
+          "estimate": -1.2483358686859887,
+          "standard_error": 0.015306913805388908,
+          "interval95": [
+            -1.27833686845901,
+            -1.2183348689129674
+          ]
+        },
+        "context": {
+          "estimate": 0.7528046538112025,
+          "standard_error": 0.07833360199580137,
+          "interval95": [
+            0.599273615120137,
+            0.9063356925022681
+          ]
+        },
+        "province:1": {
+          "estimate": 1.3183627248867784,
+          "standard_error": 1.0389443695145524,
+          "interval95": [
+            -0.7179308213024178,
+            3.3546562710759744
+          ]
+        },
+        "province:2": {
+          "estimate": 2.3796274263075388,
+          "standard_error": 1.0393835299307568,
+          "interval95": [
+            0.3424731415191462,
+            4.416781711095931
+          ]
+        },
+        "province:3": {
+          "estimate": -1.1783152474860212,
+          "standard_error": 1.0388108996514573,
+          "interval95": [
+            -3.2143471975505298,
+            0.8577167025784875
+          ]
+        },
+        "province:4": {
+          "estimate": 1.9611541849056116,
+          "standard_error": 1.0388153214745843,
+          "interval95": [
+            -0.07488643177297205,
+            3.997194801584195
+          ]
+        },
+        "province:5": {
+          "estimate": -0.9200228638343537,
+          "standard_error": 1.0387915919712358,
+          "interval95": [
+            -2.956016971541003,
+            1.1159712438722957
+          ]
+        },
+        "province:6": {
+          "estimate": 2.5339920056736402,
+          "standard_error": 1.0388385875268216,
+          "interval95": [
+            0.4979057883706095,
+            4.5700782229766705
+          ]
+        },
+        "province:7": {
+          "estimate": 0.08144699270874245,
+          "standard_error": 1.038812768729583,
+          "interval95": [
+            -1.9545886206815766,
+            2.1174826060990615
+          ]
+        },
+        "province:8": {
+          "estimate": 1.3140584800545294,
+          "standard_error": 1.0387839960000442,
+          "interval95": [
+            -0.721920739822157,
+            3.3500376999312156
+          ]
+        }
+      },
+      "uncertainty": "plug_in_asymptotic_normal_conditional_on_fitted_variances"
+    },
+    "ingestion_seconds": 0.3450495029999274,
+    "fit_seconds": 1.677294434999908
+  },
+  "elapsed_seconds": 2.1507730160000165,
+  "peak_process_rss_bytes": 87715840,
+  "rss_note": "OS process high-water mark including interpreter, imports and datasets; not Python-only allocation."
+}
