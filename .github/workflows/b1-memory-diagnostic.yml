@@ -1,0 +1,28 @@
+name: B1 memory diagnostic
+on:
+  push:
+    branches: [b1-implementation]
+    paths: ['.github/workflows/b1-memory-diagnostic.yml']
+jobs:
+  diagnostic:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - run: python -m pip install -e . pytest statsmodels==0.14.6 PyMuPDF==1.28.2
+      - name: Pool routing evidence
+        shell: bash
+        run: |
+          git ls-files '*2024_P1_Q2*pool.json' | git check-attr --stdin text eol
+          python -c "from scripts.cli_tutor import _load_variant_pool_for_problem; from src.tutor.problem_loader import load_year_questions; p=next(p for p in load_year_questions(2024,paper='P1') if p.problem_id=='2024_P1_Q2.1.1'); print('POOL COUNT',len(_load_variant_pool_for_problem(p,'2.1.1') or []))"
+        continue-on-error: true
+      - run: python -m pytest -vv --tb=long --junitxml=memory.xml tests/test_brain_quality_gate_2025_p1_q2.py::test_full_gate_records_only_synthetic_attempts_and_reports_failures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b1-memory
+          path: memory.xml
