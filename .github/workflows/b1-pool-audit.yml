@@ -1,0 +1,45 @@
+name: B1 pool fingerprint audit
+on:
+  push:
+    branches: [b1-implementation]
+    paths: ['.github/workflows/b1-pool-audit.yml']
+jobs:
+  audit:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - shell: bash
+        run: |
+          python - <<'PY'
+          import json, hashlib, pathlib, collections, subprocess
+          root=pathlib.Path('data/processed/tutor/variant_pools')
+          ledger=json.loads(pathlib.Path('reports/quality-gates/p1-completion-ledger.json').read_text(encoding='utf-8'))
+          records=collections.defaultdict(list)
+          for q,v in ledger['subquestions'].items():
+              x=v.get('variants') or {}
+              if x.get('exact_pool_file'):
+                  records[x['exact_pool_file']].append((q,x.get('pool_sha256')))
+          rows=[]
+          for p in sorted(root.rglob('*_pool.json')):
+              raw=p.read_bytes()
+              lf=raw.replace(b'\r\n',b'\n')
+              h=lambda b: hashlib.sha256(b).hexdigest()
+              a,b=h(lf),h(lf.replace(b'\n',b'\r\n'))
+              for q,expected in records.get(p.name,[(None,None)]):
+                  category='no-ledger-hash' if not expected else 'LF-match' if expected==a else 'CRLF-match' if expected==b else 'neither-match'
+                  rows.append(dict(path=str(p),question=q,ledger=expected,lf=a,crlf=b,raw=h(raw),category=category,attributes=subprocess.check_output(['git','check-attr','text','eol','--',str(p)],text=True).strip()))
+          missing=sorted(set(records)-{p.name for p in root.rglob('*_pool.json')})
+          counts=dict(collections.Counter(x['category'] for x in rows))
+          result=dict(file_count=len(list(root.rglob('*_pool.json'))),record_count=len(rows),counts=counts,missing=missing,rows=rows)
+          pathlib.Path('pool-audit.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+          print(json.dumps({k:v for k,v in result.items() if k!='rows'},indent=2))
+          for row in rows:
+              if row['category'] in ('CRLF-match','neither-match'): print(json.dumps(row))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b1-pool-audit
+          path: pool-audit.json
