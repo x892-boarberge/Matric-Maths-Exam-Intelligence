@@ -1,0 +1,25 @@
+/* Additive responsive integration of the approved V7 reference.
+   No remote assets, no motion dependency, respects reduced-motion settings. */
+html,body{max-width:100%;overflow-wrap:anywhere}
+main,section,aside,.grid,.workspace,.v7work{min-width:0}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.workspace{grid-template-columns:minmax(190px,260px) minmax(0,1fr)}
+.v7workspace aside .portrait{max-height:270px}
+.v7filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.v7filters select{max-width:100%;text-overflow:ellipsis}
+.v7work iframe#methodkeyboard,#methodkeyboard{display:block;width:100%;min-width:0;min-height:560px;border:1px solid #ccc;border-radius:10px;margin:16px 0}
+.v7link{display:inline-block;color:#202020;text-decoration:underline;text-underline-offset:4px;padding:9px 0}
+#v7error:not(:empty){background:#fff4eb;border-left:4px solid #a14022;color:#6e2611;padding:14px;margin:8px 0}
+.v7record{border-top:1px solid #ddd;padding:14px 0}
+.v7record dd{margin:4px 0 14px;white-space:pre-wrap}
+dt{font-weight:600}
+pre,.feedback{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+summary{cursor:pointer;padding:12px 0;font-weight:600}
+button{min-height:44px}
+.panel>.panel{margin:12px 0}
+#v7canvas{height:auto;aspect-ratio:900/520;display:block}
+header{position:relative}
+[aria-busy=true]{cursor:progress}
+@media(max-width:900px){.v7filters{grid-template-columns:1fr}.workspace{grid-template-columns:minmax(0,1fr)}.v7workspace aside .portrait{width:110px;display:block}.v7workspace aside{display:block}}
+@media(max-width:650px){header{padding:12px}.intro{gap:12px;align-items:flex-start}.intro img{max-width:85px}.panel,.tile{padding:12px}.question{font-size:19px}nav button{font-size:13px;padding:8px}.rolebanner img{height:auto}.v7filters label{margin:6px 0}.actions button{flex:1 1 auto}.workspace{gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,33 @@
+name: MethodMarker V7 founder browser acceptance
+on:
+  push:
+    branches: [research/mm-critical-delivery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-journeys:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: '1'
+      USE_LLM_FALLBACK: 'false'
+      MATRICMATH_LLM_OFF: '1'
+    steps:
+      - run: git config --global core.autocrlf true
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.9'
+      - run: python -m pip install -e . -r requirements-analytics.txt pytest statsmodels==0.14.6 PyMuPDF==1.28.2 playwright
+      - run: python -m playwright install chromium
+      - run: python scripts/restore_exam_page_assets.py --years 2024 2025
+      - name: V7 HTTP contracts and browser journeys (actual native backend)
+        run: python -m pytest -v tests/test_v7_application.py tests_browser/test_v7_browser.py --junitxml=v7-acceptance.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v7-browser-acceptance
+          path: v7-acceptance.xml

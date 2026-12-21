@@ -1,0 +1,123 @@
+"""Browser journeys against the actual loopback V7 server, never a mock UI."""
+import shutil
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+import pytest
+from test_v7_application import running, call
+from tutor import founder_preview
+
+pw = pytest.importorskip("playwright.sync_api")
+
+
+@pytest.fixture
+def browser():
+    with pw.sync_playwright() as p:
+        exe = shutil.which("chromium") or shutil.which("chromium-browser")
+        browser = p.chromium.launch(executable_path=exe if exe and Path("/usr/lib/chromium/chromium").is_file() else None, args=["--no-sandbox"])
+        yield browser
+        browser.close()
+
+
+def click(page, action):
+    page.locator(f'[data-v7="{action}"]').first.click()
+    page.wait_for_function("document.querySelector('#app').getAttribute('aria-busy') === 'false'")
+
+
+def enter(page,s):
+    page.goto(f"http://127.0.0.1:{s.server_port}/", wait_until="domcontentloaded")
+    page.locator('[data-v7="go:reception"]').first.wait_for()
+    page.get_by_role("button",name="Enter MethodMarker").click()
+    page.get_by_role("heading",name="Welcome to MethodMarker.").wait_for()
+
+
+def keyboard(page):
+    frame=page.frame_locator("#methodkeyboard")
+    frame.locator(".mq-host").first.wait_for(timeout=20000)
+    # evaluate through the frame object, not a replacement keyboard.
+    f=page.frames[-1]
+    f.wait_for_function("!!window.MethodKeyboard?.restoreWorking")
+    return frame,f
+
+
+def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser):
+    with running(tmp_path, monkeypatch) as s:
+        page=browser.new_page(viewport={"width":1440,"height":900})
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        enter(page,s)
+        # Reception tile is distinct from the persistent nav.
+        page.locator("main [data-v7='go:classrooms']").click()
+        for i, teacher in enumerate(["Ms. Thandokazi","Mr. Ndaba","Ms. Theo Muleya"]):
+            click(page,f"class:{i}")
+            page.locator("#v7question").select_option("2025_P1_Q1.1.1")
+            click(page,"open")
+            page.get_by_role("heading",name=teacher).wait_for()
+            frame,f=keyboard(page)
+            assert page.locator("#dialogue").inner_text()
+            if i==0:
+                f.evaluate("MethodKeyboard.restoreWorking(['(x+5)(x-2)=0','x=-5\\text{ or }x=2'],'')")
+                # Real keyboard button emits the approved working-submit event.
+                frame.locator(".act.done").click()
+                page.locator('[data-testid="native-result"]').wait_for(timeout=30000)
+                assert "Native method mark:" in page.locator('[data-testid="native-result"]').inner_text()
+                assert "Full method" in page.locator('[data-testid="native-result"]').inner_text()
+                assert call(s,"/v7/summary")[1]["typed_attempts"] == 1
+            for width in [1440,768,390]:
+                page.set_viewport_size({"width":width,"height":900})
+                page.wait_for_timeout(100)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), width
+                assert f.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), width
+            click(page,"go:classrooms")
+        assert not errors, errors
+        page.close()
+
+
+def test_v7_research_and_operational_workflow(tmp_path, monkeypatch, browser):
+    with running(tmp_path, monkeypatch) as s:
+        page=browser.new_page(viewport={"width":390,"height":844})
+        enter(page,s)
+        click(page,"go:reports")
+        page.locator("[name=question]").fill("Synthetic retention question")
+        page.locator("[name=context]").fill("No real learner data")
+        page.locator("#recordform button").click()
+        page.get_by_text("Request saved in the local founder journal.").wait_for()
+        click(page,"go:research")
+        assert page.get_by_text("MM-IE-02",exact=True).count()==1
+        click(page,"research:Commissioned research")
+        assert "Synthetic retention question" in page.locator("main").inner_text()
+        click(page,"go:lab")
+        page.locator("#checkform button").click()
+        page.get_by_text("No external advisory result. No effectiveness claim authorized.").wait_for()
+        click(page,"go:salvatore")
+        click(page,"operation:application")
+        for k,v in {"alias":"Demo A","experience":"Synthetic qualifications","interview":"Synthetic interview"}.items():
+            page.locator(f"[name={k}]").fill(v)
+        page.locator("#recordform button").click()
+        page.get_by_text("Demo A",exact=True).wait_for()
+        page.locator('[data-v7$=":reviewed"]').click()
+        page.locator('[data-v7$=":approved_for_rehearsal"]').wait_for()
+        page.locator('[data-v7$=":approved_for_rehearsal"]').click()
+        page.get_by_text("approved for rehearsal",exact=True).wait_for()
+        assert call(s,"/v7/records")[1][0]["external_action"] is False
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+        page.close()
+
+
+def test_timed_exam_uses_real_question_and_delays_feedback(tmp_path, monkeypatch, browser):
+    with running(tmp_path, monkeypatch) as s:
+        page=browser.new_page()
+        enter(page,s)
+        click(page,"go:exam")
+        page.locator("#v7question").select_option("2025_P1_Q1.1.1")
+        click(page,"start:question")
+        frame,f=keyboard(page)
+        f.evaluate("MethodKeyboard.restoreWorking(['(x+5)(x-2)=0','x=-5\\text{ or }x=2'],'')")
+        frame.locator(".act.done").click()
+        assert page.locator('[data-testid="native-result"]').count()==0
+        assert call(s,"/v7/summary")[1]["typed_attempts"]==0
+        click(page,"exam:finish")
+        page.get_by_role("heading",name="Session review.").wait_for()
+        assert page.locator('[data-testid="native-result"]').count()==1
+        assert call(s,"/v7/summary")[1]["typed_attempts"]==1
+        page.close()

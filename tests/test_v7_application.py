@@ -1,0 +1,130 @@
+"""Founder V7 API contracts: real engine, pinned UI, and isolated operations."""
+from contextlib import contextmanager
+import http.client
+import json
+import threading
+import pytest
+from tutor import founder_preview, schema_migrations, v7_application, llm_transport
+
+
+@contextmanager
+def running(tmp_path, monkeypatch):
+    db = tmp_path / "learner.db"
+    schema_migrations.create_fresh_database(db)
+    monkeypatch.setenv("MATRICMATH_LLM_OFF", "1")
+    s = v7_application.create_v7_server(store_path=db, operations_path=tmp_path/"operations.db", port=0)
+    t = threading.Thread(target=s.serve_forever, daemon=True)
+    t.start()
+    try:
+        yield s
+    finally:
+        s.shutdown()
+        t.join()
+        s.server_close()
+        s.tutor_store.close()
+
+
+def call(s, path, body=None, origin=True):
+    c = http.client.HTTPConnection("127.0.0.1", s.server_port, timeout=30)
+    headers = {"Content-Type": "application/json"}
+    if origin:
+        headers["Origin"] = f"http://127.0.0.1:{s.server_port}"
+    try:
+        c.request("POST" if body is not None else "GET", path, json.dumps(body) if body is not None else None, headers)
+        r = c.getresponse()
+        raw = r.read()
+        return r.status, json.loads(raw) if "application/json" in r.getheader("Content-Type", "") else raw
+    finally:
+        c.close()
+
+
+def test_sources_and_papers(tmp_path, monkeypatch):
+    with running(tmp_path, monkeypatch) as s:
+        code, html = call(s, "/")
+        assert code == 200 and b"/v7/application.js" in html
+        code, keyboard = call(s, "/v7_keyboard.html")
+        assert code == 200 and b"restoreWorking" in keyboard and b"methodmarker:working-submit" in keyboard
+        _, papers = call(s, "/v7/papers")
+        assert papers == list(v7_application.PAPERS)
+        counts = {}
+        for p in papers:
+            code, rows = call(s, f"/v7/questions?paper={p}")
+            assert code == 200 and len({x["question_id"] for x in rows}) == len(rows)
+            assert all("expected_answer" not in x for x in rows)
+            counts[p] = len(rows)
+            assert call(s, f"/founder/exam?paper={p}")[1].startswith(b"%PDF-")
+        assert counts == {"2025_P1":49,"2025_P2":53,"2024_P1":49,"2024_P2":48}
+        assert call(s, "/next_question?question_id=2024_P2_Q1.1")[0] == 409
+        assert call(s, "/v7/questions?paper=2016_P1")[0] == 400
+
+
+def test_classroom_native_three_modes_and_real_mark(tmp_path, monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("offline transport must not run")
+    monkeypatch.setattr(llm_transport, "post", forbidden)
+    with running(tmp_path, monkeypatch) as s:
+        _, q = call(s, "/next_question?question_id=2025_P1_Q1.1.1")
+        assert q["problem_id"] == "2025_P1_Q1.1.1"
+        replies = []
+        for mode in v7_application.MODES:
+            code, reply = call(s, "/v7/classroom", {"session_id":q["session_id"],"mode":mode,"history":[{"role":"user","content":"Help me start"}]})
+            assert code == 200 and reply["mode"] == mode and reply["source"] == "native_fallback"
+            assert not reply["mathematical_authority"]
+            replies.append(reply["text"])
+        assert len(set(replies)) == 3
+        code, result = call(s, "/grade", {"session_id":q["session_id"],"learner_lines_latex":["(x+5)(x-2)=0","x=-5 or x=2"],"attempt_id":"v7-correct"})
+        assert code == 200 and result["match"] == "MATCH" and result["method_assessed"]
+        assert result["mark"]["awarded"] == result["mark"]["total"]
+        assert call(s, "/v7/summary")[1]["typed_attempts"] == 1
+        assert call(s, "/v7/classroom", {"session_id":"stale","mode":"teach_first","history":[{"role":"user","content":"test"}]})[0] == 409
+
+
+def test_operations_are_local_persistent_and_origin_checked(tmp_path, monkeypatch):
+    with running(tmp_path, monkeypatch) as s:
+        application={"kind":"application","fields":{"alias":"Synthetic A","experience":"Maths","interview":"Teach first"}}
+        assert call(s, "/v7/records", application, origin=False)[0] == 403
+        code, r = call(s, "/v7/records", application)
+        assert code == 201 and not r["external_action"]
+        key = r["id"]
+        assert call(s, "/v7/transition", {"id":key,"status":"approved_for_rehearsal"})[0] == 400
+        assert call(s, "/v7/transition", {"id":key,"status":"reviewed"})[0] == 200
+        assert call(s, "/v7/transition", {"id":key,"status":"approved_for_rehearsal"})[0] == 200
+        saved = v7_application.LocalOperations(tmp_path/"operations.db").list()
+        assert saved[0]["status"] == "approved_for_rehearsal" and not saved[0]["external_action"]
+        assert call(s, "/v7/summary")[1]["typed_attempts"] == 0
+        assert call(s, "/v7/records", {"kind":"board","fields":{"question_id":"q","drawing_type":"graph","drawing":"[[[0.1,0.2],[0.4,0.5]]]"}})[0] == 201
+        assert call(s, "/v7/records", {"kind":"board","fields":{"question_id":"q","drawing_type":"graph","drawing":"[[[2,0.2]]]"}})[0] == 400
+
+
+def test_variant_rehearsal_uses_selected_pool(tmp_path, monkeypatch):
+    with running(tmp_path, monkeypatch) as s:
+        qid = "2024_P1_Q3.2"
+        _, options = call(s, f"/founder/variants?question_id={qid}")
+        assert len(options) == 10
+        _, items = founder_preview.selected_variants(founder_preview.historical_anchor(qid))
+        v = items[0]
+        assert options[0]["variant_id"] == v["variant_id"]
+        _, q = call(s, f"/next_question?question_id={qid}&variant_id={v['variant_id']}")
+        # Existing validated positive case, do not manufacture a diagnosis.
+        example = v["misconception_examples"][0]
+        # Use the same example field as the established founder regression.
+        lines = example.get("learner_working") or example.get("working") or example.get("wrong_working")
+        assert lines, example
+        if isinstance(lines,str):
+            lines=lines.splitlines()
+        code,r=call(s,"/grade",{"session_id":q["session_id"],"learner_lines_latex":lines,"attempt_id":"v7-variant"})
+        assert code == 200 and r["formative_only"] and r["misconception_id"]
+        summary=call(s,"/v7/summary")[1]
+        assert summary["variant_rehearsals"] == 1 and summary["typed_attempts"] == 0
+
+
+def test_synthetic_sensitivity_reuses_research_method(tmp_path, monkeypatch):
+    with running(tmp_path, monkeypatch) as s:
+        base="/v7/sensitivity?scenario=uneven_participation&estimand="
+        code, a=call(s,base+"learner_weighted")
+        assert code==200 and a["observed"] < a["eligible"]
+        _, b=call(s,base+"equal_school")
+        assert a["observed_difference"] != b["observed_difference"]
+        assert a["worst_best_bounds"][0] <= a["sensitivity_25pp"][0]
+        assert not a["bounds_are_confidence_intervals"] and not a["effect_claim_authorized"]
+        assert call(s,base+"invalid")[0] == 400
