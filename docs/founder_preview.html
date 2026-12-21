@@ -15,8 +15,9 @@
 <section aria-labelledby="mode-title"><h2 id="mode-title">Current session</h2><div id="status" role="status">Checking local configuration…</div><p class="notice">Use artificial learner working only in AI mode. Founder testing is not an independent effectiveness study. This preview does not authorize public deployment or new variant pools.</p></section>
 <section id="papers"><h2>Historical exam practice</h2>
 <div class="grid"><div><label for="paper">Examination paper</label><select id="paper" disabled></select></div><div><label for="question">Question</label><select id="question" disabled></select></div></div>
+<label for="variant">Practice item</label><select id="variant" disabled><option value="">Historical exam question</option></select>
 <p id="prompt">Select a paper.</p><div id="pool" class="muted"></div><a id="open" class="button" hidden>Open in maths keyboard</a> <a id="exam" target="_blank" rel="noopener noreferrer" class="button" hidden>View original exam PDF</a>
-<p class="muted">Variant readiness is a recorded snapshot, not live authorization. The keyboard opens the historical question itself. Consult the original paper for diagrams or abbreviated prompts. Ambiguous or malformed question identifiers are excluded.</p></section>
+<p class="muted">Variant readiness is a recorded snapshot, not live authorization. Select the historical question or one of up to ten retained, currently authorized formative variants. Variant rehearsal is not independent assessment or mastery evidence. Consult the original paper for diagrams or abbreviated prompts. Ambiguous or malformed question identifiers are excluded.</p></section>
 <section id="review"><h2>10-item founder checklist</h2><p>Choose a historical paper, try the relevant working, and record what you observe. The checklist is stored in this browser for the current test mode. Export before clearing browser data.</p>
 <ol id="checklist"></ol><button id="export">Export checklist JSON</button><span id="saved" class="muted" role="status"></span></section>
 <section id="research"><h2>Statistics & intervention research</h2><p class="notice">All listed results are synthetic. No estimator, causal effect, school ranking or real learner improvement is production-certified.</p><div id="studies" class="grid"></div>
@@ -27,7 +28,7 @@
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-let mode=null, storageKey=null, questionRows=[], evaluation={}, listSeq=0;
+let mode=null, storageKey=null, questionRows=[], evaluation={}, listSeq=0, variantSeq=0, variantRows=[];
 async function api(path, body){
  const r=await fetch(path,body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
  const data=await r.json();if(!r.ok)throw Error(data.error||"Request failed");return data;
@@ -58,16 +59,25 @@ function renderChecklist(){
   li.append(strong,detail,select,note);$("checklist").append(li);
  });
 }
-function renderQuestion(){
+function renderItem(){
  const item=questionRows.find(q=>q.question_id===$("question").value);$("open").hidden=!item;
- $("prompt").textContent=item?.prompt||"No uniquely identified historical questions.";
+ const variant=variantRows.find(v=>v.variant_id===$("variant").value);
+ $("prompt").textContent=variant?.prompt||item?.prompt||"No uniquely identified historical questions.";
  $("pool").textContent=item?"Recorded variant status: "+item.variant_snapshot.replaceAll("_"," ")+" · "+item.skill_id:"";
  $("exam").hidden=!item;
  if(item)$("exam").href="/founder/exam?paper="+encodeURIComponent($("paper").value);
- if(item)$("open").href="/keyboard_preview.html?question_id="+encodeURIComponent(item.question_id);
+ if(item)$("open").href="/keyboard_preview.html?question_id="+encodeURIComponent(item.question_id)+(variant?"&variant_id="+encodeURIComponent(variant.variant_id):"");
 }
+async function renderQuestion(){
+ const seq=++variantSeq;variantRows=[];$("variant").replaceChildren(new Option("Historical exam question",""));$("variant").disabled=true;renderItem();
+ const qid=$("question").value;if(!qid)return;
+ try{const rows=await api("/founder/variants?question_id="+encodeURIComponent(qid));if(seq!==variantSeq)return;
+ variantRows=rows;rows.forEach(v=>$("variant").add(new Option("Formative · "+v.variant_id,v.variant_id)));$("variant").disabled=!rows.length;
+ }catch(e){if(seq===variantSeq)$("pool").textContent+=" · Variants unavailable";}
+}
+$("variant").onchange=renderItem;
 async function loadPaper(){
- const seq=++listSeq;$("question").disabled=true;$("open").hidden=true;$("exam").hidden=true;$("prompt").textContent="Loading questions…";
+ const seq=++listSeq;++variantSeq;$("variant").disabled=true;$("question").disabled=true;$("open").hidden=true;$("exam").hidden=true;$("prompt").textContent="Loading questions…";
  try{
  const rows=await api("/founder/questions?paper="+encodeURIComponent($("paper").value));if(seq!==listSeq)return;
  questionRows=rows;$("question").replaceChildren();

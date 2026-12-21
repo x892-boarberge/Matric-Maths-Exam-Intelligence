@@ -60,3 +60,108 @@ def status(tier, synthetic):
     with llm_config.provider_scope("research"), llm_config.input_scope("synthetic"):
         details["research_configured"] = synthetic and llm_config.can_send("research")
     return details
+
+
+def historical_anchor(question_id):
+    scope = EXACT_QUESTION_RE.fullmatch(question_id)
+    if not scope:
+        return None
+    matches = [p for p in load_year_questions(int(scope["year"]), paper=scope["paper"])
+               if p.problem_id == question_id]
+    return matches[0] if len(matches) == 1 else None
+
+
+def selected_variants(anchor):
+    """A founder drill subset, never a release or a substitute for runtime approval."""
+    import hashlib
+    from .variant_pool_identity import verified_pool_path
+
+    resolved = verified_pool_path(ROOT / "data/processed/tutor/variant_pools", anchor)
+    if not resolved:
+        return None, []
+    pool_path, items = resolved
+    try:
+        digest = hashlib.sha256(pool_path.read_bytes()).hexdigest()
+        by_id = {item["variant_id"]: item for item in items}
+        if len(by_id) != len(items):
+            return None, []
+        if len(items) == 10:
+            return digest, items
+        # Select only the already-audited retained IDs, and only from an
+        # independently runtime-authorized unchanged pool. No staged bytes used.
+        manifest = json.loads((SUMMARY.parent / "ten_variant_selection_manifest.json").read_text(encoding="utf-8"))
+        record = manifest["selections"].get(anchor.problem_id, {})
+        ids = record.get("retained_variant_ids", [])
+        if (record.get("source_sha256") != digest or len(ids) != 10
+                or len(set(ids)) != 10 or any(i not in by_id for i in ids)):
+            return None, []
+        return digest, [by_id[i] for i in ids]
+    except (OSError, TypeError, ValueError, KeyError):
+        return None, []
+
+
+def variant_options(question_id):
+    anchor = historical_anchor(question_id)
+    if anchor is None:
+        raise ValueError("unknown historical question")
+    _, items = selected_variants(anchor)
+    return [{"variant_id": item["variant_id"], "prompt": item["variant_question"]} for item in items]
+
+
+def assess_variant_rehearsal(store, learner_id, session_id, anchor, digest, item, lines, attempt_id):
+    """Native variant assessment, recorded as a founder-only audit event.
+
+    No learner attempt, mastery, intervention effectiveness or independent
+    assessment is inferred from this rehearsal.
+    """
+    from . import drill, slash_commands, teaching_objectives
+    from .intervention_selector import select_intervention_with_source
+    from .variant_assessment import assess_variant
+    import hashlib
+
+    if not isinstance(lines, list) or not 1 <= len(lines) <= 100:
+        raise ValueError("a submission requires 1–100 working lines")
+    if any(not isinstance(line, str) or len(line) > 4000 for line in lines):
+        raise ValueError("invalid working line")
+    if not isinstance(attempt_id, str) or not attempt_id.strip():
+        raise ValueError("explicit attempt ID required")
+    current_digest, items = selected_variants(anchor)
+    if current_digest != digest or not any(v == item for v in items):
+        raise PermissionError("variant is no longer authorized")
+    plain = [drill._latex_to_plain(slash_commands.expand(line)) for line in lines]
+    result = assess_variant(anchor, item, plain)
+    d = result.diagnosis
+    selection = select_intervention_with_source(d)[0] if d.misconception_id else None
+    objective = teaching_objectives.find_for(d.misconception_id, question_id=anchor.problem_id) if d.misconception_id else None
+    marking = result.marking or {}
+    awarded, total = marking.get("awarded_marks", 0), marking.get("total_marks", 0)
+    message = d.explanation if d.misconception_id else (
+        "Full formative method." if result.method_complete else
+        "Correct answer, but the complete method is not established." if result.answer_correct else
+        "Check the variant-specific method.")
+    response = {
+        "attempt_id": attempt_id, "match": "MATCH" if result.method_complete else "PARTIAL" if awarded else "NO_MATCH",
+        "method_assessed": bool(total), "mark": {"awarded": awarded, "total": total},
+        "memo_steps": [{"index": s.get("index"), "desc": s.get("desc"), "marks": s.get("marks"),
+                        "status": s.get("match_status")} for s in marking.get("steps", [])],
+        "your_working": plain, "misconception_id": d.misconception_id,
+        "misconception_info": drill.misconception_info(d.misconception_id),
+        "diagnosis": message, "presentation": result.presentation,
+        "intervention": {"intervention_pattern": selection.intervention_pattern,
+                         "intervention_id": selection.n08_intervention_id,
+                         "provenance": selection.provenance.value} if selection else None,
+        "teaching_concept": (objective.get("lesson") or {}).get("concept") if objective else None,
+        "tanaka_message": "Formative founder rehearsal only. " + message,
+        "variant_id": item["variant_id"], "formative_only": True, "assessment_status": result.status,
+        "independent_assessment": False,
+    }
+    audit = {"source_question_id": anchor.problem_id, "variant_id": item["variant_id"],
+             "pool_sha256": digest, "prompt": item["variant_question"], "result": response,
+             "rule_id": d.rule_id, "error_type": d.error_type.value,
+             "synthetic_founder_rehearsal": True}
+    event_id = "evt_founder_variant_" + hashlib.sha256(attempt_id.encode()).hexdigest()
+    if not store.log_event(learner_id, anchor.skill_id, anchor.problem_id,
+                           "FOUNDER_VARIANT_REHEARSAL", json.dumps(audit, sort_keys=True),
+                           session_id, event_id):
+        raise ValueError("conflicting variant rehearsal identity")
+    return response

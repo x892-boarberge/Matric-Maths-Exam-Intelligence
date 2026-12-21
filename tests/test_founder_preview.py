@@ -141,3 +141,56 @@ def test_baseline_preconditions(tmp_path, monkeypatch):
         drill_server.create_server(port=0, founder_preview=True)
     with pytest.raises(ValueError, match="premium"):
         drill_server.create_server(port=0, provider_tier="premium")
+
+
+def test_founder_retained_variants_use_native_misconceptions_and_are_formative(tmp_path, monkeypatch):
+    anchor = founder_preview.historical_anchor("2024_P1_Q3.2")
+    digest, items = founder_preview.selected_variants(anchor)
+    assert digest and len(items) == 10
+    target = items[0]
+    example = target["misconception_examples"][0]
+    qid = anchor.problem_id
+    query = f"/next_question?question_id={qid}&variant_id={target['variant_id']}"
+    with running(tmp_path, monkeypatch) as s:
+        code, choices = request(s, f"/founder/variants?question_id={qid}")
+        assert code == 200 and len(choices) == 10
+        assert all(set(c)=={"variant_id","prompt"} for c in choices)
+        code, picked = request(s, query)
+        assert code == 200 and picked["variant_id"] == target["variant_id"]
+        assert picked["prompt"] == target["variant_question"]
+        payload = {"session_id":picked["session_id"], "learner_lines_latex":example["working"],
+                   "attempt_id":"founder-variant-incorrect"}
+        code, result = request(s, "/grade", payload)
+        assert code == 200, result
+        assert result["misconception_id"] == example["expected_misconception_id"]
+        assert result["formative_only"] and result["independent_assessment"] is False
+        assert result["intervention"]["provenance"] == "n08_backed"
+        assert request(s, "/grade", payload)[0] == 200  # event replay is idempotent
+        code, correct = request(s,"/grade", {**payload,"attempt_id":"founder-variant-valid",
+                                             "learner_lines_latex":target["alternative_working"]})
+        assert code == 200, correct
+        assert correct["match"]=="MATCH" and not correct["misconception_id"]
+        assert s.tutor_store.conn.execute("SELECT COUNT(*) FROM attempt").fetchone()[0] == 0
+        rows = s.tutor_store.conn.execute("SELECT notes FROM learner_events WHERE event_type='FOUNDER_VARIANT_REHEARSAL'").fetchall()
+        assert len(rows) == 2
+        assert all(json.loads(row[0])["pool_sha256"] == digest for row in rows)
+        # Unauthorized pool remains unavailable, and a different active
+        # question/variant invalidates the former browser submission session.
+        _, blocked = request(s, "/founder/variants?question_id=2025_P1_Q7.2")
+        assert blocked == []
+        assert request(s, "/next_question?question_id=2025_P1_Q7.2&variant_id=2025_P1_Q7.2_SET_01")[0] == 404
+        assert request(s, f"/next_question?question_id={qid}")[0] == 200
+        assert request(s, "/grade", payload)[0] == 409
+
+
+def test_founder_variant_rechecks_authorization_on_submission(tmp_path, monkeypatch):
+    anchor = founder_preview.historical_anchor("2024_P1_Q3.2")
+    _, items = founder_preview.selected_variants(anchor)
+    target = items[0]
+    with running(tmp_path, monkeypatch) as s:
+        _, chosen = request(s,f"/next_question?question_id={anchor.problem_id}&variant_id={target['variant_id']}")
+        monkeypatch.setattr(founder_preview,"selected_variants",lambda _: (None, []))
+        code, data = request(s,"/grade",{"session_id":chosen["session_id"],
+            "attempt_id":"revoked-before-grade","learner_lines_latex":["9"]})
+        assert code == 409
+        assert s.tutor_store.conn.execute("SELECT COUNT(*) FROM learner_events").fetchone()[0] == 0

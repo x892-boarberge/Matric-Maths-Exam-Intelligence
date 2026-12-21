@@ -180,11 +180,12 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
   var API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:8765" : window.location.origin;
 
   var requestedQuestion = new URLSearchParams(location.search).get("question_id");
+  var requestedVariant = new URLSearchParams(location.search).get("variant_id");
   var founderSession = null;
   var questionReady = false;
   function loadQuestion() {
     questionReady = false;
-    fetch(API_BASE + "/next_question" + (requestedQuestion ? "?question_id=" + encodeURIComponent(requestedQuestion) : ""))
+    fetch(API_BASE + "/next_question" + (requestedQuestion ? "?question_id=" + encodeURIComponent(requestedQuestion) : "") + (requestedVariant ? "&variant_id=" + encodeURIComponent(requestedVariant) : ""))
       .then(function (r) { return r.json().then(function(q) { if (!r.ok) throw Error(q.error); return q; }); })
       .then(function (q) {
         questionReady = true;
@@ -196,7 +197,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
           classroomHistory = [];
           document.getElementById("coachReply").textContent = "";
         }
-        document.getElementById("qcardSkill").textContent = q.skill_id || "";
+        document.getElementById("qcardSkill").textContent = (q.variant_id ? "Formative variant · " + q.variant_id : q.skill_id) || "";
         document.getElementById("qcardBody").textContent  = q.prompt   || "";
       })
       .catch(function (error) {
@@ -667,6 +668,8 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
       return;
     }
 
+    if (res.formative_only) out.push("<div class='label'>Formative founder rehearsal · not mastery evidence</div>");
+
     // ── 1. Mark ──
     if (res.mark && res.mark.total > 0) {
       var ok = res.mark.awarded === res.mark.total;
@@ -786,11 +789,25 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
       }
     }
 
-    if (res.presentation && res.presentation.feedback && res.presentation.feedback.length) {
-      out.push("<div class='strip-head'>Presentation</div>");
-      res.presentation.feedback.forEach(function (advice) {
+    if (res.presentation) {
+      var assessed = res.presentation.assessments || [];
+      out.push("<div class='strip-head'>Presentation · no mathematical mark deduction</div>");
+      (res.presentation.feedback || []).forEach(function (advice) {
         out.push("<div class='strip-line'>" + escapeFeedback(advice) + "</div>");
       });
+      if (founderSession) {
+        var counts = {triggered:0, not_triggered:0, not_assessable:0};
+        assessed.forEach(function(item) { if (item.status in counts) counts[item.status]++; });
+        out.push("<details><summary>" + counts.triggered + " triggered · " + counts.not_triggered +
+                 " not triggered · " + counts.not_assessable + " not assessable</summary>");
+        assessed.forEach(function(item) {
+          out.push("<div class='strip-line'>" + escapeFeedback(item.rule_id) + " · " +
+                   escapeFeedback(item.status.replaceAll("_", " ")) +
+                   (item.evidence ? " · " + escapeFeedback(item.evidence) : "") + "</div>");
+        });
+        out.push("<div class='strip-note'>" + escapeFeedback(res.presentation.other_rules_not_assessed) +
+                 " other catalogue rules not assessed</div></details>");
+      }
     }
     if (res.teaching_concept) {
       out.push("<div class='strip-head'>Tanaka explains</div>");

@@ -133,6 +133,14 @@ class Handler(BaseHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(data)
                 return
+            if path == "/founder/variants":
+                qid = parse_qs(urlsplit(self.path).query).get("question_id", [])
+                if len(qid) != 1:
+                    return self._send(400, {"error": "exact question required"})
+                try:
+                    return self._send(200, founder_preview.variant_options(qid[0]))
+                except ValueError:
+                    return self._send(400, {"error": "unknown question"})
             if path == "/founder/questions":
                 paper = parse_qs(urlsplit(self.path).query).get("paper", [])
                 try:
@@ -151,7 +159,11 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/next_question":
             session = self.server.tutor_session
-            requested = parse_qs(urlsplit(self.path).query).get("question_id", [])
+            params = parse_qs(urlsplit(self.path).query)
+            requested = params.get("question_id", [])
+            variant_ids = params.get("variant_id", [])
+            if variant_ids and (not self.server.founder_preview or not requested or len(variant_ids) != 1):
+                return self._send(400, {"error": "exact founder practice scope required"})
             if requested:
                 from tutor.question_scope import EXACT_QUESTION_RE
                 from tutor.question_loader import load_year_questions
@@ -162,14 +174,26 @@ class Handler(BaseHTTPRequestHandler):
                               if p.problem_id == requested[0]]
                 if len(candidates) != 1:
                     return self._send(404, {"error": "question not uniquely available"})
-                if session["anchor"].problem_id != candidates[0].problem_id:
+                variant = None
+                if variant_ids:
+                    from tutor import founder_preview
+                    digest, items = founder_preview.selected_variants(candidates[0])
+                    matched = [v for v in items if v.get("variant_id") == variant_ids[0]]
+                    if len(matched) != 1:
+                        return self._send(404, {"error": "variant not authorized for founder rehearsal"})
+                    variant = (digest, matched[0])
+                if (session["anchor"].problem_id != candidates[0].problem_id
+                        or session.get("variant") != variant):
                     session["anchor"] = candidates[0]
+                    session["variant"] = variant
                     session["id"] = str(uuid.uuid4())
             a = session["anchor"]
+            variant = session.get("variant")
             return self._send(200, {
                 "problem_id": a.problem_id,
                 "skill_id": a.skill_id,
-                "prompt": a.prompt,
+                "prompt": variant[1]["variant_question"] if variant else a.prompt,
+                "variant_id": variant[1]["variant_id"] if variant else None,
                 "session_id": session["id"],
                 "founder_preview": self.server.founder_preview,
             })
@@ -234,6 +258,12 @@ class Handler(BaseHTTPRequestHandler):
             if set(body) - ({"message", "working"} if path == "/ask" else {"history"}):
                 return self._send(400, {"error": "unexpected request field"})
             anchor = self.server.tutor_session["anchor"]
+            variant = self.server.tutor_session.get("variant")
+            if variant:
+                from tutor import founder_preview
+                digest, items = founder_preview.selected_variants(anchor)
+                if digest != variant[0] or not any(item == variant[1] for item in items):
+                    return self._send(409, {"error": "variant authorization changed; reload"})
             scope = self.server.tutor_llm_input_scope
             if not self.server.tutor_llm_slots.acquire(blocking=False):
                 return self._send(429, {"error": "coaching busy; try again"})
@@ -248,7 +278,9 @@ class Handler(BaseHTTPRequestHandler):
                                 not isinstance(x, str) or len(x)>500 for x in working):
                             return self._send(400, {"error": "invalid working"})
                         result = llm_coach.ask_tanaka(message, skill_id=anchor.skill_id,
-                                                      working=working, item_prompt=anchor.prompt)
+                                                      working=working, item_prompt=(
+                                                      self.server.tutor_session["variant"][1]["variant_question"]
+                                                      if self.server.tutor_session.get("variant") else anchor.prompt))
                     else:
                         history = body.get("history")
                         if not isinstance(history, list) or not 1 <= len(history) <= 20:
@@ -284,6 +316,17 @@ class Handler(BaseHTTPRequestHandler):
                 learner_id = self.server.tutor_learner_id
                 anchor = session["anchor"]
                 with llm_config.provider_scope(self.server.tutor_provider_tier), llm_config.input_scope(self.server.tutor_llm_input_scope):
+                    if self.server.founder_preview and session.get("variant"):
+                        from tutor import founder_preview
+                        digest, item = session["variant"]
+                        try:
+                            result = founder_preview.assess_variant_rehearsal(
+                                store, learner_id, session["id"], anchor, digest, item, lines, attempt_id)
+                        except PermissionError:
+                            return self._send(409, {"error": "variant authorization changed; reload"})
+                        except ValueError as exc:
+                            return self._send(400, {"error": str(exc)})
+                        return self._send(200, result)
                     result = keyboard_assessment.grade_submission(
                         store=store,
                         learner_id=learner_id,
