@@ -12,8 +12,9 @@ from pathlib import Path
 import re
 
 from .presentation_evidence import Status, assess_probability, assess_money_precision
+from .presentation_batch2 import RULES, FEEDBACK_GROUP, assess_batch2
 
-SUPPORTED_RULES = ("PR_PROB_014", "PR_FIN_009")
+SUPPORTED_RULES = ("PR_PROB_014", "PR_FIN_009") + RULES
 CATALOGUE = Path(__file__).resolve().parents[2] / "data/processed/tutor/presentation_rules_v1.csv"
 
 
@@ -52,17 +53,21 @@ def assess_presentation(skill_id: str, prompt: str, expected: str, lines: list[s
         assess_probability(final, is_probability=prob_context),
         assess_money_precision(final, requires_two_decimals=money_context),
     )
+    results += assess_batch2(skill, question, str(expected), list(map(str, lines)), final, prob_context, results[1])
     rows = catalogue()
     assessments = []
     feedback = []
+    delivered_groups = set()
     for assessment in results:
         row = asdict(assessment)
         row["status"] = assessment.status.value
         assessments.append(row)
         if assessment.status == Status.TRIGGERED:
             advice = rows[assessment.rule_id]["advice"]
-            if advice not in feedback:
+            group = FEEDBACK_GROUP.get(assessment.rule_id, assessment.rule_id)
+            if group not in delivered_groups and advice not in feedback:
                 feedback.append(advice)
+                delivered_groups.add(group)
     return {
         "version": 1,
         "assessments": assessments,

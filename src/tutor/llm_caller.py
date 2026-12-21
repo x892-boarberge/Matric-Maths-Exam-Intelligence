@@ -9,7 +9,7 @@ from .tools import tool_schema, call_tool
 
 
 def _post(url, key, payload, timeout):
-    body = json.dumps(payload).encode("utf-8")
+    body = json.dumps(llm_config.prepare_payload(payload, url)).encode("utf-8")
     headers = {"Content-Type": "application/json"}
     if key:
         headers["Authorization"] = "Bearer " + key

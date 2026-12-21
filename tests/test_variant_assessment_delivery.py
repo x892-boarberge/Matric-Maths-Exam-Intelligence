@@ -227,3 +227,17 @@ def test_general_solution_abstains_on_nonmathematical_response_but_keeps_explici
     result = diagnose(skill, "x=45", expected, prompt="Determine the general solution.",
                       question_id="2099_P2_Q7.4", learner_lines=["x=45"])
     assert result.misconception_id == "M_TRIG_GENERAL_INCOMPLETE"
+
+def test_derivative_condition_is_intermediate_and_does_not_compile_as_python():
+    import warnings
+    problem, pool = _approved("2025_P1_Q9.2")
+    item = pool[0]
+    from src.tutor.whole_paper_quality_gate import _best_incomplete_response
+    lines, _ = _best_incomplete_response(item["step_scheme"])
+    assert "f''(x)<0" in lines
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", SyntaxWarning)
+        result = assess_variant(problem, item, lines)
+    assert not [w for w in caught if issubclass(w.category, SyntaxWarning)]
+    assert not result.method_complete and not result.answer_correct
+    assert result.marking["awarded_marks"] < result.marking["total_marks"]

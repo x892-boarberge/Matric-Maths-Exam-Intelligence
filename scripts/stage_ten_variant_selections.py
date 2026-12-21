@@ -145,16 +145,71 @@ def stage(audit, output, candidate_dir, root=ROOT):
     return manifest
 
 
+def materialize_manifest(manifest, candidate_dir, root=ROOT):
+    """Recreate the exact audited ten-item files from the committed manifest.
+
+    A manifest is not release authorization. Verify all input and output hashes
+    before creating any staged file. Do not modify operational pool bytes.
+    """
+    active = (root / "data/processed/tutor/variant_pools").resolve()
+    candidate_dir = candidate_dir.resolve()
+    if candidate_dir == active or active in candidate_dir.parents:
+        raise ValueError("cannot materialize into the operational pool directory")
+    verified = {}
+    for qid, row in sorted(manifest["selections"].items()):
+        filename = row["source_file"]
+        if Path(filename).name != filename or filename in verified:
+            raise ValueError("unsafe or duplicate source filename")
+        raw = (active / filename).read_bytes()
+        if digest(raw) != row["source_sha256"]:
+            raise ValueError(f"stale source for {qid}")
+        payload = json.loads(raw.decode("utf-8-sig"))
+        items = payload.get("variants", []) if isinstance(payload, dict) else payload
+        keyed = {item["variant_id"]: item for item in items}
+        retained_ids = row["retained_variant_ids"]
+        excluded_ids = row["excluded_variant_ids"]
+        if (len(retained_ids) != 10 or len(set(retained_ids)) != 10
+                or len(keyed) != len(items) or len(items) != row["source_count"]
+                or set(retained_ids) & set(excluded_ids)
+                or set(retained_ids) | set(excluded_ids) != set(keyed)):
+            raise ValueError(f"invalid ten-item identity contract for {qid}")
+        retained = [keyed[key] for key in retained_ids]
+        if [selection_key(item) for item in retained] != row["linked_set_ids"]:
+            raise ValueError(f"linked-set identity mismatch for {qid}")
+        candidate = {**payload, "variants": retained} if isinstance(payload, dict) else retained
+        candidate_raw = (json.dumps(candidate, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        if len(items) == 10 and items == retained:
+            candidate_raw = raw
+        if digest(candidate_raw) != row["candidate_sha256"]:
+            raise ValueError(f"candidate hash mismatch for {qid}")
+        verified[filename] = candidate_raw
+    candidate_dir.mkdir(parents=True, exist_ok=True)
+    for filename, raw in verified.items():
+        target = candidate_dir / filename
+        if target.resolve().parent != candidate_dir:
+            raise ValueError("unsafe staged file destination")
+        target.write_bytes(raw)
+    return len(verified)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--audit", type=Path, required=True)
-    p.add_argument("--manifest", type=Path, required=True)
+    source = p.add_mutually_exclusive_group(required=True)
+    source.add_argument("--audit", type=Path)
+    source.add_argument("--from-manifest", type=Path)
+    p.add_argument("--manifest", type=Path)
     p.add_argument("--staging", type=Path, required=True)
     args = p.parse_args()
     active = (ROOT / "data/processed/tutor/variant_pools").resolve()
-    for path in (args.manifest.resolve(), args.staging.resolve()):
+    for path in ([args.manifest.resolve()] if args.manifest else []) + [args.staging.resolve()]:
         if path == active or active in path.parents:
             p.error("staging must never write to the operational pool directory")
+    if args.from_manifest:
+        n = materialize_manifest(json.loads(args.from_manifest.read_text(encoding="utf-8")), args.staging)
+        print(f"{n} exact ten-item files materialized; no authorization changes")
+        return
+    if not args.manifest:
+        p.error("--audit requires --manifest output")
     manifest = stage(json.loads(args.audit.read_text(encoding="utf-8")), args.manifest, args.staging)
     print(f'{len(manifest["selections"])} ten-item candidates; {len(manifest["blocked"])} blocked; no authorization changes')
 

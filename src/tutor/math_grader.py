@@ -356,6 +356,12 @@ def m_symbolic(a: str, b: str):
     try:
         a_expr = _strip_label(_strip_subscripts(_normalise(a)))
         b_expr = _strip_label(_strip_subscripts(_normalise(b)))
+        # A prime in an unevaluated derivative condition such as f''(x)<0
+        # is mathematical notation, not a Python string literal or function
+        # call. The symbolic-expression matcher cannot establish equivalence
+        # for this intermediate condition; leave it to the method rubric.
+        if any(re.search(r"['\"]", expression) for expression in (a_expr, b_expr)):
+            return False, 0.0, ""
         # Sequence names T_n and S_n are implicit products in plain text.
         a_expr = re.sub(r"\bt\*?n\b", "n", a_expr)
         b_expr = re.sub(r"\bt\*?n\b", "n", b_expr)

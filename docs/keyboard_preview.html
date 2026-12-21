@@ -618,11 +618,17 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
       out.push("<div class='mark mark-zero'>0</div>");
     }
 
+    function escapeFeedback(value) {
+      var node = document.createElement("span");
+      node.textContent = String(value == null ? "" : value);
+      return node.innerHTML;
+    }
+
     // ── 2. Your working ──
     if (res.your_working && res.your_working.length) {
       out.push("<div class='strip-head'>Your working</div>");
       res.your_working.forEach(function (l, i) {
-        out.push("<div class='strip-line'>" + (i + 1) + ". " + l + "</div>");
+        out.push("<div class='strip-line'>" + (i + 1) + ". " + escapeFeedback(l) + "</div>");
       });
     }
 
@@ -645,10 +651,10 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
         }
         line += "</div>";
         if (d.evidence) {
-          line += "<div class='strip-example'>you wrote: " + d.evidence + "</div>";
+          line += "<div class='strip-example'>you wrote: " + escapeFeedback(d.evidence) + "</div>";
         }
         if (d.expected && d.status !== "CORRECT") {
-          line += "<div class='strip-example'>should be: " + d.expected + "</div>";
+          line += "<div class='strip-example'>should be: " + escapeFeedback(d.expected) + "</div>";
         }
         out.push(line);
       });
@@ -688,7 +694,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
         out.push("<div class='strip-line'>" + mi.description + "</div>");
       }
       if (res.diagnosis && res.diagnosis !== mi.description) {
-        out.push("<div class='strip-diag'>" + res.diagnosis + "</div>");
+        out.push("<div class='strip-diag'>" + escapeFeedback(res.diagnosis) + "</div>");
       }
     }
 
@@ -718,6 +724,17 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
       if (mi.intervention) {
         out.push("<div class='strip-line'>" + mi.intervention + "</div>");
       }
+    }
+
+    if (res.presentation && res.presentation.feedback && res.presentation.feedback.length) {
+      out.push("<div class='strip-head'>Presentation</div>");
+      res.presentation.feedback.forEach(function (advice) {
+        out.push("<div class='strip-line'>" + escapeFeedback(advice) + "</div>");
+      });
+    }
+    if (res.teaching_concept) {
+      out.push("<div class='strip-head'>Tanaka explains</div>");
+      out.push("<div class='strip-line'>" + escapeFeedback(res.teaching_concept) + "</div>");
     }
 
     // ── 7. Sibling ──

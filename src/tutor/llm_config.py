@@ -76,3 +76,16 @@ def get_timeout() -> float:
         return min(30., max(0.5, value)) if isfinite(value) else 8.
     except ValueError:
         return 8.0
+
+
+def prepare_payload(payload: dict, url: str | None = None) -> dict:
+    """Select the provider-specific non-thinking option for bounded coaching.
+
+    DeepSeek supports thinking by default; for the short advisory requests
+    in MethodMarker explicitly disable it. Other compatible providers receive
+    the existing OpenAI-format request unchanged.
+    """
+    prepared = dict(payload)
+    if urlsplit(url or get_url()).hostname == "api.deepseek.com":
+        prepared["thinking"] = {"type": "disabled"}
+    return prepared

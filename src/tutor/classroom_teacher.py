@@ -114,7 +114,7 @@ def teach_turn(history):
 
     req = request.Request(
         llm_config.get_url(),
-        data=json.dumps(payload).encode("utf-8"),
+        data=json.dumps(llm_config.prepare_payload(payload)).encode("utf-8"),
         headers={
             "Content-Type": "application/json",
             "Authorization": (

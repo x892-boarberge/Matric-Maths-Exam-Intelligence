@@ -15,3 +15,14 @@ FPE-001 verification:
 1. Config check: set hard off, validate all tier configuration returns disabled.
 2. Code path and outbound network check: test invokes deterministic diagnosis, phraser, conversational caller, classroom teacher, diagnostic API and cached meta response with network transport denied; asserts zero outbound transport calls and no diagnostic fallback call from deterministic decision. LLM cache is not consulted when disabled.
 3. Prior to actual founder evaluation, run the test and repeat a network-denied smoke in the real deployed process. Configuration + mocked network denial verifies code, not real production network telemetry.
+
+## Preferred configuration
+The founder prefers DeepSeek for the standard/free-to-learner tier and OpenAI for paid subscriptions. DeepSeek API usage is not free: its official published pricing bills input/output tokens, so a paid API must not be silently enabled without a spending budget. Keep the standard provider configurable to reuse existing free-tier credentials where available. Example (configure secrets separately):
+```
+MATRICMATH_LLM_FREE_URL=https://api.deepseek.com/chat/completions
+MATRICMATH_LLM_FREE_MODEL=deepseek-flash
+MATRICMATH_LLM_PREMIUM_URL=https://api.openai.com/v1/chat/completions
+MATRICMATH_LLM_PREMIUM_MODEL=gpt-4o-mini
+```
+The standard provider-specific payload disables DeepSeek's default thinking mode for bounded advisory replies. A different configured provider receives the existing compatible request without this option. No live keys, subscription/billing integration or provider-quality verification were available here.
+Official references checked 2026-12-21: https://api-docs.deepseek.com/quick_start/pricing/ and https://api-docs.deepseek.com/guides/thinking_mode/.

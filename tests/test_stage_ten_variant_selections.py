@@ -45,3 +45,17 @@ def test_failed_or_stale_evidence_never_selected(tmp_path):
     ap.write_bytes(b"changed")
     with pytest.raises(ValueError, match="stale audit"):
         stage({"pools": {"Q1": a}}, tmp_path/"m.json", tmp_path/"stage", root=tmp_path)
+
+
+def test_materialize_exact_selected_bytes_and_fail_closed(tmp_path):
+    from scripts.stage_ten_variant_selections import materialize_manifest
+    a, ap = _audit(tmp_path, "Q1")
+    manifest = stage({"pools":{"Q1":a}},tmp_path/"m.json",tmp_path/"stage",root=tmp_path)
+    assert materialize_manifest(manifest,tmp_path/"out",root=tmp_path)==1
+    assert (tmp_path/"out"/a["file"]).read_bytes()==(tmp_path/"stage"/a["file"]).read_bytes()
+    with pytest.raises(ValueError,match="operational"):
+        materialize_manifest(manifest,ap.parent,root=tmp_path)
+    manifest["selections"]["Q1"]["candidate_sha256"]="0"*64
+    with pytest.raises(ValueError,match="candidate hash"):
+        materialize_manifest(manifest,tmp_path/"bad",root=tmp_path)
+    assert not (tmp_path/"bad").exists()

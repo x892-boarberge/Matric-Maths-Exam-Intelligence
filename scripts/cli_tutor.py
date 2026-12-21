@@ -793,6 +793,17 @@ def _load_variant_pool_for_problem(problem, subquestion_id=None):
     resolved = verified_pool_path(pool_dir, problem, subquestion_id)
     if resolved is None:
         return []
+    return _prepare_verified_pool(problem, resolved)
+
+
+def _prepare_verified_pool(problem, resolved):
+    """Attach runtime identity to a pool already resolved by the strict loader.
+
+    Both runtime and the independently located synthetic quality-gate pool
+    use the same preparation path. This helper does not resolve or authorize.
+    """
+    import hashlib
+
     pool_path, pool = resolved
     try:
         pool_sha256 = hashlib.sha256(pool_path.read_bytes()).hexdigest()
@@ -1142,12 +1153,10 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
     """Run one anchor through observe -> grade -> diagnose -> teach -> retry."""
     variant_attempts = 0
     _variant_practice_done = variant_practice_done
-    from src.tutor.math_grader import grade as _grade
+    from src.tutor.exam_assessment import assess_exam
     from src.tutor.step_grader import (
-        grade_steps as _grade_steps,
         first_failed_step_diagnosis as _first_fail,
     )
-    from src.tutor.diagnosis import diagnose as _diagnose
     from src.tutor import teaching_objectives as _to
 
     if not skip_diagram:
@@ -1182,13 +1191,10 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
         learner_lines = [s.raw_text for s in submission.steps]
         learner_text = submission.joined()
 
-        g = _grade(learner_text, problem.expected_answer)
+        assessment = assess_exam(problem, learner_lines)
+        g = assessment.answer
+        step_result = assessment.marking
         print()
-        step_result = None
-        try:
-            step_result = _grade_steps(problem.problem_id, learner_lines)
-        except Exception:
-            step_result = None
 
         # Fix: never print "uncertain" if we have step grader authority
         _kind_str = g.kind.value
@@ -1242,16 +1248,7 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
         else:
             print(f"  mark:   (no memo step scheme for {problem.problem_id})")
 
-        diag = _diagnose(
-            problem.skill_id, learner_text, problem.expected_answer,
-            prompt=problem.prompt, question_id=problem.problem_id,
-            learner_lines=learner_lines,
-            accepted_as_full=bool(
-                step_result
-                and int(step_result.get("total_marks") or 0) > 0
-                and int(step_result.get("awarded_marks") or 0) == int(step_result.get("total_marks") or 0)
-            ),
-        )
+        diag = assessment.diagnosis
         misconception = diag.misconception_id
         # Resolve the question-scoped objective before the special sign-error
         # wording branch. That branch prints targeted feedback, but must not
@@ -1273,9 +1270,7 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                 misconception = mid
                 source = "step"
 
-        from src.tutor.presentation_assessment import assess_presentation
-        presentation = assess_presentation(problem.skill_id, problem.prompt,
-                                           problem.expected_answer, learner_lines)
+        presentation = assessment.presentation
         for advice in presentation["feedback"]:
             print(f"  Presentation: {advice}")
         _attempt_id = None

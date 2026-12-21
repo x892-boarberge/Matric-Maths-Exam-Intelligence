@@ -3087,7 +3087,7 @@ def _run_cli_objective_smokes(
         probe_response = probe_expected if probe_mode == "correct" else "I am not sure yet."
         resolved_pool = verified_pool_path(POOL_DIR, problem) if include_variant_practice else None
         exact_pool = resolved_pool[1] if resolved_pool else []
-        prepared_pool = cli_tutor._load_variant_pool_for_problem(problem) if exact_pool else []
+        prepared_pool = cli_tutor._prepare_verified_pool(problem, resolved_pool) if exact_pool else []
         chosen_variant = prepared_pool[0] if prepared_pool else None
         chosen_demo = (chosen_variant or {}).get("demonstration") or ""
         variant_working = [line.strip() for line in chosen_demo.splitlines() if line.strip()]

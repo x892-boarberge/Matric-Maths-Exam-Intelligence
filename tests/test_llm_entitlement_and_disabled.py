@@ -85,3 +85,14 @@ def test_invalid_provider_url_fails_closed(configured, monkeypatch):
     for url in ("http://remote.example/v1", "https://user:pass@example.com", "https://[invalid"):
         monkeypatch.setenv("MATRICMATH_LLM_FREE_URL", url)
         assert not llm_config.is_enabled()
+
+
+def test_deepseek_standard_provider_options_do_not_leak_to_openai(configured, monkeypatch):
+    monkeypatch.setenv("MATRICMATH_LLM_FREE_URL", "https://api.deepseek.com/chat/completions")
+    monkeypatch.setenv("MATRICMATH_LLM_FREE_MODEL", "deepseek-flash")
+    monkeypatch.setenv("MATRICMATH_LLM_PREMIUM_URL", "https://api.openai.com/v1/chat/completions")
+    payload = {"model": llm_config.get_model(), "max_tokens": 80}
+    assert llm_config.prepare_payload(payload)["thinking"] == {"type":"disabled"}
+    assert "thinking" not in payload
+    with llm_config.provider_scope("premium"):
+        assert "thinking" not in llm_config.prepare_payload(payload)

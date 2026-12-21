@@ -1,5 +1,5 @@
 """
-drill_server.py — HTTP shell over drill.grade_submission.
+drill_server.py — Compatibility HTTP shell over Tanaka keyboard_assessment.
 Also serves the keyboard HTML + libs so everything is same-origin.
 """
 from __future__ import annotations
@@ -12,6 +12,7 @@ import traceback
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC  = ROOT / "src"
@@ -19,7 +20,7 @@ DOCS = ROOT / "docs"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from tutor import drill
+from tutor import keyboard_assessment
 from tutor.learner_store import open_production_store
 from tutor.schemas import Problem
 
@@ -96,15 +97,28 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/libs/"):
             return self._serve_file(path[1:])
 
-        if path.startswith("/next_question"):
+        if path == "/next_question":
             session = self.server.tutor_session
+            requested = parse_qs(urlsplit(self.path).query).get("question_id", [])
+            if requested:
+                from tutor.question_scope import EXACT_QUESTION_RE
+                from tutor.question_loader import load_year_questions
+                scope = EXACT_QUESTION_RE.fullmatch(requested[0]) if len(requested) == 1 else None
+                if not scope:
+                    return self._send(400, {"error": "exact question_id required"})
+                candidates = [p for p in load_year_questions(int(scope["year"]), paper=scope["paper"])
+                              if p.problem_id == requested[0]]
+                if len(candidates) != 1:
+                    return self._send(404, {"error": "question not uniquely available"})
+                if session["anchor"].problem_id != candidates[0].problem_id:
+                    session["anchor"] = candidates[0]
+                    session["id"] = str(uuid.uuid4())
             a = session["anchor"]
             return self._send(200, {
-                "problem_id":      a.problem_id,
-                "skill_id":        a.skill_id,
-                "prompt":          a.prompt,
-                "expected_answer": a.expected_answer,
-                "session_id":      session["id"],
+                "problem_id": a.problem_id,
+                "skill_id": a.skill_id,
+                "prompt": a.prompt,
+                "session_id": session["id"],
             })
 
         if path.startswith("/health"):
@@ -145,7 +159,7 @@ class Handler(BaseHTTPRequestHandler):
                 store = self.server.tutor_store
                 learner_id = self.server.tutor_learner_id
                 anchor = session["anchor"]
-                result = drill.grade_submission(
+                result = keyboard_assessment.grade_submission(
                     store=store,
                     learner_id=learner_id,
                     session_id=session["id"],
@@ -156,7 +170,7 @@ class Handler(BaseHTTPRequestHandler):
                 )
                 event_notes = json.dumps({
                     "drill_attempted": True,
-                    "drill_passed": result.get("match") == "MATCH",
+                    "drill_passed": result.get("match") == "MATCH" and result.get("method_assessed") is True,
                     "skill_id": anchor.skill_id,
                     "match": result.get("match"),
                 })
@@ -195,6 +209,8 @@ def create_server(
     learner_id=LEARNER_ID,
 ):
     """Create the HTTP tutor after verifying its migration prerequisites."""
+    if host not in {"127.0.0.1", "localhost", "::1"}:
+        raise ValueError("experimental keyboard service is loopback-only")
     store = open_production_store(store_path)
     try:
         server = ThreadingHTTPServer((host, port), Handler)

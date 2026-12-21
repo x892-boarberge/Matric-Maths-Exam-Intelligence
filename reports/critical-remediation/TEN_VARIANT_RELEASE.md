@@ -19,3 +19,9 @@ The original 30-item source bytes remain unchanged until signed activation. Excl
   python -m scripts.stage_ten_variant_selections --audit audit.json --manifest selection.json --staging release-candidates
   ```
 - Existing trusted reviewer and owner-approver identities, public keys, protected official source hashes, and signed evidence have not been supplied. Do not fabricate or bypass those controls. No pool activation or master merge is performed by this work.
+
+To materialize the already audited exact ten-item files without rerunning the ranking (verifies each source and candidate hash):
+```
+python -m scripts.stage_ten_variant_selections --from-manifest reports/critical-remediation/ten_variant_selection_manifest.json --staging release-candidates
+```
+All 98 candidate files were recreated locally with exact expected SHA-256. The command refuses to write to the operational pool directory.
