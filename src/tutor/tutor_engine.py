@@ -27,6 +27,7 @@ from . import analogue_library
 from . import misconception_hints
 from . import llm_phraser
 from . import llm_gate
+from .presentation_assessment import assess_presentation, append_feedback
 
 
 MASTERY_MIN_CORRECT = 3
@@ -380,6 +381,12 @@ class TutorEngine:
                 {"mastery_state": learner_state.mastery_state.value},
             )
             self.logger.end_attempt()
+        presentation = assess_presentation(
+            problem.skill_id, problem.prompt, problem.expected_answer,
+            diagnostic_lines if diagnostic_lines is not None else [str(learner_response)],
+        )
+        if is_real_attempt:
+            message = append_feedback(message, presentation)
         # Persist this attempt and update mastery
         attempt_id = None
         if self.learner_store and self.session_id:
@@ -395,6 +402,7 @@ class TutorEngine:
                     error_type=diag.error_type.value,
                     question_id=problem.problem_id,
                     provenance="unknown",
+                    evidence={"presentation": presentation},
                 )
                 new_mastery = self.learner_store.recompute_mastery(
                     learner_state.learner_id, problem.skill_id
@@ -417,6 +425,7 @@ class TutorEngine:
             rule_id=engine_rule,
             session_event_id=event_id,
             attempt_id=attempt_id,
+            presentation=presentation,
         )
 
     def record_delivered_action(self, action: TutorAction):

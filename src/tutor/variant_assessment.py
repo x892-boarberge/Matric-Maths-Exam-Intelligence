@@ -13,6 +13,7 @@ from .diagnosis import diagnose
 from .math_grader import GradeResult, MatchKind, grade
 from .schemas import DiagnosisResult
 from .step_grader import grade_steps_inline
+from .presentation_assessment import assess_presentation
 
 
 @dataclass(frozen=True)
@@ -22,6 +23,7 @@ class VariantAssessment:
     diagnosis: DiagnosisResult
     status: str
     expected_answer: str
+    presentation: dict[str, Any]
 
     @property
     def method_complete(self) -> bool:
@@ -85,4 +87,5 @@ def assess_variant(problem: Any, variant: dict[str, Any], learner_lines: list[st
         status = "UNASSESSABLE_ANSWER"
     else:
         status = "INCORRECT_ANSWER"
-    return VariantAssessment(answer, marking, diagnosis, status, expected)
+    return VariantAssessment(answer, marking, diagnosis, status, expected,
+                             assess_presentation(problem.skill_id, prompt, expected, lines))

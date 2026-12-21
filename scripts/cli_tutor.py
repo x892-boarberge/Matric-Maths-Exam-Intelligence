@@ -944,6 +944,7 @@ def _assess_and_record_variant(store, learner_id, session_id, problem, variant, 
             "full_method": result.method_complete,
         },
         "variant_identity": identity,
+        "presentation": result.presentation,
         "diagnosis": {
             "misconception_id": diag.misconception_id,
             "rule_id": diag.rule_id,
@@ -989,6 +990,8 @@ def _deliver_variant_feedback(store, attempt_id, problem, variant, result):
             print(f"    {state}: {step.get('desc', '')}")
     else:
         print("  mark:   no validated inline step scheme; method not assessed.")
+    for advice in result.presentation["feedback"]:
+        print(f"  Presentation: {advice}")
     if result.method_complete:
         print("  Correct. The variant method earns full marks.")
         return
@@ -1270,6 +1273,11 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                 misconception = mid
                 source = "step"
 
+        from src.tutor.presentation_assessment import assess_presentation
+        presentation = assess_presentation(problem.skill_id, problem.prompt,
+                                           problem.expected_answer, learner_lines)
+        for advice in presentation["feedback"]:
+            print(f"  Presentation: {advice}")
         _attempt_id = None
         try:
             _attempt_id = store.save_attempt(
@@ -1282,6 +1290,7 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                 hint_level=None,
                 error_type=diag.error_type.value,
                 question_id=problem.problem_id,
+                evidence={"presentation": presentation},
                 provenance=source_provenance,
             )
         except (LearnerStoreStorageError, sqlite3.Error, RuntimeError) as exc:
