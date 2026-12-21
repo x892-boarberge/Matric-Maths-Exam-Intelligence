@@ -252,7 +252,9 @@ def test_cli_question_flow_diagnoses_teaches_and_records_the_delivered_2024_less
         problem for problem in load_year_questions(2024, paper="P1")
         if problem.problem_id == "2024_P1_Q2.1.1"
     )
+    from src.tutor.schema_migrations import apply_schema_migrations
     store = open_store(tmp_path / "cli-q2-evidence.sqlite")
+    apply_schema_migrations(store.db_path)
     submissions = iter((
         WorkingSubmission(
             steps=[

@@ -304,7 +304,9 @@ def test_actual_cli_delivers_and_records_the_2025_infinite_sum_teaching(
         item for item in load_year_questions(2025, paper="P1")
         if item.problem_id == QUESTION_ID
     )
+    from src.tutor.schema_migrations import apply_schema_migrations
     store = open_store(tmp_path / "synthetic-q213.sqlite")
+    apply_schema_migrations(store.db_path)
     learner_id = "Learner-S2-CLI-0001"
     session_id = "session-s2-cli-q213"
     store.load_learner(learner_id)

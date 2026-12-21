@@ -530,17 +530,7 @@ def open_store(path: Path) -> LearnerStore:
     Production entrypoints must use open_production_store(), which verifies the
     central versioned schema before opening the SQLite store.
     """
-    from .schema_migrations import apply_schema_migrations
-
-    store = LearnerStore(path)
-    if str(store.db_path) == ":memory:":
-        return store
-    try:
-        apply_schema_migrations(store.db_path)
-    except Exception:
-        store.close()
-        raise
-    return store
+    return LearnerStore(path)
 
 
 def open_test_store(path: Path) -> LearnerStore:
