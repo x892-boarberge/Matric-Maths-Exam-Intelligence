@@ -3402,11 +3402,22 @@ def diagnose(skill_id: str, learner_response: str, expected_answer: str,
             )
 
     # Layer 2 — trigger-based fallback (N08 v2)
+    from .misconception_evidence import CONTEXT_REQUIRED, has_contextual_evidence
     topic_hint = _topic_from_skill(skill_id)
     for rule in _load_trigger_library():
         if topic_hint and rule["topic"] not in (topic_hint, "GEN"):
             continue
-        if rule["pattern"].search(nr):
+        # Legacy regexes for these IDs are only topic hints. A wrong
+        # final answer or matching keyword cannot prove the stated cause.
+        if rule["mid"] in CONTEXT_REQUIRED:
+            if not has_contextual_evidence(rule["mid"], skill_id, prompt, expected_answer,
+                                           learner_response, learner_lines):
+                if rule["pattern"].search(nr):
+                    insufficient_working_match = True
+                continue
+        elif not rule["pattern"].search(nr):
+            continue
+        if rule["pattern"].search(nr) or rule["mid"] in CONTEXT_REQUIRED:
             if rule["mid"] == "M_CALC_FPRIME_ZERO" and str(question_id or "") in {
                 "2024_P1_Q8.1.1", "2024_P1_Q8.1.2", "2024_P1_Q8.2", "2024_P1_Q8.3.1"
             }:
