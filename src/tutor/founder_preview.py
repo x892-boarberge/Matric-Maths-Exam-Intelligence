@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from . import llm_config
-from .question_loader import load_year_questions
+from .question_loader import discover_papers, load_year_questions
 from .question_scope import EXACT_QUESTION_RE
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,10 +20,9 @@ def readiness_snapshot():
 
 
 def papers():
-    return sorted(readiness_snapshot()["papers"])
+    return [f"{year}_{paper}" for year, paper in discover_papers()]
 
 
-@lru_cache(maxsize=24)
 def questions(paper):
     if not re.fullmatch(r"\d{4}_P[12]", paper) or paper not in papers():
         raise ValueError("Unknown paper")

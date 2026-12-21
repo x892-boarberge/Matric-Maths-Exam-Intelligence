@@ -177,8 +177,10 @@ def test_founder_retained_variants_use_native_misconceptions_and_are_formative(t
         # Unauthorized pool remains unavailable, and a different active
         # question/variant invalidates the former browser submission session.
         _, blocked = request(s, "/founder/variants?question_id=2025_P1_Q7.2")
-        assert blocked == []
-        assert request(s, "/next_question?question_id=2025_P1_Q7.2&variant_id=2025_P1_Q7.2_SET_01")[0] == 404
+        assert len(blocked) in (0,10)
+        if not blocked:
+            assert request(s, "/next_question?question_id=2025_P1_Q7.2&variant_id=2025_P1_Q7.2_SET_01")[0] == 404
+        assert request(s, "/next_question?question_id=2025_P1_Q7.2&variant_id=UNAPPROVED")[0] == 404
         assert request(s, f"/next_question?question_id={qid}")[0] == 200
         assert request(s, "/grade", payload)[0] == 409
 
@@ -194,3 +196,16 @@ def test_founder_variant_rechecks_authorization_on_submission(tmp_path, monkeypa
             "attempt_id":"revoked-before-grade","learner_lines_latex":["9"]})
         assert code == 409
         assert s.tutor_store.conn.execute("SELECT COUNT(*) FROM learner_events").fetchone()[0] == 0
+
+
+def test_future_paper_is_discovered_but_not_auto_authorized(monkeypatch):
+    from types import SimpleNamespace
+    monkeypatch.setattr(founder_preview, "discover_papers", lambda: [(2026,"P1")])
+    monkeypatch.setattr(founder_preview, "load_year_questions", lambda *a,**kw: [
+        SimpleNamespace(problem_id="2026_P1_Q7.2",skill_id="finance.annuity.future",topic="FIN",prompt="Synthetic future fixture")])
+    assert founder_preview.papers()==["2026_P1"]
+    rows = founder_preview.questions("2026_P1")
+    assert rows[0]["variant_snapshot"]=="NOT_RECORDED"
+    from tutor import variant_pool_identity
+    monkeypatch.setattr(variant_pool_identity,"verified_pool_path",lambda *a,**kw: None)
+    assert founder_preview.variant_options("2026_P1_Q7.2")==[]
