@@ -86,8 +86,10 @@ def inventory(root: Path = ROOT, *, load_questions=None, resolve_pool=None) -> d
             try:
                 filename = exact_pool_filename(year, paper, sub)
             except ValueError:
-                counts["invalid_question_id"] += 1
-                rows[qid] = {"status": "INVALID_QUESTION_ID"}
+                status = ("NOT_EXACT_SUBQUESTION_SCOPE" if re.fullmatch(rf"{year}_{paper}_Q\d+", qid)
+                          else "INVALID_QUESTION_ID")
+                counts[status] += 1
+                rows[qid] = {"status": status}
                 continue
             record = records.get(qid, {}).get("variants") or {}
             recorded = record.get("exact_pool_file")

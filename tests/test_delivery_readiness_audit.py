@@ -36,3 +36,21 @@ def test_line_ending_diagnostic_never_treats_normalized_hash_as_approval(tmp_pat
     assert report["lf_sha256"] == expected
     assert report["sha256"] != expected
     assert report["historical_hash_matches"] is False
+
+
+def test_existing_formative_approval_recovery_bytes_are_preserved():
+    """The same checkout-independent rule must cover both approval inputs."""
+    from pathlib import Path
+    from src.tutor.question_loader import load_year_questions
+    root = Path(__file__).resolve().parents[1]
+    pool_dir = root / "data/processed/tutor/variant_pools"
+    document = json.loads((root / "reports/quality-gates/formative-variant-pool-overrides.json").read_text(encoding="utf-8"))
+    for qid, entry in document["pools"].items():
+        recovery = root / entry["recovery"]["path"]
+        assert digest(recovery.read_bytes()) == entry["recovery"]["sha256"], qid
+        assert digest((pool_dir / entry["exact_pool_file"]).read_bytes()) == entry["pool_sha256"], qid
+        year, paper, _ = qid.split("_", 2)
+        problem = next(p for p in load_year_questions(int(year), paper=paper) if p.problem_id == qid)
+        resolved = verified_pool_path(pool_dir, problem)
+        assert resolved is not None, qid
+        assert len(resolved[1]) == entry["variant_count"]
