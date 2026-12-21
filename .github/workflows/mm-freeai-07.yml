@@ -1,0 +1,30 @@
+name: FreeAI Experiment 07 offline verification
+on:
+  push:
+    branches: [research/mm-freeai-experiment07]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproducible-offline-plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MATRICMATH_LLM_OFF: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest
+      - run: python -m pytest -q tests/test_freeai_experiment07.py
+      - name: Reproduce offline plan and require zero external calls
+        run: |
+          python experiments/research-agent/freeai_lab/experiment07.py --output freeai07-ci-plan.json
+          python -c "import json; from pathlib import Path; a=json.loads(Path('freeai07-ci-plan.json').read_text()); b=json.loads(Path('reports/freeai-lab/experiment07_offline_plan.json').read_text()); assert a==b; assert a['attempted_requests']==0 and a['planned_requests']==108"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freeai07-offline-plan
+          path: freeai07-ci-plan.json
