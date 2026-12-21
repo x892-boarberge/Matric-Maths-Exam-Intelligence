@@ -49,7 +49,11 @@
     const frame=el('methodkeyboard');
     const k=frame?.dataset.ready==='true'?frame.contentWindow.MethodKeyboard:null;
     if(k) working=k.readWorking();
-    if(exam?.active && working) exam.answers[exam.index]=structuredClone(working);
+    if(exam?.active && working) {
+      exam.answers[exam.index]=structuredClone(working);
+      if(drawState){if(!drawState.byKind)drawState.byKind={};drawState.byKind[drawState.kind]=drawState.strokes;
+        exam.drawings[exam.index]=structuredClone(drawState.byKind);}
+    }
     return working || structuredClone(initial);
   }
   function mountKeyboard(value, examMode=false) {
@@ -60,9 +64,9 @@
       if(epoch!==viewEpoch) return;
       const k=frame.contentWindow.MethodKeyboard;
       if(!k){showError(new Error('The mathematics keyboard could not load. Please reopen the question.'));return;}
-      k.setQuestion(current.variant_id?current.prompt:questionLabel(current.problem_id));
+      k.setQuestion(notebookPrompt());
       k.setMode(examMode);
-      if(value) k.restoreWorking(value.learner_lines_latex,value.sbc_message);
+      if(value) k.restoreWorking(value.learner_lines_latex,value.sbc_message,value.notebook_rows);
       const teaching=lessonPhase==='offer'||lessonPhase==='walkthrough';
       frame.contentDocument.body.classList.toggle('v7-teach',!examMode&&teaching);
       frame.contentWindow.addEventListener('methodmarker:working-submit',e=>{
@@ -102,18 +106,22 @@
     const q=actual.find(x=>x.question_id===selection);
     return '<div class="v7filters"><label>Examination paper<select id="v7paper">'+papers.map(p=>'<option value="'+E(p)+'" '+(p===paper?'selected':'')+'>'+E(paperLabel(p))+'</option>').join('')+'</select></label><label>Topic<select id="v7topic"><option value="">All topics</option>'+Object.entries(topics).filter(([t])=>rows.some(q=>q.topic===t)).map(([t,n])=>'<option value="'+t+'" '+(t===selectedTopic?'selected':'')+'>'+E(n)+'</option>').join('')+'</select></label><label>Question<select id="v7question">'+actual.map(x=>'<option value="'+E(x.question_id)+'" '+(x.question_id===selection?'selected':'')+'>'+E(x.question_id.split('_Q')[1]+' · '+(topics[x.topic]||x.topic)+(x.assessable?'':' · unavailable'))+'</option>').join('')+'</select></label></div><div id="selectedprompt">'+questionPreview(q)+'</div>'+(examMode?'<label>Duration (minutes)<input id="duration" type="number" min="1" max="180" value="180"></label><div class="actions">'+B('Start timed question','start:question',true)+B('Start paper practice','start:paper')+'</div>':B('Open question','open',true));
   }
+  function notebookPrompt(){return current.variant_id?current.prompt:questionLabel(current.problem_id)+' — '+(rows.find(r=>r.question_id===current.problem_id)?.notebook_prompt||current.prompt);}
   function frameHtml(){return '<iframe id="methodkeyboard" title="Approved MethodKeyboard" aria-busy="true" style="visibility:hidden" src="/v7_keyboard.html"></iframe>';}
   function feedback(r){
     if(!r)return '';
     const score=r.method_assessed&&r.mark?'Method marks: '+r.mark.awarded+' / '+r.mark.total:'Method marks unavailable';
     const tips=[...new Set(r.presentation?.feedback||[])];
-    const firstMiss=r.memo_steps?.find(s=>s.status==='NOT_MATCHED'||s.status==='UNCERTAIN');
-    const missed=firstMiss?.desc;
-    const diagnosis=r.diagnosis||'Your working has been reviewed.';
-    return '<div class="feedback learner-feedback" data-testid="native-result"><strong>'+E(score)+'</strong><p>'+E(diagnosis)+'</p>'+
-      (r.teaching_concept?'<p>'+E(r.teaching_concept)+'</p>':'')+
-      (!r.teaching_concept&&r.misconception_info?.intervention?'<p>'+E(r.misconception_info.intervention)+'</p>':'')+
-      (missed&&r.match!=='MATCH'?'<p>Review: '+E(missed)+'.</p>':'')+
+    const instruction=r.instruction;
+    const diagnosis=instruction?'<strong>'+E(instruction.heading)+'</strong>'+
+      (instruction.line_number?'<p class="working-quote">Line '+E(instruction.display_line_number||instruction.line_number)+': '+E(instruction.quote)+'</p>':'')+
+      '<p>'+E(instruction.explanation)+'</p>'+
+      (instruction.correction?'<p><strong>Correction:</strong> '+E(instruction.correction)+'</p>':'')+
+      (instruction.next_step?'<p>'+E(instruction.next_step)+'</p>':''):'<p>'+E(r.diagnosis||'Working reviewed.')+'</p>';
+    const advice=r.advisory?'<details open><summary>Additional teacher guidance (AI)</summary><p>Line '+E(r.advisory.line)+': '+E(r.advisory.quote)+'</p><p>'+E(r.advisory.explanation)+'</p><p>'+E(r.advisory.next_step)+'</p></details>':'';
+    const teaching=instruction?.teaching?'<details><summary>Learn the method</summary><p class="native-teaching">'+E(instruction.teaching)+'</p></details>':'';
+    return '<div class="feedback learner-feedback" data-testid="native-result">'+diagnosis+teaching+advice+
+      '<p class="mark-summary">'+E(score)+'</p>'+
       (tips.length?'<div class="presentation-tips"><strong>Presentation</strong><ul>'+tips.map(t=>'<li>'+E(t)+'</li>').join('')+'</ul></div>':'')+'</div>';
   }
   function nextVariant(){
@@ -195,7 +203,7 @@
     const t=faculty[selectedClass];
     const title=current.variant_id?'A similar question':questionLabel(current.problem_id);
     const currentFeedback=assessment||preceding;
-    paint('<div class="classroom-heading"><div class="teacher-identity"><img src="'+t.img+'" alt=""><div><h2>'+E(t.name)+'</h2><small>'+E(t.method)+'</small></div></div>'+B('Change question','go:topics')+'</div><div class="v7class-grid"><section class="panel teacher-board"><h2>'+E(title)+'</h2>'+questionContent(current)+'<div id="dialogue" aria-live="polite"><div id="lesson-content">'+lessonContent()+'</div></div><div id="lesson-actions" class="actions">'+lessonActions()+'</div></section><section class="panel notebook"><div id="native-feedback" aria-live="polite">'+(precedingMessage?'<p class="learning-transition">'+E(precedingMessage)+'</p>':'')+feedback(currentFeedback)+'</div>'+frameHtml()+drawingTools()+'</section></div>');
+    paint('<div class="classroom-heading"><div class="teacher-identity"><img src="'+t.img+'" alt=""><div><h2>'+E(t.name)+'</h2><small>'+E(t.method)+'</small></div></div>'+B('Change question','go:topics')+'</div><div class="v7class-grid"><section class="panel teacher-board"><h2>'+E(title)+'</h2>'+questionContent(current)+'<div id="dialogue" aria-live="polite"><div id="lesson-content">'+lessonContent()+'</div></div><div id="lesson-actions" class="actions">'+lessonActions()+'</div></section><section class="panel notebook"><div id="native-feedback" aria-live="polite">'+(precedingMessage?'<p class="learning-transition">'+E(precedingMessage)+'</p>':'')+feedback(currentFeedback)+'</div>'+notebookTools()+'</section></div>');
     mountKeyboard(working);mountDrawing();
   }
   async function askInline(detail){
@@ -205,23 +213,29 @@
     if(current.variant_id&&/^(skip|skip it|skip teaching|skip to exam question)$/.test(consent))return returnOriginal(null,'',true);
     const k=el('methodkeyboard')?.contentWindow?.MethodKeyboard;
     if(!k)return;
-    k.setBusy(true);k.showAdvice('Thinking…');
+    k.setBusy(true);k.showAdvice('Thinking…',detail.inline?detail.active_line:null);
     try{
       const msg=detail.message.replace(/^#\s*/,'')+'\nAbout line '+detail.active_line+
         (detail.active_latex?': '+detail.active_latex:'')+
         (detail.working?.length?'\nMy working: '+detail.working.join(' ; '):'');
       const proposed=[...history.slice(-16),{role:'user',content:msg.slice(0,2000)}];
-      const reply=await api('/v7/classroom',{session_id:current.session_id,mode:modes[selectedClass],history:proposed});
-      history=[...proposed,{role:'assistant',content:reply.text}];
-      k.showAdvice(faculty[selectedClass].name+': '+reply.text);
-    }catch(e){k.showAdvice('Your teacher could not reply just now. Please try again.');}
+      const reply=await api('/v7/classroom',{session_id:current.session_id,mode:modes[selectedClass],history:proposed,...(detail.inline?{notebook:{line:detail.active_line,latex:detail.active_latex.slice(0,1000),working:detail.working.map(x=>x.slice(0,1000)),comment:detail.message.slice(0,1000)}}:{})});
+      history=[...proposed,{role:'assistant',content:reply.text.slice(0,2000)}];
+      k.showAdvice(faculty[selectedClass].name+': '+reply.text,detail.inline?detail.active_line:null);
+    }catch(e){k.showAdvice('Your teacher could not reply just now. Please try again.',detail.inline?detail.active_line:null);}
     finally{k.setBusy(false);}
   }
   async function mark(q,w){
     if(!w.learner_lines_latex.length)return null;
-    const key=JSON.stringify([q.session_id,q.problem_id,q.variant_id,w]);
+    const math={learner_lines_latex:w.learner_lines_latex,sbc_message:'',tab_used:w.tab_used};
+    const key=JSON.stringify([q.session_id,q.problem_id,q.variant_id,math]);
     if(!gradeIds.has(key))gradeIds.set(key,crypto.randomUUID());
-    return api('/grade',{...w,session_id:q.session_id,attempt_id:gradeIds.get(key)});
+    const result=await api('/grade',{...math,session_id:q.session_id,attempt_id:gradeIds.get(key)});
+    if(result.instruction?.line_number&&w.notebook_rows){
+      const mapping=w.notebook_rows.map((r,i)=>r.latex.trim()?i+1:null).filter(i=>i!==null);
+      result.instruction.display_line_number=mapping[result.instruction.line_number-1];
+    }
+    return result;
   }
   async function markWorking(){
     const frame=el('methodkeyboard');
@@ -231,7 +245,8 @@
     if(!w.learner_lines_latex.length){k.setStatus('Enter your mathematical working first.');return;}
     try{assessment=await mark(current,w);}catch(e){k.setStatus('Could not mark your working. Try again.');throw e;}
     el('native-feedback').innerHTML=feedback(assessment);
-    k.setStatus('Working marked.');
+    k.highlightLine(assessment.instruction?.line_number);
+    k.setStatus('Working assessed.');
     updateLessonActions();
     if(current.variant_id&&assessment.match==='MATCH'){
       await returnOriginal(assessment,'Well done. Now try the original examination question.');
@@ -259,15 +274,17 @@
     if(!Number.isInteger(duration)||duration<1||duration>180)throw new Error('Choose a duration from 1 to 180 minutes.');
     const questions=scope==='paper'?rows.filter(q=>q.assessable):rows.filter(q=>q.question_id===selection&&q.assessable);
     if(!questions.length)throw new Error('Choose an available question.');
-    exam={active:true,questions,index:0,answers:{},results:[],deadline:Date.now()+duration*60000,paper};
+    exam={active:true,questions,index:0,answers:{},drawings:{},results:[],deadline:Date.now()+duration*60000,paper};
     working=null;gradeIds.clear();screen='active_exam';await showExamItem();
   }
   async function showExamItem(){
     const q=exam.questions[exam.index];
     current=await api('/next_question?question_id='+encodeURIComponent(q.question_id));
     working=exam.answers[exam.index]||structuredClone(initial);drawState=null;
-    paint('<section class="panel"><div class="exam-heading"><div><small>'+E(paperLabel(exam.paper))+'</small><h2>'+E(questionLabel(q.question_id))+'</h2></div><label>Go to question<select id="exam-jump">'+exam.questions.map((it,i)=>'<option value="'+i+'" '+(i===exam.index?'selected':'')+'>'+E(questionLabel(it.question_id))+(exam.answers[i]?.learner_lines_latex.length?' ✓':'')+'</option>').join('')+'</select></label></div><p>Question '+(exam.index+1)+' of '+exam.questions.length+' · Marks appear when you submit the paper.</p><div class="v7class-grid"><div class="teacher-board">'+questionContent(current)+'</div><div class="notebook">'+frameHtml()+'</div></div><div class="actions">'+(exam.index?B('Previous','exam:prev'):'')+(exam.index+1<exam.questions.length?B('Next question','exam:next',true)+B('Skip','exam:next'):'')+B('Submit paper','exam:finish',exam.index+1===exam.questions.length)+'</div></section>');
-    mountKeyboard(working,true);tick();
+    paint('<section class="panel"><div class="exam-heading"><div><small>'+E(paperLabel(exam.paper))+'</small><h2>'+E(questionLabel(q.question_id))+'</h2></div><label>Go to question<select id="exam-jump">'+exam.questions.map((it,i)=>'<option value="'+i+'" '+(i===exam.index?'selected':'')+'>'+E(questionLabel(it.question_id))+(exam.answers[i]?.learner_lines_latex.length?' ✓':'')+'</option>').join('')+'</select></label></div><p>Question '+(exam.index+1)+' of '+exam.questions.length+' · Marks appear when you submit the paper.</p><div class="v7class-grid"><div class="teacher-board">'+questionContent(current)+'</div><div class="notebook">'+notebookTools()+'</div></div><div class="actions">'+(exam.index?B('Previous','exam:prev'):'')+(exam.index+1<exam.questions.length?B('Next question','exam:next',true)+B('Skip','exam:next'):'')+B('Submit paper','exam:finish',exam.index+1===exam.questions.length)+'</div></section>');
+    mountKeyboard(working,true);mountDrawing();
+    if(exam.drawings[exam.index]){drawState.byKind=structuredClone(exam.drawings[exam.index]);drawState.strokes=drawState.byKind.handwriting||[];drawState.paint();}
+    tick();
   }
   async function advanceExam(){
     if(el('methodkeyboard')?.dataset.ready!=='true')return;
@@ -298,7 +315,17 @@
     if(!seconds && !busy)run(finishExam);
   }
   setInterval(tick,500);
-  function drawingTools(){return '<details id="drawingtools"><summary>Handwriting · MethoGraph · MethoBoard</summary><label>Working tool<select id="drawingtype"><option value="handwriting">Handwritten working</option><option value="graph">Graph sketch</option><option value="teaching_board">Teaching board</option></select></label><canvas id="v7canvas" width="900" height="520" aria-label="Drawing workspace"></canvas><div class="actions">'+B('Undo stroke','draw:undo')+B('Clear drawing','draw:clear')+B('Save drawing evidence','draw:save',true)+'</div><p class="muted">Sketches are saved as evidence; they are not automatically awarded method marks.</p><p id="drawstatus" role="status"></p></details>';}
+  function notebookTools(){return '<div class="notebook-modes" aria-label="Exercise book input">'+B('Type','notebook:typed',true)+B('Handwrite','notebook:handwriting')+B('Graph','notebook:graph')+B('Board','notebook:teaching_board')+'</div>'+frameHtml()+'<div id="drawingtools" hidden><p class="notebook-drawing-question">'+E(notebookPrompt())+'</p><canvas id="v7canvas" width="900" height="520" aria-label="Drawing workspace"></canvas><div class="actions">'+B('Undo stroke','draw:undo')+B('Clear drawing','draw:clear')+B('Save drawing evidence','draw:save',true)+'</div><p class="muted">Drawings are saved separately; typed mathematical working is currently used for automatic assessment.</p><p id="drawstatus" role="status"></p></div>';}
+  function setNotebookMode(mode){
+    const frame=el('methodkeyboard'),panel=el('drawingtools');
+    if(mode!=='typed'){
+      if(!drawState.byKind)drawState.byKind={};
+      drawState.byKind[drawState.kind]=drawState.strokes;
+      drawState.kind=mode;drawState.strokes=drawState.byKind[mode]||[];drawState.paint();
+    }
+    frame.hidden=mode!=='typed';panel.hidden=mode==='typed';
+    document.querySelectorAll('.notebook-modes button').forEach(b=>{b.classList.toggle('primary',b.dataset.v7==='notebook:'+mode);b.setAttribute('aria-pressed',String(b.dataset.v7==='notebook:'+mode));});
+  }
   function mountDrawing(){
     const canvas=el('v7canvas'), ctx=canvas.getContext('2d');let ink=null;
     drawState={kind:'handwriting',strokes:[],paint:()=>{
@@ -390,6 +417,7 @@
     }
     if(a.startsWith('start:'))return startExam(a.slice(6));
     if(a.startsWith('exam:')){if(el('methodkeyboard')?.dataset.ready!=='true')throw new Error('Wait for the keyboard to finish loading.');if(a==='exam:finish')return finishExam();capture();exam.index+=a==='exam:next'?1:-1;return showExamItem();}
+    if(a.startsWith('notebook:'))return setNotebookMode(a.slice(9));
     if(a.startsWith('draw:')){
       if(a==='draw:clear')drawState.strokes=[];else if(a==='draw:undo')drawState.strokes.pop();else{await api('/v7/records',{kind:'board',fields:{question_id:current.problem_id,drawing_type:drawState.kind,drawing:JSON.stringify(drawState.strokes)}});el('drawstatus').textContent='Drawing evidence saved.';}drawState.paint();
     }
@@ -400,7 +428,7 @@
     else if(e.target.id==='v7topic'){selectedTopic=e.target.value;run(render);}
     else if(e.target.id==='v7question'){selection=e.target.value;const q=rows.find(x=>x.question_id===selection);el('selectedprompt').innerHTML=questionPreview(q);}
     else if(e.target.id==='exam-jump'){const target=Number(e.target.value);run(async()=>{if(el('methodkeyboard')?.dataset.ready!=='true')return;capture();exam.index=target;await showExamItem();});}
-    else if(e.target.id==='drawingtype'){drawState.kind=e.target.value;drawState.paint();}
+
   },true);
   document.addEventListener('submit',e=>{
     const f=e.target;

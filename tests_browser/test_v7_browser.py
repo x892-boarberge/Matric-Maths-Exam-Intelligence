@@ -98,13 +98,22 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
                 f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["(x+5)(x-2)=0"])
                 frame.locator(".mq-host").first.click()
                 page.keyboard.press("#")
-                frame.locator("#sbc").fill("# Why do we set each factor equal to zero?")
+                pw.expect(frame.locator(".line-comment").first).to_be_focused()
+                assert "Solve for x" in frame.locator("#qcardBody").inner_text()
+                frame.locator(".line-comment").first.fill("# Why do we set each factor equal to zero?")
                 with page.expect_request(lambda request: request.url.endswith("/v7/classroom")) as sent:
-                    frame.locator("#sendInline").click()
+                    frame.locator(".line-send").first.click()
                 posted=sent.value.post_data_json
                 assert "About line 1" in posted["history"][-1]["content"]
                 assert "x+5" in posted["history"][-1]["content"] and "x-2" in posted["history"][-1]["content"]
-                pw.expect(frame.locator("#inlineReply")).to_contain_text("Ms. Thandokazi:")
+                assert posted["notebook"]["line"]==1
+                assert posted["notebook"]["comment"]
+                pw.expect(frame.locator(".line-advice").first).to_contain_text("Ms. Thandokazi:")
+                assert f.evaluate("() => window.MethodKeyboard.readWorking().learner_lines_latex.length")==1
+                click(page,"notebook:graph")
+                assert page.locator("#v7canvas").is_visible()
+                click(page,"notebook:typed")
+                assert f.evaluate("() => window.MethodKeyboard.readWorking().learner_lines_latex.length")==1
                 assert call(s,"/v7/summary")[1]["typed_attempts"] == 0
                 # Reproduce the founder's contradictory final answer.
                 f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["x=-5 or x=2","x=-2"])
@@ -114,6 +123,8 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
                 page.locator("#app[aria-busy=false]").wait_for(timeout=30000)
                 assert s.tutor_session["variant"] is not None
                 assert "0 / 2" in page.locator("#native-feedback").inner_text()
+                assert "Sign error" in page.locator("#native-feedback").inner_text()
+                assert "Line 2" in page.locator("#native-feedback").inner_text()
                 assert page.locator("#lesson-content").inner_text()
                 assert page.locator("[data-v7='original']").is_visible()
                 frame,item=fill_current_variant(s,page)

@@ -326,6 +326,10 @@ class Handler(BaseHTTPRequestHandler):
                             return self._send(409, {"error": "variant authorization changed; reload"})
                         except ValueError as exc:
                             return self._send(400, {"error": str(exc)})
+                        from .learner_feedback import diagnosis_advisory
+                        if result["instruction"]["status"] in {"not_localized", "native_diagnosis"}:
+                            result["advisory"] = diagnosis_advisory(item["variant_question"],
+                                item.get("expected_answer") or item.get("expected"), result["your_working"], result["instruction"])
                         return self._send(200, result)
                     result = keyboard_assessment.grade_submission(
                         store=store,
@@ -336,6 +340,10 @@ class Handler(BaseHTTPRequestHandler):
                         sbc_message=sbc,
                         attempt_id=attempt_id,
                     )
+                    from .learner_feedback import diagnosis_advisory
+                    if self.server.founder_preview and result["instruction"]["status"] in {"not_localized", "native_diagnosis"}:
+                        result["advisory"] = diagnosis_advisory(anchor.prompt, anchor.expected_answer,
+                            result["your_working"], result["instruction"])
                 event_notes = json.dumps({
                     "drill_attempted": True,
                     "drill_passed": result.get("match") == "MATCH" and result.get("method_assessed") is True,

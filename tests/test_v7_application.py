@@ -229,3 +229,58 @@ def test_llm_inline_context_is_the_active_variant_not_the_anchor(monkeypatch):
     assert reply["source"] == "llm_advisory" and not reply["mathematical_authority"]
     assert active["variant_question"] in captured["messages"][0]["content"]
     assert "About line 1" in captured["messages"][-1]["content"]
+
+
+def test_wrong_root_specific_browser_transport_and_inline_is_not_marked(tmp_path, monkeypatch):
+    with running(tmp_path, monkeypatch) as s:
+        _, q = call(s, "/next_question?question_id=2025_P1_Q1.1.1")
+        note={"line":1,"latex":"(x+5)(x-2)=0","working":["(x+5)(x-2)=0"],"comment":"Why zero?"}
+        status, reply=call(s,"/v7/classroom",{"session_id":q["session_id"],"mode":"explore_first",
+            "history":[{"role":"user","content":"Why zero?"}],"notebook":note})
+        assert status==200 and "product can equal zero" in reply["text"]
+        assert call(s,"/v7/summary")[1]["typed_attempts"]==0
+        status, result=call(s,"/grade",{"session_id":q["session_id"],"attempt_id":"bad-sign",
+            "learner_lines_latex":["(x+5)(x-2)=0","x=-2"]})
+        assert status==200 and result["mark"]=={"awarded":0,"total":2}
+        assert result["instruction"]["line_number"]==2
+        assert "Sign error" in result["instruction"]["heading"]
+        assert "x = 2" in result["instruction"]["correction"]
+        assert result["step_diagnosis"]==[result["instruction"]]
+        assert call(s,"/v7/summary")[1]["typed_attempts"]==1
+
+
+def test_authorized_variant_specific_wrong_root(tmp_path, monkeypatch):
+    from tutor.learner_feedback import _roots, _factor_roots
+    anchor=founder_preview.historical_anchor("2025_P1_Q1.1.1")
+    _,items=founder_preview.selected_variants(anchor)
+    choices=[(v,wanted) for v in items if (wanted:=_roots(v.get("expected_answer") or v.get("expected")))
+             and set(_factor_roots(v["variant_question"]))==wanted
+             and any(root and -root not in wanted for root in wanted)]
+    assert choices, "No assessable authorized variant with distinct signed roots"
+    item,wanted=choices[0];root=next(root for root in wanted if root and -root not in wanted)
+    with running(tmp_path,monkeypatch) as s:
+        _,q=call(s,"/next_question?question_id="+anchor.problem_id+"&variant_id="+item["variant_id"])
+        status,r=call(s,"/grade",{"session_id":q["session_id"],"attempt_id":"variant-wrong-sign",
+            "learner_lines_latex":[f"x={-root}"]})
+        assert status==200 and r["formative_only"]
+        assert r["instruction"]["heading"]=="Sign error in the root"
+        assert f"x = {root}" in r["instruction"]["correction"]
+        assert r["mark"]["awarded"]<r["mark"]["total"]
+        assert call(s,"/v7/summary")[1]["typed_attempts"]==0
+
+
+def test_structured_inline_reaches_configured_model(tmp_path,monkeypatch):
+    captured={}
+    with running(tmp_path, monkeypatch) as s:
+        _,q=call(s,"/next_question?question_id=2025_P1_Q1.1.1")
+        monkeypatch.setattr(v7_application.llm_config,"can_send",lambda task: task=="inline")
+        def mocked(url,key,payload,timeout,task):
+            captured.update(task=task,payload=payload)
+            return {"model":"test","choices":[{"message":{"content":"Set the two factors equal to zero separately."}}]}
+        monkeypatch.setattr(llm_transport,"post",mocked)
+        note={"line":1,"latex":"(x+5)(x-2)=0","working":["(x+5)(x-2)=0"],"comment":"Why use zero?"}
+        status,r=call(s,"/v7/classroom",{"session_id":q["session_id"],"mode":"teach_first",
+            "history":[{"role":"user","content":"Why use zero?"}],"notebook":note})
+        assert status==200 and r["source"]=="llm_advisory" and captured["task"]=="inline"
+        assert "(x+5)(x-2)=0" in captured["payload"]["messages"][-1]["content"]
+        assert call(s,"/v7/summary")[1]["typed_attempts"]==0

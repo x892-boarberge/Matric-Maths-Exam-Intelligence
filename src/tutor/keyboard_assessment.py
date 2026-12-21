@@ -10,6 +10,7 @@ from pathlib import Path
 from . import drill as legacy_helpers
 from . import slash_commands, teaching_objectives
 from .exam_assessment import assess_exam
+from .learner_feedback import build_feedback
 from .intervention_selector import select_intervention_with_source
 from .presentation_assessment import append_feedback
 from .variant_pool_identity import verified_pool_path
@@ -85,9 +86,13 @@ def grade_submission(store, learner_id, session_id, anchor, learner_lines,
     memo_steps = [{"index": s.get("index"), "desc": s.get("desc"), "marks": s.get("marks"),
                    "status": s.get("match_status"), "first_form": None}
                   for s in (assessment.marking or {}).get("steps", [])]
+    feedback = build_feedback(anchor.prompt, anchor.expected_answer, plain, d, assessment.marking,
+                              exact_answer=assessment.exact_answer, complete=assessment.full_method,
+                              info=info)
     return {
+        "instruction": feedback,
         "attempt_id": recorded, "match": match, "raw_lines": expanded,
-        "your_working": plain, "step_diagnosis": [], "memo_steps": memo_steps,
+        "your_working": plain, "step_diagnosis": [feedback] if feedback["line_number"] is not None else [], "memo_steps": memo_steps,
         "mark": {"awarded": assessment.awarded, "total": assessment.total},
         "method_assessed": assessment.total > 0,
         "misconception_id": d.misconception_id, "misconception_info": info,

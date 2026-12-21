@@ -38,7 +38,11 @@ def result(rule, condition, evidence=""):
                       evidence if condition is not None else "")
 
 
-def _units(expected, final):
+def _units(prompt, expected, final):
+    # A scalar with a unit in the indexed memo alone is insufficient when
+    # the actual task is a dimensionless equation (or the source is ambiguous).
+    if not re.search(r"\b(?:length|distance|area|volume|perimeter|circumference|radius|diameter|height|width|depth|speed|velocity|mass|weight|time|duration|measurement|units?)\b", prompt) and not re.search(r"\b(?:mm|cm|km|kg|seconds?|minutes?|hours?)\b", prompt):
+        return None
     if not MEASURE.fullmatch(expected):
         return None
     if MEASURE.fullmatch(final):
@@ -160,7 +164,7 @@ def _domain_range(prompt, expected, lines):
 
 
 def assess_batch2(skill, prompt, expected, lines, final, probability_context, money):
-    unit = _units(expected, final)
+    unit = _units(prompt, expected, final)
     outcomes = (
         result("PR_CHECK_004", None if money.status == Status.NOT_ASSESSABLE else money.status == Status.TRIGGERED, final),
         result("PR_GEN_011", unit, final),

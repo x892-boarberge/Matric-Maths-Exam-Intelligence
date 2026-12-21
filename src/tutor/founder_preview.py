@@ -116,6 +116,7 @@ def assess_variant_rehearsal(store, learner_id, session_id, anchor, digest, item
     from . import drill, slash_commands, teaching_objectives
     from .intervention_selector import select_intervention_with_source
     from .variant_assessment import assess_variant
+    from .learner_feedback import build_feedback
     import hashlib
 
     if not isinstance(lines, list) or not 1 <= len(lines) <= 100:
@@ -138,7 +139,12 @@ def assess_variant_rehearsal(store, learner_id, session_id, anchor, digest, item
         "Full formative method." if result.method_complete else
         "Correct answer, but the complete method is not established." if result.answer_correct else
         "Check the variant-specific method.")
+    feedback = build_feedback(item["variant_question"], result.expected_answer, plain, d, marking,
+                              exact_answer=result.answer_correct, complete=result.method_complete,
+                              variant=True, info=drill.misconception_info(d.misconception_id))
     response = {
+        "instruction": feedback,
+        "step_diagnosis": [feedback] if feedback["line_number"] is not None else [],
         "attempt_id": attempt_id, "match": "MATCH" if result.method_complete else "PARTIAL" if awarded else "NO_MATCH",
         "method_assessed": bool(total), "mark": {"awarded": awarded, "total": total},
         "memo_steps": [{"index": s.get("index"), "desc": s.get("desc"), "marks": s.get("marks"),
