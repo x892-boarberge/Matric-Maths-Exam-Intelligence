@@ -1,4 +1,4 @@
-﻿"""
+"""
 Meta renderer.
 
 For human-moment responses (hostile input, frustration, help-seeking,
@@ -10,13 +10,12 @@ The engine still decides everything. This module only phrases.
 Public:
     render_meta_response(kind, learner_text, learner_id, attempts=None)
 """
-import json
 import hashlib
 from typing import Optional
-from urllib import request as _urllib_request
 from urllib.error import URLError
 
 from . import llm_config
+from .llm_transport import post as _post
 from .meta_prompt import SYSTEM_PROMPT, build_user_prompt
 from .salt_check import is_seasoned
 from . import meta_library as _pool
@@ -44,38 +43,30 @@ def _cache_put(key, value):
 
 def _ask_llm(kind, learner_text, learner_id, attempts=None) -> Optional[str]:
     """Call the LLM. Return the text, or None on any error."""
-    if not llm_config.is_enabled():
+    if not llm_config.can_send("meta", data_class="derived"):
         return None
 
     url = llm_config.get_url()
     key = llm_config.get_key()
-    model = llm_config.get_model()
-    timeout = llm_config.get_timeout()
+    model = llm_config.get_model("meta")
+    timeout = llm_config.get_timeout("meta")
 
     payload = {
         "model": model,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": build_user_prompt(
-                kind, learner_text, None, attempts)},
+                kind, "[not transmitted]", None, attempts)},
         ],
         "temperature": 0.7,
         "max_tokens": 200,
     }
 
-    body = json.dumps(llm_config.prepare_payload(payload, url)).encode("utf-8")
-    headers = {"Content-Type": "application/json"}
-    if key:
-        headers["Authorization"] = "Bearer " + key
-
-    req = _urllib_request.Request(url, data=body, headers=headers, method="POST")
-
     try:
-        with _urllib_request.urlopen(req, timeout=timeout) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+        data = _post(url, key, payload, timeout, task="meta", data_class="derived")
         text = data["choices"][0]["message"]["content"].strip()
         return text
-    except (URLError, KeyError, ValueError, TimeoutError, OSError):
+    except (URLError, KeyError, ValueError, TimeoutError, OSError, IndexError, AttributeError, TypeError):
         return None
 
 
@@ -99,9 +90,9 @@ def render_meta_response(kind, learner_text, learner_id=None,
       2. Fresh LLM response, if it passes the salt check
       3. Meta library pool (always available)
     """
-    key = (_cache_key(kind, learner_text), llm_config.current_tier(), llm_config.get_url(), llm_config.get_model())
+    key = (_cache_key(kind, learner_text), llm_config.current_tier(), llm_config.get_url(), llm_config.get_model("meta"))
 
-    cached = _cache_get(key) if llm_config.is_enabled() else None
+    cached = _cache_get(key) if llm_config.is_enabled("meta") else None
     if cached:
         return cached
 

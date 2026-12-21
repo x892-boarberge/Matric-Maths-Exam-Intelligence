@@ -1,4 +1,4 @@
-﻿"""
+"""
 System prompt for the LLM-driven conversation (Path C).
 """
 CONVERSATION_PROMPT = """You are a Matric Maths tutor in South Africa.
@@ -16,9 +16,6 @@ TOOLS:
 - tool_hint_level(attempts, error_type, explicit_request)
 - tool_intervention(misconception_id)
 - tool_misconception_context(misconception_id)
-- tool_presentation_rules(misconception_id)
-- tool_record_attempt(learner_id, skill_id, response, diagnosis)
-- tool_learner_state(learner_id)
 
 HOW TO USE TOOLS - READ CAREFULLY:
 

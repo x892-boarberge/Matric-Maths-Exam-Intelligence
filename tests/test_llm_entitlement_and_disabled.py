@@ -18,6 +18,8 @@ def configured(monkeypatch):
     monkeypatch.setenv("MATRICMATH_LLM_PREMIUM_KEY", "test-premium")
     monkeypatch.setenv("MATRICMATH_LLM_PREMIUM_MODEL", "premium-model")
     monkeypatch.setenv("USE_LLM_FALLBACK", "true")
+    with llm_config.input_scope("synthetic"):
+        yield
 
 
 def test_tiers_are_isolated_and_scope_restores(configured):

@@ -158,7 +158,12 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
       <span class="left"><span class="dot"></span> Ask Tanaka — message / reason</span>
       <span class="where" id="sbcWhere">tap here to type a message</span>
     </div>
-    <textarea id="sbc" rows="1" placeholder="Tap this box, then type with ABC…"></textarea>
+    <textarea id="sbc" rows="1" placeholder="Ask about a step, or request a classroom explanation…"></textarea>
+    <div style="display:flex;gap:6px;margin-top:5px">
+      <button type="button" id="askTanaka">Ask Tanaka</button>
+      <button type="button" id="classroomTanaka">Classroom</button>
+    </div>
+    <div id="coachReply" role="status" style="white-space:pre-wrap;font-size:12px;margin-top:4px"></div>
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="kb-scroll"><div class="kb" id="kb"></div></div>
@@ -171,12 +176,18 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
     return;
   }
   var MQ = MathQuill.getInterface(2);
-  var API_BASE = "http://127.0.0.1:8765";
+  var API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:8765" : window.location.origin;
 
   function loadQuestion() {
     fetch(API_BASE + "/next_question")
       .then(function (r) { return r.json(); })
       .then(function (q) {
+        var newScope = (q.session_id || "") + "|" + (q.problem_id || "");
+        if (newScope !== classroomScopeId) {
+          classroomScopeId = newScope;
+          classroomHistory = [];
+          document.getElementById("coachReply").textContent = "";
+        }
         document.getElementById("qcardSkill").textContent = q.skill_id || "";
         document.getElementById("qcardBody").textContent  = q.prompt   || "";
       })
@@ -342,6 +353,45 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
   var gradeRequestInFlight = false;
   var sbcEl = document.getElementById("sbc");
   var sbcWrap = document.getElementById("sbcWrap");
+  var coachPending = false;
+  var classroomHistory = [];
+  var classroomScopeId = "";
+  function requestCoaching(classroom) {
+    if (coachPending) return;
+    var message = sbcEl.value.trim();
+    if (!message) return;
+    var panel = document.getElementById("coachReply");
+    var lines = [];
+    if (state && state.fields) {
+      state.fields.forEach(function (item) {
+        var lx = item.field.latex();
+        if (lx && lx.trim()) lines.push(lx.trim().slice(0,500));
+      });
+    }
+    var requestScope = classroomScopeId;
+    var nextHistory = classroomHistory.concat([{role:"user",content:message}]).slice(-19);
+    var payload = classroom ? {history:nextHistory} : {message:message,working:lines.slice(-30)};
+    coachPending = true;
+    panel.textContent = "Checking your question…";
+    fetch(API_BASE + (classroom ? "/classroom" : "/ask"), {
+      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
+    }).then(function(r) {return r.json().then(function(x){return {ok:r.ok,data:x};});})
+      .then(function(result) {
+        if (requestScope !== classroomScopeId) return;
+        if (!result.ok || result.data.error || !result.data.text) {
+          panel.textContent = "Coaching is temporarily unavailable. You can still submit your working.";
+          return;
+        }
+        var data = result.data;
+        panel.textContent = (data.source === "llm_advisory" ? "AI coaching (not marking): " : "Tanaka: ") + data.text;
+        if (classroom) classroomHistory = nextHistory.concat([{role:"assistant",content:data.text}]).slice(-18);
+        sbcEl.value = "";
+      }).catch(function() {panel.textContent="Coaching is temporarily unavailable. Your working has not changed.";})
+      .finally(function(){coachPending=false;});
+  }
+  document.getElementById("askTanaka").onclick = function() {requestCoaching(false);};
+  document.getElementById("classroomTanaka").onclick = function() {requestCoaching(true);};
+
   var targetHint = document.getElementById("targetHint");
   var sbcWhere = document.getElementById("sbcWhere");
 
@@ -598,7 +648,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
     // If the server returned an error, show it clearly and stop.
     if (!wrapped.ok || res.error) {
       out.push("<div class='label'>server error " +
-               (res.error ? "· " + res.error : "") + "</div>");
+               (res.error ? "· " + escapeFeedback(res.error) : "") + "</div>");
       if (res.traceback) {
         out.push("<pre style='color:#fbb;font-size:10px'>" +
                  res.traceback + "</pre>");
@@ -740,12 +790,12 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
     // ── 7. Sibling ──
     if (res.sibling) {
       out.push("<div class='strip-head sibling-head'>Similar one, worked out</div>");
-      out.push("<div class='strip-line'>" + (res.sibling.problem || "") + "</div>");
+      out.push("<div class='strip-line'>" + escapeFeedback(res.sibling.problem || "") + "</div>");
       (res.sibling.steps || []).forEach(function (s) {
-        out.push("<div class='strip-line sibling-step'>" + s + "</div>");
+        out.push("<div class='strip-line sibling-step'>" + escapeFeedback(s) + "</div>");
       });
       if (res.sibling.note) {
-        out.push("<div class='strip-note'>" + res.sibling.note + "</div>");
+        out.push("<div class='strip-note'>" + escapeFeedback(res.sibling.note) + "</div>");
       }
     }
 

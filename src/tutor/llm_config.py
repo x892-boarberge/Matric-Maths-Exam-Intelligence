@@ -1,11 +1,9 @@
-"""Provider-neutral LLM configuration with fail-closed subscription routing.
+"""Server-side task routing; credentials and learner-data permissions fail closed.
 
-Set MATRICMATH_LLM_FREE_URL/KEY/MODEL or the legacy MATRICMATH_LLM_URL/KEY/MODEL
-for the standard tier. Set MATRICMATH_LLM_PREMIUM_URL/KEY/MODEL for paid access.
-Only trusted server-side entitlement code may enter provider_scope("premium").
-A missing premium configuration does not fall back to the standard provider.
-MATRICMATH_LLM_OFF=1 disables every tier, including cached LLM responses.
-No key or endpoint is embedded in the repository.
+Provider/tier are server configuration, never client input. Default absence of
+configuration or the hard-off flag leaves the deterministic engine available.
+Only trusted code may set an input scope; free-form learner data is blocked
+until the data flow is specifically approved or the input is synthetic.
 """
 import os
 from contextlib import contextmanager
@@ -13,13 +11,24 @@ from contextvars import ContextVar
 from math import isfinite
 from urllib.parse import urlsplit
 
+FREEAI = "https://www.freeai.com/api/v1/chat/completions"
+OPENAI = "https://api.openai.com/v1/chat/completions"
+DEEPSEEK = "https://api.deepseek.com/chat/completions"
+_ENDPOINTS = {"freeai":FREEAI, "openai":OPENAI, "deepseek":DEEPSEEK}
+_SECRET_NAMES = {"freeai":"FREEAI_API_KEY","openai":"OPENAI_API_KEY","deepseek":"DEEPSEEK_API_KEY"}
+_TASKS = frozenset({"conversation","classroom","inline","phrasing","meta","diagnosis","alternative","research"})
+_BEAM = "cheaperinference/beam-contributor"
+_GLYPH = "cheaperinference/glyph-cluster"
+_NEMOTRON = "cheaperinference/nemotron-3.5-lightning-free"
+_FREEAI_ROUTES = {t:(_GLYPH if t in {"diagnosis","research"} else _NEMOTRON if t=="alternative" else _BEAM) for t in _TASKS}
 _tier = ContextVar("methodmarker_provider_tier", default="free")
+_input_scope = ContextVar("methodmarker_llm_input_scope", default="unapproved_learner")
 
 
 @contextmanager
 def provider_scope(tier: str):
-    """For trusted application code after entitlement verification, not HTTP input."""
-    if tier not in {"free", "premium"}:
+    """For trusted server code after entitlement verification; not HTTP input."""
+    if tier not in {"free","premium","research"}:
         raise ValueError("unknown LLM entitlement")
     token = _tier.set(tier)
     try:
@@ -28,64 +37,152 @@ def provider_scope(tier: str):
         _tier.reset(token)
 
 
-def _setting(name, default=""):
-    prefix = "MATRICMATH_LLM_" + _tier.get().upper() + "_"
-    # Never use a premium credential on the default/free tier, or vice versa.
-    if _tier.get() == "premium":
-        return os.environ.get(prefix + name, default)
-    return os.environ.get(prefix + name, os.environ.get("MATRICMATH_LLM_" + name, default))
-
-
-def is_forced_off() -> bool:
-    return os.environ.get("MATRICMATH_LLM_OFF", "").strip().lower() in {"1", "true", "yes"}
-
-
-def is_enabled() -> bool:
-    if is_forced_off():
-        return False
+@contextmanager
+def input_scope(scope: str):
+    """Trusted caller classification. Never derive this from a client flag."""
+    if scope not in {"synthetic","approved_learner","unapproved_learner"}:
+        raise ValueError("unknown LLM input classification")
+    token = _input_scope.set(scope)
     try:
-        url = urlsplit(get_url())
-    except ValueError:
-        return False
-    if url.username or url.password or not url.hostname or url.fragment:
-        return False
-    return url.scheme == "https" or (
-        url.scheme == "http" and url.hostname in {"localhost", "127.0.0.1", "::1"}
-    )
+        yield
+    finally:
+        _input_scope.reset(token)
 
 
-def current_tier() -> str:
+def _flag(value):
+    return str(value).strip().lower() in {"1","true","yes"}
+
+
+def _tier_setting(name, default=""):
+    return os.environ.get("MATRICMATH_LLM_"+_tier.get().upper()+"_"+name, default)
+
+
+def _setting(name, default=""):
+    if _tier.get()!="free" or _tier_setting("PROVIDER"):
+        return _tier_setting(name, default)
+    return _tier_setting(name,os.environ.get("MATRICMATH_LLM_"+name,default))
+
+
+def is_forced_off():
+    return _flag(os.environ.get("MATRICMATH_LLM_OFF",""))
+
+
+def current_tier():
     return _tier.get()
 
 
-def get_url() -> str:
+def provider_name():
+    configured=_tier_setting("PROVIDER").strip().lower()
+    if configured:
+        return configured
+    url=_setting("URL").rstrip("/")
+    return next((k for k,v in _ENDPOINTS.items() if url==v),"custom")
+
+
+def get_url():
+    provider=provider_name()
+    if provider in _ENDPOINTS:
+        expected=_ENDPOINTS[provider]
+        override=_setting("URL").rstrip("/")
+        # Prevent a named-provider secret being forwarded to another host.
+        return expected if not override or override==expected else ""
+    if provider!="custom":
+        return ""
     return _setting("URL")
 
 
-def get_key() -> str:
-    return _setting("KEY")
+def get_key():
+    provider=provider_name()
+    configured=_setting("KEY")
+    if configured:
+        return configured
+    # A dedicated named-provider secret is only used on its exact endpoint.
+    # Separate paid vs research accounts require dedicated tier keys; no
+    # fallback to standard or general-provider credentials on these tiers.
+    if _tier.get()=="free" and provider in _SECRET_NAMES and get_url()==_ENDPOINTS[provider]:
+        return os.environ.get(_SECRET_NAMES[provider],"")
+    return ""
 
 
-def get_model() -> str:
-    return _setting("MODEL", "gpt-4o-mini")
+def get_model(task="conversation"):
+    if task not in _TASKS:
+        raise ValueError("unknown LLM task")
+    provider=provider_name()
+    explicit=_tier_setting(task.upper()+"_MODEL") or _setting("MODEL")
+    if explicit:
+        return explicit
+    if provider=="freeai":
+        return _FREEAI_ROUTES[task]
+    if provider=="deepseek":
+        return "deepseek-flash"
+    return "gpt-4o-mini"
 
 
-def get_timeout() -> float:
+def get_timeout(task="conversation"):
+    if task not in _TASKS:
+        raise ValueError("unknown LLM task")
+    default=25 if provider_name()=="freeai" else 8
+    if task=="research": default=60
     try:
-        value = float(_setting("TIMEOUT", "8"))
-        return min(30., max(0.5, value)) if isfinite(value) else 8.
+        value=float(_tier_setting(task.upper()+"_TIMEOUT") or _setting("TIMEOUT",str(default)))
+        return min(90. if task=="research" else 30.,max(.5,value)) if isfinite(value) else default
     except ValueError:
-        return 8.0
+        return default
 
 
-def prepare_payload(payload: dict, url: str | None = None) -> dict:
-    """Select the provider-specific non-thinking option for bounded coaching.
+def valid_endpoint(url):
+    try:
+        u=urlsplit(url)
+        # No user info, query-string credentials, redirects or fragment.
+        if u.username or u.password or not u.hostname or u.fragment or u.query:
+            return False
+        _=u.port
+        return u.scheme=="https" or (u.scheme=="http" and u.hostname in {"localhost","127.0.0.1","::1"})
+    except (ValueError,TypeError):
+        return False
 
-    DeepSeek supports thinking by default; for the short advisory requests
-    in MethodMarker explicitly disable it. Other compatible providers receive
-    the existing OpenAI-format request unchanged.
-    """
-    prepared = dict(payload)
-    if urlsplit(url or get_url()).hostname == "api.deepseek.com":
-        prepared["thinking"] = {"type": "disabled"}
+
+def is_enabled(task="conversation"):
+    if is_forced_off() or not valid_endpoint(get_url()):
+        return False
+    model=get_model(task)
+    provider=provider_name()
+    if (_tier.get()=="premium" and provider not in {"openai","custom"}) or (_tier.get()=="free" and provider=="openai"):
+        return False
+    if _tier.get()=="free" and provider=="deepseek" and not _flag(_tier_setting("ALLOW_BILLED_PROVIDER")):
+        return False
+    if not model or (provider=="freeai" and model not in set(_FREEAI_ROUTES.values())):
+        return False
+    # Named remote providers require a secret. A custom HTTPS gateway also
+    # requires one; local HTTP test/model endpoints may omit it.
+    return bool(get_key()) or urlsplit(get_url()).hostname in {"localhost","127.0.0.1","::1"}
+
+
+def can_send(task, *, data_class="learner"):
+    if not is_enabled(task):
+        return False
+    scope=_input_scope.get()
+    if _tier.get()=="research":
+        return task=="research" and scope=="synthetic"
+    if task=="research":
+        return False
+    if data_class=="derived":
+        return task in {"phrasing","meta"}
+    if data_class!="learner":
+        return False
+    return scope=="synthetic" or (scope=="approved_learner" and _flag(_tier_setting("LEARNER_DATA_APPROVED")))
+
+
+def prepare_payload(payload, url=None):
+    prepared=dict(payload)
+    if urlsplit(url or get_url()).hostname=="api.deepseek.com":
+        prepared["thinking"]={"type":"disabled"}
     return prepared
+
+
+def get_call_budget():
+    """Bound requests in this process; provider/project budgets still needed."""
+    try:
+        return max(0,min(100000,int(_tier_setting("MAX_CALLS","200"))))
+    except ValueError:
+        return 0

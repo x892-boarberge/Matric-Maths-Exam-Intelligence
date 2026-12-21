@@ -10,7 +10,7 @@ import json
 from urllib.error import URLError
 
 from . import llm_config
-from .llm_caller import _post
+from .llm_transport import post as _post
 from .n08_loader import load_n08_library
 
 
@@ -21,7 +21,7 @@ class DiagnosticSuggestion:
 
 
 def diagnose_unknown(skill_id, learner_text, expected_answer, *, prompt="", learner_lines=None):
-    if not llm_config.is_enabled():
+    if not llm_config.can_send("diagnosis"):
         return None
     library = load_n08_library()
     if library.load_status != "csv":
@@ -30,7 +30,7 @@ def diagnose_unknown(skill_id, learner_text, expected_answer, *, prompt="", lear
     working = "\n".join(map(str, learner_lines)) if learner_lines else str(learner_text)
     working = working[:4000]
     payload = {
-        "model": llm_config.get_model(),
+        "model": llm_config.get_model("diagnosis"),
         "temperature": 0,
         "max_tokens": 180,
         "messages": [
@@ -49,7 +49,7 @@ def diagnose_unknown(skill_id, learner_text, expected_answer, *, prompt="", lear
         ],
     }
     try:
-        data = _post(llm_config.get_url(), llm_config.get_key(), payload, llm_config.get_timeout())
+        data = _post(llm_config.get_url(), llm_config.get_key(), payload, llm_config.get_timeout("diagnosis"), task="diagnosis")
         suggestion = json.loads(data["choices"][0]["message"]["content"])
         if not isinstance(suggestion, dict):
             return None

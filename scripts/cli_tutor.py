@@ -355,7 +355,7 @@ def collect_working(store=None, learner_id=None, session_id=None,
             return "PREV"
 
         # Question channel (? or /ask) - does NOT count as a working line
-        if (stripped.startswith("?") or low.startswith("/ask")
+        if (stripped.startswith(("?", "#")) or low.startswith("/ask")
                 or _looks_like_natural_question(stripped)):
             if store is not None and learner_id:
                 try:
@@ -364,11 +364,11 @@ def collect_working(store=None, learner_id=None, session_id=None,
                         store, learner_id, session_id or "",
                         skill_id=skill_id or "",
                         question_id=question_id or "",
-                        question_text=stripped,
+                        question_text=stripped, working=[step.raw_text for step in steps],
                     )
                     if conv and conv.get("answer_text"):
                         print()
-                        print(f"  Tanaka: {conv['answer_text']}")
+                        print(f"  Tanaka{' (AI advisory)' if conv.get('answer_source') == 'llm' else ''}: {conv['answer_text']}")
                         print()
                     else:
                         print()
@@ -1593,7 +1593,7 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                     while True:
                         _ln = input("  Line " + str(len(_var_lines)+1) + ": ").strip()
                         # variant question channel
-                        if _ln and (_ln.startswith("?") or _ln.lower().startswith("/ask")
+                        if _ln and (_ln.startswith(("?", "#")) or _ln.lower().startswith("/ask")
                                     or _looks_like_natural_question(_ln)):
                             try:
                                 from src.tutor.conversation import capture_question
@@ -1601,11 +1601,12 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                                     store, learner_id, session_id,
                                     skill_id=getattr(problem, "skill_id", ""),
                                     question_id=getattr(problem, "problem_id", ""),
-                                    question_text=_ln,
+                                    question_text=_ln, working=_var_lines,
+                                    item_prompt=_var.get("variant_question"), is_variant=True,
                                 )
                                 if _vconv and _vconv.get("answer_text"):
                                     print()
-                                    print(f"  Tanaka: {_vconv['answer_text']}")
+                                    print(f"  Tanaka{' (AI advisory)' if _vconv.get('answer_source') == 'llm' else ''}: {_vconv['answer_text']}")
                                     print()
                                 else:
                                     print()

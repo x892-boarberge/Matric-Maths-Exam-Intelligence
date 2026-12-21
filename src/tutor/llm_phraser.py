@@ -1,4 +1,4 @@
-﻿"""
+"""
 LLM phraser (Path C hybrid).
 
 The engine decides. The LLM phrases. It never calls tools. It speaks TO
@@ -8,10 +8,10 @@ Gated by llm_gate.should_call_llm(): only called on real maths attempts.
 """
 import json
 from typing import Optional, Dict, Any
-from urllib import request as _urllib_request
 from urllib.error import URLError
 
 from . import llm_config
+from .llm_transport import post as _post
 from .salt_check import is_seasoned, is_seasoned_hint
 
 
@@ -30,7 +30,12 @@ EXAMPLE BAD:
 The learner is in the "answer demand" state. Let's end on a note of
 curiosity.
 
-Write plain text only. No labels. No JSON. No markdown.
+Choose exactly one of these neutral follow-up questions, without rewriting the verified hint:
+What is your next step?
+Which step can you check?
+What does the question ask you to find?
+Can you show your first step?
+Write only the chosen question.
 """
 
 
@@ -41,26 +46,15 @@ FORBIDDEN_PHRASES = [
 ]
 
 
-def _post(url, key, payload, timeout):
-    body = json.dumps(llm_config.prepare_payload(payload, url)).encode("utf-8")
-    headers = {"Content-Type": "application/json"}
-    if key:
-        headers["Authorization"] = "Bearer " + key
-    req = _urllib_request.Request(url, data=body, headers=headers, method="POST")
-    with _urllib_request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-
 def _build_user_message(ctx: Dict[str, Any]) -> str:
     problem = ctx.get("problem")
     diag = ctx.get("diagnosis")
     hint = ctx.get("specific_hint") or ""
     action = ctx.get("action_type")
-    learner = ctx.get("learner_response", "")
 
     lines = []
-    lines.append("Learner typed: " + repr(str(learner)[:160]))
-    lines.append("Problem: " + str(getattr(problem, "prompt", ""))[:160])
+    # Only native-derived labels and a curated hint, never raw learner text.
+    lines.append("Skill: " + str(getattr(problem, "skill_id", ""))[:160])
     lines.append("Error type: " + str(diag.error_type.value))
     if diag.misconception_id:
         lines.append("Misconception: " + str(diag.misconception_id))
@@ -73,14 +67,16 @@ def _build_user_message(ctx: Dict[str, Any]) -> str:
 
 
 def phrase_response(ctx: Dict[str, Any]) -> Optional[str]:
-    if not llm_config.is_enabled():
+    if not llm_config.can_send("phrasing", data_class="derived"):
         return None
 
     url = llm_config.get_url()
     key = llm_config.get_key()
-    model = llm_config.get_model()
-    timeout = llm_config.get_timeout()
+    model = llm_config.get_model("phrasing")
+    timeout = llm_config.get_timeout("phrasing")
 
+    if ctx.get("diagnosis") is None:
+        return None
     user_msg = _build_user_message(ctx)
     payload = {
         "model": model,
@@ -93,13 +89,13 @@ def phrase_response(ctx: Dict[str, Any]) -> Optional[str]:
     }
 
     try:
-        data = _post(url, key, payload, timeout)
+        data = _post(url, key, payload, timeout, task="phrasing", data_class="derived")
     except (URLError, KeyError, ValueError, TimeoutError, OSError):
         return None
 
     try:
         text = data["choices"][0]["message"]["content"].strip()
-    except (KeyError, IndexError, AttributeError):
+    except (KeyError, IndexError, AttributeError, TypeError):
         return None
 
     if not text:
@@ -121,4 +117,13 @@ def phrase_response(ctx: Dict[str, Any]) -> Optional[str]:
         if not ok2:
             return None
 
-    return text
+    # Do not replace a verified mathematical instruction with model prose.
+    # A model may choose only one of these neutral coaching questions.
+    safe_questions = {
+        "What is your next step?", "Which step can you check?",
+        "What does the question ask you to find?", "Can you show your first step?",
+    }
+    if text not in safe_questions:
+        return None
+    hint = ctx.get("specific_hint")
+    return (str(hint) + " " + text) if hint else text

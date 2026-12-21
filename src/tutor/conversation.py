@@ -1,4 +1,4 @@
-﻿"""conversation.py — capture Q&A between learner and Tanaka.
+"""conversation.py — capture Q&A between learner and Tanaka.
 
 Pipeline (rules-first, LLM-fallback):
   learner types '?<question>'
@@ -185,7 +185,7 @@ def match_playbook_answer(question_id, intent):
 
 
 def capture_question(store, learner_id, session_id, skill_id, question_id,
-                     question_text, llm_classify=None):
+                     question_text, llm_classify=None, *, working=(), item_prompt=None, is_variant=False):
     """Capture a learner question. Rules first, LLM fallback if provided.
 
     llm_classify (optional): callable(text) -> dict with keys:
@@ -221,7 +221,11 @@ def capture_question(store, learner_id, session_id, skill_id, question_id,
             pass
 
     # Step 3: playbook match
-    answer_text, answer_source = match_playbook_answer(question_id, intent)
+    # The anchor playbook contains historical values, so do not offer its
+    # literal worked solution as if it were a generated variant.
+    answer_text, answer_source = ((None, "deferred") if is_variant else match_playbook_answer(question_id, intent))
+    if is_variant and intent == "off_topic":
+        answer_text, answer_source = None, "declined"
 
     # Step 4: LLM answer fallback if no playbook answer
     if answer_source == "deferred" and llm_classify is not None:
@@ -233,6 +237,17 @@ def capture_question(store, learner_id, session_id, skill_id, question_id,
                 answer_source = "llm"
         except Exception:
             pass
+
+    # Runtime advisory integration: native playbook wins; when it cannot
+    # answer, route the exact question context to the configured LLM only
+    # if the trusted privacy scope permits it. Never alter the rule intent.
+    if answer_source == "deferred" and llm_classify is None:
+        from .llm_coach import inline_advice
+        advisory = inline_advice(text, skill_id=skill_id, intent=intent,
+                                 working=working, item_prompt=item_prompt)
+        if advisory:
+            answer_text = advisory["text"]
+            answer_source = "llm"
 
     lane_key = f"{skill_id or 'unknown'}/none/intent:{intent}"
 

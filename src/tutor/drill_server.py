@@ -20,7 +20,7 @@ DOCS = ROOT / "docs"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from tutor import keyboard_assessment
+from tutor import keyboard_assessment, llm_config, llm_coach, classroom_teacher
 from tutor.learner_store import open_production_store
 from tutor.schemas import Problem
 
@@ -130,11 +130,53 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(404, {"error": "not found"})
 
     def do_POST(self):
-        length = int(self.headers.get("Content-Length", "0") or 0)
         try:
+            length = int(self.headers.get("Content-Length", "0") or 0)
+            if not 0 <= length <= 128_000:
+                return self._send(413, {"error": "request too large"})
             body = json.loads(self.rfile.read(length) or b"{}")
+            if not isinstance(body, dict):
+                return self._send(400, {"error": "json object required"})
         except Exception:
             return self._send(400, {"error": "bad json"})
+
+        path = urlsplit(self.path).path
+        if path in {"/ask", "/classroom"}:
+            # Loopback preview only. No client-provided tier, model, key,
+            # identity, privacy flag or entitlement is accepted.
+            origin = self.headers.get("Origin")
+            allowed_origins = {f"http://127.0.0.1:{self.server.server_port}",
+                               f"http://localhost:{self.server.server_port}"}
+            if origin and origin not in allowed_origins:
+                return self._send(403, {"error": "origin not permitted"})
+            if set(body) - ({"message", "working"} if path == "/ask" else {"history"}):
+                return self._send(400, {"error": "unexpected request field"})
+            anchor = self.server.tutor_session["anchor"]
+            scope = self.server.tutor_llm_input_scope
+            if not self.server.tutor_llm_slots.acquire(blocking=False):
+                return self._send(429, {"error": "coaching busy; try again"})
+            try:
+                with llm_config.provider_scope("free"), llm_config.input_scope(scope):
+                    if path == "/ask":
+                        message = body.get("message")
+                        working = body.get("working", [])
+                        if not isinstance(message, str) or not 0 < len(message.strip()) <= 2000:
+                            return self._send(400, {"error": "message required"})
+                        if not isinstance(working, list) or len(working) > 30 or any(
+                                not isinstance(x, str) or len(x)>500 for x in working):
+                            return self._send(400, {"error": "invalid working"})
+                        result = llm_coach.ask_tanaka(message, skill_id=anchor.skill_id,
+                                                      working=working, item_prompt=anchor.prompt)
+                    else:
+                        history = body.get("history")
+                        if not isinstance(history, list) or not 1 <= len(history) <= 20:
+                            return self._send(400, {"error": "history required"})
+                        result = classroom_teacher.classroom_reply(history, skill_id=anchor.skill_id)
+                return self._send(200, result)
+            except (TypeError, ValueError):
+                return self._send(400, {"error": "invalid coaching input"})
+            finally:
+                self.server.tutor_llm_slots.release()
 
         if self.path.startswith("/reset_session"):
             self.server.tutor_session["id"] = str(uuid.uuid4())
@@ -159,15 +201,16 @@ class Handler(BaseHTTPRequestHandler):
                 store = self.server.tutor_store
                 learner_id = self.server.tutor_learner_id
                 anchor = session["anchor"]
-                result = keyboard_assessment.grade_submission(
-                    store=store,
-                    learner_id=learner_id,
-                    session_id=session["id"],
-                    anchor=anchor,
-                    learner_lines=lines,
-                    sbc_message=sbc,
-                    attempt_id=attempt_id,
-                )
+                with llm_config.provider_scope("free"), llm_config.input_scope(self.server.tutor_llm_input_scope):
+                    result = keyboard_assessment.grade_submission(
+                        store=store,
+                        learner_id=learner_id,
+                        session_id=session["id"],
+                        anchor=anchor,
+                        learner_lines=lines,
+                        sbc_message=sbc,
+                        attempt_id=attempt_id,
+                    )
                 event_notes = json.dumps({
                     "drill_attempted": True,
                     "drill_passed": result.get("match") == "MATCH" and result.get("method_assessed") is True,
@@ -206,7 +249,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def create_server(
     host="127.0.0.1", port=8765, *, store_path=STORE_PATH,
-    learner_id=LEARNER_ID,
+    learner_id=LEARNER_ID, synthetic_llm=False,
 ):
     """Create the HTTP tutor after verifying its migration prerequisites."""
     if host not in {"127.0.0.1", "localhost", "::1"}:
@@ -220,6 +263,8 @@ def create_server(
     server.daemon_threads = True
     server.tutor_store = store
     server.tutor_learner_id = learner_id
+    server.tutor_llm_input_scope = "synthetic" if synthetic_llm is True else "unapproved_learner"
+    server.tutor_llm_slots = threading.BoundedSemaphore(2)
     server.tutor_session = {
         "id": str(uuid.uuid4()),
         "anchor": ANCHORS[0],
@@ -227,8 +272,8 @@ def create_server(
     return server
 
 
-def serve_forever(host="127.0.0.1", port=8765):
-    server = create_server(host, port)
+def serve_forever(host="127.0.0.1", port=8765, *, synthetic_llm=False):
+    server = create_server(host, port, synthetic_llm=synthetic_llm)
     print(f"drill_server at http://{host}:{port}")
     print(f"  keyboard: http://{host}:{port}/")
     print(
@@ -250,4 +295,8 @@ def serve_in_thread(host="127.0.0.1", port=8765):
 
 
 if __name__ == "__main__":
-    serve_forever()
+    import argparse
+    parser = argparse.ArgumentParser(description="Local Tanaka preview")
+    parser.add_argument("--synthetic-llm", action="store_true", help="Use only artificial founder-test inputs; never real learner data.")
+    args = parser.parse_args()
+    serve_forever(synthetic_llm=args.synthetic_llm)

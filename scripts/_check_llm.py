@@ -1,11 +1,7 @@
-﻿import sys
-sys.path.insert(0, '.')
-try:
-    from src.tutor.llm_config import get_api_key
-    key = get_api_key()
-    if key:
-        print(f"LLM API key: PRESENT (starts with {key[:4]}...)")
-    else:
-        print("LLM API key: MISSING (returns None)")
-except Exception as e:
-    print(f"LLM config error: {e}")
+"""Check server configuration without printing any key or key prefix."""
+from src.tutor import llm_config
+
+for tier in ("free","premium","research"):
+    with llm_config.provider_scope(tier):
+        print(f"{tier}: configured={llm_config.is_enabled('research' if tier=='research' else 'conversation')}; "
+              f"credential_present={bool(llm_config.get_key())}; hard_off={llm_config.is_forced_off()}")
