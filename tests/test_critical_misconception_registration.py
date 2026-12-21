@@ -52,7 +52,18 @@ def test_literal_diagnosis_outputs_are_declared_reachable():
         and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str)
         and node.value.value.startswith("M_")
     }
-    assert literal_outputs <= declared, sorted(literal_outputs - declared)
+    # Direct assignments are also emitted by question-context detectors.
+    # This catches the previously missed M_FIN_AMOUNT_ROLE_SWAP pathway.
+    assigned_outputs = {
+        node.value.value
+        for node in ast.walk(ast.parse(source))
+        if isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == "mid" for target in node.targets)
+        and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str)
+        and node.value.value.startswith("M_")
+    }
+    emitted = literal_outputs | assigned_outputs
+    assert emitted <= declared, sorted(emitted - declared)
 
 
 def test_original_179_rows_and_existing_objectives_are_unchanged():

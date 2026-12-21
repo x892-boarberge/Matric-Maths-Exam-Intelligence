@@ -906,6 +906,152 @@ def _variant_attempt_identity(store, learner_id, problem, variant, *, modality="
     }
 
 
+
+def _assess_and_record_variant(store, learner_id, session_id, problem, variant, lines, *, source_provenance):
+    """Shared delivery path for automatic retry and optional practice.
+
+    The caller routes only hash-authorized variants. Assessment is completed
+    once and persisted before any learner-facing teaching is delivered.
+    """
+    from src.tutor.variant_assessment import assess_variant
+    from src.tutor.intervention_selector import select_intervention_with_source
+
+    result = assess_variant(problem, variant, lines)
+    diag = result.diagnosis
+    selection = select_intervention_with_source(diag)[0] if diag.misconception_id else None
+    sub = problem.problem_id.split("_Q", 1)[-1]
+    qid = "VAR_Q" + sub
+    identity = _variant_attempt_identity(store, learner_id, problem, variant, modality="typed_cli")
+    marking = result.marking
+    evidence = {
+        "version": 2,
+        "variant_identity_contract_version": 1,
+        "raw": {
+            "question_id": qid,
+            "skill_id": problem.skill_id,
+            "learner_lines": list(lines),
+            "final_answer": lines[-1],
+            "line_count": len(lines),
+            "is_variant": True,
+            "source_question": problem.problem_id,
+        },
+        "interpretation": {
+            "match_kind": result.answer.kind.value,
+            "matcher": result.answer.matcher,
+            "expected_answer": result.expected_answer,
+            "assessment_status": result.status,
+            "marking": marking,
+            "full_method": result.method_complete,
+        },
+        "variant_identity": identity,
+        "diagnosis": {
+            "misconception_id": diag.misconception_id,
+            "rule_id": diag.rule_id,
+            "confidence": diag.confidence,
+            "error_type": diag.error_type.value,
+            "explanation": diag.explanation,
+        },
+        "intervention_selection": ({
+            "n08_intervention_id": selection.n08_intervention_id,
+            "pattern": selection.intervention_pattern,
+            "provenance": selection.provenance.value,
+            "rule_id": selection.rule_id,
+        } if selection is not None else None),
+    }
+    # No full-credit assertion when only the final answer is correct. Keep
+    # the underlying diagnosis (which may correctly abstain) in evidence.
+    error_type = diag.error_type.value
+    if not result.method_complete and error_type == "none":
+        error_type = "unknown"
+    attempt_id = store.save_attempt(
+        session_id=session_id, learner_id=learner_id, skill_id=problem.skill_id,
+        response="\n".join(lines)[:500], diagnosis_rule_id=diag.rule_id,
+        misconception_id=diag.misconception_id, hint_level=None,
+        error_type=error_type, evidence=evidence, question_id=qid,
+        provenance=source_provenance,
+    )
+    return result, attempt_id
+
+
+def _deliver_variant_feedback(store, attempt_id, problem, variant, result):
+    """Show one evidence-based lesson/probe; never allege an unsupported error."""
+    from src.tutor import teaching_objectives
+
+    marking = result.marking
+    total = int(marking.get("total_marks") or 0) if marking else 0
+    awarded = int(marking.get("awarded_marks") or 0) if marking else 0
+    print()
+    print(f"  grade:  {result.answer.kind.value} ({result.answer.matcher})")
+    if total:
+        print(f"  mark:   {awarded}/{total}")
+        for step in marking.get("steps", []):
+            state = step.get("match_status", "?")
+            print(f"    {state}: {step.get('desc', '')}")
+    else:
+        print("  mark:   no validated inline step scheme; method not assessed.")
+    if result.method_complete:
+        print("  Correct. The variant method earns full marks.")
+        return
+    if result.status == "CORRECT_ANSWER_INCOMPLETE_METHOD":
+        print("  Answer correct. Method incomplete — show all required steps for full marks.")
+        return
+    if result.status == "CORRECT_ANSWER_NO_RUBRIC":
+        print("  Answer correct. Method marks are not assessable for this variant.")
+        return
+
+    diag = result.diagnosis
+    if diag.misconception_id:
+        print(f"  Tanaka: {diag.explanation}")
+        objective = teaching_objectives.find_for(diag.misconception_id, question_id=problem.problem_id)
+        if objective:
+            outcome = teaching_objectives.teach(objective)
+            record_teaching_objective_delivery(
+                store, attempt_id, objective, outcome, delivery_key="variant-teaching-objective"
+            )
+            return
+        print("  Tanaka: No dedicated lesson is available for this exact error; let's review the method.")
+    else:
+        print("  Tanaka: The working does not establish a specific misconception. Review the missing step.")
+    # Use only the authorized variant's own demonstrated solution; do not
+    # substitute the original question's memo or a guessed misconception.
+    demo = variant.get("demonstration") or variant.get("answer_book_layout")
+    if demo:
+        print("  Worked solution for this variant:")
+        for line in (demo.splitlines() if isinstance(demo, str) else demo):
+            print(f"     {line}")
+        store.interventions.record_delivered_intervention(
+            attempt_id=attempt_id, delivery_key="variant-worked-solution",
+            action_type="worked_example", action_desc="Variant worked solution delivered",
+            version=store.interventions.content_version({"demo": demo}),
+            assistance={"kind": "variant_worked_solution"},
+        )
+
+
+def _run_optional_variant_practice(store, learner_id, session_id, problem, *, source_provenance):
+    """Offer up to five distinct, actually marked formative practice items."""
+    import random
+    pool = _load_variant_pool_for_problem(problem)
+    if not pool:
+        print("  No validated variants are available for this question.")
+        return
+    distinct = {str(item.get("variant_id") or item["variant_question"]): item for item in pool}
+    selected = random.sample(list(distinct.values()), min(5, len(distinct)))
+    for index, variant in enumerate(selected, 1):
+        print(f"\n  [{index}/{len(selected)}] {variant['variant_question']}")
+        submission = collect_working(
+            store, learner_id, session_id, skill_id=problem.skill_id,
+            question_id="VAR_Q" + problem.problem_id.split("_Q", 1)[-1],
+        )
+        if submission is None or isinstance(submission, str):
+            return submission
+        lines = submission.step_texts()
+        result, attempt_id = _assess_and_record_variant(
+            store, learner_id, session_id, problem, variant, lines,
+            source_provenance=source_provenance,
+        )
+        _deliver_variant_feedback(store, attempt_id, problem, variant, result)
+    return None
+
 def _show_playbook_if_available(problem):
     """Loads the exact question playbook and prints the tutor's variant."""
     import json, re
@@ -1173,25 +1319,16 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
 
                 if hw_choice == "1":
                     print("\n  Starting 5 practice questions...")
-                    # Fire 5 variants
-                    pool = _load_variant_pool_for_problem(problem, sub_id)
-                    if pool:
-                        import random
-                        for i in range(5):
-                            var_data = random.choice(pool)
-                            print(f"\n  [{i+1}/5] {var_data['variant_question']}")
-                            print("  (Type 'done' when finished, or press Enter to skip)")
-                            ans = input("  > ").strip()
-                            if ans.lower() == "done":
-                                print("  ✓ Variant prompt completed.")
-                            # In a full build, we would grade this. For now, we just loop to track the flow.
-                    return
+                    return _run_optional_variant_practice(
+                        store, learner_id, session_id, problem,
+                        source_provenance=source_provenance,
+                    )
                 elif hw_choice == "2":
                     # Log homework assignment to the store
                     if not store.log_event(
                         learner_id, problem.skill_id, problem.problem_id,
                         "HOMEWORK_ASSIGNED",
-                        f"5 variants for {sub_id}",
+                        f"5 variants for {problem.problem_id}",
                         session_id,
                     ):
                         print("  ERROR: homework assignment could not be persisted.")
@@ -1542,169 +1679,20 @@ def _run_single_anchor(engine, store, learner_id, session_id, problem, logger,
                         continue
                     _var_text = "\n".join(_var_lines)
 
-                    from src.tutor.math_grader import grade as _vg
-                    _gv = _vg(_var_text, _var["expected"])
-
-                    # Diagnose FIRST so evidence and misconception_id are correct
-                    from src.tutor.diagnosis import diagnose as _vd_pre
                     try:
-                        _dv_pre = _vd_pre(problem.skill_id, _var_text, _var["expected"])
-                        _mid_pre = _dv_pre.misconception_id
-                    except Exception:
-                        _mid_pre = None
-
-                    try:
-                        _variant_identity = _variant_attempt_identity(
-                            store, learner_id, problem, _var, modality="typed_cli"
+                        result, _variant_attempt_id = _assess_and_record_variant(
+                            store, learner_id, session_id, problem, _var, _var_lines,
+                            source_provenance=source_provenance,
                         )
-                        _var_evidence = {
-                            "version": 2,
-                            "variant_identity_contract_version": 1,
-                            "raw": {
-                                "question_id": "VAR_Q" + _sub_id,
-                                "skill_id": problem.skill_id,
-                                "learner_lines": list(_var_lines),
-                                "final_answer": _var_lines[-1] if _var_lines else "",
-                                "line_count": len(_var_lines),
-                                "is_variant": True,
-                                "source_question": problem.problem_id,
-                            },
-                            "interpretation": {
-                                "match_kind": _gv.kind.value,
-                                "matcher": _gv.matcher,
-                                "expected_answer": _var["expected"],
-                            },
-                            "variant_identity": _variant_identity,
-                            "diagnosis": {"misconception_id": _mid_pre} if _mid_pre else None,
-                        }
-                        store.save_attempt(
-                            session_id=session_id, learner_id=learner_id, skill_id=problem.skill_id,
-                            response=_var_text[:500], diagnosis_rule_id="", misconception_id=_mid_pre,
-                            hint_level=None, error_type=_gv.kind.value, evidence=_var_evidence,
-                            question_id="VAR_Q" + _sub_id,
-                            provenance=source_provenance,
-                        )
-                    except Exception:
-                        pass
-
-                    if _gv.kind.value == "match":
-                        print()
-                        print("  ✅ Correct! You mastered the variant.")
+                        _deliver_variant_feedback(store, _variant_attempt_id, problem, _var, result)
+                    except (LearnerStoreStorageError, sqlite3.Error, RuntimeError, ValueError) as exc:
+                        print(f"ERROR: variant assessment or delivery could not be completed: {exc}")
+                        raise SystemExit(1)
+                    if result.may_return_to_anchor:
                         print("  Now let's go back to the original question.")
-                        print()
                         break
-                    else:
-                        print()
-                        print(f"  grade:  {_gv.kind.value}  ({_gv.matcher})")
-                        print()
-                        from src.tutor.diagnosis import diagnose as _vd
-                        try:
-                            _dv = _vd(problem.skill_id, _var_text, _var["expected"])
-                            _mid = _dv.misconception_id
-                        except Exception:
-                            _mid = None
-
-                        # DYNAMIC SIGN FLIP CHECK (Only if absolute values match!)
-                        _is_sign_flip = False
-                        if _mid and ("SIGN_ERROR" in _mid or "SIGN_FLIP" in _mid or _gv.matcher == "single_value_mismatch"):
-                            import re as _re
-
-                            # Single-value case (log, trig, single-answer): compare last number
-                            if _gv.matcher == "single_value_mismatch":
-                                _last = _var_text.strip().split("\n")[-1] if _var_text else ""
-                                l_nums = [float(n) for n in _re.findall(r"[-+]?\d*\.?\d+", _last) if n not in ('', '-', '+')]
-                                e_nums = [float(n) for n in _re.findall(r"[-+]?\d*\.?\d+", _var["expected"]) if n not in ('', '-', '+')]
-                                if l_nums and e_nums and abs(l_nums[-1]) == abs(e_nums[-1]) and l_nums[-1] != e_nums[-1]:
-                                    _is_sign_flip = True
-                                    w = l_nums[-1]
-                                    r = e_nums[-1]
-                                    w_str = f"+{int(w)}" if w > 0 else str(int(w))
-                                    r_str = f"+{int(r)}" if r > 0 else str(int(r))
-                                    print(f"  Tanaka: You wrote {w_str}, but the answer is {r_str}. The number is right, but the sign is flipped.")
-                                else:
-                                    print("  Tanaka: Your numbers are completely wrong. Check your working.")
-                            else:
-                                # Multi-value case (roots, pairs): existing logic
-                                l_nums = [float(n) for n in _re.findall(r"[-+]?\d*\.?\d+", _var_text) if n not in ('', '-', '+')]
-                                e_nums = [float(n) for n in _re.findall(r"[-+]?\d*\.?\d+", _var["expected"]) if n not in ('', '-', '+')]
-                                if len(l_nums) >= 2 and len(e_nums) >= 2 and sorted([abs(x) for x in l_nums]) == sorted([abs(x) for x in e_nums]):
-                                    _is_sign_flip = True
-                                    wrong = next((l for l in l_nums if l not in e_nums), l_nums[0])
-                                    right = next((e for e in e_nums if e not in l_nums), e_nums[0])
-                                    w_str = f"+{int(wrong)}" if wrong > 0 else str(int(wrong))
-                                    r_str = f"+{int(right)}" if right > 0 else str(int(right))
-                                    print(f"  Tanaka: You wrote {w_str}, but the root is {r_str}. The number is right, but the sign is flipped.")
-                                else:
-                                    print("  Tanaka: Your numbers are completely wrong. Check your working.")
-                        else:
-                            # Voice map for variant-specific misconceptions
-                            _var_voice = None
-                            _var_is_lesson = False
-                            try:
-                                from src.tutor.diagnosis import get_teaching
-                                _lesson = get_teaching(_mid, getattr(problem, "skill_id", None)) if _mid else None
-                                if _lesson:
-                                    _var_voice = _lesson
-                                    _var_is_lesson = True
-                            except Exception:
-                                pass
-                            if _var_voice is None and _mid:
-                                if _mid == "M_CALCULATION_ERROR" or _mid == "M_SURD_CALCULATION_ERROR":
-                                    _var_voice = "Your method is right, but the final number is wrong. Go back to your last step and recalculate carefully."
-                                elif _mid == "M_UNITS_IN_ANSWER":
-                                    _var_voice = "Your numbers are right, but you've attached units. In 'solve for x' questions, leave off the units."
-                                elif _mid == "M_INCOMPLETE_ROOTS":
-                                    _var_voice = "You gave one root. A quadratic has two. The second one is missing."
-                                elif _mid == "M_AND_OR_CONFUSION":
-                                    _var_voice = "You used 'and'. The memo wants 'or'."
-                                elif _mid == "M_COORDINATE_SWAP":
-                                    _var_voice = "You swapped x and y. Read the question again."
-                                elif _mid == "M_COORDINATE_SIGN_FLIP":
-                                    _var_voice = "The number is right, but one sign is flipped."
-                                elif _mid == "M_INCOMPLETE_PAIR":
-                                    _var_voice = "You found the x values but not the y values."
-                                elif _mid == "M_INEQ_MISSING_INTERVAL":
-                                    _var_voice = "You found one interval, but there's a second one."
-                                else:
-                                    _obj = _to.find_for(_mid)
-                                    if _obj and _obj.get("learner_message"):
-                                        _var_voice = _obj["learner_message"]
-                            if not _var_voice:
-                                _var_voice = _var.get("fatal_error", "There is an error here.")
-                            if _var_is_lesson:
-                                for _ln in _var_voice.split("\n"):
-                                    print("  Tanaka: " + _ln if _ln.strip() else "")
-                            else:
-                                print("  Tanaka: " + _var_voice)
-
-                        print()
-                        print("  🎯 THE INSTRUCTION:")
-                        print("     " + _var.get("hack", "Follow the method carefully."))
-
-                        print()
-                        print("  🚀 THE FAST PATH:")
-                        print("     " + _var.get("fast_path", "Show your steps."))
-
-                        print()
-                        print("  🎯 DEMONSTRATION:")
-                        for _dm in _var["demonstration"].split("\n"):
-                            print("     " + _dm)
-
-                        print()
-                        print("  ✍️  HOW TO WRITE IT IN YOUR ANSWER BOOK:")
-                        for _bl in _var["answer_book_layout"]:
-                            print("     " + _bl)
-
-                        if _var.get("memo_marks"):
-                            print()
-                            print("  📝 WHERE THE MARKS ARE:")
-                            for _mk in _var["memo_marks"]:
-                                print("     - " + _mk)
-                        print()
-                        print("  " + "=" * 56)
-                        print("  Tanaka: Let's try another one.")
-                        print("  (Type 'skip' at the input prompt to stop)")
-                        print("  " + "=" * 56)
+                    print("  Tanaka: Let's try another one.")
+                    print("  (Type 'skip' at the input prompt to stop)")
             continue
 
     print()

@@ -8,10 +8,10 @@ from __future__ import annotations
 
 import json
 import hashlib
-import re
 from pathlib import Path
 from typing import Any
 
+from .question_scope import EXACT_QUESTION_RE, ITEM_PATH_RE
 from . import content_version_registry as _content_registry
 from .content_version_registry import (
     ContentRegistryError,
@@ -22,18 +22,16 @@ from .content_version_registry import (
 
 
 def _scope(problem_id: str) -> tuple[int, str, str, str] | None:
-    match = re.fullmatch(r"(\d{4})_(P[12])_Q(.+)", str(problem_id or ""))
+    match = EXACT_QUESTION_RE.fullmatch(str(problem_id or ""))
     if not match:
         return None
     year, paper, subquestion = match.groups()
-    if not subquestion or not re.fullmatch(r"\d+(?:\.\d+)+", subquestion):
-        return None
     return int(year), paper, subquestion, subquestion.split(".", 1)[0]
 
 
 def exact_pool_filename(year: int, paper: str, subquestion: str) -> str:
     """Canonical filename includes year, paper, and full question path."""
-    if paper not in {"P1", "P2"} or not re.fullmatch(r"\d+(?:\.\d+)+", str(subquestion)):
+    if paper not in {"P1", "P2"} or not ITEM_PATH_RE.fullmatch(str(subquestion)) or not 1000 <= int(year) <= 9999:
         raise ValueError("invalid paper or subquestion identity")
     return f"{int(year)}_{paper}_Q{subquestion}_pool.json"
 

@@ -2850,13 +2850,26 @@ def _has_explicit_factorisation(learner_response, learner_lines=None):
     ))
 
 
-def _diagnose_finance_p1_q7_1_work(question_id, learner_lines, prompt=""):
-    """Recognise only written Q7.1 compounding errors supported by DBE records."""
+def _diagnose_finance_p1_q7_1_work(question_id, learner_lines, prompt="", *, skill_id=None):
+    """Recognise evidenced compounding errors, including other annual growth questions.
+
+    Historical Q7.1 contracts retain their rule IDs. For other examination
+    years the annual-growth context must be present in the actual prompt,
+    never inferred merely from a wrong numerical answer.
+    """
     match = re.fullmatch(r"(2024|2025)_P1_Q7\.1", str(question_id or ""))
     lines = [str(line).strip() for line in (learner_lines or []) if str(line).strip()]
-    if not match or len(lines) < 2:
+    annual_cost_context = bool(
+        skill_id == "finance.compound"
+        and re.search(r"costs?\s+R\s*[\d][\d ,.]*\s+now", str(prompt), re.I)
+        and re.search(r"increase\s+by\s*\d+(?:[.,]\d+)?\s*%", str(prompt), re.I)
+        and re.search(r"in\s+\d+\s+years?", str(prompt), re.I)
+        and re.search(r"per\s+annum|per\s+year|annually", str(prompt), re.I)
+        and not re.search(r"monthly|quarterly|daily|semi-annually", str(prompt), re.I)
+    )
+    if (not match and not annual_cost_context) or len(lines) < 2:
         return None
-    year = int(match.group(1))
+    year = int(match.group(1)) if match else None
     raw = "\n".join(lines).lower().replace("−", "-").replace("×", "*")
     compact = re.sub(r"\s+", "", raw)
     mid = None
@@ -2906,7 +2919,7 @@ def _diagnose_finance_p1_q7_1_work(question_id, learner_lines, prompt=""):
                     f"i = annual rate / 4 and n = {years} × 4."
                 )
 
-    elif year == 2025:
+    elif year == 2025 or annual_cost_context:
         simple_formula = bool(re.search(
             r"(?:a|fv)\s*=\s*(?:p\s*)?\(?\s*1\s*\+\s*i\s*\*?\s*(?:n|\d+)\s*\)?"
             r"|(?:a|fv)\s*=\s*\d+(?:\.\d+)?\s*\(\s*1\s*\+\s*0?\.\d+\s*\*\s*\d+",
@@ -2973,11 +2986,6 @@ def _diagnose_finance_p1_q7_1_work(question_id, learner_lines, prompt=""):
                     and len(lines) >= 2
                     and abs(assignments.get("a", float("nan")) - principal) < 0.005
                     and abs(assignments.get("p", float("nan")) - future_amount) < 0.005
-                ) or (
-                    future_amount is not None
-                    and len(lines) >= 2
-                    and abs(assignments.get("p", float("nan")) - principal) < 0.005
-                    and abs(assignments.get("a", float("nan")) - future_amount) < 0.005
                 ):
                     mid = "M_FIN_AMOUNT_ROLE_SWAP"
                     explanation = (
@@ -2991,7 +2999,7 @@ def _diagnose_finance_p1_q7_1_work(question_id, learner_lines, prompt=""):
         error_type=ErrorType.PROCEDURAL,
         misconception_id=mid,
         confidence=0.9,
-        rule_id=f"D_{year}_P1_Q7_1_{mid}",
+        rule_id=f"D_{year}_P1_Q7_1_{mid}" if match else f"D_CONTEXT_FINANCE_{mid}",
         explanation=explanation,
     )
 
@@ -3216,7 +3224,7 @@ def diagnose(skill_id: str, learner_response: str, expected_answer: str,
         )
 
     finance_question_diagnosis = _diagnose_finance_p1_q7_1_work(
-        question_id, learner_lines, prompt=prompt
+        question_id, learner_lines, prompt=prompt, skill_id=skill_id
     )
     if finance_question_diagnosis is not None:
         return finance_question_diagnosis
@@ -3617,6 +3625,7 @@ def reachable_misconception_ids() -> set[str]:
     for rule in _load_trigger_library():
         ids.add(rule["mid"])
     ids.update({
+        "M_FIN_AMOUNT_ROLE_SWAP",
         "M_2024_P1_Q2_SIGMA_SHIFT",
         "M_SIGN_ERROR_READING_ROOT",
         "M_2025_P1_Q1_112_STANDARD_FORM_ROUNDING",
@@ -3919,6 +3928,12 @@ def _trig_general_solution_incomplete(nr, expected, prompt=""):
     if not isinstance(nr, str) or not isinstance(expected, str):
         return False
     if not _looks_like_general_solution(expected):
+        return False
+    # The learner must have actually supplied an angle solution. "I don't
+    # know yet", an arbitrary bare number, or a question is not evidence of
+    # omitting a periodic term. A written x=45 is an observable incomplete
+    # solution even when there is no preceding derivation.
+    if not re.search(r"\b(?:x|theta)\s*=\s*[-+]?\s*\d", nr, re.I):
         return False
     return not _looks_like_general_solution(nr)
 

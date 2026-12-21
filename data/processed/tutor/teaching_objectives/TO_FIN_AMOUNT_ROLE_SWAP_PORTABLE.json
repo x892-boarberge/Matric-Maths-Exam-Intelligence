@@ -1,0 +1,38 @@
+{
+  "objective_id": "TO_FIN_AMOUNT_ROLE_SWAP_PORTABLE_V1",
+  "skill_id": "finance.compound",
+  "trigger_misconception": "M_FIN_AMOUNT_ROLE_SWAP",
+  "dbe_source": {
+    "source_label": "DBE diagnostic",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "year": 2025,
+    "paper": "P1",
+    "question_number": "7",
+    "subquestion_ref": "7.1",
+    "source_section": "errors",
+    "error_class": "procedural",
+    "source_page_number": null,
+    "page_reference_status": "not_recorded_in_v9_row",
+    "documented_error_summary": "The row separately describes swapping the accumulated amount A and present amount P in the compound formula."
+  },
+  "authoring_provenance": "educator_authored_from_dbe_diagnostic",
+  "authoring_note": "Portable educator-authored lesson derived from the existing question-scoped amount-role swap objective. DBE provenance identifies the documented pattern, not a claim about other examination years. The examples use independent numbers rather than the original examination answer.",
+  "lesson": {
+    "concept": "P is the present amount at the start. A is the accumulated amount at the future date. The growth equation is A = P(1 + r)^n.",
+    "why": "Reversing A and P changes a forward-growth calculation into a different equation and gives the amounts the wrong roles.",
+    "example": {
+      "problem": "An item costs R3 000 now, increasing at 10% compounded annually for two years.",
+      "work": [
+        "P = R3 000 at the starting date.",
+        "A = 3000(1 + 0.10)^2 = R3 630 after two years.",
+        "Since the annual growth rate is positive, A > P."
+      ]
+    },
+    "probe": {
+      "problem": "An amount of R5 000 grows at 4% compounded annually for one year. Write the accumulated amount A.",
+      "hint": "P is the starting amount; multiply it by 1 + 0.04.",
+      "expected": "R5200"
+    }
+  },
+  "learner_message": "Your working assigns the starting and future amounts to the opposite variables. In A = P(1 + r)^n, P is today's amount and A is the accumulated amount."
+}

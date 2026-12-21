@@ -2310,7 +2310,7 @@ def _run_paper_smokes(year: int, paper: str, inventory: dict[str, Any], store) -
 def _run_exact_variant_scenarios(year: int, paper: str, store, *, only_subquestions: set[str] | None = None) -> dict[str, Any]:
     """Exercise every year-scoped variant through grading, diagnosis and delivery APIs."""
     from dataclasses import replace
-    from .diagnosis import diagnose
+    from .variant_assessment import assess_variant
     from . import teaching_objectives
     from .drill import record_teaching_objective_delivery
     teaching_objectives._CACHE = None
@@ -2447,22 +2447,20 @@ def _run_exact_variant_scenarios(year: int, paper: str, store, *, only_subquesti
                 # comparing the whole derivation with a final-answer parser.
                 # In particular, f''(x) notation can look like a string call to
                 # Python's generated-expression parser when passed as a final answer.
+                assessment = assess_variant(problem, item, lines)
                 answer_result = (
                     None if category in {"partial_method", "partial_work_unscored"}
-                    else grade_answer(response, expected)
+                    else assessment.answer
                 )
                 alternative_marking = None
                 alternative_verified_by_steps = False
                 if category == "valid_alternative" and scheme:
-                    alternative_marking = grade_steps_inline(scheme, lines)
+                    alternative_marking = assessment.marking
                     alternative_verified_by_steps = (
                         alternative_marking.get("total_marks", 0) > 0
                         and alternative_marking.get("awarded_marks") == alternative_marking.get("total_marks")
                     )
-                diagnosis = diagnose(
-                    variant_problem.skill_id, response, expected, prompt=question_text,
-                    question_id=qid, learner_lines=lines,
-                )
+                diagnosis = assessment.diagnosis
                 response_is_correct = (
                     answer_result is not None and answer_result.kind.value == "match"
                     or (category == "valid_alternative" and validation.get("status") == "VALIDATED" and alternative_verified_by_steps)
@@ -2552,7 +2550,7 @@ def _run_exact_variant_scenarios(year: int, paper: str, store, *, only_subquesti
                     per_question[qid]["supported_misconception_cases"] += 1
                     memo_incomplete = False
                     if scheme:
-                        supported_marking = grade_steps_inline(scheme, lines)
+                        supported_marking = assessment.marking
                         memo_incomplete = supported_marking.get("awarded_marks", 0) < supported_marking.get("total_marks", 0)
                     if (
                         diagnosis.misconception_id == expected_mid
@@ -2580,7 +2578,7 @@ def _run_exact_variant_scenarios(year: int, paper: str, store, *, only_subquesti
                         counts["partial_response_marking_not_verified"] += 1
                         per_question[qid]["partial_response_marking_not_verified"] += 1
                     else:
-                        result = grade_steps_inline(scheme, lines)
+                        result = assessment.marking
                         if result["awarded_marks"] < result["total_marks"]:
                             counts["partial_method_below_full"] += 1
                             per_question[qid]["partial_method_below_full"] += 1
@@ -3089,13 +3087,11 @@ def _run_cli_objective_smokes(
         probe_response = probe_expected if probe_mode == "correct" else "I am not sure yet."
         resolved_pool = verified_pool_path(POOL_DIR, problem) if include_variant_practice else None
         exact_pool = resolved_pool[1] if resolved_pool else []
-        chosen_variant = exact_pool[0] if exact_pool else None
-        cli_inputs = iter((
-            probe_response,
-            str((chosen_variant or {}).get("expected") or ""),
-            "done",
-            "3",
-        ))
+        prepared_pool = cli_tutor._load_variant_pool_for_problem(problem) if exact_pool else []
+        chosen_variant = prepared_pool[0] if prepared_pool else None
+        chosen_demo = (chosen_variant or {}).get("demonstration") or ""
+        variant_working = [line.strip() for line in chosen_demo.splitlines() if line.strip()]
+        cli_inputs = iter((probe_response, *variant_working, "done", "3"))
         output = io.StringIO()
         try:
             with tempfile_module.TemporaryDirectory(prefix=f"methodmarker-whole-cli-{year}-") as temp:
@@ -3112,7 +3108,7 @@ def _run_cli_objective_smokes(
                     cli_tutor._load_variant_pool_for_problem = lambda *_args, **_kwargs: ([chosen_variant] if chosen_variant else [])
                     cli_tutor.collect_working = lambda *_args, **_kwargs: next(submissions, correct_submission)
                     cli_tutor._PLAN_RUNNER_OK = False
-                    builtins.input = lambda _prompt="": next(cli_inputs, "3")
+                    builtins.input = lambda _prompt="": next(cli_inputs)
                     with contextlib.redirect_stdout(output):
                         cli_result = cli_tutor._run_single_anchor(
                             None, store, learner_id, session_id, problem, None,
@@ -3136,11 +3132,18 @@ def _run_cli_objective_smokes(
                         (learner_id, qid),
                     ).fetchall()
                     variant_rows = store.conn.execute(
-                        "SELECT attempt_id FROM attempt WHERE learner_id=? "
+                        "SELECT attempt_id, misconception_id, evidence_json FROM attempt WHERE learner_id=? "
                         "AND question_id LIKE 'VAR_Q%' ORDER BY rowid",
                         (learner_id,),
                     ).fetchall()
                     variant_provenance = [store.get_attempt_provenance(item[0]) for item in variant_rows]
+                    variant_full_method = bool(
+                        variant_rows and all(
+                            item[1] is None
+                            and json_module.loads(item[2])["interpretation"].get("full_method") is True
+                            for item in variant_rows
+                        )
+                    )
                     retry_accepted = len(anchor_rows) >= 2 and anchor_rows[1][1] is None
                     retry_final_line = (
                         str(anchor_rows[1][2]).splitlines()[-1].strip()
@@ -3177,7 +3180,7 @@ def _run_cli_objective_smokes(
                     retry_ok = bool(retry_accepted and retry_answer_matches and retry_feedback)
                     if include_variant_practice:
                         retry_ok = bool(
-                            retry_ok and chosen_variant and variant_rows
+                            retry_ok and chosen_variant and variant_full_method
                             and all(value == "synthetic" for value in variant_provenance)
                         )
                     else:
@@ -3220,6 +3223,7 @@ def _run_cli_objective_smokes(
                         "exact_year_variant_available": bool(chosen_variant),
                         "variant_practice_included": include_variant_practice,
                         "variant_attempt_count": len(variant_rows),
+                        "variant_full_method": variant_full_method,
                         "variant_attempt_provenance": variant_provenance,
                         "retry_method_lines": correct_lines,
                         "retry_mark_awarded": retry_step_result["awarded_marks"] if retry_step_result else 0,

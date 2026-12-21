@@ -21,6 +21,8 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from .question_scope import EXACT_QUESTION_RE
+
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
@@ -34,7 +36,7 @@ TRUSTED_REGISTRY_HEAD_SHA256: str | None = None
 # Source hashes are pinned by an independently reviewed release change. An
 # empty map means no source may be used for a versioned activation.
 TRUSTED_SOURCE_HASHES: dict[str, str] = {}
-_QUESTION_RE = re.compile(r"(?P<year>\d{4})_(?P<paper>P[12])_Q(?P<subquestion>\d+(?:\.\d+)+)\Z")
+_QUESTION_RE = EXACT_QUESTION_RE
 _SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 _SCOPES = {"FORMATIVE_ONLY", "INDEPENDENT_ASSESSMENT", "MASTERY_ASSESSMENT"}
 _TRANSITIONS = {
