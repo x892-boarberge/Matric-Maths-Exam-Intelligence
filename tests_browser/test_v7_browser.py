@@ -21,7 +21,7 @@ def browser():
 
 def click(page, action):
     page.locator(f'[data-v7="{action}"]').first.click()
-    page.wait_for_function("document.querySelector('#app').getAttribute('aria-busy') === 'false'")
+    page.locator("#app[aria-busy=false]").wait_for()
 
 
 def enter(page,s):
@@ -36,7 +36,7 @@ def keyboard(page):
     frame.locator(".mq-host").first.wait_for(timeout=20000)
     # evaluate through the frame object, not a replacement keyboard.
     f=page.frames[-1]
-    f.wait_for_function("!!window.MethodKeyboard?.restoreWorking")
+    frame.locator(".act.done").wait_for()
     return frame,f
 
 
@@ -56,7 +56,7 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
             frame,f=keyboard(page)
             assert page.locator("#dialogue").inner_text()
             if i==0:
-                f.evaluate("MethodKeyboard.restoreWorking(['(x+5)(x-2)=0','x=-5\\text{ or }x=2'],'')")
+                f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["(x+5)(x-2)=0", r"x=-5	ext{ or }x=2"])
                 # Real keyboard button emits the approved working-submit event.
                 frame.locator(".act.done").click()
                 page.locator('[data-testid="native-result"]').wait_for(timeout=30000)
@@ -66,8 +66,8 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
             for width in [1440,768,390]:
                 page.set_viewport_size({"width":width,"height":900})
                 page.wait_for_timeout(100)
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), width
-                assert f.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), width
+                assert page.evaluate("() => document.documentElement.scrollWidth <= innerWidth+1"), width
+                assert f.evaluate("() => document.documentElement.scrollWidth <= innerWidth+1"), width
             click(page,"go:classrooms")
         assert not errors, errors
         page.close()
@@ -100,7 +100,7 @@ def test_v7_research_and_operational_workflow(tmp_path, monkeypatch, browser):
         page.locator('[data-v7$=":approved_for_rehearsal"]').click()
         page.get_by_text("approved for rehearsal",exact=True).wait_for()
         assert call(s,"/v7/records")[1][0]["external_action"] is False
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+        assert page.evaluate("() => document.documentElement.scrollWidth <= innerWidth+1")
         page.close()
 
 
@@ -112,7 +112,7 @@ def test_timed_exam_uses_real_question_and_delays_feedback(tmp_path, monkeypatch
         page.locator("#v7question").select_option("2025_P1_Q1.1.1")
         click(page,"start:question")
         frame,f=keyboard(page)
-        f.evaluate("MethodKeyboard.restoreWorking(['(x+5)(x-2)=0','x=-5\\text{ or }x=2'],'')")
+        f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["(x+5)(x-2)=0", r"x=-5	ext{ or }x=2"])
         frame.locator(".act.done").click()
         assert page.locator('[data-testid="native-result"]').count()==0
         assert call(s,"/v7/summary")[1]["typed_attempts"]==0
