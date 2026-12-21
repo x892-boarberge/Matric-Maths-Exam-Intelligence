@@ -1,0 +1,36 @@
+/* Compact V7 exercise book. Preserve all approved mathematical keys. */
+html,body{height:auto;min-height:0;background:#fff;overflow:visible}
+body{padding:0}
+.app{max-width:none;width:100%;height:auto;margin:0;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.topbar,.qcard{display:none}
+.work{padding:8px 12px;max-height:none;overflow:visible}
+.work-head{margin:0;font-size:13px}
+.work-head .hint{font-size:11px}
+.lines{min-height:0;max-height:220px;overflow:auto;gap:0}
+.lrow{grid-template-columns:20px minmax(0,1fr);border-bottom:1px solid #d8e0e8;align-items:center}
+.lnum{padding-top:0}
+.mq-host{min-height:37px;padding:5px 6px;border-radius:0;overflow-x:auto}
+.mq-editable-field{font-size:20px!important}
+.sbc{padding:7px 12px;background:#fff}
+.sbc-head .where{display:none}
+.inline-compose{display:flex;align-items:stretch;gap:6px}
+#sbc{height:38px;font-size:14px;flex:1;min-width:0;resize:vertical;padding:7px}
+#sbc:focus{height:55px}
+#sendInline{min-width:60px;border:1px solid #d2d6dd;background:#f7f8fa;border-radius:6px;color:#252525;font-weight:600}
+#inlineReply{font-size:13px;line-height:1.45;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:145px;overflow:auto}
+#inlineReply:not(:empty){padding:9px 0 2px}
+.tabs{padding:5px 6px}
+.kb{padding:4px;gap:3px}
+.row{gap:3px}
+:root{--key-h:34px;--key-f:15px}
+.key,.act{min-height:var(--key-h);padding:3px 2px}
+.acts{padding:4px;gap:3px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.act.done{font-size:11px;background:#222;color:#fff}
+.result.shown{max-height:60px;overflow:auto;border:0;background:#f5f6f8;color:#222;font-family:inherit;padding:6px 10px;font-size:12px}
+.v7-exam .sbc{display:none}
+.v7-exam .act[data-action="__ask__"]{display:none}
+@media(max-width:480px){:root{--key-h:38px;--key-f:14px}.acts{grid-template-columns:repeat(4,minmax(0,1fr))}.lines{max-height:190px}.act.done{grid-column:span 2}}
+.v7-teach .act.done{display:none}
+
+.act.done{grid-column:span 2}.v7-exam .act.done{grid-column:span 3}
+.key,.act{min-width:0;overflow-wrap:anywhere}

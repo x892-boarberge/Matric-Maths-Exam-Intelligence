@@ -31,13 +31,14 @@ def enter(page,s):
     page.get_by_role("heading",name="Welcome to MethodMarker.").wait_for()
 
 
-def keyboard(page):
+def keyboard(page, teaching=False):
     page.locator("#methodkeyboard[data-ready=true]").wait_for(timeout=20000)
     frame=page.frame_locator("#methodkeyboard")
     frame.locator(".mq-host").first.wait_for(timeout=20000)
     # evaluate through the frame object, not a replacement keyboard.
     f=page.frames[-1]
-    frame.locator(".act.done").wait_for()
+    if not teaching:
+        frame.locator(".act.done").wait_for()
     return frame,f
 
 
@@ -56,38 +57,88 @@ def fill_via_or_key(page,frame,f):
     page.keyboard.type("x=2")
 
 
+def fill_current_variant(s, page):
+    # Use the real, selected variant's own rubric, not the original memo.
+    item = s.tutor_session["variant"][1]
+    frame, f = keyboard(page)
+    lines = [step["forms"][0].replace(" ", "") for step in item["step_scheme"]]
+    f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", lines)
+    return frame, item
+
+
 def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser):
     with running(tmp_path, monkeypatch) as s:
         page=browser.new_page(viewport={"width":1440,"height":900})
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         enter(page,s)
-        # Reception tile is distinct from the persistent nav.
         page.locator("main [data-v7='go:classrooms']").click()
         for i, teacher in enumerate(["Ms. Thandokazi","Mr. Ndaba","Ms. Theo Muleya"]):
             click(page,f"class:{i}")
             page.locator("#v7question").select_option("2025_P1_Q1.1.1")
-            assert "Indexed prompts" not in page.locator("main").inner_text()
             assert "OCR errors" not in page.locator("main").inner_text()
             click(page,"open")
-            assert_original_page(page)
             page.get_by_role("heading",name=teacher).wait_for()
-            frame,f=keyboard(page)
-            assert page.locator("#dialogue").inner_text()
+            assert s.tutor_session["variant"] is not None
+            assert "Practice variants" not in page.locator("main").inner_text()
+            assert page.locator("#variant").count()==0
+            assert page.locator(".teacher-board .question").inner_text() == s.tutor_session["variant"][1]["variant_question"]
             if i==0:
-                f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["(x+5)(x-2)=0", r"x=-5	ext{ or }x=2"])
-                # Real keyboard button emits the approved working-submit event.
-                restored=f.evaluate("() => window.MethodKeyboard.readWorking()")
-                assert len(restored["learner_lines_latex"])==2, restored
-                fill_via_or_key(page,frame,f)
-                payload=f.evaluate("() => window.MethodKeyboard.readWorking()")
+                page.get_by_text("Can I walk you through a similar question?").wait_for()
+                frame,f=keyboard(page,teaching=True)
+                assert not frame.locator(".act.done").is_visible()
+                click(page,"walk")
+                assert page.locator(".teacher-example").is_visible()
+                expected=s.tutor_session["variant"][1]["demonstration"].splitlines()[0]
+                assert expected in page.locator(".teacher-example").inner_text()
+                click(page,"original")
+                assert_original_page(page)
+                frame,f=keyboard(page)
+                # Inline comment sends the actual selected line and working.
+                f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["(x+5)(x-2)=0"])
+                frame.locator(".mq-host").first.click()
+                page.keyboard.press("#")
+                frame.locator("#sbc").fill("# Why do we set each factor equal to zero?")
+                with page.expect_request(lambda request: request.url.endswith("/v7/classroom")) as sent:
+                    frame.locator("#sendInline").click()
+                posted=sent.value.post_data_json
+                assert "About line 1" in posted["history"][-1]["content"]
+                assert "x+5" in posted["history"][-1]["content"] and "x-2" in posted["history"][-1]["content"]
+                pw.expect(frame.locator("#inlineReply")).to_contain_text("Ms. Thandokazi:")
+                assert call(s,"/v7/summary")[1]["typed_attempts"] == 0
+                # Reproduce the founder's contradictory final answer.
+                f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["x=-5 or x=2","x=-2"])
+                with page.expect_response(lambda response: response.url.endswith("/grade")) as pending:
+                    frame.locator(".act.done").click()
+                assert pending.value.json()["mark"]=={"awarded":0,"total":2}
+                page.locator("#app[aria-busy=false]").wait_for(timeout=30000)
+                assert s.tutor_session["variant"] is not None
+                assert "0 / 2" in page.locator("#native-feedback").inner_text()
+                assert page.locator("#lesson-content").inner_text()
+                assert page.locator("[data-v7='original']").is_visible()
+                frame,item=fill_current_variant(s,page)
                 with page.expect_response(lambda response: response.url.endswith("/grade")) as pending:
                     frame.locator(".act.done").click()
                 result=pending.value.json()
-                page.locator('[data-testid="native-result"]').wait_for(timeout=30000)
-                assert result["mark"]=={"awarded":2,"total":2}, (payload,result["your_working"],result["diagnosis"])
-                assert "Native method mark: 2 / 2" in page.locator('[data-testid="native-result"]').inner_text()
-                assert call(s,"/v7/summary")[1]["typed_attempts"] == 1
+                assert result["mark"]=={"awarded":2,"total":2},result
+                assert result["formative_only"]
+                page.locator("#app[aria-busy=false]").wait_for(timeout=30000)
+                assert s.tutor_session["variant"] is None
+                assert_original_page(page)
+                frame,f=keyboard(page)
+                fill_via_or_key(page,frame,f)
+                with page.expect_response(lambda response: response.url.endswith("/grade")) as pending:
+                    frame.locator(".act.done").click()
+                assert pending.value.json()["mark"]=={"awarded":2,"total":2}
+                page.locator("#app[aria-busy=false]").wait_for()
+                assert "Method marks: 2 / 2" in page.locator('[data-testid="native-result"]').inner_text()
+                assert "Next question" in page.locator("#lesson-actions").inner_text()
+                assert call(s,"/v7/summary")[1]["typed_attempts"] == 2
+            else:
+                assert ("What would you try first?" if i==1 else "What is your first step?") in page.locator("#lesson-content").inner_text()
+                click(page,"original")
+                assert_original_page(page)
+                frame,f=keyboard(page)
             for width in [1440,768,390]:
                 page.set_viewport_size({"width":width,"height":900})
                 page.wait_for_timeout(100)
@@ -142,9 +193,10 @@ def test_timed_exam_uses_real_question_and_delays_feedback(tmp_path, monkeypatch
         initial_working=f.evaluate("() => window.MethodKeyboard.readWorking()")
         assert drill._latex_to_plain(initial_working["learner_lines_latex"][1])=="x=-5 or x=2", initial_working
         frame.locator(".act.done").click()
+        page.locator("#app[aria-busy=false]").wait_for()
+        assert page.locator("#exam-jump").input_value()=="1"
         assert page.locator('[data-testid="native-result"]').count()==0
         assert call(s,"/v7/summary")[1]["typed_attempts"]==0
-        click(page,"exam:next")
         keyboard(page)
         click(page,"exam:prev")
         frame,f=keyboard(page)
@@ -152,8 +204,8 @@ def test_timed_exam_uses_real_question_and_delays_feedback(tmp_path, monkeypatch
         assert [drill._latex_to_plain(line) for line in restored["learner_lines_latex"]]==[drill._latex_to_plain(line) for line in initial_working["learner_lines_latex"]], (initial_working,restored)
         assert page.locator('[data-testid="native-result"]').count()==0
         click(page,"exam:finish")
-        page.get_by_role("heading",name="Session review.").wait_for()
+        page.get_by_role("heading",name="Paper review").wait_for()
         assert page.locator('[data-testid="native-result"]').count()==1
-        assert "Native method mark: 2 / 2" in page.locator('[data-testid="native-result"]').inner_text()
+        assert "Method marks: 2 / 2" in page.locator('[data-testid="native-result"]').inner_text()
         assert call(s,"/v7/summary")[1]["typed_attempts"]==1
         page.close()

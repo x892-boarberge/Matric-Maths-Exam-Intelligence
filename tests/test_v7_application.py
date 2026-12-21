@@ -165,3 +165,67 @@ def test_official_page_route(tmp_path, monkeypatch):
             assert call(s, path)[0] == 400
         # Rendering source pages does not reopen blocked marking.
         assert call(s, "/next_question?question_id=2024_P2_Q1.1")[0] == 409
+
+
+def test_teaching_walkthrough_is_bound_to_authorized_variant(tmp_path, monkeypatch):
+    with running(tmp_path, monkeypatch) as s:
+        qid = "2025_P1_Q1.1.1"
+        _, items = founder_preview.selected_variants(founder_preview.historical_anchor(qid))
+        assert len(items) == 10
+        _, original = call(s, f"/next_question?question_id={qid}")
+        assert call(s, "/v7/lesson", {"session_id":original["session_id"],"purpose":"walkthrough"})[0] == 400
+        v = items[0]
+        _, exercise = call(s, f"/next_question?question_id={qid}&variant_id={v['variant_id']}")
+        payload = {"session_id":exercise["session_id"],"purpose":"walkthrough"}
+        assert call(s, "/v7/lesson", payload, origin=False)[0] == 403
+        code, lesson = call(s, "/v7/lesson", payload)
+        assert code == 200
+        assert lesson["example"] == v["variant_question"]
+        assert lesson["steps"] == v["demonstration"].splitlines()
+        assert lesson["variant_id"] == v["variant_id"]
+        assert "zero" in lesson["principle"].lower()
+        code, remedial = call(s, "/v7/lesson", {**payload,"purpose":"intervention"})
+        assert code == 200 and remedial["variant_id"] != lesson["variant_id"]
+        other = next(item for item in items if item["variant_id"] == remedial["variant_id"])
+        assert remedial["steps"] == other["demonstration"].splitlines()
+        # Displaying worked examples creates no attempt or mastery evidence.
+        summary = call(s, "/v7/summary")[1]
+        assert summary["typed_attempts"] == summary["variant_rehearsals"] == 0
+        assert call(s, "/v7/lesson", {"session_id":"wrong","purpose":"walkthrough"})[0] == 409
+        skip = {"session_id":exercise["session_id"],"purpose":"skip"}
+        assert call(s, "/v7/lesson", skip) == (200, {"skipped":True})
+        assert call(s, "/v7/lesson", skip) == (200, {"skipped":True})
+        assert s.tutor_store.conn.execute("SELECT COUNT(*) FROM learner_events WHERE event_type='FOUNDER_VARIANT_SKIPPED'").fetchone()[0] == 1
+
+
+def test_2025_final_wrong_answer_real_keyboard_transport(tmp_path, monkeypatch):
+    with running(tmp_path, monkeypatch) as s:
+        _, q = call(s, "/next_question?question_id=2025_P1_Q1.1.1")
+        code, wrong = call(s, "/grade", {"session_id":q["session_id"],
+            "learner_lines_latex":[r"x=-5\text{ or }x=2","x=-2"],"attempt_id":"contradiction"})
+        assert code == 200 and wrong["mark"] == {"awarded":0,"total":2}
+        assert wrong["match"] != "MATCH"
+        code, right = call(s, "/grade", {"session_id":q["session_id"],
+            "learner_lines_latex":["x=-5","x=2"],"attempt_id":"corrected"})
+        assert code == 200 and right["mark"] == {"awarded":2,"total":2}
+        assert right["match"] == "MATCH"
+
+
+def test_llm_inline_context_is_the_active_variant_not_the_anchor(monkeypatch):
+    anchor = founder_preview.historical_anchor("2025_P1_Q1.1.1")
+    _, items = founder_preview.selected_variants(anchor)
+    active = items[0]
+    captured = {}
+    monkeypatch.setattr(v7_application.llm_config, "can_send", lambda task: True)
+    monkeypatch.setattr(v7_application.llm_config, "get_model", lambda task: "synthetic-test")
+    monkeypatch.setattr(v7_application.llm_config, "get_url", lambda: "https://example.invalid")
+    monkeypatch.setattr(v7_application.llm_config, "get_key", lambda: "synthetic-test-not-a-real-token")
+    monkeypatch.setattr(v7_application.llm_config, "get_timeout", lambda task: 1)
+    def transport(url,key,payload,timeout,task):
+        captured.update(payload)
+        return {"model":"synthetic-test", "choices":[{"message":{"content":"Look at the zero-product property."}}]}
+    monkeypatch.setattr(llm_transport, "post", transport)
+    reply = v7_application.lesson_reply(anchor,"teach_first",[{"role":"user","content":"# Why? About line 1: x+2=0"}],variant=active)
+    assert reply["source"] == "llm_advisory" and not reply["mathematical_authority"]
+    assert active["variant_question"] in captured["messages"][0]["content"]
+    assert "About line 1" in captured["messages"][-1]["content"]

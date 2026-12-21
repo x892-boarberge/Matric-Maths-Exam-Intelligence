@@ -315,16 +315,89 @@ def _line_matches(line: str, forms: list[str], is_final: bool = False, mode: str
     return False
 
 
+def _numeric_assignments(line: str) -> dict[str, set[Fraction]] | None:
+    """Recognize only explicit, complete scalar assignments, not proof text.
+
+    Used to detect a contradictory final numerical claim without disallowing
+    valid roots written on separate lines or inventing a new marking route.
+    """
+    parts = _SEP.split(_norm(line))
+    claims: dict[str, set[Fraction]] = {}
+    for part in parts:
+        match = re.fullmatch(r"(?:([a-z][a-z_0-9]*)\s*=\s*)?([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:\s*/\s*[+-]?\d+)?)", part.strip())
+        if not match:
+            return None
+        label, number = match.groups()
+        try:
+            claims.setdefault(label or "", set()).add(Fraction(re.sub(r"\s+", "", number)))
+        except (ValueError, ZeroDivisionError):
+            return None
+    return claims or None
+
+
+def _contradictory_final_steps(steps, learner_lines) -> set[int]:
+    """Withhold scalar final-answer criteria contradicted by the last claim.
+
+    Only apply to labels whose *entire* final criterion is a scalar assignment.
+    Do not reinterpret qualitative, proof, interval or point-on-curve rubrics.
+    A wrong extra root cannot inherit marks from earlier correct roots; valid
+    separate roots and later corrections still earn the rubric's marks.
+    """
+    last = next((s for s in reversed(learner_lines) if str(s).strip()), "")
+    claims = _numeric_assignments(last)
+    if not claims:
+        return set()
+    allowed: dict[str, set[Fraction]] = {}
+    by_step = {}
+    for i, step in enumerate(steps):
+        if not step.get("is_final") or step.get("match_mode", "exact") not in {"exact", "keyword"}:
+            continue
+        forms = [_numeric_assignments(form) for form in step.get("forms", [])]
+        if not forms or any(form is None for form in forms):
+            continue
+        labels = set()
+        for form in forms:
+            for label, values in form.items():
+                allowed.setdefault(label, set()).update(values)
+                labels.add(label)
+        by_step[i] = labels
+    # Some variant rubrics explicitly allocate the first root as a nonfinal
+    # criterion. Preserve that alternative legitimate root when both solutions
+    # are stated together. Do not include arbitrary intermediate calculations.
+    for step in steps:
+        if step.get("is_final") or not re.fullmatch(r"(?:first|second|third) root", step.get("desc", "").strip(), re.I):
+            continue
+        forms = [_numeric_assignments(form) for form in step.get("forms", [])]
+        if forms and all(form is not None for form in forms):
+            for form in forms:
+                for label, values in form.items():
+                    if label in allowed:
+                        allowed[label].update(values)
+    # A clearly numerical final criterion can have an unlabelled alternative;
+    # it is safe to compare bare final numbers only when the rubric itself
+    # declares such a form, or all final criteria are scalar with one label.
+    if "" in claims and "" not in allowed and len(allowed) == 1 and len(by_step) == sum(
+            bool(step.get("is_final")) for step in steps):
+        label = next(iter(allowed))
+        claims[label] = claims.pop("")
+    wrong = {label for label, values in claims.items()
+             if label in allowed and not values <= allowed[label]}
+    return {i for i, labels in by_step.items() if labels & wrong}
+
+
 def _grade_group(steps, learner_lines):
     used: set[int] = set()
     results = []
     awarded = 0
-    for step in steps:
+    contradicted = _contradictory_final_steps(steps, learner_lines)
+    for step_number, step in enumerate(steps):
         matched = False
         matched_line = None
         is_final = step.get("is_final", False)
         mode = step.get("match_mode", "exact")
         for i, line in enumerate(learner_lines):
+            if step_number in contradicted:
+                break
             if i in used and not is_final:
                 continue
             if _line_matches(line, step["forms"], is_final=is_final, mode=mode):

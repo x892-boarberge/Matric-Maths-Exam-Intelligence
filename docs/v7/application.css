@@ -28,3 +28,32 @@ header{position:relative}
 .v7source{min-width:0}
 .v7sourcepage{margin:12px 0;background:#fff;border:1px solid #ddd;border-radius:6px;overflow:hidden}
 .v7sourcepage img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+
+/* Two adjacent surfaces: the teacher's board and the learner's exercise book. */
+.classroom-heading,.exam-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+.classroom-heading h2,.exam-heading h2{margin:0}
+.teacher-identity{display:flex;gap:10px;align-items:center}
+.teacher-identity img{width:64px;height:64px;object-fit:cover;object-position:top;border-radius:50%}
+.teacher-identity small{color:#555}
+.v7class-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.v7class-grid>*{min-width:0}
+.v7class-grid .panel{padding:14px}
+.teacher-board h2{margin:0 0 8px;font-size:1.15rem}
+.teacher-board .question{font-size:clamp(19px,2.2vw,24px);line-height:1.5;margin:8px 0 16px}
+.v7paper-pages{max-height:490px;overflow:auto;overscroll-behavior:contain;border-radius:6px}
+.v7paper-pages .v7sourcepage{margin:0 0 8px}
+.v7paper-pages img{width:100%;height:auto}
+.teacher-example{padding:10px 12px;background:#f9fafb;border-left:3px solid #555;white-space:pre-wrap}
+.teacher-example ol{padding-left:20px;margin:8px 0}
+.teacher-example li{line-height:1.65;border-bottom:1px solid #dde2e6;padding:4px 0}
+.teacher-math{font:500 18px/1.5 Georgia,serif;margin:4px 0}
+.notebook iframe#methodkeyboard{min-height:260px;margin:0;border:0;border-radius:0;display:block}
+.notebook{position:sticky;top:10px;min-width:0}
+.notebook #native-feedback:empty{display:none}
+.learner-feedback{padding:10px 12px;margin:0 0 10px;white-space:normal}
+.learner-feedback p{margin:5px 0}
+.presentation-tips ul{padding-left:18px;margin:5px 0}
+.learning-transition{font-weight:600;margin:0 0 8px}
+.notebook #drawingtools{margin:6px 0 0}
+.exam-heading label{max-width:200px;margin:0}
+@media(max-width:850px){.v7class-grid{grid-template-columns:minmax(0,1fr);gap:10px}.notebook{position:static}.v7paper-pages{max-height:270px}.classroom-heading{align-items:center}.teacher-identity img{width:48px;height:48px}.teacher-identity h2{font-size:1.05rem}.classroom-heading button{font-size:13px;padding:7px}.v7class-grid .panel{padding:10px}}

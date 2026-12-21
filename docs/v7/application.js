@@ -6,7 +6,7 @@
   const topics = {ALG:'Algebra',SEQ:'Sequences & Series',FUNC:'Functions',FIN:'Finance',CALC:'Calculus',PROB:'Probability',STAT:'Statistics',AGEO:'Analytical Geometry',EUCL:'Euclidean Geometry',TRIG:'Trigonometry'};
   const modes = ['teach_first','explore_first','interactive_hybrid'];
   const paperLabel = p => p.replace('_P',' · Paper ');
-  const summaries = {teach_first:'Learn the mathematical principle, then try it independently.',explore_first:'Attempt the question first. Your working determines the intervention.',interactive_hybrid:'Discuss your reasoning with your tutor, then apply it independently.'};
+  const summaries = {teach_first:'Can I walk you through a similar question?',explore_first:'What would you try first?',interactive_hybrid:'Let’s work through a similar question together. What is your first step?'};
   const B = (label, action, primary=false) => '<button type="button" '+(primary?'class="primary" ':'')+'data-v7="'+E(action)+'">'+E(label)+'</button>';
   const link = (label, href) => '<a class="v7link" href="'+E(href)+'" target="_blank" rel="noopener">'+E(label)+'</a>';
   const card = (title, desc, action) => '<button type="button" class="tile" data-v7="'+E(action)+'"><strong>'+E(title)+'</strong><span>'+E(desc)+'</span>Enter →</button>';
@@ -17,7 +17,7 @@
   const unavailable = 'This question is temporarily unavailable for assessment. Choose another question.';
   function officialPages(q) {
     const p=q.question_id.split('_Q')[0];
-    return '<div class="v7source">'+q.source_pages.map(n=>'<figure class="v7sourcepage"><img src="/v7/question-page?paper='+encodeURIComponent(p)+'&amp;page='+n+'" alt="Original '+E(paperLabel(p))+' question paper — page '+n+'. If unavailable, open the PDF." decoding="async" loading="lazy"></figure>').join('')+'<p>'+pdf(p)+'</p></div>';
+    return '<div class="v7source"><div class="v7paper-pages" tabindex="0" aria-label="Original question paper pages">'+q.source_pages.map(n=>'<figure class="v7sourcepage"><img src="/v7/question-page?paper='+encodeURIComponent(p)+'&amp;page='+n+'" alt="Original '+E(paperLabel(p))+' question paper — page '+n+'. If unavailable, open the PDF." decoding="async" loading="lazy"></figure>').join('')+'</div><p>'+pdf(p)+'</p></div>';
   }
   function questionPreview(q) {
     if(!q)return '<p>No question available.</p>';
@@ -30,7 +30,7 @@
   }
   const err = e => E(e.message || 'Request failed');
   let screen='home', selectedClass=0, papers=[], paper='2025_P1', rows=[], selection='', selectedTopic='', current=null, history=[], variants=[], working=null, assessment=null, busy=false, exam=null, researchTab='Overview', drawState=null, draftKind='application';
-  let viewEpoch=0, lastError='', gradeIds=new Map();
+  let viewEpoch=0, lastError='', gradeIds=new Map(), usedVariants=new Set(), lessonPhase='original', lessonPlan=null, preceding=null, precedingMessage='', keyboardObserver=null;
   const initial = {learner_lines_latex:[],sbc_message:'',tab_used:'Basic'};
   const api = async(path, body) => {
     const res=await fetch(path, body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -46,29 +46,42 @@
     target.textContent=lastError;
   }
   function capture() {
-    const k=el('methodkeyboard')?.contentWindow?.MethodKeyboard;
+    const frame=el('methodkeyboard');
+    const k=frame?.dataset.ready==='true'?frame.contentWindow.MethodKeyboard:null;
     if(k) working=k.readWorking();
     if(exam?.active && working) exam.answers[exam.index]=structuredClone(working);
     return working || structuredClone(initial);
   }
   function mountKeyboard(value, examMode=false) {
     const frame=el('methodkeyboard');
+    if(!frame)return;
     const epoch=viewEpoch;
     frame.addEventListener('load',()=>{
       if(epoch!==viewEpoch) return;
       const k=frame.contentWindow.MethodKeyboard;
-      if(!k){showError(new Error('Approved keyboard did not load'));return;}
+      if(!k){showError(new Error('The mathematics keyboard could not load. Please reopen the question.'));return;}
       k.setQuestion(current.variant_id?current.prompt:questionLabel(current.problem_id));
+      k.setMode(examMode);
       if(value) k.restoreWorking(value.learner_lines_latex,value.sbc_message);
+      const teaching=lessonPhase==='offer'||lessonPhase==='walkthrough';
+      frame.contentDocument.body.classList.toggle('v7-teach',!examMode&&teaching);
       frame.contentWindow.addEventListener('methodmarker:working-submit',e=>{
-        if(epoch!==viewEpoch) return;
+        if(epoch!==viewEpoch)return;
         working=e.detail;
-        if(examMode){capture();k.setStatus('Answer saved in this timed session. Marking follows submission.');}
-        else run(()=>markWorking());
+        if(examMode)run(advanceExam);
+        else if(!teaching)run(markWorking);
       });
-      const fit=()=>{if(epoch===viewEpoch) {const d=frame.contentDocument;frame.style.height=Math.max(560, Math.ceil(d.querySelector('.app').getBoundingClientRect().bottom)+32)+'px';}};
-      // Only observe content, not the iframe viewport, to avoid resize loops.
-      const ro=new ResizeObserver(fit);ro.observe(frame.contentDocument.querySelector('.app'));
+      frame.contentWindow.addEventListener('methodmarker:comment',e=>{
+        if(epoch!==viewEpoch||examMode)return;
+        run(()=>askInline(e.detail));
+      });
+      const fit=()=>{if(epoch===viewEpoch) {
+        const d=frame.contentDocument;
+        frame.style.height=Math.max(260, Math.ceil(d.querySelector('.app').getBoundingClientRect().bottom)+4)+'px';
+      }};
+      if(keyboardObserver)keyboardObserver.disconnect();
+      keyboardObserver=new ResizeObserver(fit);
+      keyboardObserver.observe(frame.contentDocument.querySelector('.app'));
       window.addEventListener('resize',fit,{once:true});fit();frame.dataset.ready='true';frame.style.visibility='visible';frame.setAttribute('aria-busy','false');
     },{once:true});
   }
@@ -76,7 +89,7 @@
     nav.innerHTML=exam?.active?'<span class="timer" id="navclock"></span>':[['Reception','reception'],['Classrooms','classrooms'],['Exam Room','exam'],['Reports & Research','reports'],['Salvatore Academies','salvatore']].map(([n,p])=>B(n,'go:'+p)).join('');
     document.querySelector('footer').textContent='MethodMarker V7 · Founder workspace · Grade 12 Mathematics · BE DISTINCT.';
   }
-  function paint(html){viewEpoch++;baseNav();app.innerHTML='<div id="v7error" role="alert"></div>'+html;document.title='MethodMarker V7 — '+screen.replaceAll('_',' ');}
+  function paint(html){viewEpoch++;if(keyboardObserver){keyboardObserver.disconnect();keyboardObserver=null;}baseNav();app.innerHTML='<div id="v7error" role="alert"></div>'+html;document.title='MethodMarker V7 — '+screen.replaceAll('_',' ');}
   async function go(s) {
     if(exam?.active && s!=='active_exam') throw new Error('Submit your timed session before leaving.');
     capture();screen=s;lastError='';await render();window.scrollTo(0,0);
@@ -87,34 +100,122 @@
     const actual=rows.filter(q=>!selectedTopic||q.topic===selectedTopic);
     if(!actual.some(q=>q.question_id===selection))selection=actual.find(q=>q.assessable)?.question_id||actual[0]?.question_id||'';
     const q=actual.find(x=>x.question_id===selection);
-    return '<div class="v7filters"><label>Examination paper<select id="v7paper">'+papers.map(p=>'<option value="'+E(p)+'" '+(p===paper?'selected':'')+'>'+E(paperLabel(p))+'</option>').join('')+'</select></label><label>Topic<select id="v7topic"><option value="">All topics</option>'+Object.entries(topics).filter(([t])=>rows.some(q=>q.topic===t)).map(([t,n])=>'<option value="'+t+'" '+(t===selectedTopic?'selected':'')+'>'+E(n)+'</option>').join('')+'</select></label><label>Question<select id="v7question">'+actual.map(x=>'<option value="'+E(x.question_id)+'" '+(x.question_id===selection?'selected':'')+'>'+E(x.question_id.split('_Q')[1]+' · '+(topics[x.topic]||x.topic)+(x.assessable?'':' · unavailable'))+'</option>').join('')+'</select></label></div><div id="selectedprompt">'+questionPreview(q)+'</div>'+(examMode?'<label>Duration (minutes)<input id="duration" type="number" min="1" max="180" value="5"></label><div class="actions">'+B('Start timed question','start:question',true)+B('Start paper practice','start:paper')+'</div>':B('Open question','open',true));
+    return '<div class="v7filters"><label>Examination paper<select id="v7paper">'+papers.map(p=>'<option value="'+E(p)+'" '+(p===paper?'selected':'')+'>'+E(paperLabel(p))+'</option>').join('')+'</select></label><label>Topic<select id="v7topic"><option value="">All topics</option>'+Object.entries(topics).filter(([t])=>rows.some(q=>q.topic===t)).map(([t,n])=>'<option value="'+t+'" '+(t===selectedTopic?'selected':'')+'>'+E(n)+'</option>').join('')+'</select></label><label>Question<select id="v7question">'+actual.map(x=>'<option value="'+E(x.question_id)+'" '+(x.question_id===selection?'selected':'')+'>'+E(x.question_id.split('_Q')[1]+' · '+(topics[x.topic]||x.topic)+(x.assessable?'':' · unavailable'))+'</option>').join('')+'</select></label></div><div id="selectedprompt">'+questionPreview(q)+'</div>'+(examMode?'<label>Duration (minutes)<input id="duration" type="number" min="1" max="180" value="180"></label><div class="actions">'+B('Start timed question','start:question',true)+B('Start paper practice','start:paper')+'</div>':B('Open question','open',true));
   }
   function frameHtml(){return '<iframe id="methodkeyboard" title="Approved MethodKeyboard" aria-busy="true" style="visibility:hidden" src="/v7_keyboard.html"></iframe>';}
   function feedback(r){
     if(!r)return '';
-    const mark=r.method_assessed && r.mark?'<h3>Native method mark: '+E(r.mark.awarded)+' / '+E(r.mark.total)+'</h3>':'<h3>Method marks not assessable</h3>';
-    return '<div class="feedback" data-testid="native-result">'+mark+'<p>'+E(r.diagnosis||r.match||'Assessment recorded')+'</p>'+(r.formative_only?'<p>Formative variant rehearsal only.</p>':'')+(r.misconception_id?'<p><strong>Detected misconception:</strong> '+E(r.misconception_id)+'</p>':'')+(r.teaching_concept?'<p>'+E(r.teaching_concept)+'</p>':'')+(r.intervention?'<p><strong>Intervention:</strong> '+E(r.intervention.intervention_pattern || r.intervention.intervention_id || '')+'</p>':'')+(r.memo_steps?.length?'<details><summary>Memo step evidence</summary><ul>'+r.memo_steps.map(s=>'<li>'+E((s.desc||'Step '+s.index)+' — '+s.status+' ('+s.marks+' marks)')+'</li>').join('')+'</ul></details>':'')+(r.presentation?'<details><summary>Presentation evidence (separate from marks)</summary><pre>'+E(JSON.stringify(r.presentation,null,2))+'</pre></details>':'')+'</div>';
+    const score=r.method_assessed&&r.mark?'Method marks: '+r.mark.awarded+' / '+r.mark.total:'Method marks unavailable';
+    const tips=[...new Set(r.presentation?.feedback||[])];
+    const firstMiss=r.memo_steps?.find(s=>s.status==='NOT_MATCHED'||s.status==='UNCERTAIN');
+    const missed=firstMiss?.desc;
+    const diagnosis=r.diagnosis||'Your working has been reviewed.';
+    return '<div class="feedback learner-feedback" data-testid="native-result"><strong>'+E(score)+'</strong><p>'+E(diagnosis)+'</p>'+
+      (r.teaching_concept?'<p>'+E(r.teaching_concept)+'</p>':'')+
+      (!r.teaching_concept&&r.misconception_info?.intervention?'<p>'+E(r.misconception_info.intervention)+'</p>':'')+
+      (missed&&r.match!=='MATCH'?'<p>Review: '+E(missed)+'.</p>':'')+
+      (tips.length?'<div class="presentation-tips"><strong>Presentation</strong><ul>'+tips.map(t=>'<li>'+E(t)+'</li>').join('')+'</ul></div>':'')+'</div>';
   }
-  async function openQuestion(qid, variantId=''){
+  function nextVariant(){
+    const eligible=variants.filter(v=>!usedVariants.has(v.variant_id));
+    return eligible.length?eligible[Math.floor(Math.random()*eligible.length)]:null;
+  }
+  async function activate(qid, variantId='', phase='original', prior=null, message=''){
     const q=rows.find(q=>q.question_id===qid);
     if(!q?.assessable)throw new Error(unavailable);
-    current=await api('/next_question?question_id='+encodeURIComponent(qid)+(variantId?'&variant_id='+encodeURIComponent(variantId):''));
-    variants=await api('/founder/variants?question_id='+encodeURIComponent(qid));
-    gradeIds.clear();history=[];working=structuredClone(initial);assessment=null;drawState=null;
-    screen='lesson';renderLesson();
-    if(selectedClass!==1)await ask(selectedClass===0?'Teach the underlying principle before I attempt this question.':'Introduce a short guided discussion without revealing the answer.');
+    const result=await api('/next_question?question_id='+encodeURIComponent(qid)+(variantId?'&variant_id='+encodeURIComponent(variantId):''));
+    current=result;
+    if(variantId)usedVariants.add(variantId);
+    lessonPhase=phase;lessonPlan=null;preceding=prior;precedingMessage=message;
+    history=[];working=structuredClone(initial);assessment=null;drawState=null;screen='lesson';
+    renderLesson();
+    if(phase==='intervention'){
+      try{
+        lessonPlan=await api('/v7/lesson',{session_id:current.session_id,purpose:'intervention'});
+        if(lessonPlan?.variant_id)usedVariants.add(lessonPlan.variant_id);
+        el('lesson-content').innerHTML=lessonContent();
+      }catch(e){ /* Independent practice remains available if a lesson is missing. */ }
+    }
+    window.scrollTo(0,0);
   }
+  async function openQuestion(qid){
+    const q=rows.find(q=>q.question_id===qid);
+    if(!q?.assessable)throw new Error(unavailable);
+    selection=qid;variants=await api('/founder/variants?question_id='+encodeURIComponent(qid));
+    gradeIds.clear();usedVariants.clear();
+    const v=nextVariant();
+    if(v)await activate(qid,v.variant_id,selectedClass===0?'offer':'practice');
+    else await activate(qid);
+  }
+  async function practiceAgain(prior=null,message='',intervention=false){
+    const v=nextVariant();
+    if(!v){
+      if(current.variant_id)await activate(selection,'','original',prior,message||'Let’s return to the examination question.');
+      else {
+        preceding=prior;precedingMessage=message||'Let’s try this examination question again.';
+        assessment=null;el('native-feedback').innerHTML=feedback(preceding);el('lesson-content').innerHTML=lessonContent();updateLessonActions();
+      }
+      return;
+    }
+    await activate(selection,v.variant_id,intervention?'intervention':'practice',prior,message);
+  }
+  async function returnOriginal(prior=null,message='',skipped=false){
+    if(skipped&&current.variant_id){
+      try{await api('/v7/lesson',{session_id:current.session_id,purpose:'skip'});}
+      catch(e){/* A telemetry problem must not trap a learner in practice. */}
+    }
+    await activate(selection,'','original',prior,message);
+  }
+  async function startWalkthrough(){
+    if(lessonPhase!=='offer')return;
+    capture();
+    lessonPlan=await api('/v7/lesson',{session_id:current.session_id,purpose:'walkthrough'});
+    lessonPhase='walkthrough';renderLesson();
+  }
+  function workedExample(plan){
+    if(!plan?.steps?.length)return '';
+    return '<div class="teacher-example">'+(plan.example===current?.prompt?'':'<p class="teacher-math">'+E(plan.example||'')+'</p>')+'<ol>'+plan.steps.map(line=>'<li>'+E(line)+'</li>').join('')+'</ol></div>';
+  }
+  function lessonContent(){
+    if(lessonPhase==='offer')return '<p>'+E(summaries.teach_first)+'</p>';
+    if(lessonPhase==='walkthrough')return '<p>'+E(lessonPlan?.principle||'Let’s look at this method together.')+'</p>'+workedExample(lessonPlan);
+    if(lessonPhase==='intervention')return '<p>'+E(lessonPlan?.principle||'Let’s try a similar question and work on the step that needs attention.')+'</p>'+(lessonPlan?.steps?.length?'<details><summary>See a similar worked example</summary>'+workedExample(lessonPlan)+'</details>':'');
+    if(lessonPhase==='practice')return '<p>'+E(selectedClass===0?'Try this one yourself.':summaries[modes[selectedClass]])+'</p>';
+    return '<p>'+E(selectedClass===0?'Your turn. Try the examination question.':selectedClass===1?'Show me how you would approach this question.':'Let’s apply what we have discussed.')+'</p>';
+  }
+  function lessonActions(){
+    if(lessonPhase==='offer')return B('Walk me through it','walk',true)+B('Skip teaching','original');
+    if(lessonPhase==='walkthrough')return B('Try the exam question','original',true)+(nextVariant()?B('Try a similar question','practice'):'');
+    if(current.variant_id)return B('Skip to exam question','original')+(assessment&&assessment.match!=='MATCH'&&nextVariant()?B('Try another question','practice'):'');
+    if(assessment?.match==='MATCH')return B('Next question','lesson:next',true)+(nextVariant()?B('Another question like this','practice'):'');
+    return (assessment&&nextVariant()?B('Try a similar question','practice'):'')+B('Skip question','lesson:next');
+  }
+  function updateLessonActions(){if(el('lesson-actions'))el('lesson-actions').innerHTML=lessonActions();}
   function renderLesson(){
-    const t=faculty[selectedClass];const mode=modes[selectedClass];
-    paint('<div class="workspace v7workspace"><aside class="panel"><img class="portrait" src="'+t.img+'" alt="'+E(t.name)+'"><h2>'+E(t.name)+'</h2><p>'+E(t.method)+'</p><p>'+E(summaries[mode])+'</p>'+B('Change question','go:topics')+'<hr><h3>Practice variants</h3>'+(variants.length?'<label>Authorised practice variant<select id="variant"><option value="">Original historical question</option>'+variants.map((v,i)=>'<option value="'+E(v.variant_id)+'" '+(v.variant_id===current.variant_id?'selected':'')+'>Variant '+(i+1)+'</option>').join('')+'</select></label>'+B('Open selected practice','variant'): '<p>No authorised variants available for this question.</p>')+'</aside><section class="panel v7work"><small>'+E(current.problem_id)+(current.variant_id?' · formative variant':' · historical question')+'</small><h2>Work through the question.</h2>'+questionContent(current)+'<div id="dialogue" aria-live="polite">'+(selectedClass===1?'<p class="feedback">What would you try first? Submit your working for diagnosis; we will intervene on evidence.</p>':'')+'</div>'+frameHtml()+'<div class="actions">'+B('Submit working','submit',true)+B('Ask for guidance','ask')+'</div><label>Your question to the teacher<input id="asktext" maxlength="2000" placeholder="Explain what you are unsure about"></label><div id="native-feedback" aria-live="polite">'+feedback(assessment)+'</div>'+drawingTools()+'</section></div>');
-    mountKeyboard(working);mountDrawing();paintHistory();
+    const t=faculty[selectedClass];
+    const title=current.variant_id?'A similar question':questionLabel(current.problem_id);
+    const currentFeedback=assessment||preceding;
+    paint('<div class="classroom-heading"><div class="teacher-identity"><img src="'+t.img+'" alt=""><div><h2>'+E(t.name)+'</h2><small>'+E(t.method)+'</small></div></div>'+B('Change question','go:topics')+'</div><div class="v7class-grid"><section class="panel teacher-board"><h2>'+E(title)+'</h2>'+questionContent(current)+'<div id="dialogue" aria-live="polite"><div id="lesson-content">'+lessonContent()+'</div></div><div id="lesson-actions" class="actions">'+lessonActions()+'</div></section><section class="panel notebook"><div id="native-feedback" aria-live="polite">'+(precedingMessage?'<p class="learning-transition">'+E(precedingMessage)+'</p>':'')+feedback(currentFeedback)+'</div>'+frameHtml()+drawingTools()+'</section></div>');
+    mountKeyboard(working);mountDrawing();
   }
-  function paintHistory(){const d=el('dialogue');if(d && history.length)d.innerHTML=history.map(h=>'<p class="feedback"><strong>'+E(h.role==='user'?'You':faculty[selectedClass].name)+'</strong><br>'+E(h.content)+'</p>').join('');}
-  async function ask(message){
-    if(!current)throw new Error('Choose a question first');
-    const proposed=[...history.slice(-16),{role:'user',content:message}];
-    const reply=await api('/v7/classroom',{session_id:current.session_id,mode:modes[selectedClass],history:proposed});
-    history=[...proposed,{role:'assistant',content:reply.text}];paintHistory();
+  async function askInline(detail){
+    if(!current||!detail?.message?.trim())return;
+    const consent=detail.message.replace(/^#\s*/,'').trim().toLowerCase().replace(/[.!]+$/,'');
+    if(lessonPhase==='offer'&&/^(yes|yes ma[’']?am|ok|okay|okay ma[’']?am|sure|please do|yes please)$/.test(consent))return startWalkthrough();
+    if(current.variant_id&&/^(skip|skip it|skip teaching|skip to exam question)$/.test(consent))return returnOriginal(null,'',true);
+    const k=el('methodkeyboard')?.contentWindow?.MethodKeyboard;
+    if(!k)return;
+    k.setBusy(true);k.showAdvice('Thinking…');
+    try{
+      const msg=detail.message.replace(/^#\s*/,'')+'\nAbout line '+detail.active_line+
+        (detail.active_latex?': '+detail.active_latex:'')+
+        (detail.working?.length?'\nMy working: '+detail.working.join(' ; '):'');
+      const proposed=[...history.slice(-16),{role:'user',content:msg.slice(0,2000)}];
+      const reply=await api('/v7/classroom',{session_id:current.session_id,mode:modes[selectedClass],history:proposed});
+      history=[...proposed,{role:'assistant',content:reply.text}];
+      k.showAdvice(faculty[selectedClass].name+': '+reply.text);
+    }catch(e){k.showAdvice('Your teacher could not reply just now. Please try again.');}
+    finally{k.setBusy(false);}
   }
   async function mark(q,w){
     if(!w.learner_lines_latex.length)return null;
@@ -123,12 +224,35 @@
     return api('/grade',{...w,session_id:q.session_id,attempt_id:gradeIds.get(key)});
   }
   async function markWorking(){
-    if(el('methodkeyboard')?.dataset.ready!=='true')throw new Error('Wait for the keyboard to finish loading.');
-    const w=capture();if(!w.learner_lines_latex.length)throw new Error('Enter your mathematical working first.');
-    assessment=await mark(current,w);
+    const frame=el('methodkeyboard');
+    if(frame?.dataset.ready!=='true')throw new Error('Wait for the keyboard to finish loading.');
+    const w=capture();
+    const k=frame.contentWindow.MethodKeyboard;
+    if(!w.learner_lines_latex.length){k.setStatus('Enter your mathematical working first.');return;}
+    try{assessment=await mark(current,w);}catch(e){k.setStatus('Could not mark your working. Try again.');throw e;}
     el('native-feedback').innerHTML=feedback(assessment);
-    el('methodkeyboard').contentWindow.MethodKeyboard.setStatus('Your working has been marked. Read the feedback below.');
-    el('native-feedback').scrollIntoView({block:'nearest'});
+    k.setStatus('Working marked.');
+    updateLessonActions();
+    if(current.variant_id&&assessment.match==='MATCH'){
+      await returnOriginal(assessment,'Well done. Now try the original examination question.');
+    }else if(!current.variant_id&&assessment.match!=='MATCH'&&nextVariant()){
+      await practiceAgain(assessment,'Let’s work on the method with a similar question.',true);
+    }else if(current.variant_id&&assessment.match!=='MATCH'){
+      // Keep the actual variant and feedback visible; never replace its
+      // mathematical marking with an LLM response.
+      if(!lessonPlan&&nextVariant()){
+        lessonPlan=await api('/v7/lesson',{session_id:current.session_id,purpose:'intervention'});
+        if(lessonPlan?.variant_id)usedVariants.add(lessonPlan.variant_id);
+        lessonPhase='intervention';el('lesson-content').innerHTML=lessonContent();
+        updateLessonActions();
+      }
+    }
+  }
+  async function nextLessonQuestion(){
+    const eligible=rows.filter(q=>q.assessable&&(!selectedTopic||q.topic===selectedTopic));
+    const i=eligible.findIndex(q=>q.question_id===selection);
+    if(i>=0&&i+1<eligible.length)await openQuestion(eligible[i+1].question_id);
+    else await go('topics');
   }
   async function startExam(scope){
     const duration=Number(el('duration').value);
@@ -142,8 +266,14 @@
     const q=exam.questions[exam.index];
     current=await api('/next_question?question_id='+encodeURIComponent(q.question_id));
     working=exam.answers[exam.index]||structuredClone(initial);drawState=null;
-    paint('<section class="panel"><small>EXAM ROOM · '+E(paperLabel(exam.paper))+'</small><h2>Question '+E(q.question_id.split('_Q')[1])+'</h2><p>Item '+(exam.index+1)+' of '+exam.questions.length+' · Work independently; feedback follows submission.</p>'+questionContent(current)+frameHtml()+'<div class="actions">'+(exam.index?B('Previous','exam:prev'):'')+(exam.index+1<exam.questions.length?B('Next','exam:next'):'')+B('Submit session','exam:finish',true)+'</div></section>');
+    paint('<section class="panel"><div class="exam-heading"><div><small>'+E(paperLabel(exam.paper))+'</small><h2>'+E(questionLabel(q.question_id))+'</h2></div><label>Go to question<select id="exam-jump">'+exam.questions.map((it,i)=>'<option value="'+i+'" '+(i===exam.index?'selected':'')+'>'+E(questionLabel(it.question_id))+(exam.answers[i]?.learner_lines_latex.length?' ✓':'')+'</option>').join('')+'</select></label></div><p>Question '+(exam.index+1)+' of '+exam.questions.length+' · Marks appear when you submit the paper.</p><div class="v7class-grid"><div class="teacher-board">'+questionContent(current)+'</div><div class="notebook">'+frameHtml()+'</div></div><div class="actions">'+(exam.index?B('Previous','exam:prev'):'')+(exam.index+1<exam.questions.length?B('Next question','exam:next',true)+B('Skip','exam:next'):'')+B('Submit paper','exam:finish',exam.index+1===exam.questions.length)+'</div></section>');
     mountKeyboard(working,true);tick();
+  }
+  async function advanceExam(){
+    if(el('methodkeyboard')?.dataset.ready!=='true')return;
+    capture();
+    if(exam.index+1<exam.questions.length){exam.index++;await showExamItem();}
+    else el('methodkeyboard').contentWindow.MethodKeyboard.setStatus('Answer saved. Submit the paper when you are ready.');
   }
   async function finishExam(){
     capture();exam.active=false;screen='review';loading('Marking your submitted working…');
@@ -152,13 +282,14 @@
       const q=exam.questions[i], w=exam.answers[i];
       if(!w?.learner_lines_latex.length){exam.results[i]={question:q,result:null};continue;}
       try{const session=await api('/next_question?question_id='+encodeURIComponent(q.question_id));exam.results[i]={question:q,result:await mark(session,w)};}
-      catch(e){exam.results[i]={question:q,error:e.message};}
+      catch(e){exam.results[i]={question:q,error:'This answer could not be marked. Please try again in the classroom.'};}
     }
     renderReview();
   }
   function renderReview(){
     const r=exam.results;
-    paint('<h1>Session review.</h1><p>'+E(paperLabel(exam.paper))+' · Indexed rehearsal, not a certified complete paper total.</p>'+r.map(x=>'<section class="panel"><h2>'+E(x.question.question_id)+'</h2>'+(x.error?'<p role="alert">'+E(x.error)+'</p>':x.result?feedback(x.result):'<p>Not attempted.</p>')+'</section>').join('')+B('Reports & Research','go:reports',true));
+    const completed=r.filter(x=>x.result).length;
+    paint('<h1>Paper review</h1><p>'+E(paperLabel(exam.paper))+' · '+completed+' of '+exam.questions.length+' questions marked. This is a review of the selected questions, not an official paper total.</p>'+r.map(x=>'<section class="panel"><h2>'+E(questionLabel(x.question.question_id))+'</h2>'+(x.error?'<p role="alert">'+E(x.error)+'</p>':x.result?feedback(x.result)+B(x.result.match==='MATCH'?'Another question like this':'Work on this question','review:practice:'+x.question.question_id):'<p>Not attempted.</p>')+'</section>').join('')+B('Reports & Research','go:reports',true));
   }
   function tick(){
     if(!exam?.active)return;
@@ -221,7 +352,7 @@
     if(screen==='home'){paint('<img class="hero" src="'+images.hero+'" alt="MethodMarker. BE DISTINCT."><div class="actions">'+B('Enter MethodMarker','go:reception',true)+B('Meet the faculty','go:classrooms')+'</div><p class="muted">Grade 12 Mathematics · South Africa</p>');}
     else if(screen==='reception'){paint('<div class="intro"><img src="'+supervisor+'" alt="Headmaster avatar"><div><small>HEADMASTER’S RECEPTION</small><h1>Welcome to MethodMarker.</h1><p>Choose where you would like to work today.</p></div></div><div class="grid">'+card('Classrooms','Learn with your chosen tutor.','go:classrooms')+card('Exam Room','Timed practice and original examination papers.','go:exam')+card('Reports & Research','Review your learning evidence.','go:reports')+card('Salvatore Academies','Tutor services and subscriptions.','go:salvatore')+'</div>');}
     else if(screen==='classrooms'){paint('<small>CLASSROOMS</small><h1>Choose your class.</h1>'+staff('AI HEADMASTER · ACADEMIC SUPERVISOR','Choose the teaching approach that suits you.')+'<div class="grid">'+faculty.map((t,i)=>'<button type="button" class="tile" data-v7="class:'+i+'"><img class="portrait" src="'+t.img+'" alt="'+E(t.name)+'"><small>CLASS '+t.letter+'</small><strong>'+E(t.name)+'</strong><span>'+E(t.method)+'</span>Enter class →</button>').join('')+'</div>');}
-    else if(screen==='topics'||screen==='exam'){loading('Loading the historical examination catalogue…');await getRows();const t=faculty[selectedClass];paint('<small>'+E(screen==='exam'?'EXAM ROOM':'CLASS '+t.letter)+'</small><h1>'+E(screen==='exam'?'Work under exam conditions.':'Choose a topic.')+'</h1>'+staff(screen==='exam'?'AI INVIGILATOR':'ACADEMIC SUPERVISOR',screen==='exam'?'No teaching hints or marks during a timed session.':t.name+' · '+t.method)+'<section class="panel">'+picker(screen==='exam')+'</section>');}
+    else if(screen==='topics'||screen==='exam'){loading('Loading the historical examination catalogue…');await getRows();const t=faculty[selectedClass];paint('<small>'+E(screen==='exam'?'EXAM ROOM':'CLASS '+t.letter)+'</small><h1>'+E(screen==='exam'?'Work under exam conditions.':'Choose a topic.')+'</h1>'+staff(screen==='exam'?'AI INVIGILATOR':'ACADEMIC SUPERVISOR',screen==='exam'?'Work independently.':t.name+' · '+t.method)+'<section class="panel">'+picker(screen==='exam')+'</section>');}
     else if(screen==='lesson'){renderLesson();}
     else if(screen==='reports'){await renderReports();}
     else if(screen==='research'){await renderResearch();}
@@ -244,11 +375,21 @@
     if(a.startsWith('operation:')){draftKind=a.slice(10);return go('operation');}
     if(a.startsWith('transition:')){const [,id,status]=a.split(':');await api('/v7/transition',{id,status});return render();}
     if(a==='open')return openQuestion(selection);
-    if(a==='variant')return openQuestion(current.problem_id,el('variant').value);
-    if(a==='submit')return markWorking();
-    if(a==='ask'){const input=el('asktext');const w=capture();const msg=input.value.trim()||w.sbc_message||'Give me a hint about the principle without disclosing the answer.';input.value='';return ask((msg+(w.learner_lines_latex.length?'\nMy working so far: '+w.learner_lines_latex.join(' ; '):'')).slice(0,2000));}
+    if(a==='walk')return startWalkthrough();
+    if(a==='original')return returnOriginal(null,'',lessonPhase!=='walkthrough');
+    if(a==='practice')return practiceAgain(assessment);
+    if(a==='lesson:next')return nextLessonQuestion();
+    if(a.startsWith('review:practice:')){
+      const qid=a.slice('review:practice:'.length), result=exam.results.find(x=>x.question.question_id===qid)?.result;
+      paper=exam.paper;await getRows();selection=qid;
+      variants=await api('/founder/variants?question_id='+encodeURIComponent(qid));gradeIds.clear();usedVariants.clear();
+      const v=nextVariant();
+      if(v)await activate(qid,v.variant_id,result?.match==='MATCH'?'practice':'intervention',result,'Let’s practise this skill.');
+      else await activate(qid,'','original',result,'Let’s review this question.');
+      return;
+    }
     if(a.startsWith('start:'))return startExam(a.slice(6));
-    if(a.startsWith('exam:')){capture();if(a==='exam:finish')return finishExam();exam.index+=a==='exam:next'?1:-1;return showExamItem();}
+    if(a.startsWith('exam:')){if(el('methodkeyboard')?.dataset.ready!=='true')throw new Error('Wait for the keyboard to finish loading.');if(a==='exam:finish')return finishExam();capture();exam.index+=a==='exam:next'?1:-1;return showExamItem();}
     if(a.startsWith('draw:')){
       if(a==='draw:clear')drawState.strokes=[];else if(a==='draw:undo')drawState.strokes.pop();else{await api('/v7/records',{kind:'board',fields:{question_id:current.problem_id,drawing_type:drawState.kind,drawing:JSON.stringify(drawState.strokes)}});el('drawstatus').textContent='Drawing evidence saved.';}drawState.paint();
     }
@@ -258,6 +399,7 @@
     if(e.target.id==='v7paper'){paper=e.target.value;selectedTopic='';selection='';run(render);}
     else if(e.target.id==='v7topic'){selectedTopic=e.target.value;run(render);}
     else if(e.target.id==='v7question'){selection=e.target.value;const q=rows.find(x=>x.question_id===selection);el('selectedprompt').innerHTML=questionPreview(q);}
+    else if(e.target.id==='exam-jump'){const target=Number(e.target.value);run(async()=>{if(el('methodkeyboard')?.dataset.ready!=='true')return;capture();exam.index=target;await showExamItem();});}
     else if(e.target.id==='drawingtype'){drawState.kind=e.target.value;drawState.paint();}
   },true);
   document.addEventListener('submit',e=>{
