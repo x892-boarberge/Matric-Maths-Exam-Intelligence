@@ -40,6 +40,30 @@ class VariantAssessment:
         return self.status in {"FULL_METHOD", "CORRECT_ANSWER_NO_RUBRIC", "CORRECT_ANSWER_INCOMPLETE_METHOD"}
 
 
+def _normalize_inline_scheme(scheme: Any) -> list[dict[str, Any]] | None:
+    """Accept the lossless legacy description alias without touching pool bytes.
+
+    A missing or conflicting description is still a schema error. Never
+    synthesize a criterion, mark allocation, accepted form, or final flag.
+    """
+    if scheme is None:
+        return None
+    error = "variant marking scheme is malformed; review the source rubric before use"
+    if not isinstance(scheme, list):
+        raise ValueError(error)
+    normalized = []
+    for step in scheme:
+        if not isinstance(step, dict) or not {"index", "marks", "forms", "is_final"} <= step.keys():
+            raise ValueError(error)
+        desc = step.get("desc", step.get("description"))
+        if not isinstance(desc, str) or not desc.strip():
+            raise ValueError(error)
+        if "desc" in step and "description" in step and step["desc"] != step["description"]:
+            raise ValueError(error)
+        normalized.append({**step, "desc": desc})
+    return normalized
+
+
 def assess_variant(problem: Any, variant: dict[str, Any], learner_lines: list[str]) -> VariantAssessment:
     """One marking and diagnosis pass, on actual variant values and working.
 
@@ -58,12 +82,7 @@ def assess_variant(problem: Any, variant: dict[str, Any], learner_lines: list[st
         raise ValueError("variant is missing its question or expected answer")
     response = "\n".join(lines)
     answer = grade(response, expected)
-    scheme = variant.get("step_scheme")
-    if scheme is not None and (not isinstance(scheme, list) or any(
-        not isinstance(step, dict) or not {"index", "desc", "marks", "forms", "is_final"} <= step.keys()
-        for step in scheme
-    )):
-        raise ValueError("variant marking scheme is malformed; review the source rubric before use")
+    scheme = _normalize_inline_scheme(variant.get("step_scheme"))
     marking = grade_steps_inline(scheme, lines) if scheme else None
     total = int(marking.get("total_marks") or 0) if marking else 0
     awarded = int(marking.get("awarded_marks") or 0) if marking else 0
