@@ -219,8 +219,16 @@ class V7Handler(Handler):
                 new = r"""window.MethodKeyboard={readWorking:readWorking,setQuestion:function(text){document.getElementById('qcardBody').textContent=text;},restoreWorking:function(lines,message){
                     linesEl.replaceChildren();state.fields=[];state.activeIdx=0;
                     (lines.length?lines:['']).forEach(function(line){
-                        var explicitOr=line.replace(/\\(?:text|operatorname)\{\s*or\s*\}/g,'\\ or\\ ').replace(/\s+or\s+/g,'\\ or\\ ');
-                        addLine(false).latex(explicitOr);
+                        var parts=line.split(/\\(?:text|operatorname)\{\s*or\s*\}|\\\s+or\\\s+|\s+or\s+/);
+                        var field=addLine(false);
+                        field.latex(parts[0]);
+                        // Use the same editor insertion path as the visible OR
+                        // key. Parsing the whole line at once can lose spacing.
+                        for(var i=1;i<parts.length;i++){
+                            field.moveToRightEnd();
+                            field.write('\\ or\\ ');
+                            field.write(parts[i]);
+                        }
                     });
                     sbcEl.value=message||'';setActive(0,false);
                 },setStatus:function(text){resultEl.classList.add('shown');resultEl.textContent=text;}};

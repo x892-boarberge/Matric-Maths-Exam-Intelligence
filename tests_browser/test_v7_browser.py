@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
 import pytest
 from test_v7_application import running, call
-from tutor import founder_preview
+from tutor import founder_preview, drill
 
 pw = pytest.importorskip("playwright.sync_api")
 
@@ -41,6 +41,14 @@ def keyboard(page):
     return frame,f
 
 
+def fill_via_or_key(page,frame,f):
+    f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["(x+5)(x-2)=0", "x=-5"])
+    frame.locator(".mq-host").nth(1).click()
+    page.keyboard.press("End")
+    frame.get_by_role("button",name="or",exact=True).click()
+    page.keyboard.type("x=2")
+
+
 def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser):
     with running(tmp_path, monkeypatch) as s:
         page=browser.new_page(viewport={"width":1440,"height":900})
@@ -61,11 +69,7 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
                 # Real keyboard button emits the approved working-submit event.
                 restored=f.evaluate("() => window.MethodKeyboard.readWorking()")
                 assert len(restored["learner_lines_latex"])==2, restored
-                f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["(x+5)(x-2)=0", "x=-5"])
-                frame.locator(".mq-host").nth(1).click()
-                page.keyboard.press("End")
-                frame.get_by_role("button",name="or",exact=True).click()
-                page.keyboard.type("x=2")
+                fill_via_or_key(page,frame,f)
                 payload=f.evaluate("() => window.MethodKeyboard.readWorking()")
                 with page.expect_response(lambda response: response.url.endswith("/grade")) as pending:
                     frame.locator(".act.done").click()
@@ -121,12 +125,21 @@ def test_timed_exam_uses_real_question_and_delays_feedback(tmp_path, monkeypatch
         enter(page,s)
         click(page,"go:exam")
         page.locator("#v7question").select_option("2025_P1_Q1.1.1")
-        click(page,"start:question")
+        click(page,"start:paper")
         frame,f=keyboard(page)
-        f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["(x+5)(x-2)=0", r"x=-5	ext{ or }x=2"])
+        fill_via_or_key(page,frame,f)
+        initial_working=f.evaluate("() => window.MethodKeyboard.readWorking()")
+        assert drill._latex_to_plain(initial_working["learner_lines_latex"][1])=="x=-5 or x=2", initial_working
         frame.locator(".act.done").click()
         assert page.locator('[data-testid="native-result"]').count()==0
         assert call(s,"/v7/summary")[1]["typed_attempts"]==0
+        click(page,"exam:next")
+        keyboard(page)
+        click(page,"exam:prev")
+        frame,f=keyboard(page)
+        restored=f.evaluate("() => window.MethodKeyboard.readWorking()")
+        assert [drill._latex_to_plain(line) for line in restored["learner_lines_latex"]]==[drill._latex_to_plain(line) for line in initial_working["learner_lines_latex"]], (initial_working,restored)
+        assert page.locator('[data-testid="native-result"]').count()==0
         click(page,"exam:finish")
         page.get_by_role("heading",name="Session review.").wait_for()
         assert page.locator('[data-testid="native-result"]').count()==1
