@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MethodMarker · Founder workspace</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#eef2f8;color:#14254a;font:16px/1.55 system-ui, sans-serif}header{background:#14254a;color:#fff;padding:22px 6vw}header h1{margin:0;font-size:26px}header p{margin:4px 0 0;color:#cedaf4}main{max-width:1100px;margin:auto;padding:24px}nav{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}nav a{font-weight:600;color:#2447bc}section{background:#fff;border:1px solid #dfe5f0;border-radius:12px;padding:22px;margin-bottom:18px}h2{font-size:21px;margin:0 0 12px}h3{margin:0 0 6px}p{margin:6px 0 14px}label{display:block;font-weight:650;margin-top:12px}select,input,textarea,button{font:inherit;padding:9px;border:1px solid #c4cee0;border-radius:7px;background:#fff;color:#14254a}select,textarea{width:100%}button,.button{display:inline-block;background:#3155d9;color:white;border:0;border-radius:8px;text-decoration:none;padding:10px 16px;font-weight:650;cursor:pointer;margin-top:12px}button:disabled{opacity:.5;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.study{padding:14px;border:1px solid #dde4ef;border-radius:8px}.study a{color:#2447bc}.notice{background:#fff4da;border:1px solid #ead6a1;padding:12px;border-radius:8px}.muted{color:#4f6080;font-size:14px}ol{padding-left:22px}li{margin-bottom:12px}li select{max-width:175px;margin:4px 10px}li textarea{font-size:14px}#status,#researchReply{white-space:pre-wrap}.ok{color:#175d3b}.error{color:#9e2d22}
+</style>
+</head>
+<body>
+<header><h1>MethodMarker · Founder workspace</h1><p>Historical papers, classroom rehearsal and research evidence</p></header>
+<main>
+<nav><a href="#papers">Practice & marking</a><a href="#review">Founder checklist</a><a href="#research">Research & statistics</a></nav>
+<section aria-labelledby="mode-title"><h2 id="mode-title">Current session</h2><div id="status" role="status">Checking local configuration…</div><p class="notice">Use artificial learner working only in AI mode. Founder testing is not an independent effectiveness study. This preview does not authorize public deployment or new variant pools.</p></section>
+<section id="papers"><h2>Historical exam practice</h2>
+<div class="grid"><div><label for="paper">Examination paper</label><select id="paper" disabled></select></div><div><label for="question">Question</label><select id="question" disabled></select></div></div>
+<p id="prompt">Select a paper.</p><div id="pool" class="muted"></div><a id="open" class="button" hidden>Open in maths keyboard</a> <a id="exam" target="_blank" rel="noopener noreferrer" class="button" hidden>View original exam PDF</a>
+<p class="muted">Variant readiness is a recorded snapshot, not live authorization. The keyboard opens the historical question itself. Consult the original paper for diagrams or abbreviated prompts. Ambiguous or malformed question identifiers are excluded.</p></section>
+<section id="review"><h2>10-item founder checklist</h2><p>Choose a historical paper, try the relevant working, and record what you observe. The checklist is stored in this browser for the current test mode. Export before clearing browser data.</p>
+<ol id="checklist"></ol><button id="export">Export checklist JSON</button><span id="saved" class="muted" role="status"></span></section>
+<section id="research"><h2>Statistics & intervention research</h2><p class="notice">All listed results are synthetic. No estimator, causal effect, school ranking or real learner improvement is production-certified.</p><div id="studies" class="grid"></div>
+<h3 style="margin-top:24px">Research assistant · synthetic aggregate rehearsal</h3><p>Try the research-only route. Suggestions are checks to perform, not statistical results; the native evidence classification is unchanged.</p>
+<div class="grid"><div><label for="scenario">Observation scenario</label><select id="scenario"><option value="outcome_dependent_missing">Outcome-dependent missingness</option><option value="complete">Complete</option><option value="random_missing">Random missingness</option><option value="prior_dependent_missing">Prior-dependent missingness</option><option value="other_synthetic">Other synthetic</option></select></div><div><label for="classification">Native evidence classification</label><select id="classification"><option value="fragile">Fragile</option><option value="insufficient">Insufficient</option><option value="not_assessable">Not assessable</option></select></div><div><label for="schools">Synthetic schools</label><input id="schools" type="number" min="0" max="10000000" value="20"></div><div><label for="observed">Observed learners</label><input id="observed" type="number" min="0" max="10000000" value="800"></div><div><label for="eligible">Eligible learners</label><input id="eligible" type="number" min="0" max="10000000" value="1000"></div></div>
+<button id="researchCheck">Request research checks</button><p id="researchReply" role="status"></p>
+</section></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let mode=null, storageKey=null, questionRows=[], evaluation={}, listSeq=0;
+async function api(path, body){
+ const r=await fetch(path,body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ const data=await r.json();if(!r.ok)throw Error(data.error||"Request failed");return data;
+}
+const rubric=[
+ ["Correct method","Submit correct independent working; confirm marking and feedback."],
+ ["Alternative method","Submit a mathematically equivalent valid approach outside the usual memo order."],
+ ["First genuine error","Make one deliberate algebraic error; check earliest invalid step."],
+ ["Diagnostic misconception","Try a known DBE misconception; check precise reason and intervention."],
+ ["Non-trigger safeguard","Try valid similar-looking working; ensure no spurious misconception."],
+ ["Presentation precision","Try a meaningful rounding, finance or notation example; mathematical marking must remain separate."],
+ ["Domain and constraints","Try a solution violating an original denominator/domain constraint."],
+ ["Multi-method protected question","Try 2025 P1 Q7.2 if available, using each published solution approach separately."],
+ ["Ask Tanaka / classroom","Ask a conceptual question; check help is relevant and not an automatic final answer."],
+ ["Persistence and fallback","Refresh and confirm reviewer notes; test deterministic mode when external coaching is unavailable."]
+];
+function renderChecklist(){
+ $("checklist").replaceChildren();
+ rubric.forEach(([title,desc],i)=>{
+  const li=document.createElement("li"), strong=document.createElement("strong"), detail=document.createElement("div");
+  strong.textContent=title;detail.textContent=desc;detail.className="muted";
+  const select=document.createElement("select");select.setAttribute("aria-label",title+" result");
+  for(const outcome of ["Not tested","Pass","Fail","Not assessable"]){const o=document.createElement("option");o.textContent=outcome;select.add(o);}
+  select.value=evaluation[i]?.outcome||"Not tested";
+  const note=document.createElement("textarea");note.rows=2;note.placeholder="Historical question ID, expected vs observed behaviour (no personal data)";note.setAttribute("aria-label",title+" notes");note.value=evaluation[i]?.note||"";
+  function record(){evaluation[i]={title,outcome:select.value,note:note.value};try{localStorage.setItem(storageKey,JSON.stringify(evaluation));$("saved").textContent=" Saved locally.";}catch(e){$("saved").textContent=" Storage unavailable; export now.";} }
+  select.addEventListener("change",record);note.addEventListener("input",record);
+  li.append(strong,detail,select,note);$("checklist").append(li);
+ });
+}
+function renderQuestion(){
+ const item=questionRows.find(q=>q.question_id===$("question").value);$("open").hidden=!item;
+ $("prompt").textContent=item?.prompt||"No uniquely identified historical questions.";
+ $("pool").textContent=item?"Recorded variant status: "+item.variant_snapshot.replaceAll("_"," ")+" · "+item.skill_id:"";
+ $("exam").hidden=!item;
+ if(item)$("exam").href="/founder/exam?paper="+encodeURIComponent($("paper").value);
+ if(item)$("open").href="/keyboard_preview.html?question_id="+encodeURIComponent(item.question_id);
+}
+async function loadPaper(){
+ const seq=++listSeq;$("question").disabled=true;$("open").hidden=true;$("exam").hidden=true;$("prompt").textContent="Loading questions…";
+ try{
+ const rows=await api("/founder/questions?paper="+encodeURIComponent($("paper").value));if(seq!==listSeq)return;
+ questionRows=rows;$("question").replaceChildren();
+ rows.forEach(q=>{const o=document.createElement("option");o.value=q.question_id;o.textContent=q.question_id+" · "+q.topic;$("question").add(o);});
+ $("question").disabled=!rows.length;renderQuestion();
+ }catch(e){if(seq===listSeq)$("prompt").textContent=e.message;}
+}
+$("paper").onchange=loadPaper;$("question").onchange=renderQuestion;
+$("export").onclick=()=>{
+ if(!mode)return;
+ const data={kind:"founder_rehearsal_only",independent_evidence:false,exported_at:new Date().toISOString(),runtime:mode,items:rubric.map(([title],i)=>evaluation[i]||{title,outcome:"Not tested",note:""})};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="methodmarker-founder-"+mode.mode+"-"+Date.now()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$("researchCheck").onclick=async()=>{
+ const b=$("researchCheck");b.disabled=true;$("researchReply").textContent="Checking…";
+ try{const r=await api("/founder/research/checks",{scenario:$("scenario").value,evidence_classification:$("classification").value,n_schools:$("schools").valueAsNumber,n_observed:$("observed").valueAsNumber,n_eligible:$("eligible").valueAsNumber});
+ $("researchReply").textContent=r.advice?"Advisory checks: "+r.advice.checks.join(", ")+"\nRequested: "+r.advice.requested_model+" · Returned: "+(r.advice.returned_model||"not reported")+"\nNative classification unchanged; no causality claim.":"Research model unavailable or disabled; native classification unchanged.";
+ }catch(e){$("researchReply").textContent=e.message;}finally{b.disabled=false;}
+};
+(async()=>{
+ try{
+ mode=await api("/founder/status");
+ $("status").textContent=mode.hard_off?"Deterministic baseline · LLM hard-off verified by configuration.":("Synthetic coaching · "+(mode.coaching_configured?mode.provider+" / "+mode.tier+" configured":"not configured")+" · live availability not verified.");
+ $("status").textContent+="\nResearch provider: "+(mode.research_configured?"configured (synthetic only)":"disabled or unavailable");
+ storageKey="mm-founder-checklist-v1-"+mode.mode+"-"+mode.tier+"-"+(mode.provider||"none")+"-"+String(mode.research_configured);
+ try{evaluation=JSON.parse(localStorage.getItem(storageKey)||"{}")||{};}catch(e){evaluation={};}renderChecklist();
+ const list=await api("/founder/papers");list.reverse().forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p.replace("_"," · ");$("paper").add(o);});
+ if(list.includes("2025_P1"))$("paper").value="2025_P1";$("paper").disabled=false;await loadPaper();
+ }catch(e){$("status").textContent="Preview error: "+e.message;}
+ try{const research=await api("/founder/research");for(const study of research.studies){
+ const card=document.createElement("article"), h=document.createElement("h3"), p=document.createElement("p"), a=document.createElement("a");
+ card.className="study";h.textContent=study.id+" · "+study.title;p.textContent=study.finding;a.href=study.report;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Read pinned study report";card.append(h,p,a);$("studies").append(card);
+ }}catch(e){$("studies").textContent=e.message;}
+})();
+</script>
+</body></html>

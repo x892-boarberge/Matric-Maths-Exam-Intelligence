@@ -123,6 +123,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
       <div class="motto">Be Distinct</div>
       <div class="tagline">Better Methods. Better Marks.</div>
     </div>
+    <a id="founderBack" href="/founder" style="display:none;margin-left:auto;color:#3b5bf6">Founder workspace</a>
   </div>
   <div class="qcard" id="qcard">
     <div class="qcard-head">
@@ -178,10 +179,17 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
   var MQ = MathQuill.getInterface(2);
   var API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:8765" : window.location.origin;
 
+  var requestedQuestion = new URLSearchParams(location.search).get("question_id");
+  var founderSession = null;
+  var questionReady = false;
   function loadQuestion() {
-    fetch(API_BASE + "/next_question")
-      .then(function (r) { return r.json(); })
+    questionReady = false;
+    fetch(API_BASE + "/next_question" + (requestedQuestion ? "?question_id=" + encodeURIComponent(requestedQuestion) : ""))
+      .then(function (r) { return r.json().then(function(q) { if (!r.ok) throw Error(q.error); return q; }); })
       .then(function (q) {
+        questionReady = true;
+        founderSession = q.founder_preview ? q.session_id : null;
+        document.getElementById("founderBack").style.display = q.founder_preview ? "inline" : "none";
         var newScope = (q.session_id || "") + "|" + (q.problem_id || "");
         if (newScope !== classroomScopeId) {
           classroomScopeId = newScope;
@@ -191,9 +199,9 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
         document.getElementById("qcardSkill").textContent = q.skill_id || "";
         document.getElementById("qcardBody").textContent  = q.prompt   || "";
       })
-      .catch(function () {
-        document.getElementById("qcardBody").textContent =
-          "Server not reachable. Start drill_server first.";
+      .catch(function (error) {
+        questionReady = false;
+        document.getElementById("qcardBody").textContent = "Question unavailable: " + String(error);
       });
   }
 
@@ -357,7 +365,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
   var classroomHistory = [];
   var classroomScopeId = "";
   function requestCoaching(classroom) {
-    if (coachPending) return;
+    if (coachPending || !questionReady) return;
     var message = sbcEl.value.trim();
     if (!message) return;
     var panel = document.getElementById("coachReply");
@@ -371,6 +379,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
     var requestScope = classroomScopeId;
     var nextHistory = classroomHistory.concat([{role:"user",content:message}]).slice(-19);
     var payload = classroom ? {history:nextHistory} : {message:message,working:lines.slice(-30)};
+    if (founderSession) payload.session_id = founderSession;
     coachPending = true;
     panel.textContent = "Checking your question…";
     fetch(API_BASE + (classroom ? "/classroom" : "/ask"), {
@@ -604,7 +613,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
   }
 
   function submit() {
-  if (gradeRequestInFlight) return;
+  if (gradeRequestInFlight || !questionReady) return;
   var steps = [];
   state.fields.forEach(function (item) {
     var lx = item.field.latex();
@@ -615,7 +624,8 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
     sbc_message: sbcEl.value.trim(),
     tab_used: state.tab
   };
-  var fingerprint = JSON.stringify([payload.learner_lines_latex, payload.sbc_message]);
+  if (founderSession) payload.session_id = founderSession;
+  var fingerprint = JSON.stringify([payload.learner_lines_latex, payload.sbc_message, founderSession]);
   if (fingerprint !== pendingSubmissionFingerprint) {
     pendingSubmissionFingerprint = fingerprint;
     pendingAttemptId = newAttemptId();

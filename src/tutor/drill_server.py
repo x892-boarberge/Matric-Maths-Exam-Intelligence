@@ -88,8 +88,60 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET,POST,OPTIONS")
         self.end_headers()
 
+    def _founder_host_allowed(self):
+        port = self.server.server_port
+        return self.headers.get("Host") in {f"127.0.0.1:{port}", f"localhost:{port}"}
+
     def do_GET(self):
+        if self.server.founder_preview:
+            if not self._founder_host_allowed():
+                return self._send(403, {"error": "loopback host required"})
+            with self.server.tutor_session_lock:
+                return self._get()
+        return self._get()
+
+    def _get(self):
         path = self.path.split("?", 1)[0]
+
+        if self.server.founder_preview and path.startswith("/founder"):
+            from tutor import founder_preview
+            if path == "/founder":
+                return self._serve_file("founder_preview.html")
+            if path == "/founder/papers":
+                return self._send(200, founder_preview.papers())
+            if path == "/founder/status":
+                return self._send(200, founder_preview.status(
+                    self.server.tutor_provider_tier,
+                    self.server.tutor_llm_input_scope == "synthetic"))
+            if path == "/founder/research":
+                return self._send(200, founder_preview.research_catalogue())
+            if path == "/founder/exam":
+                paper = parse_qs(urlsplit(self.path).query).get("paper", [])
+                if len(paper) != 1 or paper[0] not in founder_preview.papers():
+                    return self._send(400, {"error": "unknown paper"})
+                year, number = paper[0].lower().split("_")
+                target = ROOT / "data" / "raw" / "exams" / f"{year}_nov_{number}_exam_maths.pdf"
+                if not target.is_file():
+                    return self._send(404, {"error": "official paper asset missing"})
+                data = target.read_bytes()
+                if not data.startswith(b"%PDF-"):
+                    return self._send(404, {"error": "official paper asset not restored"})
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(data)
+                return
+            if path == "/founder/questions":
+                paper = parse_qs(urlsplit(self.path).query).get("paper", [])
+                try:
+                    if len(paper) != 1:
+                        raise ValueError("exact paper required")
+                    return self._send(200, founder_preview.questions(paper[0]))
+                except ValueError:
+                    return self._send(400, {"error": "unknown paper"})
+            return self._send(404, {"error": "not found"})
 
         if path in ("/", "/index.html", "/keyboard_preview.html"):
             return self._serve_file("keyboard_preview.html")
@@ -119,6 +171,7 @@ class Handler(BaseHTTPRequestHandler):
                 "skill_id": a.skill_id,
                 "prompt": a.prompt,
                 "session_id": session["id"],
+                "founder_preview": self.server.founder_preview,
             })
 
         if path.startswith("/health"):
@@ -130,6 +183,17 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(404, {"error": "not found"})
 
     def do_POST(self):
+        if self.server.founder_preview:
+            if not self._founder_host_allowed() or self.headers.get("Origin") not in {
+                f"http://127.0.0.1:{self.server.server_port}",
+                f"http://localhost:{self.server.server_port}",
+            }:
+                return self._send(403, {"error": "same-origin loopback required"})
+            with self.server.tutor_session_lock:
+                return self._post()
+        return self._post()
+
+    def _post(self):
         try:
             length = int(self.headers.get("Content-Length", "0") or 0)
             if not 0 <= length <= 128_000:
@@ -141,6 +205,24 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, {"error": "bad json"})
 
         path = urlsplit(self.path).path
+        if self.server.founder_preview:
+            if path in {"/grade", "/ask", "/classroom"}:
+                if body.pop("session_id", None) != self.server.tutor_session["id"]:
+                    return self._send(409, {"error": "Question changed; reload before submitting."})
+            elif path == "/founder/research/checks":
+                from tutor import research_llm
+                expected = {"scenario", "evidence_classification", "n_schools",
+                            "n_observed", "n_eligible"}
+                if set(body) != expected:
+                    return self._send(400, {"error": "synthetic aggregate fields only"})
+                try:
+                    # Also validate disabled-mode inputs before returning no suggestion.
+                    with llm_config.provider_scope("research"), llm_config.input_scope(
+                        self.server.tutor_llm_input_scope):
+                        result = research_llm.suggest_checks(**body)
+                    return self._send(200, {"advice": result, "effect_claim_authorized": False})
+                except (ValueError, TypeError):
+                    return self._send(400, {"error": "invalid synthetic aggregate"})
         if path in {"/ask", "/classroom"}:
             # Loopback preview only. No client-provided tier, model, key,
             # identity, privacy flag or entitlement is accepted.
@@ -156,7 +238,7 @@ class Handler(BaseHTTPRequestHandler):
             if not self.server.tutor_llm_slots.acquire(blocking=False):
                 return self._send(429, {"error": "coaching busy; try again"})
             try:
-                with llm_config.provider_scope("free"), llm_config.input_scope(scope):
+                with llm_config.provider_scope(self.server.tutor_provider_tier), llm_config.input_scope(scope):
                     if path == "/ask":
                         message = body.get("message")
                         working = body.get("working", [])
@@ -201,7 +283,7 @@ class Handler(BaseHTTPRequestHandler):
                 store = self.server.tutor_store
                 learner_id = self.server.tutor_learner_id
                 anchor = session["anchor"]
-                with llm_config.provider_scope("free"), llm_config.input_scope(self.server.tutor_llm_input_scope):
+                with llm_config.provider_scope(self.server.tutor_provider_tier), llm_config.input_scope(self.server.tutor_llm_input_scope):
                     result = keyboard_assessment.grade_submission(
                         store=store,
                         learner_id=learner_id,
@@ -249,11 +331,20 @@ class Handler(BaseHTTPRequestHandler):
 
 def create_server(
     host="127.0.0.1", port=8765, *, store_path=STORE_PATH,
-    learner_id=LEARNER_ID, synthetic_llm=False,
+    learner_id=LEARNER_ID, synthetic_llm=False, provider_tier="free", founder_preview=False,
 ):
     """Create the HTTP tutor after verifying its migration prerequisites."""
     if host not in {"127.0.0.1", "localhost", "::1"}:
         raise ValueError("experimental keyboard service is loopback-only")
+    if provider_tier not in {"free", "premium"} or (
+        provider_tier == "premium" and not (founder_preview and synthetic_llm is True)
+    ):
+        raise ValueError("premium is limited to explicit synthetic founder preview")
+    if founder_preview:
+        if Path(store_path).resolve() == STORE_PATH.resolve():
+            raise ValueError("founder preview requires an isolated database")
+        if not synthetic_llm and not llm_config.is_forced_off():
+            raise ValueError("founder baseline requires the LLM hard-off flag")
     store = open_production_store(store_path)
     try:
         server = ThreadingHTTPServer((host, port), Handler)
@@ -264,6 +355,9 @@ def create_server(
     server.tutor_store = store
     server.tutor_learner_id = learner_id
     server.tutor_llm_input_scope = "synthetic" if synthetic_llm is True else "unapproved_learner"
+    server.founder_preview = founder_preview
+    server.tutor_provider_tier = provider_tier
+    server.tutor_session_lock = threading.RLock()
     server.tutor_llm_slots = threading.BoundedSemaphore(2)
     server.tutor_session = {
         "id": str(uuid.uuid4()),

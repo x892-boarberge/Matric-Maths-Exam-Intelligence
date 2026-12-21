@@ -1,0 +1,39 @@
+# Founder rehearsal and statistical research workspace
+
+Research / local preview only. No production merge or public deployment authorized.
+
+From the latest `research/mm-critical-delivery` checkout, using the project's installed virtual environment:
+
+```powershell
+python scripts/run_founder_preview.py
+```
+
+Open **http://127.0.0.1:8765/founder** if the browser does not open automatically. The launcher initializes a fresh **founder_test_offline.db** only if absent, uses the central migration contract, and refuses missing migration prerequisites rather than altering existing stores. Test submissions are persisted in the isolated database. The 10-item checklist is stored in the browser; export JSON after a rehearsal. Historical paper selection goes through exact unique question IDs (24 indexed papers); the original exam PDF is available for abbreviated prompts/diagrams. The preview shows recorded variant status, not permission. Only historical anchor questions are selectable here; approved variants remain available through the existing authorized CLI path. Never activate an unapproved pool.
+
+## Baseline and optional provider rehearsal
+
+Run the offline baseline first. It forces `MATRICMATH_LLM_OFF=1` and `USE_LLM_FALLBACK=false`. The local status endpoint reports the hard-off configuration. The behavioural test supplies dummy configured tokens and traps coaching/research transport, observing zero calls in baseline mode. The existing LLM-disabled suite also exercises the broader runtime. This is code/configuration evidence, not a live packet capture on the founder's PC.
+
+Stop the baseline server (Ctrl+C), then, for synthetic inputs only:
+
+```powershell
+# Beam/Glyph/Nemotron per task, separate synthetic research key:
+python scripts/run_founder_preview.py --llm --research-llm
+# Optional premium OpenAI rehearsal (billed):
+python scripts/run_founder_preview.py --llm --premium --accept-billed-provider
+# Optional DeepSeek rehearsal (billed):
+python scripts/run_founder_preview.py --llm --provider deepseek --accept-billed-provider
+```
+
+Tokens are prompted without echo and kept only in process environment. No real API calls were made in local verification; provider connectivity, charges, latency and response quality remain unverified. Use a replacement for any token previously exposed. No learner identifiers or actual learner work may be sent in this synthetic rehearsal. Separate SQLite stores and browser checklist keys distinguish baseline and provider modes. Server-side tier cannot be selected by a browser request. Same-origin loopback checks and session-ID validation protect against cross-origin posts and stale question submissions.
+
+## Research evidence
+
+Nine studies are indexed with pinned reports in the founder workspace: MM-IE-01, 02, 03A, 03B and 04A plus SIRV-03B MP01, JOINT01, CAL01 and ROBUST01. Original research source, tests, protocols and reports are adopted byte-identically from `bcf9fe5e3be588b5d75dac529eed97a032963a90`; the full underlying raw result archive remains on that pinned revision. The native classifications remain authoritative; the synthetic research assistant accepts only bounded aggregate counts/scenario/classification and returns optional predefined checks, never an effect estimate or approval.
+
+- Reran selected original and additive research tests locally: **113 passed**, one third-party pytest deprecation warning.
+- Founder/LLM/HTTP/secret-scan/FreeAI tests: **76 passed**, same warning, including an actual historical Q1.1.1 correct submission and persisted attempt, separate DB, exact question routing, stale-session rejection, original Q7.2 paper, hard-off no-transport and research gating.
+- Both embedded JavaScript files passed Node syntax checking. The launcher smoke test served the HTML and status through loopback HTTP from an isolated DB. Browser rendering and founder interaction are still to be tested by the founder.
+- Dedicated CI research job now runs at the delivery commit rather than at a historical implementation revision. Product regression and protected variant authorization remain independent failing gates until cleared. No statistical method or efficacy claim has been approved for real learners.
+
+A single founder rehearsal cannot establish independent inter-rater agreement, population calibration, intervention impact or mastery threshold validity. MM-IE-04B requires independently rated historical working examples before measurement-based effectiveness inference. Real learner evidence and privacy/billing/authentication review remain future work.
