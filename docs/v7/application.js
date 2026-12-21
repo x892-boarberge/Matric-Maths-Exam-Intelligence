@@ -13,6 +13,21 @@
   const el = id => document.getElementById(id);
   const qurl = (p) => '/v7/questions?paper='+encodeURIComponent(p);
   const pdf = p => link('Open original DBE paper (PDF)', '/founder/exam?paper='+encodeURIComponent(p));
+  const questionLabel = qid => 'Question '+qid.split('_Q')[1];
+  const unavailable = 'This question is temporarily unavailable for assessment. Choose another question.';
+  function officialPages(q) {
+    const p=q.question_id.split('_Q')[0];
+    return '<div class="v7source">'+q.source_pages.map(n=>'<figure class="v7sourcepage"><img src="/v7/question-page?paper='+encodeURIComponent(p)+'&amp;page='+n+'" alt="Original '+E(paperLabel(p))+' question paper — page '+n+'. If unavailable, open the PDF." decoding="async" loading="lazy"></figure>').join('')+'<p>'+pdf(p)+'</p></div>';
+  }
+  function questionPreview(q) {
+    if(!q)return '<p>No question available.</p>';
+    return '<p><strong>'+E(questionLabel(q.question_id))+'</strong></p>'+(q.assessable?'':'<p>'+E(unavailable)+'</p>')+'<details><summary>View original question</summary>'+officialPages(q)+'</details>';
+  }
+  function questionContent(q) {
+    if(q.variant_id)return '<p class="question">'+E(q.prompt)+'</p>';
+    const row=rows.find(r=>r.question_id===q.problem_id);
+    return '<div id="official-question">'+(row?officialPages(row):pdf(q.problem_id.split('_Q')[0]))+'</div>';
+  }
   const err = e => E(e.message || 'Request failed');
   let screen='home', selectedClass=0, papers=[], paper='2025_P1', rows=[], selection='', selectedTopic='', current=null, history=[], variants=[], working=null, assessment=null, busy=false, exam=null, researchTab='Overview', drawState=null, draftKind='application';
   let viewEpoch=0, lastError='', gradeIds=new Map();
@@ -43,7 +58,7 @@
       if(epoch!==viewEpoch) return;
       const k=frame.contentWindow.MethodKeyboard;
       if(!k){showError(new Error('Approved keyboard did not load'));return;}
-      k.setQuestion(current.prompt);
+      k.setQuestion(current.variant_id?current.prompt:questionLabel(current.problem_id));
       if(value) k.restoreWorking(value.learner_lines_latex,value.sbc_message);
       frame.contentWindow.addEventListener('methodmarker:working-submit',e=>{
         if(epoch!==viewEpoch) return;
@@ -72,12 +87,7 @@
     const actual=rows.filter(q=>!selectedTopic||q.topic===selectedTopic);
     if(!actual.some(q=>q.question_id===selection))selection=actual.find(q=>q.assessable)?.question_id||actual[0]?.question_id||'';
     const q=actual.find(x=>x.question_id===selection);
-    return '<div class="v7filters"><label>Examination paper<select id="v7paper">'+papers.map(p=>'<option value="'+E(p)+'" '+(p===paper?'selected':'')+'>'+E(paperLabel(p))+'</option>').join('')+'</select></label><label>Topic<select id="v7topic"><option value="">All topics</option>'+Object.entries(topics).filter(([t])=>rows.some(q=>q.topic===t)).map(([t,n])=>'<option value="'+t+'" '+(t===selectedTopic?'selected':'')+'>'+E(n)+'</option>').join('')+'</select></label><label>Question<select id="v7question">'+actual.map(x=>'<option value="'+E(x.question_id)+'" '+(x.question_id===selection?'selected':'')+'>'+E(x.question_id.split('_Q')[1]+' · '+(topics[x.topic]||x.topic)+(x.assessable?'':' · source review required'))+'</option>').join('')+'</select></label></div><p>'+pdf(paper)+'</p><p class="muted">Indexed prompts may be abbreviated or contain OCR errors. Use the original paper as the authoritative question, with full wording, tables and diagrams.</p><p id="selectedprompt">'+E(q?.assessable?q.prompt:q?.restriction||'No question available')+'</p>'+(examMode?'<label>Duration (minutes)<input id="duration" type="number" min="1" max="180" value="5"></label><div class="actions">'+B('Start timed question','start:question',true)+B('Start indexed paper practice','start:paper')+'</div>':B('Open historical question','open',true));
-  }
-  function originalFigure(q){
-    if(q.variant_id || !q.problem_id.startsWith('2025_P2_Q'))return '';
-    const item=book.find(x=>x.id===q.problem_id.split('_Q')[1]);
-    return item?.figure?'<img class="figure" src="'+item.figure+'" alt="Approved answer-book reference diagram; verify against the original paper">':'';
+    return '<div class="v7filters"><label>Examination paper<select id="v7paper">'+papers.map(p=>'<option value="'+E(p)+'" '+(p===paper?'selected':'')+'>'+E(paperLabel(p))+'</option>').join('')+'</select></label><label>Topic<select id="v7topic"><option value="">All topics</option>'+Object.entries(topics).filter(([t])=>rows.some(q=>q.topic===t)).map(([t,n])=>'<option value="'+t+'" '+(t===selectedTopic?'selected':'')+'>'+E(n)+'</option>').join('')+'</select></label><label>Question<select id="v7question">'+actual.map(x=>'<option value="'+E(x.question_id)+'" '+(x.question_id===selection?'selected':'')+'>'+E(x.question_id.split('_Q')[1]+' · '+(topics[x.topic]||x.topic)+(x.assessable?'':' · unavailable'))+'</option>').join('')+'</select></label></div><div id="selectedprompt">'+questionPreview(q)+'</div>'+(examMode?'<label>Duration (minutes)<input id="duration" type="number" min="1" max="180" value="5"></label><div class="actions">'+B('Start timed question','start:question',true)+B('Start paper practice','start:paper')+'</div>':B('Open question','open',true));
   }
   function frameHtml(){return '<iframe id="methodkeyboard" title="Approved MethodKeyboard" aria-busy="true" style="visibility:hidden" src="/v7_keyboard.html"></iframe>';}
   function feedback(r){
@@ -87,7 +97,7 @@
   }
   async function openQuestion(qid, variantId=''){
     const q=rows.find(q=>q.question_id===qid);
-    if(!q?.assessable)throw new Error(q?.restriction||'Question not available');
+    if(!q?.assessable)throw new Error(unavailable);
     current=await api('/next_question?question_id='+encodeURIComponent(qid)+(variantId?'&variant_id='+encodeURIComponent(variantId):''));
     variants=await api('/founder/variants?question_id='+encodeURIComponent(qid));
     gradeIds.clear();history=[];working=structuredClone(initial);assessment=null;drawState=null;
@@ -96,7 +106,7 @@
   }
   function renderLesson(){
     const t=faculty[selectedClass];const mode=modes[selectedClass];
-    paint('<div class="workspace v7workspace"><aside class="panel"><img class="portrait" src="'+t.img+'" alt="'+E(t.name)+'"><h2>'+E(t.name)+'</h2><p>'+E(t.method)+'</p><p>'+E(summaries[mode])+'</p>'+B('Change question','go:topics')+'<hr><h3>Practice variants</h3>'+(variants.length?'<label>Authorised practice variant<select id="variant"><option value="">Original historical question</option>'+variants.map((v,i)=>'<option value="'+E(v.variant_id)+'" '+(v.variant_id===current.variant_id?'selected':'')+'>Variant '+(i+1)+'</option>').join('')+'</select></label>'+B('Open selected practice','variant'): '<p>No authorised variants available for this question.</p>')+'</aside><section class="panel v7work"><small>'+E(current.problem_id)+(current.variant_id?' · formative variant':' · historical question')+'</small><h2>Work through the question.</h2><p class="question">'+E(current.prompt)+'</p>'+originalFigure(current)+(!current.variant_id?pdf(paper):'')+'<div id="dialogue" aria-live="polite">'+(selectedClass===1?'<p class="feedback">What would you try first? Submit your working for diagnosis; we will intervene on evidence.</p>':'')+'</div>'+frameHtml()+'<div class="actions">'+B('Submit working','submit',true)+B('Ask for guidance','ask')+'</div><label>Your question to the teacher<input id="asktext" maxlength="2000" placeholder="Explain what you are unsure about"></label><div id="native-feedback" aria-live="polite">'+feedback(assessment)+'</div>'+drawingTools()+'</section></div>');
+    paint('<div class="workspace v7workspace"><aside class="panel"><img class="portrait" src="'+t.img+'" alt="'+E(t.name)+'"><h2>'+E(t.name)+'</h2><p>'+E(t.method)+'</p><p>'+E(summaries[mode])+'</p>'+B('Change question','go:topics')+'<hr><h3>Practice variants</h3>'+(variants.length?'<label>Authorised practice variant<select id="variant"><option value="">Original historical question</option>'+variants.map((v,i)=>'<option value="'+E(v.variant_id)+'" '+(v.variant_id===current.variant_id?'selected':'')+'>Variant '+(i+1)+'</option>').join('')+'</select></label>'+B('Open selected practice','variant'): '<p>No authorised variants available for this question.</p>')+'</aside><section class="panel v7work"><small>'+E(current.problem_id)+(current.variant_id?' · formative variant':' · historical question')+'</small><h2>Work through the question.</h2>'+questionContent(current)+'<div id="dialogue" aria-live="polite">'+(selectedClass===1?'<p class="feedback">What would you try first? Submit your working for diagnosis; we will intervene on evidence.</p>':'')+'</div>'+frameHtml()+'<div class="actions">'+B('Submit working','submit',true)+B('Ask for guidance','ask')+'</div><label>Your question to the teacher<input id="asktext" maxlength="2000" placeholder="Explain what you are unsure about"></label><div id="native-feedback" aria-live="polite">'+feedback(assessment)+'</div>'+drawingTools()+'</section></div>');
     mountKeyboard(working);mountDrawing();paintHistory();
   }
   function paintHistory(){const d=el('dialogue');if(d && history.length)d.innerHTML=history.map(h=>'<p class="feedback"><strong>'+E(h.role==='user'?'You':faculty[selectedClass].name)+'</strong><br>'+E(h.content)+'</p>').join('');}
@@ -104,7 +114,7 @@
     if(!current)throw new Error('Choose a question first');
     const proposed=[...history.slice(-16),{role:'user',content:message}];
     const reply=await api('/v7/classroom',{session_id:current.session_id,mode:modes[selectedClass],history:proposed});
-    history=[...proposed,{role:'assistant',content:reply.text+'\n('+reply.source.replaceAll('_',' ')+')'}];paintHistory();
+    history=[...proposed,{role:'assistant',content:reply.text}];paintHistory();
   }
   async function mark(q,w){
     if(!w.learner_lines_latex.length)return null;
@@ -117,14 +127,14 @@
     const w=capture();if(!w.learner_lines_latex.length)throw new Error('Enter your mathematical working first.');
     assessment=await mark(current,w);
     el('native-feedback').innerHTML=feedback(assessment);
-    el('methodkeyboard').contentWindow.MethodKeyboard.setStatus('Native assessment returned. Read the feedback below.');
+    el('methodkeyboard').contentWindow.MethodKeyboard.setStatus('Your working has been marked. Read the feedback below.');
     el('native-feedback').scrollIntoView({block:'nearest'});
   }
   async function startExam(scope){
     const duration=Number(el('duration').value);
     if(!Number.isInteger(duration)||duration<1||duration>180)throw new Error('Choose a duration from 1 to 180 minutes.');
     const questions=scope==='paper'?rows.filter(q=>q.assessable):rows.filter(q=>q.question_id===selection&&q.assessable);
-    if(!questions.length)throw new Error('Choose an assessable question.');
+    if(!questions.length)throw new Error('Choose an available question.');
     exam={active:true,questions,index:0,answers:{},results:[],deadline:Date.now()+duration*60000,paper};
     working=null;gradeIds.clear();screen='active_exam';await showExamItem();
   }
@@ -132,11 +142,11 @@
     const q=exam.questions[exam.index];
     current=await api('/next_question?question_id='+encodeURIComponent(q.question_id));
     working=exam.answers[exam.index]||structuredClone(initial);drawState=null;
-    paint('<section class="panel"><small>EXAM ROOM · '+E(paperLabel(exam.paper))+'</small><h2>Question '+E(q.question_id.split('_Q')[1])+'</h2><p>Item '+(exam.index+1)+' of '+exam.questions.length+' · Work independently; feedback follows submission.</p><p class="question">'+E(current.prompt)+'</p>'+originalFigure(current)+pdf(exam.paper)+frameHtml()+'<div class="actions">'+(exam.index?B('Previous','exam:prev'):'')+(exam.index+1<exam.questions.length?B('Next','exam:next'):'')+B('Submit session','exam:finish',true)+'</div></section>');
+    paint('<section class="panel"><small>EXAM ROOM · '+E(paperLabel(exam.paper))+'</small><h2>Question '+E(q.question_id.split('_Q')[1])+'</h2><p>Item '+(exam.index+1)+' of '+exam.questions.length+' · Work independently; feedback follows submission.</p>'+questionContent(current)+frameHtml()+'<div class="actions">'+(exam.index?B('Previous','exam:prev'):'')+(exam.index+1<exam.questions.length?B('Next','exam:next'):'')+B('Submit session','exam:finish',true)+'</div></section>');
     mountKeyboard(working,true);tick();
   }
   async function finishExam(){
-    capture();exam.active=false;screen='review';loading('Assessing submitted working using native marking…');
+    capture();exam.active=false;screen='review';loading('Marking your submitted working…');
     for(let i=0;i<exam.questions.length;i++){
       if(exam.results[i])continue;
       const q=exam.questions[i], w=exam.answers[i];
@@ -247,7 +257,7 @@
   document.addEventListener('change',e=>{
     if(e.target.id==='v7paper'){paper=e.target.value;selectedTopic='';selection='';run(render);}
     else if(e.target.id==='v7topic'){selectedTopic=e.target.value;run(render);}
-    else if(e.target.id==='v7question'){selection=e.target.value;const q=rows.find(x=>x.question_id===selection);el('selectedprompt').textContent=q.assessable?q.prompt:q.restriction;}
+    else if(e.target.id==='v7question'){selection=e.target.value;const q=rows.find(x=>x.question_id===selection);el('selectedprompt').innerHTML=questionPreview(q);}
     else if(e.target.id==='drawingtype'){drawState.kind=e.target.value;drawState.paint();}
   },true);
   document.addEventListener('submit',e=>{

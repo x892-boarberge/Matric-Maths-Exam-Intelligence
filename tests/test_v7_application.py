@@ -57,6 +57,7 @@ def test_sources_and_papers(tmp_path, monkeypatch):
             code, rows = call(s, f"/v7/questions?paper={p}")
             assert code == 200 and len({x["question_id"] for x in rows}) == len(rows)
             assert all("expected_answer" not in x for x in rows)
+            assert all(x["source_pages"] for x in rows)
             counts[p] = len(rows)
             assert call(s, f"/founder/exam?paper={p}")[1].startswith(b"%PDF-")
         assert counts == {"2025_P1":49,"2025_P2":53,"2024_P1":49,"2024_P2":48}
@@ -134,3 +135,33 @@ def test_synthetic_sensitivity_reuses_research_method(tmp_path, monkeypatch):
         assert a["worst_best_bounds"][0] <= a["sensitivity_25pp"][0]
         assert not a["bounds_are_confidence_intervals"] and not a["effect_claim_authorized"]
         assert call(s,base+"invalid")[0] == 400
+
+
+@pytest.mark.parametrize("question_id,pages", [
+    ("2024_P1_Q7.2", [7]),
+    ("2024_P2_Q1.1", [3]),
+    ("2025_P1_Q7.2", [8]),
+    ("2025_P2_Q9.2.1", [10, 11]),
+    ("2025_P2_Q11.2.5", [13, 14]),
+])
+def test_official_question_pages(question_id, pages):
+    assert v7_application.source_pages(question_id) == pages
+    paper = question_id.split("_Q")[0]
+    for page in pages:
+        assert v7_application._render_source_page(paper, page).startswith(b"\x89PNG\r\n\x1a\n")
+
+
+def test_official_page_route(tmp_path, monkeypatch):
+    with running(tmp_path, monkeypatch) as s:
+        code, image = call(s, "/v7/question-page?paper=2025_P2&page=11")
+        assert code == 200 and image.startswith(b"\x89PNG\r\n\x1a\n")
+        for path in (
+            "/v7/question-page?paper=2025_P2&page=15",
+            "/v7/question-page?paper=2025_P2&page=0",
+            "/v7/question-page?paper=2025_P2&page=3&page=4",
+            "/v7/question-page?paper=../../&page=3",
+            "/v7/question-page?paper=2025_P2&page=../3",
+        ):
+            assert call(s, path)[0] == 400
+        # Rendering source pages does not reopen blocked marking.
+        assert call(s, "/next_question?question_id=2024_P2_Q1.1")[0] == 409

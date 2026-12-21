@@ -41,6 +41,13 @@ def keyboard(page):
     return frame,f
 
 
+def assert_original_page(page):
+    img = page.locator("#official-question img").first
+    img.scroll_into_view_if_needed()
+    assert img.evaluate("(image) => image.decode().then(() => image.naturalWidth)") > 0
+    assert page.locator("#official-question").get_by_role("link", name="Open original DBE paper (PDF)").count() == 1
+
+
 def fill_via_or_key(page,frame,f):
     f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["(x+5)(x-2)=0", "x=-5"])
     frame.locator(".mq-host").nth(1).click()
@@ -60,7 +67,10 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
         for i, teacher in enumerate(["Ms. Thandokazi","Mr. Ndaba","Ms. Theo Muleya"]):
             click(page,f"class:{i}")
             page.locator("#v7question").select_option("2025_P1_Q1.1.1")
+            assert "Indexed prompts" not in page.locator("main").inner_text()
+            assert "OCR errors" not in page.locator("main").inner_text()
             click(page,"open")
+            assert_original_page(page)
             page.get_by_role("heading",name=teacher).wait_for()
             frame,f=keyboard(page)
             assert page.locator("#dialogue").inner_text()
@@ -126,6 +136,7 @@ def test_timed_exam_uses_real_question_and_delays_feedback(tmp_path, monkeypatch
         click(page,"go:exam")
         page.locator("#v7question").select_option("2025_P1_Q1.1.1")
         click(page,"start:paper")
+        assert_original_page(page)
         frame,f=keyboard(page)
         fill_via_or_key(page,frame,f)
         initial_working=f.evaluate("() => window.MethodKeyboard.readWorking()")
