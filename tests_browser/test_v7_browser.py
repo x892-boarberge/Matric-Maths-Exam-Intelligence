@@ -59,6 +59,13 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
             if i==0:
                 f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["(x+5)(x-2)=0", r"x=-5	ext{ or }x=2"])
                 # Real keyboard button emits the approved working-submit event.
+                restored=f.evaluate("() => window.MethodKeyboard.readWorking()")
+                assert len(restored["learner_lines_latex"])==2, restored
+                f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["(x+5)(x-2)=0", "x=-5"])
+                frame.locator(".mq-host").nth(1).click()
+                page.keyboard.press("End")
+                frame.get_by_role("button",name="or",exact=True).click()
+                page.keyboard.type("x=2")
                 payload=f.evaluate("() => window.MethodKeyboard.readWorking()")
                 with page.expect_response(lambda response: response.url.endswith("/grade")) as pending:
                     frame.locator(".act.done").click()

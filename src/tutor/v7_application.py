@@ -216,9 +216,12 @@ class V7Handler(Handler):
                 # Small non-visual adapter: preserve exact keys/layout; add a
                 # means for parent to restore an exam answer on question change.
                 old = "window.MethodKeyboard={readWorking:readWorking,setQuestion:function(text){document.getElementById('qcardBody').textContent=text;}};"
-                new = """window.MethodKeyboard={readWorking:readWorking,setQuestion:function(text){document.getElementById('qcardBody').textContent=text;},restoreWorking:function(lines,message){
+                new = r"""window.MethodKeyboard={readWorking:readWorking,setQuestion:function(text){document.getElementById('qcardBody').textContent=text;},restoreWorking:function(lines,message){
                     linesEl.replaceChildren();state.fields=[];state.activeIdx=0;
-                    (lines.length?lines:['']).forEach(function(line){addLine(false).latex(line);});
+                    (lines.length?lines:['']).forEach(function(line){
+                        var explicitOr=line.replace(/\\(?:text|operatorname)\{\s*or\s*\}/g,'\\ or\\ ').replace(/\s+or\s+/g,'\\ or\\ ');
+                        addLine(false).latex(explicitOr);
+                    });
                     sbcEl.value=message||'';setActive(0,false);
                 },setStatus:function(text){resultEl.classList.add('shown');resultEl.textContent=text;}};
                 """
@@ -228,7 +231,7 @@ class V7Handler(Handler):
                 # separating spaces. Preserve the meaning of the approved key
                 # and text token, without guessing from arbitrary math text.
                 key_old = 'K("or", "text", " or ")'
-                key_new = r'K("or", "latex", "\\text{or}")'
+                key_new = r'K("or", "latex", "\\ or\\ ")'
                 export_old = "state.fields.map(item=>item.field.latex())"
                 export_new = r"state.fields.map(item=>item.field.latex().replace(/\\(?:text|operatorname)\{\s*or\s*\}/g,'\\text{ or }'))"
                 if key_old not in html or export_old not in html:
