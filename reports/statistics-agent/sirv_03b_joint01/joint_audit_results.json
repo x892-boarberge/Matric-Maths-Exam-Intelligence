@@ -1,0 +1,292 @@
+{
+  "protocol": "SIRV-03B-JOINT01",
+  "synthetic_only": true,
+  "input_sha256": {
+    "historical.db": "1bcde26404063e49d9a7caa4d97404cc940dea7d6d805c5d96c798d286e94623",
+    "direct.db": "93aaf6bc80dcbd167f01a8b61a946c54f3a2ebd8d3ec54ca4bece018885293fa"
+  },
+  "inputs_unchanged": true,
+  "historical": {
+    "origin": "synthetic",
+    "rows": 21,
+    "unique_learners": 20,
+    "counts": {
+      "duplicate_identity": 1,
+      "ineligible": 1,
+      "eligible": 18,
+      "numerical_complete": 12,
+      "path_complete": 8,
+      "attested_complete": 4
+    },
+    "marginals": {
+      "outcome": {
+        "observed": 15,
+        "missing_value": 2,
+        "observed_zero": 1
+      },
+      "prior": {
+        "ambiguous_latest": 1,
+        "observed": 12,
+        "missing_no_asof_record": 1,
+        "missing_no_record": 2,
+        "missing_value": 1,
+        "observed_zero": 1
+      },
+      "practice": {
+        "observed": 16,
+        "missing_no_record": 1,
+        "observed_zero": 1
+      },
+      "membership": {
+        "unique_temporal": 13,
+        "no_active_membership": 2,
+        "missing_membership": 2,
+        "ambiguous_membership": 1
+      },
+      "attestation": {
+        "synthetically_attested": 9,
+        "attestation_mismatch": 1,
+        "ambiguous_attestation": 1,
+        "not_assessed": 5,
+        "late_attestation": 1,
+        "missing_same_origin_attestation": 1
+      }
+    },
+    "joint_patterns": [
+      {
+        "states": {
+          "outcome": "missing_value",
+          "prior": "missing_no_record",
+          "practice": "missing_no_record",
+          "membership": "missing_membership",
+          "attestation": "not_assessed"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "missing_value",
+          "prior": "observed",
+          "practice": "observed",
+          "membership": "unique_temporal",
+          "attestation": "synthetically_attested"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "ambiguous_latest",
+          "practice": "observed",
+          "membership": "unique_temporal",
+          "attestation": "synthetically_attested"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "missing_no_asof_record",
+          "practice": "observed",
+          "membership": "unique_temporal",
+          "attestation": "synthetically_attested"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "missing_no_record",
+          "practice": "observed",
+          "membership": "unique_temporal",
+          "attestation": "synthetically_attested"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "missing_value",
+          "practice": "observed",
+          "membership": "unique_temporal",
+          "attestation": "synthetically_attested"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "observed",
+          "practice": "observed",
+          "membership": "ambiguous_membership",
+          "attestation": "not_assessed"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "observed",
+          "practice": "observed",
+          "membership": "missing_membership",
+          "attestation": "not_assessed"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "observed",
+          "practice": "observed",
+          "membership": "no_active_membership",
+          "attestation": "not_assessed"
+        },
+        "count": 2
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "observed",
+          "practice": "observed",
+          "membership": "unique_temporal",
+          "attestation": "ambiguous_attestation"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "observed",
+          "practice": "observed",
+          "membership": "unique_temporal",
+          "attestation": "attestation_mismatch"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "observed",
+          "practice": "observed",
+          "membership": "unique_temporal",
+          "attestation": "late_attestation"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "observed",
+          "practice": "observed",
+          "membership": "unique_temporal",
+          "attestation": "missing_same_origin_attestation"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "observed",
+          "practice": "observed",
+          "membership": "unique_temporal",
+          "attestation": "synthetically_attested"
+        },
+        "count": 3
+      },
+      {
+        "states": {
+          "outcome": "observed_zero",
+          "prior": "observed_zero",
+          "practice": "observed_zero",
+          "membership": "unique_temporal",
+          "attestation": "synthetically_attested"
+        },
+        "count": 1
+      }
+    ],
+    "population_claim_authorized": false,
+    "causal_effect_authorized": false,
+    "operational_use_authorized": false
+  },
+  "direct": {
+    "origin": "synthetic",
+    "rows": 7,
+    "unique_learners": 6,
+    "counts": {
+      "duplicate_identity": 1,
+      "ineligible": 1,
+      "eligible": 4,
+      "numerical_complete": 2,
+      "path_complete": 2,
+      "attested_complete": 0
+    },
+    "marginals": {
+      "outcome": {
+        "observed": 1,
+        "missing_value": 2,
+        "observed_zero": 1
+      },
+      "prior": {
+        "observed": 2,
+        "missing_no_record": 1,
+        "observed_zero": 1
+      },
+      "practice": {
+        "observed": 2,
+        "missing_no_record": 1,
+        "observed_zero": 1
+      },
+      "membership": {
+        "supplied_path": 4
+      },
+      "attestation": {
+        "not_historically_attested": 4
+      }
+    },
+    "joint_patterns": [
+      {
+        "states": {
+          "outcome": "missing_value",
+          "prior": "missing_no_record",
+          "practice": "missing_no_record",
+          "membership": "supplied_path",
+          "attestation": "not_historically_attested"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "missing_value",
+          "prior": "observed",
+          "practice": "observed",
+          "membership": "supplied_path",
+          "attestation": "not_historically_attested"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed",
+          "prior": "observed",
+          "practice": "observed",
+          "membership": "supplied_path",
+          "attestation": "not_historically_attested"
+        },
+        "count": 1
+      },
+      {
+        "states": {
+          "outcome": "observed_zero",
+          "prior": "observed_zero",
+          "practice": "observed_zero",
+          "membership": "supplied_path",
+          "attestation": "not_historically_attested"
+        },
+        "count": 1
+      }
+    ],
+    "population_claim_authorized": false,
+    "causal_effect_authorized": false,
+    "operational_use_authorized": false
+  }
+}
