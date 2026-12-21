@@ -99,14 +99,6 @@ def teach_turn(history):
     if messages[-1]["role"] != "user":
         raise ValueError("A learner message is required")
 
-    if llm_config.get_url() != (
-        "https://api.openai.com/v1/chat/completions"
-    ):
-        return {
-            "ok": False,
-            "error": "unapproved_endpoint"
-        }
-
     payload = {
         "model": llm_config.get_model(),
         "messages": [

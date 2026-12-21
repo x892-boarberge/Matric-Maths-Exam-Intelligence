@@ -1,41 +1,78 @@
-﻿"""
-LLM configuration for the meta renderer.
+"""Provider-neutral LLM configuration with fail-closed subscription routing.
 
-Reads environment variables. If MATRICMATH_LLM_URL is not set, the LLM
-is disabled and the meta library pool is used as the only source.
-
-Supported:
-    MATRICMATH_LLM_URL     - OpenAI-compatible endpoint
-                             (e.g. https://api.openai.com/v1/chat/completions
-                              or http://localhost:11434/v1/chat/completions)
-    MATRICMATH_LLM_KEY     - API key (optional for local models)
-    MATRICMATH_LLM_MODEL   - model name (default: gpt-4o-mini)
-    MATRICMATH_LLM_TIMEOUT - seconds (default: 8)
-    MATRICMATH_LLM_OFF     - set to "1" to force disable
+Set MATRICMATH_LLM_FREE_URL/KEY/MODEL or the legacy MATRICMATH_LLM_URL/KEY/MODEL
+for the standard tier. Set MATRICMATH_LLM_PREMIUM_URL/KEY/MODEL for paid access.
+Only trusted server-side entitlement code may enter provider_scope("premium").
+A missing premium configuration does not fall back to the standard provider.
+MATRICMATH_LLM_OFF=1 disables every tier, including cached LLM responses.
+No key or endpoint is embedded in the repository.
 """
 import os
+from contextlib import contextmanager
+from contextvars import ContextVar
+from math import isfinite
+from urllib.parse import urlsplit
+
+_tier = ContextVar("methodmarker_provider_tier", default="free")
+
+
+@contextmanager
+def provider_scope(tier: str):
+    """For trusted application code after entitlement verification, not HTTP input."""
+    if tier not in {"free", "premium"}:
+        raise ValueError("unknown LLM entitlement")
+    token = _tier.set(tier)
+    try:
+        yield
+    finally:
+        _tier.reset(token)
+
+
+def _setting(name, default=""):
+    prefix = "MATRICMATH_LLM_" + _tier.get().upper() + "_"
+    # Never use a premium credential on the default/free tier, or vice versa.
+    if _tier.get() == "premium":
+        return os.environ.get(prefix + name, default)
+    return os.environ.get(prefix + name, os.environ.get("MATRICMATH_LLM_" + name, default))
+
+
+def is_forced_off() -> bool:
+    return os.environ.get("MATRICMATH_LLM_OFF", "").strip().lower() in {"1", "true", "yes"}
 
 
 def is_enabled() -> bool:
-    if os.environ.get("MATRICMATH_LLM_OFF") == "1":
+    if is_forced_off():
         return False
-    return bool(os.environ.get("MATRICMATH_LLM_URL"))
+    try:
+        url = urlsplit(get_url())
+    except ValueError:
+        return False
+    if url.username or url.password or not url.hostname or url.fragment:
+        return False
+    return url.scheme == "https" or (
+        url.scheme == "http" and url.hostname in {"localhost", "127.0.0.1", "::1"}
+    )
+
+
+def current_tier() -> str:
+    return _tier.get()
 
 
 def get_url() -> str:
-    return os.environ.get("MATRICMATH_LLM_URL", "")
+    return _setting("URL")
 
 
 def get_key() -> str:
-    return os.environ.get("MATRICMATH_LLM_KEY", "")
+    return _setting("KEY")
 
 
 def get_model() -> str:
-    return os.environ.get("MATRICMATH_LLM_MODEL", "gpt-4o-mini")
+    return _setting("MODEL", "gpt-4o-mini")
 
 
 def get_timeout() -> float:
     try:
-        return float(os.environ.get("MATRICMATH_LLM_TIMEOUT", "8"))
+        value = float(_setting("TIMEOUT", "8"))
+        return min(30., max(0.5, value)) if isfinite(value) else 8.
     except ValueError:
         return 8.0

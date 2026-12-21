@@ -3471,20 +3471,27 @@ def diagnose(skill_id: str, learner_response: str, expected_answer: str,
     # --- LLM FALLBACK ---
     # If we reach here, the deterministic rules failed.
     # If the feature flag is on, ask the LLM.
-    if os.getenv("USE_LLM_FALLBACK", "true").lower() == "true":
+    from .llm_config import is_forced_off
+    if not is_forced_off() and os.getenv("USE_LLM_FALLBACK", "true").lower() == "true":
         try:
             from src.tutor.llm_diagnoser import diagnose_unknown
-            llm_mid = diagnose_unknown(skill_id, learner_response, expected_answer)
-            if llm_mid:
+            suggestion = diagnose_unknown(
+                skill_id, learner_response, expected_answer,
+                prompt=prompt, learner_lines=learner_lines,
+            )
+            if suggestion:
+                # Even an allowlisted model suggestion with an exact quote
+                # is not a validated mathematical detector. It may guide a
+                # clarification, never a confirmed diagnosis or mastery.
                 return DiagnosisResult(
-                    error_type=ErrorType.CONCEPTUAL,
-                    misconception_id=llm_mid,
-                    confidence=0.75,
-                    rule_id="D_LLM_FALLBACK",
-                    explanation=f"LLM identified a likely misconception: {llm_mid}",
+                    error_type=ErrorType.UNKNOWN,
+                    misconception_id=None,
+                    confidence=0.3,
+                    rule_id="D_LLM_UNVERIFIED",
+                    explanation="The working needs clarification before a specific misconception can be confirmed.",
                 )
         except Exception:
-            pass # Gracefully fall back if LLM fails
+            pass  # deterministically abstain if the provider fails
 
     # --- DEFAULT UNKNOWN ---
     return DiagnosisResult(

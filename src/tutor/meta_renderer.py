@@ -57,7 +57,7 @@ def _ask_llm(kind, learner_text, learner_id, attempts=None) -> Optional[str]:
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": build_user_prompt(
-                kind, learner_text, learner_id, attempts)},
+                kind, learner_text, None, attempts)},
         ],
         "temperature": 0.7,
         "max_tokens": 200,
@@ -99,9 +99,9 @@ def render_meta_response(kind, learner_text, learner_id=None,
       2. Fresh LLM response, if it passes the salt check
       3. Meta library pool (always available)
     """
-    key = _cache_key(kind, learner_text)
+    key = (_cache_key(kind, learner_text), llm_config.current_tier(), llm_config.get_url(), llm_config.get_model())
 
-    cached = _cache_get(key)
+    cached = _cache_get(key) if llm_config.is_enabled() else None
     if cached:
         return cached
 
