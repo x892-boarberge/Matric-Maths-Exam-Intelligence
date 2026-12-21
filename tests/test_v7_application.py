@@ -3,7 +3,12 @@ from contextlib import contextmanager
 import http.client
 import json
 import threading
+import sys
+from pathlib import Path
 import pytest
+
+# Match the installed founder launcher on a fresh Windows runner.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from tutor import founder_preview, schema_migrations, v7_application, llm_transport
 
 

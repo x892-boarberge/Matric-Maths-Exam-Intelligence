@@ -15,7 +15,7 @@
 - Isolated SQLite journals support research requests, communication drafts, tutor recruitment review, parent booking, lesson scheduling, subscription drafts and drawing evidence. No external payments, hiring, messages, cloud meeting or multi-user access: these require separately authorized services, infrastructure and privacy controls. Founder-only operation is loopback + same-origin guarded.
 
 ## Verification
-- 44 focused native/transport tests passed before adding the research sensitivity contract; five new V7 HTTP cases are in the acceptance suite.
+- 209/209 expanded native/transport tests passed locally, including five V7 HTTP contracts. The first Windows browser CI stopped before executing tests due to missing tutor import path; the test bootstrap was corrected, and browser acceptance is rerunning.
 - Protected output comparison against the archived pre-remediation reference: marking 1,097/1,097, answer matching 31/31, diagnosis 38/38 — **1,166 identical**. No protected native files were changed.
 - Browser acceptance journeys are executable in `tests_browser/test_v7_browser.py`: 3 classrooms, real keyboard-submit event, desktop/tablet/mobile widths, research and recruitment, timed examination. Local Playwright executable launch failed because this environment's Chromium target was absent; browser CI is mandatory and no browser pass is claimed. The separate V7 CI workflow installs Chromium and executes the API + browser tests at the exact revision.
 - Existing protected product regression and authorization gate remain in force; no merge to master or public deployment is authorized by this work.
