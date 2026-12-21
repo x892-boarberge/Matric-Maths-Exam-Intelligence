@@ -54,7 +54,7 @@
       const fit=()=>{if(epoch===viewEpoch) {const d=frame.contentDocument;frame.style.height=Math.max(560, Math.ceil(d.querySelector('.app').getBoundingClientRect().bottom)+32)+'px';}};
       // Only observe content, not the iframe viewport, to avoid resize loops.
       const ro=new ResizeObserver(fit);ro.observe(frame.contentDocument.querySelector('.app'));
-      window.addEventListener('resize',fit,{once:true});fit();
+      window.addEventListener('resize',fit,{once:true});fit();frame.dataset.ready='true';frame.style.visibility='visible';frame.setAttribute('aria-busy','false');
     },{once:true});
   }
   function baseNav(){
@@ -79,7 +79,7 @@
     const item=book.find(x=>x.id===q.problem_id.split('_Q')[1]);
     return item?.figure?'<img class="figure" src="'+item.figure+'" alt="Approved answer-book reference diagram; verify against the original paper">':'';
   }
-  function frameHtml(){return '<iframe id="methodkeyboard" title="Approved MethodKeyboard" src="/v7_keyboard.html"></iframe>';}
+  function frameHtml(){return '<iframe id="methodkeyboard" title="Approved MethodKeyboard" aria-busy="true" style="visibility:hidden" src="/v7_keyboard.html"></iframe>';}
   function feedback(r){
     if(!r)return '';
     const mark=r.method_assessed && r.mark?'<h3>Native method mark: '+E(r.mark.awarded)+' / '+E(r.mark.total)+'</h3>':'<h3>Method marks not assessable</h3>';
@@ -113,6 +113,7 @@
     return api('/grade',{...w,session_id:q.session_id,attempt_id:gradeIds.get(key)});
   }
   async function markWorking(){
+    if(el('methodkeyboard')?.dataset.ready!=='true')throw new Error('Wait for the keyboard to finish loading.');
     const w=capture();if(!w.learner_lines_latex.length)throw new Error('Enter your mathematical working first.');
     assessment=await mark(current,w);
     el('native-feedback').innerHTML=feedback(assessment);

@@ -32,6 +32,7 @@ def enter(page,s):
 
 
 def keyboard(page):
+    page.locator("#methodkeyboard[data-ready=true]").wait_for(timeout=20000)
     frame=page.frame_locator("#methodkeyboard")
     frame.locator(".mq-host").first.wait_for(timeout=20000)
     # evaluate through the frame object, not a replacement keyboard.
@@ -58,10 +59,13 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
             if i==0:
                 f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", ["(x+5)(x-2)=0", r"x=-5	ext{ or }x=2"])
                 # Real keyboard button emits the approved working-submit event.
-                frame.locator(".act.done").click()
+                payload=f.evaluate("() => window.MethodKeyboard.readWorking()")
+                with page.expect_response(lambda response: response.url.endswith("/grade")) as pending:
+                    frame.locator(".act.done").click()
+                result=pending.value.json()
                 page.locator('[data-testid="native-result"]').wait_for(timeout=30000)
-                assert "Native method mark:" in page.locator('[data-testid="native-result"]').inner_text()
-                assert "Full method" in page.locator('[data-testid="native-result"]').inner_text()
+                assert result["mark"]=={"awarded":2,"total":2}, (payload,result["your_working"],result["diagnosis"])
+                assert "Native method mark: 2 / 2" in page.locator('[data-testid="native-result"]').inner_text()
                 assert call(s,"/v7/summary")[1]["typed_attempts"] == 1
             for width in [1440,768,390]:
                 page.set_viewport_size({"width":width,"height":900})
@@ -119,5 +123,6 @@ def test_timed_exam_uses_real_question_and_delays_feedback(tmp_path, monkeypatch
         click(page,"exam:finish")
         page.get_by_role("heading",name="Session review.").wait_for()
         assert page.locator('[data-testid="native-result"]').count()==1
+        assert "Native method mark: 2 / 2" in page.locator('[data-testid="native-result"]').inner_text()
         assert call(s,"/v7/summary")[1]["typed_attempts"]==1
         page.close()

@@ -224,7 +224,17 @@ class V7Handler(Handler):
                 """
                 if old not in html:
                     raise ValueError("approved keyboard contract changed")
-                return self._html(html.replace(old, new, 1))
+                # MathQuill may serialize the explicit word "or" without its
+                # separating spaces. Preserve the meaning of the approved key
+                # and text token, without guessing from arbitrary math text.
+                key_old = 'K("or", "text", " or ")'
+                key_new = r'K("or", "latex", "\\text{or}")'
+                export_old = "state.fields.map(item=>item.field.latex())"
+                export_new = r"state.fields.map(item=>item.field.latex().replace(/\\(?:text|operatorname)\{\s*or\s*\}/g,'\\text{ or }'))"
+                if key_old not in html or export_old not in html:
+                    raise ValueError("approved keyboard serialization contract changed")
+                return self._html(html.replace(old, new, 1).replace(key_old, key_new, 1)
+                                  .replace(export_old, export_new, 1))
             except (ValueError, OSError):
                 return self._send(503, {"error": "approved keyboard integrity check failed"})
         if path in {"/v7/application.css", "/v7/application.js"}:

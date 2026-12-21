@@ -164,7 +164,7 @@ jobs:
           ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11.9'
+          python-version: '3.11'
       - run: python -m pip install -e . -r requirements-analytics.txt pytest statsmodels==0.14.6
       - name: Verify pinned synthetic research methods (not production approval)
         shell: bash

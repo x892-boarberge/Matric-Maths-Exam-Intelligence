@@ -49,6 +49,7 @@ def test_sources_and_papers(tmp_path, monkeypatch):
         assert code == 200 and b"/v7/application.js" in html
         code, keyboard = call(s, "/v7_keyboard.html")
         assert code == 200 and b"restoreWorking" in keyboard and b"methodmarker:working-submit" in keyboard
+        assert b'K("or", "latex",' in keyboard and b"operatorname" in keyboard
         _, papers = call(s, "/v7/papers")
         assert papers == list(v7_application.PAPERS)
         counts = {}
