@@ -37,3 +37,31 @@ Nine studies are indexed with pinned reports in the founder workspace: MM-IE-01,
 - Dedicated CI research job now runs at the delivery commit rather than at a historical implementation revision. Product regression and protected variant authorization remain independent failing gates until cleared. No statistical method or efficacy claim has been approved for real learners.
 
 A single founder rehearsal cannot establish independent inter-rater agreement, population calibration, intervention impact or mastery threshold validity. MM-IE-04B requires independently rated historical working examples before measurement-based effectiveness inference. Real learner evidence and privacy/billing/authentication review remain future work.
+
+## Expanded V7 live verification and statistics candidates
+
+From the new delivery revision, run:
+
+```powershell
+python scripts/run_founder_preview.py --v7 --review-candidates --llm --verify-llm
+```
+
+This prompts for a replacement FreeAI token without echo, performs eight fixed
+synthetic probes (three teaching modes, inline notebook, unconventional method,
+registered misconception suggestion, learner-facing diagnosis, research
+follow-up), and then opens V7. Add `--research-llm` if you want a separate
+research token and ongoing synthetic research calls. Without that flag, the
+FreeAI token is used for the one research preflight only, and this temporary
+research configuration is removed before launch. A failed provider call falls
+back to native behaviour; review route status and the necessary checks in
+`results/founder-live-llm.json`. This ignored report contains synthetic
+responses, not credentials. Read every response against its review criterion;
+transport success and necessary checks are not live educational certification.
+FreeAI availability and reported zero cost are not guaranteed.
+
+The isolated candidate flag also permits exact, hash-checked ten-item subsets
+of 2024 P2 Q1.2–1.6, in addition to the preceding Q1.1 and Q3.3 candidates.
+All 150 original Q1.2–1.6 items were independently recalculated, and 600
+native correct-form/wrong-answer/ambiguous controls passed. The new subsets
+do not have complete explicit misconception-positive and intervention
+validation, nor trusted signatures; they are founder synthetic rehearsal only.

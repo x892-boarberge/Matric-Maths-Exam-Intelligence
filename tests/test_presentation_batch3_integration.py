@@ -45,11 +45,11 @@ def test_three_state_evidence(rid,skill,prompt,memo,bad,good):
 
 def test_inventory_and_overlap():
     assert set(RULES)=={c[0] for c in CASES}
-    assert len(set(SUPPORTED_RULES))==40
+    assert len(set(SUPPORTED_RULES))==70
     r=assess_presentation("algebra","Solve for x.","x=3",["Square both sides","x=3 or x=-3"])
     assert status(r,"PR_ALG_012")==status(r,"PR_CHECK_007")=="triggered"
     assert len(r["feedback"])==1
-    assert r["other_rules_not_assessed"]==170
+    assert r["other_rules_not_assessed"]==140
 
 def test_no_diagnosis_from_bare_numbers_unrelated_context():
     r=assess_presentation("algebra","Solve for x.","x=2",["2"])

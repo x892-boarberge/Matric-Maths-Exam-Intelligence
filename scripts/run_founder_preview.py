@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--llm", action="store_true", help="Synthetic inputs only")
+    parser.add_argument("--verify-llm", action="store_true", help="Run eight fixed FreeAI synthetic quality probes before V7 starts")
     parser.add_argument("--research-llm", action="store_true", help="Separate synthetic research provider")
     parser.add_argument("--premium", action="store_true", help="Use OpenAI for coaching (billed)")
     parser.add_argument("--provider", choices=("freeai", "deepseek"), default="freeai")
@@ -22,6 +23,8 @@ def main():
     parser.add_argument("--port", type=int, default=None)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
+    if args.verify_llm and (not args.llm or not args.v7 or args.premium or args.provider!="freeai"):
+        parser.error("--verify-llm requires --v7 --llm with FreeAI")
     if args.review_candidates and not args.v7:
         parser.error("--review-candidates requires --v7")
     if args.port is None:
@@ -59,6 +62,26 @@ def main():
             os.environ.update({"MATRICMATH_LLM_RESEARCH_PROVIDER": "freeai",
                                "MATRICMATH_LLM_RESEARCH_KEY": research_key,
                                "MATRICMATH_LLM_RESEARCH_MAX_CALLS": "20"})
+    if args.verify_llm:
+        from verify_founder_llm import evaluate,write_report
+        # Synthetic preflight only: if no research provider was requested,
+        # borrow this token for the single fixed research probe, then remove it.
+        temporary = not args.research_llm
+        research_prefix="MATRICMATH_LLM_RESEARCH_"
+        if temporary:
+            os.environ.update({research_prefix+"PROVIDER":"freeai",research_prefix+"KEY":key,
+                               research_prefix+"MAX_CALLS":"1"})
+        print("Starting eight synthetic LLM quality probes; the classroom opens afterward.",flush=True)
+        try:
+            report=evaluate()
+            write_report(report,ROOT/"results/founder-live-llm.json",
+                         [key,os.getenv(research_prefix+"KEY")])
+            if report["necessary_checks_passed"]!=report["total"]:
+                print("Live quality probes did not all pass. Native assessment is still available.")
+        finally:
+            if temporary:
+                for name in ("PROVIDER","KEY","MAX_CALLS"):
+                    os.environ.pop(research_prefix+name,None)
     from tutor.schema_migrations import create_fresh_database
     from tutor.drill_server import create_server
     mode = "offline" if not args.llm else tier + "_" + provider

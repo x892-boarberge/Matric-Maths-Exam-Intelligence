@@ -10,14 +10,16 @@ import re
 MID = "M_STAT_LEAST_SQUARES_SWAP"
 NUM = r"[+-]?\d+(?:\.\d+)?"
 LINE = re.compile(r"(?:y_hat|ŷ|y)\s*=\s*("+NUM+r")\s*([+-])\s*(\d+(?:\.\d+)?)\s*\*?\s*x", re.I)
+LINE_REVERSED = re.compile(r"(?:y_hat|ŷ|y)\s*=\s*("+NUM+r")\s*\*?\s*x\s*([+-])\s*(\d+(?:\.\d+)?)", re.I)
 ASSIGN = re.compile(r"([ab])\s*=\s*("+NUM+r")", re.I)
 
 def coefficients(text):
     s=str(text).strip().replace("−","-")
     m=LINE.fullmatch(s)
-    if not m:
-        return None
-    return Decimal(m[1]), Decimal(m[2]+m[3])
+    if m:
+        return Decimal(m[1]), Decimal(m[2]+m[3])
+    m=LINE_REVERSED.fullmatch(s)
+    return (Decimal(m[2]+m[3]), Decimal(m[1])) if m else None
 
 def swap_evidence(skill, prompt, expected, lines):
     if not str(skill).startswith("stats.regression") or not re.search(

@@ -67,7 +67,7 @@ def test_counting_and_rates_do_not_inherit_context():
 def test_no_duplicate_advice_or_currency_only_false_positive():
     result = assess_presentation("finance.compound", "Calculate the amount.", "A=R12.30", ["12,30"])
     assert status(result, "PR_FIN_009") == "not_triggered"
-    assert result["other_rules_not_assessed"] == 170
+    assert result["other_rules_not_assessed"] == 140
     result = assess_presentation("finance.compound", "Calculate the amount.", "A=R12.30", ["R12.3"])
     text = append_feedback("", result)
     assert append_feedback(text, result) == text

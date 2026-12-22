@@ -1,6 +1,6 @@
 """Explicit local V7 synthetic review only; never production authorization.
 
-Only exact independently recalculated 2024 P2 Q1.1 and corrected
+Only exact independently recalculated 2024 P2 Q1 statistics candidates and corrected
 2024 P1 Q3.3 candidate packets are eligible. The signed content registry and normal pool resolver are unchanged.
 """
 from contextlib import contextmanager
@@ -33,6 +33,8 @@ def selected(anchor):
         return None,[]
     if anchor.problem_id=="2024_P1_Q3.3" and anchor.skill_id=="sequences.gp.term":
         return corrected_q33()
+    if anchor.problem_id in STAT_REVIEW_SKILLS:
+        return statistics_review(anchor)
     if anchor.problem_id!=QID or anchor.skill_id!="stats.regression.equation":
         return None,[]
     try:
@@ -54,6 +56,48 @@ def selected(anchor):
             return None,[]
         return digest,items
     except (OSError,ValueError,KeyError,TypeError):
+        return None,[]
+
+
+STAT_REVIEW_SKILLS = {
+    "2024_P2_Q1.2":"stats.correlation.r",
+    "2024_P2_Q1.3":"stats.regression.predict",
+    "2024_P2_Q1.4":"stats.mean",
+    "2024_P2_Q1.5":"stats.standard_deviation.invariance",
+    "2024_P2_Q1.6":"stats.regression.outlier",
+}
+
+def statistics_review(anchor):
+    """Exact math/control audited subset; misconception positives pending.
+    Not accessible outside the isolated founder synthetic review context.
+    """
+    qid=anchor.problem_id
+    if not enabled() or STAT_REVIEW_SKILLS.get(qid)!=anchor.skill_id:
+        return None,[]
+    try:
+        packet=json.loads(PACKET.with_name("statistics_audit.json").read_text(encoding="utf-8"))
+        row=next(r for r in packet["pools"] if r["question_id"]==qid)
+        if (packet["production_authorized"] is not False or row["release_authorized"] is not False
+                or row["items"]!=30 or row["independent_maths_passed"]!=30
+                or row["native_controls_passed"]!=120 or row["native_controls_attempted"]!=120
+                or row["failures"] or len(row["retained"])!=10):
+            return None,[]
+        raw=SOURCE.with_name(qid+"_pool.json").read_bytes()
+        if sha256(raw).hexdigest()!=row["sha256"]:
+            return None,[]
+        pool=json.loads(raw)
+        sub=qid.split("_Q")[1]
+        if not validate_pool_root(pool,year=2024,paper="P2",subquestion=sub):
+            return None,[]
+        by_id={v["variant_id"]:v for v in pool["variants"]}
+        if len(by_id)!=30 or len(set(row["retained"]))!=10:
+            return None,[]
+        chosen=[by_id[vid] for vid in row["retained"]]
+        if any(validate_variant_identity(v,year=2024,paper="P2",subquestion=sub,skill_id=anchor.skill_id) for v in chosen):
+            return None,[]
+        digest=sha256(json.dumps(chosen,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+        return (digest,chosen) if digest==row["candidate_items_sha256"] else (None,[])
+    except (OSError,ValueError,KeyError,TypeError,StopIteration):
         return None,[]
 
 

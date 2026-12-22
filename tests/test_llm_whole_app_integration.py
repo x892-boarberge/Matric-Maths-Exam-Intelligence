@@ -261,3 +261,20 @@ def test_variant_inline_comment_uses_variant_not_anchor_and_does_not_mark(config
         assert store.conn.execute("SELECT COUNT(*) FROM attempt").fetchone()[0]==0
     finally:
         store.close()
+
+def test_task_specific_freeai_deadlines_and_safe_failure_reason(configured,monkeypatch,caplog):
+    assert cfg.get_timeout("classroom")==25
+    assert cfg.get_timeout("diagnosis")==45
+    assert cfg.get_timeout("alternative")==45
+    monkeypatch.setenv("MATRICMATH_LLM_FREE_DIAGNOSIS_TIMEOUT","999")
+    assert cfg.get_timeout("diagnosis")==60
+    monkeypatch.setenv("MATRICMATH_LLM_FREE_DIAGNOSIS_TIMEOUT","nan")
+    assert cfg.get_timeout("diagnosis")==45
+    with cfg.input_scope("synthetic"),caplog.at_level(logging.INFO,logger="methodmarker.llm"):
+        with patch.object(transport,"request_json",side_effect=TimeoutError("mock-free-token-not-real")):
+            assert llm_coach.ask_tanaka("help")["source"]=="native_fallback"
+        assert "reason=timeout" in caplog.text
+        assert "mock-free-token-not-real" not in caplog.text
+        with patch.object(transport,"request_json",return_value={"model":NEMOTRON}):
+            assert llm_coach.ask_tanaka("help")["source"]=="native_fallback"
+        assert "reason=requested_model_not_confirmed" in caplog.text

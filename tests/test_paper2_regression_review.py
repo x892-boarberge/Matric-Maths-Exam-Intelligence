@@ -72,3 +72,36 @@ def test_corrected_q33_exact_fraction_chain_and_review_only():
         sample["demonstration"]=sample["demonstration"].replace("1/16 = (1/2)^4","1/1 = (1/2)^4")
         assert not q33_mathematics(sample)
     assert selected_variants(a)==(None,[])
+
+@pytest.mark.parametrize("qid", [f"2024_P2_Q1.{i}" for i in range(2,7)])
+def test_statistics_candidate_review_isolated(qid,monkeypatch):
+    from src.tutor.founder_candidate_review import scope
+    from scripts.audit_paper2_statistics import mathematical_cases
+    from src.tutor.variant_assessment import assess_variant
+    monkeypatch.setenv("MATRICMATH_LLM_OFF","1")
+    anchor=historical_anchor(qid)
+    assert selected_variants(anchor)==(None,[])
+    with scope(True):
+        digest,items=selected_variants(anchor)
+        assert digest and len(items)==10 and len({v["variant_id"] for v in items})==10
+        for v in items:
+            expected,bad,correct_form=mathematical_cases(v,int(qid[-1]))
+            assert expected==v["expected_answer"]
+            assert assess_variant(anchor,v,correct_form).method_complete
+            assert not assess_variant(anchor,v,[bad]).may_return_to_anchor
+    assert selected_variants(anchor)==(None,[])
+
+def test_statistics_coefficients_equivalent_reversed_equation_order():
+    from src.tutor.statistical_work_evidence import coefficients,swap_evidence
+    assert coefficients("y=39.46-0.59x")==coefficients("y=-0.59x+39.46")
+    assert swap_evidence("stats.regression.equation","Determine least-squares line.",
+                         "y=-0.59x+39.46",["a=-0.59","b=39.46","y=39.46x-0.59"])
+
+def test_statistics_audit_packet_reproduces(monkeypatch):
+    from scripts.audit_paper2_statistics import audit,OUT
+    monkeypatch.setenv("MATRICMATH_LLM_OFF","1")
+    result=audit()
+    assert result==json.loads(OUT.read_text(encoding="utf-8"))
+    assert sum(r["independent_maths_passed"] for r in result["pools"])==150
+    assert sum(r["native_controls_passed"] for r in result["pools"])==600
+    assert not result["production_authorized"]

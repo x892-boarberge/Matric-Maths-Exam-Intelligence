@@ -16,8 +16,10 @@ from .presentation_batch2 import RULES, FEEDBACK_GROUP, assess_batch2
 
 from .presentation_batch3 import RULES as RULES3, FEEDBACK_GROUP as GROUP3, assess_batch3
 
-SUPPORTED_RULES = ("PR_PROB_014", "PR_FIN_009") + RULES + RULES3
-FEEDBACK_GROUP = {**FEEDBACK_GROUP, **GROUP3}
+from .presentation_batch4 import RULES as RULES4, FEEDBACK_GROUP as GROUP4, assess_batch4
+
+SUPPORTED_RULES = ("PR_PROB_014", "PR_FIN_009") + RULES + RULES3 + RULES4
+FEEDBACK_GROUP = {**FEEDBACK_GROUP, **GROUP3, **GROUP4}
 CATALOGUE = Path(__file__).resolve().parents[2] / "data/processed/tutor/presentation_rules_v1.csv"
 
 
@@ -58,6 +60,7 @@ def assess_presentation(skill_id: str, prompt: str, expected: str, lines: list[s
     )
     results += assess_batch2(skill, question, str(expected), list(map(str, lines)), final, prob_context, results[1])
     results += assess_batch3(skill, question, str(expected), list(map(str, lines)), final)
+    results += assess_batch4(skill, question, str(expected), list(map(str, lines)), final)
     rows = catalogue()
     assessments = []
     feedback = []

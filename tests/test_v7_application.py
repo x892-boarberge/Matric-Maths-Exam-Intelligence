@@ -323,3 +323,23 @@ def test_isolated_candidate_review_paper2_end_to_end(tmp_path, monkeypatch):
         assert s.tutor_store.conn.execute("SELECT COUNT(*) FROM attempt").fetchone()[0]==0
     assert founder_preview.selected_variants(anchor)==(None,[])
     assert verified_pool_path(ROOT/"data/processed/tutor/variant_pools",anchor) is None
+
+def test_statistics_candidate_correct_work_and_wrong_answer_http(tmp_path,monkeypatch):
+    from tutor.founder_candidate_review import scope
+    from scripts.audit_paper2_statistics import mathematical_cases
+    qid="2024_P2_Q1.2"
+    with scope(True):
+        digest,items=founder_preview.selected_variants(founder_preview.historical_anchor(qid))
+    assert digest and len(items)==10
+    v=items[0]
+    expected,bad,_=mathematical_cases(v,2)
+    with running(tmp_path,monkeypatch,candidate_review=True) as s:
+        code,q=call(s,f"/next_question?question_id={qid}&variant_id={v['variant_id']}")
+        assert code==200
+        code,res=call(s,"/grade",{"session_id":q["session_id"],"learner_lines_latex":[bad],"attempt_id":"statistics-audit-bad"})
+        assert code==200 and res["candidate_review_only"] and res["mark"]["awarded"]<res["mark"]["total"]
+        code,q=call(s,f"/next_question?question_id={qid}&variant_id={v['variant_id']}")
+        assert code==200
+        code,res=call(s,"/grade",{"session_id":q["session_id"],"learner_lines_latex":[expected],"attempt_id":"statistics-audit-good"})
+        assert code==200 and res["candidate_review_only"] and res["mark"]["awarded"]==res["mark"]["total"]
+        assert s.tutor_store.conn.execute("SELECT COUNT(*) FROM attempt").fetchone()[0]==0

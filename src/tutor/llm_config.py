@@ -122,10 +122,12 @@ def get_timeout(task="conversation"):
     if task not in _TASKS:
         raise ValueError("unknown LLM task")
     default=25 if provider_name()=="freeai" else 8
+    if provider_name()=="freeai" and task in {"diagnosis","alternative"}: default=45
     if task=="research": default=60
     try:
         value=float(_tier_setting(task.upper()+"_TIMEOUT") or _setting("TIMEOUT",str(default)))
-        return min(90. if task=="research" else 30.,max(.5,value)) if isfinite(value) else default
+        cap=90. if task=="research" else 60. if task in {"diagnosis","alternative"} else 30.
+        return min(cap,max(.5,value)) if isfinite(value) else default
     except ValueError:
         return default
 

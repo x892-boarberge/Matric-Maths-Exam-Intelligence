@@ -55,6 +55,7 @@ def post(url,key,payload,timeout,*,task,data_class="learner"):
     requested=payload.get("model")
     actual=None
     status="failed"
+    reason="unavailable"
     try:
         if (not llm_config.can_send(task,data_class=data_class) or
                 requested!=llm_config.get_model(task)):
@@ -93,18 +94,32 @@ def post(url,key,payload,timeout,*,task,data_class="learner"):
         if finish=="stop" and (not isinstance(content,str) or not content.strip()):
             raise LLMUnavailable("empty_response")
         status="ok"
+        reason="accepted"
         return data
     except (error.URLError,OSError,ValueError,TypeError,UnicodeError) as exc:
         if isinstance(exc,error.HTTPError) and exc.code in {401,402,403,429} and llm_config.provider_name()=="freeai":
             with _LOCK:
                 _FREEAI_BLOCKED.add(llm_config.current_tier())
+        if isinstance(exc,LLMUnavailable):
+            code=str(exc)
+            reason=code if code in {
+                "llm_disabled_or_invalid_endpoint","credential_in_payload","request_too_large",
+                "response_too_large","malformed_response","task_not_authorized",
+                "provider_configuration_changed","budget_or_cost_guard","unexpected_provider_cost",
+                "requested_model_not_confirmed","provider_error","incomplete_response",
+                "credential_echo","empty_response",
+            } else "unavailable"
+        elif isinstance(exc,error.HTTPError):
+            reason={401:"authentication",403:"authorization",402:"payment_required",429:"rate_limit"}.get(exc.code,"http_error")
+        elif isinstance(exc,TimeoutError) or isinstance(getattr(exc,"reason",None),TimeoutError):
+            reason="timeout"
         # HTTP errors or provider exceptions can contain data/keys. Never
         # propagate provider messages into app output or logs.
         raise LLMUnavailable("provider_unavailable") from None
     finally:
         # Only server-configured task/model routing metadata, no prompt,
         # response, learner ID, endpoint query, raw exception or credential.
-        _LOG.info("llm_route tier=%s provider=%s requested=%s returned=%s status=%s elapsed_ms=%d",
+        _LOG.info("llm_route tier=%s provider=%s requested=%s returned=%s status=%s reason=%s elapsed_ms=%d",
                   llm_config.current_tier(),llm_config.provider_name(),
                   "[redacted]" if key and isinstance(requested,str) and key in requested else str(requested)[:150],
-                  actual or "unreported",status,round((time.monotonic()-start)*1000))
+                  actual or "unreported",status,reason,round((time.monotonic()-start)*1000))

@@ -11,6 +11,7 @@ import getpass
 import json
 import logging
 import os
+import re
 from pathlib import Path
 import sys
 from types import SimpleNamespace
@@ -26,7 +27,7 @@ class RouteCapture(logging.Handler):
         self.messages.append(record.getMessage())
 
 def cases():
-    from tutor import llm_coach, llm_diagnoser, research_llm, v7_application
+    from tutor import llm_coach, llm_diagnoser, research_llm, v7_application, learner_feedback
     anchor=SimpleNamespace(skill_id="algebra.quadratic", topic="ALG",
                            prompt="Solve for x: (x+5)(x-2)=0.", expected_answer="x=-5 or x=2")
     for mode in v7_application.MODES:
@@ -44,9 +45,33 @@ def cases():
     yield ("diagnostic_suggestion","diagnosis","free",lambda: llm_diagnoser.diagnose_unknown(
         anchor.skill_id,"x+5=0\nx=5",anchor.expected_answer,prompt=anchor.prompt,learner_lines=["x+5=0","x=5"]),
         "Registered ID must correspond to the sign error, quoted evidence must be verbatim; no new authoritative diagnosis.")
+    yield ("submission_diagnosis","diagnosis","free",lambda: learner_feedback.diagnosis_advisory(
+        anchor.prompt,anchor.expected_answer,["x+5=0","x=5"],
+        learner_feedback.root_feedback(anchor.prompt,anchor.expected_answer,["x+5=0","x=5"])),
+        "Identifies exact line 2 x=5, explains subtraction of 5, corrects to x=-5; no marks or invented misconceptions.")
     yield ("research_checks","research","research",lambda: research_llm.suggest_checks(
         scenario="outcome_dependent_missing",evidence_classification="fragile",n_schools=8,n_observed=80,n_eligible=160),
         "Suggests participation, selection or sensitivity checks; does not infer an effect or upgrade fragile evidence.")
+
+def correctness_checks(case,response):
+    """Necessary checks on fixed truth; not a substitute for human review."""
+    if not response:
+        return {"response_present":False}
+    if case=="diagnostic_suggestion":
+        return {"registered_sign_pattern":response.get("misconception_id")=="M_ALG_SIGN_FLIP_FACTOR",
+                "exact_evidence":response.get("evidence")=="x=5"}
+    if case=="submission_diagnosis":
+        text=(response.get("explanation","")+" "+response.get("next_step","")).replace("−","-")
+        return {"exact_line":response.get("line")==2 and response.get("quote")=="x=5",
+                "correct_negative_root":bool(re.search(r"x\s*=\s*-\s*5\b|negative five|minus five",text,re.I)),
+                "advisory_only":response.get("mathematical_authority") is False}
+    if case=="research_checks":
+        return {"participation_or_sensitivity":bool(set(response.get("checks",[])) &
+                    {"CHECK_PARTICIPATION","CHECK_SELECTION_BIAS","RUN_MISSINGNESS_SENSITIVITY"}),
+                "native_classification_unchanged":response.get("native_classification")=="fragile",
+                "no_effect_claim":response.get("effect_claim_authorized") is False}
+    # Textual explanations require mathematical and pedagogical human review.
+    return {"response_present":True}
 
 def evaluate():
     from tutor import llm_config as cfg
@@ -67,9 +92,11 @@ def evaluate():
                 response=asdict(response)
             accepted=bool(response) and (not isinstance(response,dict) or response.get("source")!="native_fallback")
             transport_ok=any(" status=ok " in message for message in route)
+            checks=correctness_checks(case,response)
             results.append({"case":case,"task":task,"requested_model":requested,
                             "route_metadata":route,"application_accepted":bool(accepted and transport_ok),
-                            "response":response,"review_criterion":criterion,
+                            "response":response,"review_criterion":criterion,"necessary_checks":checks,
+                            "necessary_checks_passed":all(checks.values()),
                             "educational_quality":"not_yet_human_reviewed"})
             print(f"{case}: {'accepted' if accepted and transport_ok else 'fallback/abstained'}",flush=True)
     finally:
@@ -77,7 +104,17 @@ def evaluate():
         logger.setLevel(original)
     return {"scope":"fixed synthetic cases; no real learner records",
             "cases":results,"accepted":sum(r["application_accepted"] for r in results),
+            "necessary_checks_passed":sum(r["application_accepted"] and r["necessary_checks_passed"] for r in results),
             "total":len(results),"live_quality_verified":False,"production_approved":False}
+
+def write_report(report, output, secrets):
+    serialized=json.dumps(report,indent=2,ensure_ascii=False)
+    if any(secret and secret in serialized for secret in secrets):
+        raise ValueError("credential found in results; refusing to write")
+    output.parent.mkdir(parents=True,exist_ok=True)
+    output.write_text(serialized+"\n",encoding="utf-8")
+    print(f"{report['accepted']}/{report['total']} application-accepted. Review exact responses in {output}.")
+    print(f"{report['necessary_checks_passed']}/{report['total']} passed necessary checks. Human review remains required.")
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -85,7 +122,7 @@ def main():
     a=parser.parse_args()
     if os.getenv("MATRICMATH_LLM_OFF","").strip().lower() in {"1","true","yes"}:
         parser.error("LLM hard-off set; refusing to override")
-    print("Seven synthetic calls only. FreeAI pricing/availability may change. No learner data is sent.")
+    print("Eight synthetic calls only. FreeAI pricing/availability may change. No learner data is sent.")
     if not sys.stdin.isatty():
         parser.error("interactive terminal required for hidden API token")
     key=getpass.getpass("Replacement FreeAI token (hidden, process only): ").strip()
@@ -95,19 +132,14 @@ def main():
     for name in list(os.environ):
         if name.startswith("MATRICMATH_LLM_"):
             os.environ.pop(name)
-    for tier,budget in (("FREE","6"),("RESEARCH","1")):
+    for tier,budget in (("FREE","7"),("RESEARCH","1")):
         prefix=f"MATRICMATH_LLM_{tier}_"
         os.environ.update({prefix+"PROVIDER":"freeai", prefix+"KEY":key, prefix+"MAX_CALLS":budget})
     try:
         report=evaluate()
-        serialized=json.dumps(report,indent=2,ensure_ascii=False)
-        if key in serialized:
-            parser.error("credential found in results; refusing to write")
-        a.output.parent.mkdir(parents=True,exist_ok=True)
-        a.output.write_text(serialized+"\n",encoding="utf-8")
-        print(f"{report['accepted']}/{report['total']} application-accepted. Review exact responses in {a.output}.")
+        write_report(report,a.output,[key])
         print("Transport acceptance is not educational quality certification.")
-        return 0 if report["accepted"]==report["total"] else 1
+        return 0 if report["accepted"]==report["necessary_checks_passed"]==report["total"] else 1
     finally:
         for tier in ("FREE","RESEARCH"):
             os.environ.pop(f"MATRICMATH_LLM_{tier}_KEY",None)
