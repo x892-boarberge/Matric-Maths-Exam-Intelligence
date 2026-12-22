@@ -82,8 +82,8 @@ def post(url,key,payload,timeout,*,task,data_class="learner"):
             actual=raw_model
         if data.get("error"):
             raise LLMUnavailable("provider_error")
-        substituted=llm_config.provider_name()=="freeai" and actual!=requested
-        if substituted and not llm_config.approved_classroom_substitution(task, actual):
+        substituted=llm_config.provider_name()=="freeai" and not llm_config.response_model_matches(requested,actual)
+        if substituted and not llm_config.approved_classroom_substitution(task, llm_config.canonical_freeai_model(actual)):
             raise LLMUnavailable("requested_model_not_confirmed")
         choices=data.get("choices")
         if not isinstance(choices,list) or not choices or not isinstance(choices[0],dict):

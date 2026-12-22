@@ -301,7 +301,7 @@ def answer_comment(ctx, comment, active, mode, history):
         h,k=q["constants"]
         if transpose:
             if compact and re.fullmatch(rf"(?:x={-h}orx={-k}|x={-k}orx={-h})",compact):
-                return (style+"Yes, your teacher is right. You have both correct roots already. "
+                return (style+"You have both correct roots already. "
                         f"The transposition is the intermediate step: x{_signed(h)}=0 and separately x{_signed(k)}=0. "
                         "Apply the inverse operation to both sides of each equation. That explains the signs in your answer; join the roots with 'or'."),True
             split_h=_normal(f"x{_signed(h)}=0")
@@ -322,9 +322,9 @@ def answer_comment(ctx, comment, active, mode, history):
             return (style+"First set each factor equal to zero, then transpose the constants separately. "
                     f"From x{_signed(h)}=0, {'subtract' if h>0 else 'add'} {abs(h)} on both sides. "
                     f"Apply the inverse operation to x{_signed(k)}=0 too. What roots do you obtain?"),True
-        if re.search(r"zero|factor|bracket",t):
-            return (style+ctx["principle"]+f" Start with x{_signed(h)}=0 or x{_signed(k)}=0. "
-                    "Solve each linear equation by applying the same operation to both sides."),True
+        if re.search(r"zero|factor|bracket|principle|rule behind",t):
+            return (style+ctx["principle"]+f" If neither factor were zero, their product would not be zero. Here x{_signed(h)}=0 or x{_signed(k)}=0. "
+                    "We isolate x by applying the same inverse operation to both sides of each equation. That preserves equality."),True
     if transpose:
         hint=ctx["hints"][0] if ctx["hints"] else ctx["principle"]
         if hint:

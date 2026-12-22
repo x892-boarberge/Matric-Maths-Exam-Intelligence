@@ -4,6 +4,7 @@
   'use strict';
   const E = esc;
   const M = text => MethodMarkerMathDisplay.html(text);
+  const studentPrompt = text => String(text??"").replace(/ in linked set 20\d{2}_P[12]_Q[\d.]+_[A-Z]+_\d+ with /g," with ");
   const topics = {ALG:'Algebra',SEQ:'Sequences & Series',FUNC:'Functions',FIN:'Finance',CALC:'Calculus',PROB:'Probability',STAT:'Statistics',AGEO:'Analytical Geometry',EUCL:'Euclidean Geometry',TRIG:'Trigonometry'};
   const modes = ['teach_first','explore_first','interactive_hybrid'];
   const paperLabel = p => p.replace('_P',' · Paper ');
@@ -25,13 +26,13 @@
     return '<p><strong>'+E(questionLabel(q.question_id))+'</strong></p>'+(q.assessable?'':'<p>'+E(unavailable)+'</p>')+'<details><summary>View original question</summary>'+officialPages(q)+'</details>';
   }
   function questionContent(q) {
-    if(q.variant_id)return '<p class="question">'+M(q.prompt)+'</p>';
+    if(q.variant_id)return '<p class="question">'+M(studentPrompt(q.prompt))+'</p>';
     const row=rows.find(r=>r.question_id===q.problem_id);
     return '<div id="official-question">'+(row?officialPages(row):pdf(q.problem_id.split('_Q')[0]))+'</div>';
   }
   const err = e => E(e.message || 'Request failed');
   let screen='home', selectedClass=0, papers=[], paper='2025_P1', rows=[], selection='', selectedTopic='', current=null, history=[], variants=[], working=null, assessment=null, busy=false, exam=null, researchTab='Overview', drawState=null, draftKind='application';
-  let teacherThreads=new Map(), lessonStep=1;
+  let teacherThreads=new Map(), lessonStep=1, currentLinkedSet='';
   let viewEpoch=0, lastError='', gradeIds=new Map(), usedVariants=new Set(), lessonPhase='original', lessonPlan=null, preceding=null, precedingMessage='', keyboardObserver=null;
   const initial = {learner_lines_latex:[],sbc_message:'',tab_used:'Basic'};
   const api = async(path, body) => {
@@ -94,7 +95,7 @@
   }
   function baseNav(){
     nav.innerHTML=exam?.active?'<span class="timer" id="navclock"></span>':[['Reception','reception'],['Classrooms','classrooms'],['Exam Room','exam'],['Reports & Research','reports'],['Salvatore Academies','salvatore']].map(([n,p])=>B(n,'go:'+p)).join('');
-    document.querySelector('footer').textContent='MethodMarker V7 · Founder workspace · Grade 12 Mathematics · BE DISTINCT.';
+    document.querySelector('footer').textContent='Tanaka is an AI tool. He can make mistakes.';
   }
   function paint(html){viewEpoch++;if(keyboardObserver){keyboardObserver.disconnect();keyboardObserver=null;}baseNav();app.innerHTML='<div id="v7error" role="alert"></div>'+html;document.title='MethodMarker V7 — '+screen.replaceAll('_',' ');}
   async function go(s) {
@@ -109,7 +110,7 @@
     const q=actual.find(x=>x.question_id===selection);
     return '<div class="v7filters"><label>Examination paper<select id="v7paper">'+papers.map(p=>'<option value="'+E(p)+'" '+(p===paper?'selected':'')+'>'+E(paperLabel(p))+'</option>').join('')+'</select></label><label>Topic<select id="v7topic"><option value="">All topics</option>'+Object.entries(topics).filter(([t])=>rows.some(q=>q.topic===t)).map(([t,n])=>'<option value="'+t+'" '+(t===selectedTopic?'selected':'')+'>'+E(n)+'</option>').join('')+'</select></label><label>Question<select id="v7question">'+actual.map(x=>'<option value="'+E(x.question_id)+'" '+(x.question_id===selection?'selected':'')+'>'+E(x.question_id.split('_Q')[1]+' · '+(topics[x.topic]||x.topic)+(x.assessable?'':' · unavailable'))+'</option>').join('')+'</select></label></div><div id="selectedprompt">'+questionPreview(q)+'</div>'+(examMode?'<label>Duration (minutes)<input id="duration" type="number" min="1" max="180" value="180"></label><div class="actions">'+B('Start timed question','start:question',true)+B('Start paper practice','start:paper')+'</div>':B('Open question','open',true));
   }
-  function notebookPrompt(){return current.variant_id?current.prompt:questionLabel(current.problem_id)+' — '+(rows.find(r=>r.question_id===current.problem_id)?.notebook_prompt||current.prompt);}
+  function notebookPrompt(){return current.variant_id?studentPrompt(current.prompt):questionLabel(current.problem_id)+' — '+(rows.find(r=>r.question_id===current.problem_id)?.notebook_prompt||current.prompt);}
   function frameHtml(){return '<iframe id="methodkeyboard" title="Approved MethodKeyboard" aria-busy="true" style="visibility:hidden" src="/v7_keyboard.html"></iframe>';}
   function feedback(r){
     if(!r)return '';
@@ -124,7 +125,7 @@
       '<p>'+M(instruction.explanation)+'</p>'+
       (instruction.correction?'<p><strong>Correction:</strong> '+M(instruction.correction)+'</p>':'')+
       (instruction.next_step?'<p>'+M(instruction.next_step)+'</p>':''):'<p>'+E(r.diagnosis||'Working reviewed.')+'</p>';
-    const advice=r.advisory?'<details open><summary>Additional teacher guidance (AI)</summary><p>Line '+E(r.advisory.line)+': '+M(r.advisory.quote)+'</p><p>'+M(r.advisory.explanation)+'</p><p>'+M(r.advisory.next_step)+'</p></details>':'';
+    const advice=r.advisory?'<details open><summary>Additional teacher guidance</summary><p>Line '+E(r.advisory.line)+': '+M(r.advisory.quote)+'</p><p>'+M(r.advisory.explanation)+'</p><p>'+M(r.advisory.next_step)+'</p></details>':'';
     const teaching=instruction?.teaching?'<details><summary>Learn the method</summary><p class="native-teaching">'+M(instruction.teaching)+'</p></details>':'';
     return '<div class="feedback learner-feedback" data-testid="native-result">'+diagnosis+teaching+advice+
       '<p class="mark-summary">'+E(score)+'</p>'+
@@ -139,7 +140,7 @@
     if(!q?.assessable)throw new Error(unavailable);
     const result=await api('/next_question?question_id='+encodeURIComponent(qid)+(variantId?'&variant_id='+encodeURIComponent(variantId):''));
     current=result;
-    if(variantId)usedVariants.add(variantId);
+    if(variantId){usedVariants.add(variantId);currentLinkedSet=variants.find(v=>v.variant_id===variantId)?.variant_set_id||"";}
     lessonPhase=phase;lessonPlan=null;lessonStep=1;preceding=prior;precedingMessage=message;
     history=[];teacherThreads=new Map();working=structuredClone(initial);assessment=null;drawState=null;screen='lesson';
     renderLesson();
@@ -152,12 +153,12 @@
     }
     window.scrollTo(0,0);
   }
-  async function openQuestion(qid){
+  async function openQuestion(qid,preferSet=""){
     const q=rows.find(q=>q.question_id===qid);
     if(!q?.assessable)throw new Error(unavailable);
     selection=qid;variants=await api('/founder/variants?question_id='+encodeURIComponent(qid));
-    gradeIds.clear();usedVariants.clear();
-    const v=nextVariant();
+    gradeIds.clear();usedVariants.clear();currentLinkedSet="";
+    const v=(preferSet&&variants.find(v=>v.variant_set_id===preferSet))||nextVariant();
     if(v)await activate(qid,v.variant_id,selectedClass===0?'offer':'practice');
     else await activate(qid);
   }
@@ -198,7 +199,7 @@
     const marks=plan.mark_criteria?.length?'<section class="lesson-marking"><strong>Where you earn marks</strong><ul>'+plan.mark_criteria.map(m=>'<li>'+E(m.marks+' mark'+(m.marks===1?'':'s')+' — '+m.description)+'</li>').join('')+'</ul><small>One marking route for this practice question. The marker assesses your actual work.</small></section>':'';
     const risks=plan.risks?.length?'<section class="lesson-risks"><strong>Common mistakes to avoid</strong><ul>'+plan.risks.map(v=>'<li>'+E(v)+'</li>').join('')+'</ul></section>':'';
     const evidence=plan.diagnostic_evidence?.length?'<details class="lesson-diagnostic"><summary>What DBE diagnostics reported</summary>'+plan.diagnostic_evidence.map(v=>'<p>'+E(v)+'</p>').join('')+'<small>Historical aggregate evidence, not a diagnosis of your working.</small></details>':'';
-    return '<div class="teacher-example">'+(plan.example===current?.prompt?'':'<p class="teacher-math">'+M(plan.example||'')+'</p>')+'<ol>'+steps+'</ol>'+more+method+marks+risks+evidence+
+    return '<div class="teacher-example">'+(plan.example===current?.prompt?'':'<p class="teacher-math">'+M(studentPrompt(plan.example||''))+'</p>')+'<ol>'+steps+'</ol>'+more+method+marks+risks+evidence+
       (detailed?'<details><summary>Answer-book working</summary><ol>'+plan.steps.map(line=>'<li class="teacher-math">'+M(line)+'</li>').join('')+'</ol></details>':'')+'</div>';
   }
   function lessonContent(){
@@ -231,11 +232,10 @@
     paint('<div class="classroom-heading"><div class="teacher-identity"><img src="'+t.img+'" alt=""><div><h2>'+E(t.name)+'</h2><small>'+E(t.method)+'</small></div></div>'+'</div>'+classroomNavigation()+'<div class="v7class-grid"><section class="panel teacher-board"><h2>'+E(title)+'</h2>'+questionContent(current)+'<div id="dialogue" aria-live="polite"><div id="lesson-content">'+lessonContent()+'</div></div><div id="lesson-actions" class="actions">'+lessonActions()+'</div></section><section class="panel notebook"><div id="native-feedback" aria-live="polite">'+(precedingMessage?'<p class="learning-transition">'+E(precedingMessage)+'</p>':'')+feedback(currentFeedback)+'</div>'+notebookTools()+'</section></div>');
     mountKeyboard(working);mountDrawing();
   }
-  const providerMessages={authentication:'Live AI authentication failed. Check the saved key.',authorization:'The provider refused access to this model.',payment_required:'The provider requires payment; the free route was stopped.',rate_limit:'Live AI is rate-limited. Try again later.',timeout:'Live AI timed out. Continue with the teacher’s guidance.',requested_model_not_confirmed:'The provider returned an unapproved model. Native guidance remains available.',incomplete_response:'The model response was incomplete. Continue with the guidance above.',empty_response:'The model returned no explanation.',budget_or_cost_guard:'The AI session limit or safety stop was reached.',unexpected_provider_cost:'The free route was stopped after a reported charge.',provider_error:'The provider reported an error.'};
   function showTeacherThread(k,line){
     const turns=teacherThreads.get(line)||[];
     const name=faculty[selectedClass].name;
-    const text=turns.slice(-4).map(t=>'You: '+t.question+'\n'+name+': '+(t.reply||'Thinking…')+(t.pending?'\nAdding further guidance…':'')+(t.status?'\n'+t.status:'')).join('\n\n');
+    const text=turns.slice(-4).map(t=>'You: '+t.question+'\n'+name+': '+(t.reply||'Thinking…')).join('\n\n');
     k.showAdvice(text,line||null);
   }
   async function askInline(detail){
@@ -272,11 +272,10 @@
           turn.pending=false;
           if(reply.llm_status==='accepted') {
             turn.reply=reply.text;
-            if(reply.model_substituted)turn.status='An alternative approved free model provided the additional explanation.';
             if(history===version)history=[...proposed,{role:'assistant',content:reply.text.slice(0,2000)}];
-          }else turn.status=reply.llm_status==='quality_check_failed'?'Further AI explanation did not match this question; use the playbook guidance above.':(providerMessages[reply.llm_reason]||'Live AI unavailable; the playbook guidance above remains available.');
+          }
           showTeacherThread(k,line);
-        }).catch(()=>{if(stillHere()){turn.pending=false;turn.status='Live AI unavailable; you can continue with the guidance above.';showTeacherThread(k,line);}});
+        }).catch(()=>{if(stillHere()){turn.pending=false;showTeacherThread(k,line);}});
       }
     }catch(e){if(stillHere()){turn.reply='I could not read that comment just now. Please try again.';showTeacherThread(k,line);}}
     finally{if(stillHere())k.setBusy(false);}
@@ -327,7 +326,7 @@
     if(current?.variant_id&&lessonPhase!=='walkthrough'){
       try{await api('/v7/lesson',{session_id:current.session_id,purpose:'skip'});}catch(e){/* no learner lock-in */}
     }
-    await openQuestion(eligible[i+direction].question_id);
+    await openQuestion(eligible[i+direction].question_id,currentLinkedSet);
   }
   async function startExam(scope){
     const duration=Number(el('duration').value);

@@ -1,78 +1,104 @@
-/* Offline, escaped textbook rendering. Does not parse or alter submitted
-   mathematics. Only visually formats recognized notation and fractions. */
-((root) => {
+/* Local presentation grammar. No evaluation, no changes to answers or marking.
+   Strict expression spans are formatted as MathML; everything else is escaped. */
+((root)=>{
   'use strict';
-  const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const sup = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-  function typography(value) {
-    return String(value ?? '').replace(/\\sqrt\{([^{}]*)\}/g,'√($1)')
-      .replace(/\bsqrt\s*\(/gi,'√(')
-      .replace(/\^(?:\{(-?\d+)\}|(-?\d+)(?!\d|\.\d))/g,(_,braced,bare)=>[...(braced||bare)].map(c=>c==='-'?'⁻':sup[Number(c)]).join(''))
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const digits='⁰¹²³⁴⁵⁶⁷⁸⁹';
+  function typography(value){
+    return String(value??'').replace(/\\sqrt\{([^{}]*)\}/g,'√($1)').replace(/\bsqrt\s*\(/gi,'√(')
+      .replace(/\^(?:\{(-?\d+)\}|(-?\d+)(?!\d|\.\d))/g,(_,a,b)=>[...(a||b)].map(c=>c==='-'?'⁻':digits[+c]).join(''))
       .replace(/(?<=\d|\))\*(?=\d|\()/g,'×');
   }
-  function closing(text,start) {
-    if(text[start]!=='(')return -1;
-    let depth=0;
-    for(let i=start;i<text.length;i++){
-      if(text[i]==='(')depth++;
-      else if(text[i]===')'&&!--depth)return i;
+  const wrap=(tag,value)=>'<'+tag+'>'+value+'</'+tag+'>';
+  const mo=v=>wrap('mo',esc(v==='-'?'−':v==='*'?'×':v));
+  const node=(h,rich=false,bare=null)=>({h,rich,bare});
+  const joined=(a,op,b)=>node(a.h+mo(op)+b.h,a.rich||b.rich);
+  const row=h=>wrap('mrow',h);
+  class Parser {
+    constructor(text,start){this.t=text;this.i=start;this.start=start;this.depth=0;}
+    ws(){while(/[ \t]/.test(this.t[this.i]||'')&&this.i-this.start<500)this.i++;}
+    eat(re){const p=this.i;this.ws();const m=this.t.slice(this.i,this.start+501).match(re);if(!m){this.i=p;return null;}this.i+=m[0].length;return m[0];}
+    group(op,cl){
+      if(!this.eat(op))return null;
+      if(++this.depth>16)throw Error('depth');
+      const a=this.expr();if(!a||!this.eat(cl))throw Error('unclosed');
+      this.depth--;return node(mo('(')+a.h+mo(')'),a.rich,a.h);
     }
-    return -1;
-  }
-  function mathAtoms(text,depth=0) {
-    if(depth>12)return '<mtext>'+escape(typography(text))+'</mtext>';
-    let out='', i=0;
-    while(i<text.length) {
-      const tail=text.slice(i);
-      const radical=tail.match(/^(?:sqrt|√)\s*\(/i);
-      if(radical) {
-        const start=i+radical[0].length-1, end=closing(text,start);
-        if(end!==-1){out+='<msqrt><mrow>'+mathAtoms(text.slice(start+1,end),depth+1)+'</mrow></msqrt>';i=end+1;continue;}
+    atom(){
+      const p=this.i;
+      if(this.eat(/^(?:sqrt|√)(?![a-z])/i)){
+        const a=this.group(/^\(/,/^\)/)||this.group(/^\{/,/^\}/);
+        if(!a)throw Error('root');
+        return node(wrap('msqrt',row(a.bare)),true);
       }
-      const tok=tail.match(/^(?:\d+(?:\.\d+)?|[a-zA-Z]|[+\-−±×*÷=()\[\]<>≤≥]|\s+|.)/u)?.[0];
-      if(!tok){i++;continue;}
-      i+=tok.length;
-      if(/^\s+$/.test(tok))continue;
-      let node=/^\d/.test(tok)?'<mn>'+escape(tok)+'</mn>':/^[a-z]$/i.test(tok)?'<mi>'+escape(tok)+'</mi>':'<mo>'+escape(tok==='*'?'×':tok==='-'?'−':tok)+'</mo>';
-      const power=text.slice(i).match(/^\^(?:\{(-?\d+)\}|(-?\d+)(?!\d|\.\d))|^([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/u);
-      if(power) {
-        const n=power[1]||power[2]||[...power[3]].map(c=>c==='⁻'?'-':String(sup.indexOf(c))).join('');
-        node='<msup>'+node+'<mn>'+escape(n)+'</mn></msup>';i+=power[0].length;
+      const grouped=this.group(/^\(/,/^\)/);if(grouped)return grouped;
+      const num=this.eat(/^\d+(?:\.\d+)?/);if(num)return node(wrap('mn',esc(num)));
+      const word=this.eat(/^[a-zA-Z]+/);
+      if(word&&(/^[a-zA-Z]$/.test(word)||/^(?:ab|ac|bc|xy|yx|ar|ax|bx|cx|dx|dy)$/i.test(word))){
+        return node([...word].map(c=>wrap('mi',esc(c))).join(''));
       }
-      out+=node;
+      this.i=p;return null;
     }
-    return out;
-  }
-  function html(value) {
-    const text=String(value ?? '');
-    // Strict balanced numerator/denominator after an equation assignment.
-    // Keep the rest as escaped text; never evaluate or interpret arbitrary HTML.
-    let out='', pos=0;
-    const assignment=/\bx\s*=\s*\(/gi;
-    for(let match; (match=assignment.exec(text));) {
-      const start=match.index+match[0].length-1, end=closing(text,start);
-      if(end<0)continue;
-      const slash=text.slice(end+1).match(/^\s*\/\s*/);
-      if(!slash)continue;
-      const dstart=end+1+slash[0].length;
-      let dend, denominator;
-      if(text[dstart]==='('){
-        dend=closing(text,dstart);if(dend<0)continue;
-        denominator=text.slice(dstart+1,dend);
+    postfix(){
+      let a=this.atom();if(!a)return null;
+      if(this.eat(/^_/)){
+        const sub=this.eat(/^inf(?![a-z])/i);const v=sub?node(mo('∞')):this.group(/^\{/,/^\}/)||this.atom();
+        if(!v)throw Error('subscript');
+        a=node('<msub>'+row(a.h)+row(v.bare??v.h)+'</msub>',true);
+      }
+      if(this.eat(/^\^/)){
+        const b=this.group(/^\(/,/^\)/)||this.group(/^\{/,/^\}/)||this.unary();
+        if(!b)throw Error('power');
+        // Keep simple numeric/letter atom directly as a child; groups use mrow.
+        const base=a.h.startsWith('<mn>')||a.h.startsWith('<mi>') ? (/<\/(?:mn|mi)>$/.test(a.h)&&a.h.match(/<(mn|mi)>/g)?.length===1?a.h:row(a.h)):row(a.h);
+        const exp=b.bare!==null?row(b.bare):(/^(?:<mn>[^<]+<\/mn>|<mi>[^<]+<\/mi>)$/.test(b.h)?b.h:row(b.h));
+        a=node('<msup>'+base+exp+'</msup>',true);
       }else{
-        const simple=text.slice(dstart).match(/^(?:[+-]?\d+(?:\.\d+)?)(?![\da-zA-Z^]|\.\d)/);
-        if(!simple)continue;
-        denominator=simple[0];dend=dstart+denominator.length-1;
+        const exp=this.eat(/^[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/);
+        if(exp){const n=[...exp].map(c=>c==='⁻'?'-':digits.indexOf(c)).join('');a=node('<msup>'+a.h+wrap('mn',esc(n))+'</msup>',true);}
       }
-      // Keep complex unsupported formatting as legible escaped typography.
-      if(dend-start>500)continue;
-      out+=escape(typography(text.slice(pos,match.index)))+
-        '<math class="mm-fraction" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mfrac><mrow>'+mathAtoms(text.slice(start+1,end))+'</mrow><mrow>'+mathAtoms(denominator)+'</mrow></mfrac></mrow></math>';
-      pos=dend+1;assignment.lastIndex=pos;
+      return a;
     }
-    return out+escape(typography(text.slice(pos)));
+    unary(){
+      const sign=this.eat(/^[+\-−±]/);
+      if(sign){const a=this.unary();if(!a)throw Error('sign');return node(mo(sign)+a.h,a.rich);}
+      return this.postfix();
+    }
+    product(){
+      let a=this.unary();if(!a)return null;
+      for(let k=0;k<100;k++){
+        const p=this.i,op=this.eat(/^[*/×÷]/);
+        if(op){
+          const b=this.unary();if(!b){this.i=p;break;}
+          a=op==='/'?node('<mfrac>'+row(a.bare??a.h)+row(b.bare??b.h)+'</mfrac>',true):joined(a,op,b);
+        }else{
+          // Juxtaposition: a variable, number or bracket, but never a prose word.
+          const b=this.postfix();
+          if(!b){this.i=p;break;}
+          a=node(a.h+b.h,a.rich||b.rich);
+        }
+      }
+      return a;
+    }
+    sum(){let a=this.product();if(!a)return null;for(let n=0;n<100;n++){const p=this.i,op=this.eat(/^[+\-−±]/);if(!op)break;const b=this.product();if(!b){this.i=p;break;}a=joined(a,op,b);}return a;}
+    expr(){let a=this.sum();if(!a)return null;for(let n=0;n<30;n++){const p=this.i,op=this.eat(/^(?:<=|>=|!=|[=<>≤≥≠])/);if(!op)break;const b=this.sum();if(!b){this.i=p;break;}a=joined(a,op,b);}return a;}
   }
-  const api={html,typography};
-  if(typeof module==='object'&&module.exports)module.exports=api;
-  else root.MethodMarkerMathDisplay=api;
+  function html(value){
+    const text=String(value??'');let out='',pos=0,i=0;
+    while(i<text.length){
+      // Only begin at a word boundary; skip underscore-bearing internal IDs.
+      if(i>0&&/[a-zA-Z0-9_]/.test(text[i-1])){i++;continue;}
+      if(!/[a-zA-Z0-9(√+\-−]/.test(text[i])){i++;continue;}
+      try{
+        const p=new Parser(text,i),a=p.expr();
+        if(a?.rich&&p.i>i&&p.i-i<=500&&!/[a-zA-Z0-9_^]/.test(text[p.i]||'')){
+          out+=esc(typography(text.slice(pos,i)))+'<math class="mm-fraction" xmlns="http://www.w3.org/1998/Math/MathML">'+row(a.h)+'</math>';
+          i=p.i;pos=i;continue;
+        }
+      }catch(_){/* Preserve unsupported input verbatim as escaped typography. */}
+      i++;
+    }
+    return out+esc(typography(text.slice(pos)));
+  }
+  const api={html,typography};if(typeof module==='object'&&module.exports)module.exports=api;else root.MethodMarkerMathDisplay=api;
 })(typeof globalThis==='object'?globalThis:this);

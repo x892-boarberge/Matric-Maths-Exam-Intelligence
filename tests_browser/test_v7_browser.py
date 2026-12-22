@@ -290,6 +290,9 @@ def test_transposition_live_pending_and_notebook_thread(tmp_path,monkeypatch,bro
             assert entered.wait(3)
             release.set()
             pw.expect(frame.locator("#inlineReply")).to_contain_text("Additional explanation")
+            assert "unapproved model" not in frame.locator("#inlineReply").inner_text()
+            assert "Live AI unavailable" not in frame.locator("#inlineReply").inner_text()
+            pw.expect(page.locator("footer")).to_contain_text("Tanaka is an AI tool. He can make mistakes.")
             # A follow-up on the same comment box preserves the earlier turn.
             f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')",["5x^2+9x+2=0"])
             frame.locator("#sbc").fill("How do I identify a, b, c?")

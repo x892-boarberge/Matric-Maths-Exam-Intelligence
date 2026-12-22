@@ -196,3 +196,18 @@ def approved_classroom_substitution(task, actual):
             and task in {"classroom","inline"}
             and _flag(_tier_setting("ALLOW_CLASSROOM_MODEL_SUBSTITUTION"))
             and actual in {_BEAM,_GLYPH,_NEMOTRON})
+
+
+# FreeAI's live response uses exact short IDs for the same known model.
+# Map only these observed names; never strip arbitrary namespace prefixes.
+_FREEAI_RETURN_NAMES={name:name for name in (_BEAM,_GLYPH,_NEMOTRON)}
+_FREEAI_RETURN_NAMES.update({name.split("/",1)[1]:name for name in (_BEAM,_GLYPH,_NEMOTRON)})
+
+def canonical_freeai_model(value):
+    return _FREEAI_RETURN_NAMES.get(value) if isinstance(value,str) else None
+
+
+def response_model_matches(requested, actual):
+    if provider_name()=="freeai":
+        return canonical_freeai_model(actual)==requested
+    return actual==requested

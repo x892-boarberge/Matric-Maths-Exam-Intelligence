@@ -75,6 +75,9 @@ def selected_variants(anchor):
     import hashlib
     from .variant_pool_identity import verified_pool_path
 
+    from . import founder_candidate_review
+    if founder_candidate_review.enabled() and anchor.problem_id in founder_candidate_review.EXAMINER_GP_SKILLS:
+        return founder_candidate_review.examiner_gp_review(anchor)
     resolved = verified_pool_path(ROOT / "data/processed/tutor/variant_pools", anchor)
     if not resolved:
         from .founder_candidate_review import selected
@@ -105,7 +108,7 @@ def variant_options(question_id):
     if anchor is None:
         raise ValueError("unknown historical question")
     _, items = selected_variants(anchor)
-    return [{"variant_id": item["variant_id"], "prompt": item["variant_question"]} for item in items]
+    return [{"variant_id": item["variant_id"], "variant_set_id": item.get("variant_set_id"), "prompt": item["variant_question"]} for item in items]
 
 
 def assess_variant_rehearsal(store, learner_id, session_id, anchor, digest, item, lines, attempt_id):

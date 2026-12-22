@@ -302,3 +302,30 @@ def test_safe_exception_reason_not_provider_text(configured):
             transport.post(cfg.get_url(),cfg.get_key(),{"model":cfg.get_model("classroom")},10,task="classroom")
         assert exc.value.reason=="authentication"
         assert str(exc.value)=="provider_unavailable"
+
+
+@pytest.mark.parametrize("task,short_name",[
+    ("classroom","beam-contributor"),("inline","beam-contributor"),
+    ("diagnosis","glyph-cluster"),("alternative","nemotron-3.5-lightning-free"),
+    ("research","glyph-cluster"),
+])
+def test_observed_freeai_short_model_identity(configured,task,short_name,caplog):
+    from contextlib import nullcontext
+    tier=cfg.provider_scope("research") if task=="research" else nullcontext()
+    with tier,cfg.input_scope("synthetic"),caplog.at_level(logging.INFO,logger="methodmarker.llm"):
+        with patch.object(transport,"request_json",side_effect=lambda u,k,p,t:mock_response(p,"Synthetic response",model=short_name)):
+            result=transport.post(cfg.get_url(),cfg.get_key(),{"model":cfg.get_model(task)},10,task=task)
+        assert result["model"]==short_name
+        assert cfg.response_model_matches(cfg.get_model(task),short_name)
+        assert "reason=accepted" in caplog.text
+        assert "returned="+short_name in caplog.text
+
+
+def test_model_alias_never_licenses_unknown_namespace_or_wrong_diagnosis(configured,monkeypatch):
+    monkeypatch.setenv("MATRICMATH_LLM_FREE_ALLOW_CLASSROOM_MODEL_SUBSTITUTION","1")
+    with cfg.input_scope("synthetic"):
+        for task,actual in [("classroom","unknown/beam-contributor"),("diagnosis","nemotron-3.5-lightning-free")]:
+            with patch.object(transport,"request_json",side_effect=lambda u,k,p,t:mock_response(p,"Synthetic response",model=actual)):
+                with pytest.raises(transport.LLMUnavailable) as failed:
+                    transport.post(cfg.get_url(),cfg.get_key(),{"model":cfg.get_model(task)},10,task=task)
+                assert failed.value.reason=="requested_model_not_confirmed"

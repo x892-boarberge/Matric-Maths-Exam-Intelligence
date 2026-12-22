@@ -154,7 +154,8 @@ def test_founder_retained_variants_use_native_misconceptions_and_are_formative(t
     with running(tmp_path, monkeypatch) as s:
         code, choices = request(s, f"/founder/variants?question_id={qid}")
         assert code == 200 and len(choices) == 10
-        assert all(set(c)=={"variant_id","prompt"} for c in choices)
+        assert all(set(c)=={"variant_id","variant_set_id","prompt"} for c in choices)
+        assert [c["variant_set_id"] for c in choices] == [item.get("variant_set_id") for item in items]
         code, picked = request(s, query)
         assert code == 200 and picked["variant_id"] == target["variant_id"]
         assert picked["prompt"] == target["variant_question"]

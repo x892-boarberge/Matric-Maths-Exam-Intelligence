@@ -21,8 +21,8 @@ test('fallback typography and HTML escaping',()=>{
   const result=html('<img src=x onerror=alert(1)> sqrt(4) and 8x^2 > 2x');
   assert.doesNotMatch(result,/<img/);
   assert.match(result,/&lt;img/);
-  assert.match(result,/√\(4\)/);
-  assert.match(result,/8x² &gt; 2x/);
+  assert.match(result,/<msqrt><mrow><mn>4<\/mn><\/mrow><\/msqrt>/);
+  assert.match(result,/<msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>&gt;<\/mo>/);
 });
 test('numeric denominator uses fraction even with final sentence punctuation',()=>{
   const result=html('x=(-38±sqrt(1404))/10.');
@@ -30,4 +30,20 @@ test('numeric denominator uses fraction even with final sentence punctuation',()
   assert.match(result,/<msqrt>/);
   assert.match(result,/<mn>10<\/mn>/);
   assert.match(result,/<\/math>\.$/);
+});
+
+
+test('founder nested radical has real nested fractions and vincula',()=>{
+  const result=html('√(1/√(x)+462)=1/√(x).');
+  assert.equal((result.match(/<msqrt>/g)||[]).length,3);
+  assert.equal((result.match(/<mfrac>/g)||[]).length,2);
+  assert.match(result,/<mo>\+<\/mo><mn>462<\/mn><\/mrow><\/msqrt><mo>=<\/mo>/);
+  assert.doesNotMatch(result,/sqrt\(|√\(/);
+});
+test('sequence notation uses actual subscript, exponent and infinity',()=>{
+  const result=html('Calculate T_25 and write your answer in the form b^x.');
+  assert.match(result,/<msub><mrow><mi>T<\/mi><\/mrow><mrow><mn>25<\/mn>/);
+  assert.match(result,/<msup><mi>b<\/mi><mi>x<\/mi><\/msup>/);
+  assert.doesNotMatch(result,/T_25|b\^x/);
+  assert.match(html('S_inf = a/(1-r)'),/<mo>∞<\/mo>/);
 });

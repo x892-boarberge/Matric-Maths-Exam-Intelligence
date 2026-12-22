@@ -31,6 +31,8 @@ def enabled():
 def selected(anchor):
     if not enabled():
         return None,[]
+    if anchor.problem_id in EXAMINER_GP_SKILLS:
+        return examiner_gp_review(anchor)
     if anchor.problem_id=="2024_P1_Q3.3" and anchor.skill_id=="sequences.gp.term":
         return corrected_q33()
     if anchor.problem_id in STAT_REVIEW_SKILLS:
@@ -145,3 +147,42 @@ def corrected_q33():
         return digest,items
     except (OSError,ValueError,KeyError,IndexError,TypeError,ArithmeticError):
         return None,[]
+
+
+# New linked sets are available only in the explicitly isolated founder mode.
+EXAMINER_GP_SKILLS = {
+    "2025_P1_Q2.1.1": "sequences.gp.ratio",
+    "2025_P1_Q2.1.2": "sequences.gp.term",
+    "2025_P1_Q2.1.3": "sequences.gp.sum_infinity",
+}
+EXAMINER_GP_PACKET = ROOT / "reports/critical-remediation/examiner_gp_review.json"
+
+
+def examiner_gp_review(anchor):
+    if not enabled() or EXAMINER_GP_SKILLS.get(anchor.problem_id) != anchor.skill_id:
+        return None, []
+    try:
+        packet = json.loads(EXAMINER_GP_PACKET.read_text(encoding="utf-8"))
+        if packet["status"] != "UNSIGNED_REVIEW_ONLY" or packet["production_authorized"] is not False:
+            return None, []
+        # Linked groups are reviewed as a complete set, not independently mixed.
+        linked = None
+        for qid, skill in EXAMINER_GP_SKILLS.items():
+            row = packet["pools"][qid]
+            items = row["items"]
+            raw = SOURCE.with_name(qid + "_pool.json").read_bytes()
+            digest = sha256(json.dumps(items,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+            sets = [v["variant_set_id"] for v in items]
+            if (row["source_sha256"] != sha256(raw).hexdigest()
+                or row["candidate_sha256"] != digest or row["independent_maths_passed"] != 10
+                or row["native_controls_passed"] != 50 or row["native_controls_attempted"] != 50
+                or row["failures"] or len(items) != 10 or len(set(sets)) != 10
+                or len({v["variant_id"] for v in items}) != 10
+                or any(validate_variant_identity(v,year=2025,paper="P1",subquestion=qid.split("_Q")[1],skill_id=skill) for v in items)
+                or (linked is not None and sets != linked)):
+                return None, []
+            linked = sets
+        row = packet["pools"][anchor.problem_id]
+        return row["candidate_sha256"], row["items"]
+    except (OSError, KeyError, TypeError, ValueError):
+        return None, []

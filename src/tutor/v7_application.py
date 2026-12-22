@@ -302,10 +302,10 @@ def lesson_reply(anchor, mode, history, *, variant=None, notebook=None, local_on
             if grounded:
                 # A provider cannot replace a confirmed native correction or
                 # the actual question's known coefficients. Keep that reply.
-                text = native + ("\n\nAdditional explanation (AI advisory): " + text if text.casefold() not in native.casefold() else "")
+                text = native + ("\n\nAdditional explanation: " + text if text.casefold() not in native.casefold() else "")
             result.update(text=text, source="llm_advisory", requested_model=payload["model"],
                           returned_model=reply.get("model"), llm_status="accepted", advisory_text=advisory_text,
-                          model_substituted=reply.get("model")!=payload["model"])
+                          model_substituted=not llm_config.response_model_matches(payload["model"], reply.get("model")))
     except llm_transport.LLMUnavailable as exc:
         result["llm_status"]="unavailable"
         result["llm_reason"]=exc.reason or "unavailable"
@@ -380,7 +380,7 @@ class V7Handler(Handler):
             try:
                 html = verified_source(APPROVED_HTML, SOURCE_SHA256)
                 if founder_candidate_review.enabled():
-                    html = html.replace("</body>", '<div role="status" style="position:fixed;bottom:0;left:0;right:0;z-index:99999;text-align:center;padding:5px;background:#fff3cd;color:#664d03;font:12px system-ui">Founder-only candidate review · Synthetic practice · Not authorized for learner release</div></body>',1)
+                    html = html.replace("</body>", '<div role="status" aria-label="Founder-only candidate review; not authorized for learner release" style="position:fixed;bottom:0;left:0;right:0;z-index:99999;text-align:center;padding:5px;background:#fff3cd;color:#664d03;font:12px system-ui">Tanaka is an AI tool. He can make mistakes.</div></body>',1)
                 return self._html(html.replace("</head>", '<link rel="stylesheet" href="/v7/application.css"></head>', 1)
                     .replace("</body>", '<script src="/v7/math-display.js"></script><script src="/v7/application.js"></script></body>', 1))
             except (OSError, ValueError):

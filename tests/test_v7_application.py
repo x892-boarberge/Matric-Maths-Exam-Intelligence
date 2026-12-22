@@ -469,3 +469,32 @@ def test_safe_provider_reason_survives_classroom_transport(monkeypatch):
     r=v7_application.lesson_reply(anchor,"teach_first",[{"role":"user","content":"is this where i have to tranporse"}])
     assert r["llm_status"]=="unavailable" and r["llm_reason"]=="authentication"
     assert "subtract 5" in r["text"]
+
+
+def test_examiner_gp_linked_sets_rehearsal_end_to_end(tmp_path, monkeypatch):
+    from tutor.founder_candidate_review import EXAMINER_GP_SKILLS, scope
+    items = {}
+    with scope(True):
+        for qid in EXAMINER_GP_SKILLS:
+            digest, rows = founder_preview.selected_variants(founder_preview.historical_anchor(qid))
+            assert digest and len(rows) == 10
+            items[qid] = rows
+    assert len({tuple(v["variant_set_id"] for v in rows) for rows in items.values()}) == 1
+    qid = "2025_P1_Q2.1.2"
+    v = items[qid][0]
+    _, normal = founder_preview.selected_variants(founder_preview.historical_anchor(qid))
+    assert not any(x["variant_id"] == v["variant_id"] for x in normal)
+    with running(tmp_path, monkeypatch, candidate_review=True) as s:
+        code, options = call(s,f"/founder/variants?question_id={qid}")
+        assert code == 200
+        # Endpoint response is a list.
+        assert any(x["variant_set_id"] == v["variant_set_id"] for x in options)
+        code,q=call(s,f"/next_question?question_id={qid}&variant_id={v['variant_id']}")
+        assert code==200
+        code,res=call(s,"/grade",{"session_id":q["session_id"],"learner_lines_latex":v["demonstration"].splitlines(),"attempt_id":"gp-fingerprint-correct"})
+        assert code==200 and res["candidate_review_only"] and res["mark"]["awarded"]==res["mark"]["total"]==3
+        code,q=call(s,f"/next_question?question_id={qid}&variant_id={v['variant_id']}")
+        assert code==200
+        code,res=call(s,"/grade",{"session_id":q["session_id"],"learner_lines_latex":v["misconception_examples"][0]["working"],"attempt_id":"gp-fingerprint-error"})
+        assert code==200 and res["misconception_id"]==v["misconception_examples"][0]["expected_misconception_id"]
+        assert res["mark"]["awarded"]<3 and res["intervention"]["intervention_id"]

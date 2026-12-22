@@ -27,7 +27,7 @@ jobs:
       - name: Offline textbook mathematics rendering
         run: node --test tests_js/test_v7_math_display.cjs
       - name: V7 HTTP contracts and browser journeys (actual native backend)
-        run: python -m pytest -v tests/test_founder_credentials.py tests/test_v7_application.py tests_browser/test_v7_browser.py --junitxml=v7-acceptance.xml
+        run: python -m pytest -v tests/test_founder_credentials.py tests/test_examiner_gp_review.py tests/test_v7_application.py tests_browser/test_v7_browser.py --junitxml=v7-acceptance.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
