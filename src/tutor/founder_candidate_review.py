@@ -186,3 +186,62 @@ def examiner_gp_review(anchor):
         return row["candidate_sha256"], row["items"]
     except (OSError, KeyError, TypeError, ValueError):
         return None, []
+
+
+LINKED_REVIEW_SKILLS = {
+    "2025_P1_Q2.2.1":"sequences.ap.difference",
+    "2025_P1_Q2.2.2":"sequences.ap.sum",
+    "2025_P1_Q7.3.1":"finance.loan.n",
+    "2025_P1_Q7.3.2":"finance.loan.final",
+    "2025_P1_Q5.1":"functions.hyperbola.domain",
+    "2025_P1_Q5.2":"functions.parabola.range",
+    "2025_P1_Q5.3.1":"functions.inequality",
+    "2025_P1_Q5.3.2":"functions.inequality",
+    "2025_P1_Q5.4":"functions.parabola.equation",
+    "2025_P1_Q5.5":"functions.parabola.intercepts",
+    "2025_P1_Q5.6":"functions.parabola.tangent",
+}
+
+
+def linked_candidate_review(anchor):
+    """A complete linked pair or no candidate. Never alters production pools."""
+    qid=anchor.problem_id
+    if not enabled() or LINKED_REVIEW_SKILLS.get(qid)!=anchor.skill_id:
+        return None,[]
+    pair=tuple(k for k in LINKED_REVIEW_SKILLS if (k.startswith("2025_P1_Q5.") if qid.startswith("2025_P1_Q5.") else k.rsplit(".",1)[0]==qid.rsplit(".",1)[0]))
+    try:
+        packet=json.loads((ROOT/"reports/critical-remediation/linked_ap_loan_review.json").read_text(encoding="utf-8"))
+        if packet["status"]!="UNSIGNED_REVIEW_ONLY" or packet["production_authorized"] is not False:
+            return None,[]
+        result={}; linked=None
+        for key in pair:
+            row=packet["pools"][key]
+            raw=SOURCE.with_name(key+"_pool.json").read_bytes()
+            if sha256(raw).hexdigest()!=row["source_sha256"]:
+                return None,[]
+            source=json.loads(raw)
+            if not validate_pool_root(source,year=2025,paper="P1",subquestion=key.split("_Q")[1]):
+                return None,[]
+            if "items" in row:
+                items=row["items"]
+            else:
+                by_id={v["variant_id"]:v for v in source["variants"]}
+                items=[by_id[i] for i in row["retained"]]
+            ids=[v["variant_id"] for v in items]
+            sets=[v["variant_set_id"] for v in items]
+            digest=sha256(json.dumps(items,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+            # Exact audit counts differ with the number of misconception
+            # examples. Do not accept a merely nonzero claimed result.
+            attempted=sum(4+len(v["misconception_examples"]) for v in items)
+            if (len(items)!=10 or len(set(ids))!=10 or len(set(sets))!=10
+                or ids!=row["retained"] or sets!=row["linked"]
+                or digest!=row["candidate_sha256"] or row["independent_maths_passed"]!=10
+                or row["native_controls_attempted"]!=attempted or row["native_controls_passed"]!=attempted
+                or row["failures"] or (linked is not None and sets!=linked)
+                or any(validate_variant_identity(v,year=2025,paper="P1",subquestion=key.split("_Q")[1],
+                                                  skill_id=LINKED_REVIEW_SKILLS[key]) for v in items)):
+                return None,[]
+            linked=sets;result[key]=(digest,items)
+        return result[qid]
+    except (OSError,ValueError,TypeError,KeyError):
+        return None,[]

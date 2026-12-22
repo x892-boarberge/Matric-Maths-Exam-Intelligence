@@ -359,3 +359,31 @@ def test_examiner_gp_linked_set_and_clean_notation(tmp_path,monkeypatch,browser)
             assert third["source_subquestion"]=="2.1.3"
         finally:
             page.close()
+
+
+@pytest.mark.parametrize("family",[
+    ("2025_P1_Q2.2.1","2025_P1_Q2.2.2"),
+    ("2025_P1_Q7.3.1","2025_P1_Q7.3.2"),
+    ("2025_P1_Q5.1","2025_P1_Q5.2"),
+])
+def test_linked_classroom_continuation_and_explore_controls(tmp_path,monkeypatch,browser,family):
+    with running(tmp_path,monkeypatch,candidate_review=True) as s:
+        page=browser.new_page(viewport={"width":1200,"height":850})
+        try:
+            enter(page,s);click(page,"go:classrooms");click(page,"class:1")
+            page.locator("#v7question").select_option(family[0])
+            click(page,"open")
+            first=s.tutor_session["variant"][1]
+            frame,_=keyboard(page)
+            click(page,"teacher:focus")
+            pw.expect(frame.locator("#sbc")).to_be_focused()
+            click(page,"walk")
+            pw.expect(page.locator(".teacher-example")).to_be_visible()
+            if family[0].endswith("Q5.1"):
+                pw.expect(page.locator(".teacher-board svg").first).to_be_visible()
+            click(page,"lesson:next")
+            second=s.tutor_session["variant"][1]
+            assert second["variant_set_id"]==first["variant_set_id"]
+            assert s.tutor_session["anchor"].problem_id==family[1]
+        finally:
+            page.close()

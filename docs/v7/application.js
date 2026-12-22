@@ -4,7 +4,7 @@
   'use strict';
   const E = esc;
   const M = text => MethodMarkerMathDisplay.html(text);
-  const studentPrompt = text => String(text??"").replace(/ in linked set 20\d{2}_P[12]_Q[\d.]+_[A-Z]+_\d+ with /g," with ");
+  const studentPrompt = text => String(text??"").replace(/ in linked set 20\d{2}_P[12]_Q[\d.]+_[A-Z]+_\d+ with /g," with ").replace(/\bR(\d{4,})(?=\b|\.)/g,(_,n)=>"R"+n.replace(/\B(?=(\d{3})+(?!\d))/g," "));
   const topics = {ALG:'Algebra',SEQ:'Sequences & Series',FUNC:'Functions',FIN:'Finance',CALC:'Calculus',PROB:'Probability',STAT:'Statistics',AGEO:'Analytical Geometry',EUCL:'Euclidean Geometry',TRIG:'Trigonometry'};
   const modes = ['teach_first','explore_first','interactive_hybrid'];
   const paperLabel = p => p.replace('_P',' · Paper ');
@@ -26,13 +26,32 @@
     return '<p><strong>'+E(questionLabel(q.question_id))+'</strong></p>'+(q.assessable?'':'<p>'+E(unavailable)+'</p>')+'<details><summary>View original question</summary>'+officialPages(q)+'</details>';
   }
   function questionContent(q) {
-    if(q.variant_id)return '<p class="question">'+M(studentPrompt(q.prompt))+'</p>';
+    if(q.variant_id)return '<p class="question">'+M(studentPrompt(q.prompt))+'</p>'+variantGraph(q.diagram);
     const row=rows.find(r=>r.question_id===q.problem_id);
     return '<div id="official-question">'+(row?officialPages(row):pdf(q.problem_id.split('_Q')[0]))+'</div>';
   }
+  function variantGraph(spec){
+    if(spec?.kind!=='parabola_hyperbola')return '';
+    const {h,k,a,b,x,y}=spec;if(![h,k,a,b,x,y].every(Number.isFinite))return '';
+    const radius=k>0?Math.sqrt(-k/a):0, gx=k!==0?h-b/k:h;
+    const lo=Math.min(0,h,x,h-radius,gx)-2,hi=Math.max(0,h,x,h+radius,gx)+2;
+    const bot=Math.min(0,k,y)-5,top=Math.max(0,k,y)+5;
+    const X=v=>34+(v-lo)/(hi-lo)*332,Y=v=>16+(top-v)/(top-bot)*238;
+    const plot=(fn,left,right)=>{let d='',move=true;for(let i=0;i<=240;i++){const xx=left+(right-left)*i/240, yy=fn(xx);if(!Number.isFinite(yy)||yy<bot||yy>top){move=true;continue;}d+=(move?'M':'L')+X(xx).toFixed(2)+' '+Y(yy).toFixed(2)+' ';move=false;}return d;};
+    const epsilon=(hi-lo)/1000, f=v=>a*(v-h)**2+k,g=v=>b/(v-h)+k;
+    const mx=k>0?h-Math.sqrt(-k/a):NaN,tx=k!==0?h-b/k:NaN;
+    const label=(xx,yy,t)=>'<text x="'+X(xx).toFixed(2)+'" y="'+Y(yy).toFixed(2)+'">'+E(t)+'</text>';
+    return '<figure class="variant-graph"><svg viewBox="0 0 400 290" role="img" aria-label="Diagram of the same parabola f and hyperbola g, with points P and D and their asymptotes.">'+
+      '<path d="M34 '+Y(0)+' H366 M'+X(0)+' 16 V254" class="axes"/>'+
+      '<path d="M'+X(h)+' 16 V254 M34 '+Y(k)+' H366" class="asymptote"/>'+
+      '<path d="'+plot(f,lo,hi)+'" class="graph-f"/><path d="'+plot(g,lo,h-epsilon)+plot(g,h+epsilon,hi)+'" class="graph-g"/>'+
+      '<circle cx="'+X(h)+'" cy="'+Y(k)+'" r="3.5"/><circle cx="'+X(x)+'" cy="'+Y(y)+'" r="3.5"/>'+
+      ([mx,tx].every(Number.isFinite)?'<circle cx="'+X(mx)+'" cy="'+Y(0)+'" r="3"/><circle cx="'+X(tx)+'" cy="'+Y(0)+'" r="3"/>'+label(mx-.3,-.6,'M')+label(tx+.2,-.6,'T'):'')+label(h+.25,k+.65,'P ('+h+'; '+k+')')+label(x+.25,y+.5,'D ('+x+'; '+y+')')+label(hi-.7,0-.5,'x')+label(.35,top-.5,'y')+
+      '</svg><figcaption>f (solid) and g (dashed). Schematic graph of the practice question.</figcaption></figure>';
+  }
   const err = e => E(e.message || 'Request failed');
   let screen='home', selectedClass=0, papers=[], paper='2025_P1', rows=[], selection='', selectedTopic='', current=null, history=[], variants=[], working=null, assessment=null, busy=false, exam=null, researchTab='Overview', drawState=null, draftKind='application';
-  let teacherThreads=new Map(), lessonStep=1, currentLinkedSet='';
+  let teacherThreads=new Map(), lessonStep=1, currentLinkedSet='', completedMethods=new Set();
   let viewEpoch=0, lastError='', gradeIds=new Map(), usedVariants=new Set(), lessonPhase='original', lessonPlan=null, preceding=null, precedingMessage='', keyboardObserver=null;
   const initial = {learner_lines_latex:[],sbc_message:'',tab_used:'Basic'};
   const api = async(path, body) => {
@@ -140,6 +159,9 @@
     if(!q?.assessable)throw new Error(unavailable);
     const result=await api('/next_question?question_id='+encodeURIComponent(qid)+(variantId?'&variant_id='+encodeURIComponent(variantId):''));
     current=result;
+    if(variantId&&q.question_id.startsWith('2025_P1_Q5.')){
+      try{current.diagram=(await api('/v7/variant-diagram?session_id='+encodeURIComponent(result.session_id))).diagram;}catch(e){/* original question remains available */}
+    }
     if(variantId){usedVariants.add(variantId);currentLinkedSet=variants.find(v=>v.variant_id===variantId)?.variant_set_id||"";}
     lessonPhase=phase;lessonPlan=null;lessonStep=1;preceding=prior;precedingMessage=message;
     history=[];teacherThreads=new Map();working=structuredClone(initial);assessment=null;drawState=null;screen='lesson';
@@ -153,14 +175,24 @@
     }
     window.scrollTo(0,0);
   }
-  async function openQuestion(qid,preferSet=""){
+  async function completeFamilyVariants(qid){
     const q=rows.find(q=>q.question_id===qid);
     if(!q?.assessable)throw new Error(unavailable);
-    selection=qid;variants=await api('/founder/variants?question_id='+encodeURIComponent(qid));
+    let items=await api('/founder/variants?question_id='+encodeURIComponent(qid));
+    if(q.linked_family?.length>1){
+      const siblings=await Promise.all(q.linked_family.filter(id=>id!==qid).map(id=>api('/founder/variants?question_id='+encodeURIComponent(id)).catch(()=>[])));
+      items=items.filter(v=>v.variant_set_id&&siblings.every(list=>list.some(item=>item.variant_set_id===v.variant_set_id)));
+    }
+    return items;
+  }
+  async function openQuestion(qid,preferSet="",linked=false,ack=""){
+    selection=qid;variants=await completeFamilyVariants(qid);
     gradeIds.clear();usedVariants.clear();currentLinkedSet="";
-    const v=(preferSet&&variants.find(v=>v.variant_set_id===preferSet))||nextVariant();
-    if(v)await activate(qid,v.variant_id,selectedClass===0?'offer':'practice');
-    else await activate(qid);
+    // A linked continuation must not silently select an unrelated scenario.
+    const v=linked?(preferSet&&variants.find(v=>v.variant_set_id===preferSet)):nextVariant();
+    if(v)await activate(qid,v.variant_id,selectedClass===0?'offer':'practice',null,ack);
+    else await activate(qid,'','original',null,ack);
+
   }
   async function practiceAgain(prior=null,message='',intervention=false){
     const v=nextVariant();
@@ -182,7 +214,7 @@
     await activate(selection,'','original',prior,message);
   }
   async function startWalkthrough(){
-    if(lessonPhase!=='offer')return;
+    if(!current?.variant_id||!['offer','practice','intervention'].includes(lessonPhase))return;
     capture();
     lessonPlan=await api('/v7/lesson',{session_id:current.session_id,purpose:'walkthrough'});
     lessonPhase='walkthrough';lessonStep=1;renderLesson();
@@ -191,28 +223,28 @@
     if(!plan?.steps?.length)return '';
     const detailed=plan.explanations?.some(step=>step.explanation);
     const all=detailed?plan.explanations:plan.steps.map(working=>({working,explanation:'',check:''}));
-    const progressive=lessonPhase==='walkthrough';
+    const progressive=['walkthrough','intervention'].includes(lessonPhase);
     const shown=progressive?all.slice(0,lessonStep):all;
     const steps=shown.map(step=>'<li>'+(step.explanation?'<p>'+M(step.explanation)+'</p>':'')+'<div class="teacher-math">'+M(step.working)+'</div>'+(step.check?'<small>'+M(step.check)+'</small>':'')+'</li>').join('');
     const more=progressive&&shown.length<all.length?'<div class="teacher-step-nav"><small>Step '+shown.length+' of '+all.length+'</small>'+B('Next teaching step','teach:next',true)+B('Show all steps','teach:all')+'</div>':'';
-    const method=!detailed&&plan.method_hints?.length?'<section class="lesson-marking"><strong>How to approach this question</strong><ul>'+plan.method_hints.map(v=>'<li>'+E(v)+'</li>').join('')+'</ul></section>':'';
+    const method=!detailed&&plan.method_hints?.length?'<section class="lesson-marking"><strong>How to approach this question</strong><ul>'+plan.method_hints.map(v=>'<li>'+M(v)+'</li>').join('')+'</ul></section>':'';
     const marks=plan.mark_criteria?.length?'<section class="lesson-marking"><strong>Where you earn marks</strong><ul>'+plan.mark_criteria.map(m=>'<li>'+E(m.marks+' mark'+(m.marks===1?'':'s')+' — '+m.description)+'</li>').join('')+'</ul><small>One marking route for this practice question. The marker assesses your actual work.</small></section>':'';
-    const risks=plan.risks?.length?'<section class="lesson-risks"><strong>Common mistakes to avoid</strong><ul>'+plan.risks.map(v=>'<li>'+E(v)+'</li>').join('')+'</ul></section>':'';
-    const evidence=plan.diagnostic_evidence?.length?'<details class="lesson-diagnostic"><summary>What DBE diagnostics reported</summary>'+plan.diagnostic_evidence.map(v=>'<p>'+E(v)+'</p>').join('')+'<small>Historical aggregate evidence, not a diagnosis of your working.</small></details>':'';
-    return '<div class="teacher-example">'+(plan.example===current?.prompt?'':'<p class="teacher-math">'+M(studentPrompt(plan.example||''))+'</p>')+'<ol>'+steps+'</ol>'+more+method+marks+risks+evidence+
-      (detailed?'<details><summary>Answer-book working</summary><ol>'+plan.steps.map(line=>'<li class="teacher-math">'+M(line)+'</li>').join('')+'</ol></details>':'')+'</div>';
+    const risks=plan.risks?.length?'<section class="lesson-risks"><strong>Common mistakes to avoid</strong><ul>'+plan.risks.map(v=>'<li>'+M(v)+'</li>').join('')+'</ul></section>':'';
+    const evidence=plan.diagnostic_evidence?.length?'<details class="lesson-diagnostic"><summary>What DBE diagnostics reported</summary>'+plan.diagnostic_evidence.map(v=>'<p>'+M(v)+'</p>').join('')+'<small>Historical aggregate evidence, not a diagnosis of your working.</small></details>':'';
+    return '<div class="teacher-example">'+(plan.example===current?.prompt?'':'<p><strong>Separate worked example</strong></p><p class="teacher-math">'+M(studentPrompt(plan.example||''))+'</p>')+'<ol>'+steps+'</ol>'+more+method+marks+risks+evidence+
+      (detailed?'<details><summary>Answer-book working</summary><ol>'+(plan.display_steps||plan.steps).map(line=>'<li class="teacher-math">'+M(line)+'</li>').join('')+'</ol></details>':'')+'</div>';
   }
   function lessonContent(){
     if(lessonPhase==='offer')return '<p>'+E(summaries.teach_first)+'</p>';
-    if(lessonPhase==='walkthrough')return '<p>'+E(lessonPlan?.principle||'Let’s look at this method together.')+'</p>'+workedExample(lessonPlan);
-    if(lessonPhase==='intervention')return '<p>'+E(lessonPlan?.principle||'Let’s try a similar question and work on the step that needs attention.')+'</p>'+(lessonPlan?.steps?.length?'<details><summary>See a similar worked example</summary>'+workedExample(lessonPlan)+'</details>':'');
-    if(lessonPhase==='practice')return '<p>'+E(selectedClass===0?'Try this one yourself.':summaries[modes[selectedClass]])+'</p>';
-    return '<p>'+E(selectedClass===0?'Your turn. Try the examination question.':selectedClass===1?'Show me how you would approach this question.':'Let’s apply what we have discussed.')+'</p>';
+    if(lessonPhase==='walkthrough')return '<p>'+M(lessonPlan?.principle||'Let’s look at this method together.')+'</p>'+workedExample(lessonPlan);
+    if(lessonPhase==='intervention')return '<p>'+M(lessonPlan?.principle||'Let’s work on the step that needs attention.')+'</p>'+workedExample(lessonPlan);
+    if(lessonPhase==='practice')return '<p>'+E(selectedClass===0?'Try this one yourself.':summaries[modes[selectedClass]])+'</p>'+(selectedClass!==0?'<p class="muted">Write your first mathematical step in the exercise book, or enter your idea in the teacher comment.</p>':'');
+    return '<p>'+E(selectedClass===0?'Your turn. Try the examination question.':selectedClass===1?'Show me how you would approach this question.':'Let’s apply what we have discussed.')+'</p>'+(selectedClass!==0?B('Tell my teacher my idea','teacher:focus'):'');
   }
   function lessonActions(){
     if(lessonPhase==='offer')return B('Walk me through it','walk',true)+B('Skip teaching','original');
     if(lessonPhase==='walkthrough')return B('Try the exam question','original',true)+(nextVariant()?B('Try a similar question','practice'):'');
-    if(current.variant_id)return B('Skip to exam question','original')+(assessment&&assessment.match!=='MATCH'&&nextVariant()?B('Try another question','practice'):'');
+    if(current.variant_id)return (lessonPhase==='practice'&&selectedClass!==0?B('Tell my teacher my idea','teacher:focus',true)+B('Teach me this step','walk'):'')+B('Skip to exam question','original')+(assessment&&assessment.match!=='MATCH'&&nextVariant()?B('Try another question','practice'):'');
     if(assessment?.match==='MATCH')return nextVariant()?B('Another question like this','practice'):'';
     return assessment&&nextVariant()?B('Try a similar question','practice'):'';
   }
@@ -229,7 +261,7 @@
     const t=faculty[selectedClass];
     const title=current.variant_id?'A similar question':questionLabel(current.problem_id);
     const currentFeedback=assessment||preceding;
-    paint('<div class="classroom-heading"><div class="teacher-identity"><img src="'+t.img+'" alt=""><div><h2>'+E(t.name)+'</h2><small>'+E(t.method)+'</small></div></div>'+'</div>'+classroomNavigation()+'<div class="v7class-grid"><section class="panel teacher-board"><h2>'+E(title)+'</h2>'+questionContent(current)+'<div id="dialogue" aria-live="polite"><div id="lesson-content">'+lessonContent()+'</div></div><div id="lesson-actions" class="actions">'+lessonActions()+'</div></section><section class="panel notebook"><div id="native-feedback" aria-live="polite">'+(precedingMessage?'<p class="learning-transition">'+E(precedingMessage)+'</p>':'')+feedback(currentFeedback)+'</div>'+notebookTools()+'</section></div>');
+    paint('<div class="classroom-heading"><div class="teacher-identity"><img src="'+t.img+'" alt=""><div><h2>'+E(t.name)+'</h2><small>'+E(t.method)+'</small></div></div>'+'</div>'+classroomNavigation()+'<div class="v7class-grid"><section class="panel teacher-board"><h2>'+E(title)+'</h2>'+questionContent(current)+(rows.find(r=>r.question_id===selection)?.linked_guidance?'<p class="linked-guidance">'+M(rows.find(r=>r.question_id===selection).linked_guidance)+'</p>':'')+'<div id="dialogue" aria-live="polite"><div id="lesson-content">'+lessonContent()+'</div></div><div id="lesson-actions" class="actions">'+lessonActions()+'</div></section><section class="panel notebook"><div id="native-feedback" aria-live="polite">'+(precedingMessage?'<p class="learning-transition">'+E(precedingMessage)+'</p>':'')+feedback(currentFeedback)+'</div>'+notebookTools()+'</section></div>');
     mountKeyboard(working);mountDrawing();
   }
   function showTeacherThread(k,line){
@@ -304,6 +336,7 @@
     k.highlightLine(assessment.instruction?.line_number,assessment.instruction?.line_end);
     k.setStatus('Working assessed.');
     updateLessonActions();
+    if(assessment.match==='MATCH')completedMethods.add(current.problem_id+'|'+(current.variant_id?currentLinkedSet:'original'));
     if(current.variant_id&&assessment.match==='MATCH'){
       await returnOriginal(assessment,'Well done. Now try the original examination question.');
     }else if(!current.variant_id&&assessment.match!=='MATCH'&&nextVariant()){
@@ -326,7 +359,11 @@
     if(current?.variant_id&&lessonPhase!=='walkthrough'){
       try{await api('/v7/lesson',{session_id:current.session_id,purpose:'skip'});}catch(e){/* no learner lock-in */}
     }
-    await openQuestion(eligible[i+direction].question_id,currentLinkedSet);
+    const next=eligible[i+direction], same=eligible[i].linked_family?.includes(next.question_id);
+    const context=current?.variant_id?currentLinkedSet:'original';
+    const ack=same&&direction>0&&completedMethods.has(selection+'|'+context)?
+      'Your method on '+questionLabel(selection)+' was accepted. Let’s use that reasoning in this next part.':'';
+    await openQuestion(next.question_id,current?.variant_id?currentLinkedSet:'',Boolean(same),ack);
   }
   async function startExam(scope){
     const duration=Number(el('duration').value);
@@ -461,9 +498,10 @@
     if(a.startsWith('operation:')){draftKind=a.slice(10);return go('operation');}
     if(a.startsWith('transition:')){const [,id,status]=a.split(':');await api('/v7/transition',{id,status});return render();}
     if(a==='open')return openQuestion(selection);
+    if(a==='teacher:focus'){const field=el('methodkeyboard')?.contentDocument?.getElementById('sbc');if(field){field.scrollIntoView({block:'center'});field.focus();}return;}
     if(a==='walk')return startWalkthrough();
     if(a==='teach:next'||a==='teach:all'){
-      if(lessonPhase!=='walkthrough'||!lessonPlan)return;
+      if(!['walkthrough','intervention'].includes(lessonPhase)||!lessonPlan)return;
       lessonStep=a==='teach:all'?Infinity:lessonStep+1;
       el('lesson-content').innerHTML=lessonContent();return;
     }
@@ -473,7 +511,7 @@
     if(a.startsWith('review:practice:')){
       const qid=a.slice('review:practice:'.length), result=exam.results.find(x=>x.question.question_id===qid)?.result;
       paper=exam.paper;await getRows();selection=qid;
-      variants=await api('/founder/variants?question_id='+encodeURIComponent(qid));gradeIds.clear();usedVariants.clear();
+      variants=await completeFamilyVariants(qid);gradeIds.clear();usedVariants.clear();
       const v=nextVariant();
       if(v)await activate(qid,v.variant_id,result?.match==='MATCH'?'practice':'intervention',result,'Let’s practise this skill.');
       else await activate(qid,'','original',result,'Let’s review this question.');

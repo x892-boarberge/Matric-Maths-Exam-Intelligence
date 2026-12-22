@@ -2755,16 +2755,22 @@ def _diagnose_2025_p1_q2_work(question_id, learner_lines, prompt=""):
             )
 
     elif subquestion == "2.2.2":
-        states_term_count = bool(re.search(
-            r"(?:\bn\b|number\s+of\s+terms|terms)\s*=\s*117\s*-\s*k\b", raw
-        ))
-        includes_endpoint = bool(re.search(r"117\s*-\s*k\s*\+\s*1|118\s*-\s*k", compact))
-        if states_term_count and not includes_endpoint:
-            mid = "M_SEQ_SIGMA_COUNT"
-            explanation = (
-                "Your term count leaves out one endpoint. From p=k through p=117 inclusive, "
-                "the number of terms is 117-k+1 = 118-k."
-            )
+        # Read the active upper index, not the historical 117. Both the
+        # examination transcription and the variant's sigma notation are valid.
+        upper = re.search(r"(?:sum|[Σ∑])\s*_?\s*\(p\s*=\s*k\)\s*\^\s*\(?(\d+)\)?|"
+                          r"sum\s+from\s+p\s*=\s*k\s+to\s+(\d+)", str(prompt), re.I)
+        if upper:
+            u = int(upper.group(1) or upper.group(2))
+            states_term_count = bool(re.search(
+                rf"(?:\bn\b|number\s+of\s+terms|terms)\s*=\s*{u}\s*-\s*k\b", raw
+            ))
+            includes_endpoint = bool(re.search(rf"{u}\s*-\s*k\s*\+\s*1|{u+1}\s*-\s*k", compact))
+            if states_term_count and not includes_endpoint:
+                mid = "M_SEQ_SIGMA_COUNT"
+                explanation = (
+                    f"Your term count leaves out one endpoint. From p=k through p={u} inclusive, "
+                    f"the number of terms is {u}-k+1 = {u+1}-k."
+                )
 
     if not mid:
         return None

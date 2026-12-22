@@ -76,6 +76,8 @@ def selected_variants(anchor):
     from .variant_pool_identity import verified_pool_path
 
     from . import founder_candidate_review
+    if founder_candidate_review.enabled() and anchor.problem_id in founder_candidate_review.LINKED_REVIEW_SKILLS:
+        return founder_candidate_review.linked_candidate_review(anchor)
     if founder_candidate_review.enabled() and anchor.problem_id in founder_candidate_review.EXAMINER_GP_SKILLS:
         return founder_candidate_review.examiner_gp_review(anchor)
     resolved = verified_pool_path(ROOT / "data/processed/tutor/variant_pools", anchor)

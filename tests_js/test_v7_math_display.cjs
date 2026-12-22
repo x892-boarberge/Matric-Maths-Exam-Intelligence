@@ -47,3 +47,12 @@ test('sequence notation uses actual subscript, exponent and infinity',()=>{
   assert.doesNotMatch(result,/T_25|b\^x/);
   assert.match(html('S_inf = a/(1-r)'),/<mo>∞<\/mo>/);
 });
+
+test('examiner sigma limits and rational function are actual textbook structure',()=>{
+  const sigma=html('Given Σ_(p=k)^(42) (2p - 1) = 1715.');
+  assert.match(sigma,/<munderover>/);
+  assert.match(sigma,/<mn>42<\/mn>/);
+  assert.ok(!sigma.includes('Σ_('));
+  const rational=html('Then f(x)=a/(x+c)+1+c.');
+  assert.match(rational,/<mfrac><mrow><mi>a<\/mi><\/mrow><mrow><mi>x<\/mi><mo>\+<\/mo><mi>c<\/mi><\/mrow><\/mfrac>/);
+});

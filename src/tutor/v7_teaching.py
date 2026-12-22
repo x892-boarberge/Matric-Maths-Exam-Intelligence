@@ -10,6 +10,7 @@ from functools import lru_cache
 import json
 from pathlib import Path
 import re
+from . import linked_teaching
 
 ROOT = Path(__file__).resolve().parents[2]
 TUTOR = ROOT / "data/processed/tutor"
@@ -195,6 +196,8 @@ def teaching_context(anchor, variant=None):
     expected=(variant or {}).get("expected_answer") or (variant or {}).get("expected") or (anchor.expected_answer if variant is None else "")
     q=quadratic(prompt,skill)
     steps=strings((variant or {}).get("demonstration") or (variant or {}).get("answer_book_layout"))
+    if variant is None:
+        steps=strings(entry.get("answer_book_layout") or entry.get("worked_solution") or entry.get("demonstration"))
     hints=[]; reasons=[]; risks=[]; diagnostics=[]
     hints+=strings(entry.get("hint_ladder") or entry.get("hints"))
     hints+=strings(entry.get("fast_path"))+strings(entry.get("hack"))+strings(entry.get("presentation"))
@@ -256,15 +259,21 @@ def teaching_context(anchor, variant=None):
     else:
         principle=next(iter(reasons or hints), "")
         explanations=[]
+    adapted=linked_teaching.sequence_steps(skill,variant) or linked_teaching.loan_steps(skill,variant)
+    if adapted:
+        explanations=adapted
+        principle=adapted[0]["explanation"]
+        hints=[x["explanation"] for x in adapted]
     # On the walkthrough, the original mathematical demonstration stays
     # unchanged. Other topics use the rubric and transferable playbook cues
     # instead of inventing a line-by-line association or DBE claim.
     if not explanations and steps:
         explanations=[{"working":s,"explanation":"","check":""} for s in steps]
-    return {"question_id":qid,"playbook_found":bool(entry),"objective_ids":[o.get("objective_id") for o in objs],
+    return {"question_id":qid,"skill":skill,"playbook_found":bool(entry),"objective_ids":[o.get("objective_id") for o in objs],
             "principle":principle,"hints":_unique(hints),"risks":_unique(risks,3),
             "diagnostic_evidence":_unique(diagnostics,2),"mark_criteria":criteria,
-            "explanations":explanations,"quadratic":q,"prompt":prompt,"expected":expected}
+            "explanations":explanations,"quadratic":q,"prompt":prompt,"expected":expected,
+            "linked_guidance":linked_teaching.bridge(qid,variant)}
 
 
 def _asks_transposition(text):
@@ -335,6 +344,13 @@ def answer_comment(ctx, comment, active, mode, history):
         return ("Here is the marking route for this question:\n"+"\n".join(items)+"\nShow your working; the actual assessment is separate."),True
     if re.search(r"mistake|error|trap|lose|wrong|careful",t) and ctx["risks"]:
         return ("Watch out for this: "+ctx["risks"][0]+" This is a common risk, not a diagnosis of your work."),True
+    # Recognise a proposed method, not a proven answer. Keep this narrow:
+    # the learner's own idea must match the active mathematical skill.
+    if not re.search(r"\b(?:not|wrong|instead|difference rather than)\b",t):
+        if ctx.get("skill","").startswith("sequences.gp.") and re.search(r"common ratio|divide (?:the )?(?:consecutive|second)",t):
+            return "Yes, finding the common ratio is a useful first step. Divide the second term by the first, then check the third divided by the second. What expression do you obtain?",True
+        if ctx.get("skill","").startswith("sequences.ap.") and re.search(r"common difference|subtract (?:the )?first",t):
+            return "Yes, start with the common difference. Check the change between consecutive terms, then use the term indices in this question. Show that calculation in your notebook.",True
     if re.search(r"why|how|what|start|help|stuck|next|understand|try",t):
         if ctx["hints"]:
             # Use preceding teacher turns to avoid repeating an identical hint.

@@ -26,6 +26,14 @@
     }
     atom(){
       const p=this.i;
+      if(this.eat(/^[Σ∑]/)){
+        if(!this.eat(/^_/))return node(mo('∑'),true);
+        const lower=this.group(/^\(/,/^\)/)||this.group(/^\{/,/^\}/);
+        if(!lower||!this.eat(/^\^/))throw Error('sum limits');
+        const upper=this.group(/^\(/,/^\)/)||this.group(/^\{/,/^\}/)||this.atom();
+        if(!upper)throw Error('upper limit');
+        return node('<munderover>'+mo('∑')+row(lower.bare??lower.h)+row(upper.bare??upper.h)+'</munderover>',true);
+      }
       if(this.eat(/^(?:sqrt|√)(?![a-z])/i)){
         const a=this.group(/^\(/,/^\)/)||this.group(/^\{/,/^\}/);
         if(!a)throw Error('root');
@@ -88,7 +96,7 @@
     while(i<text.length){
       // Only begin at a word boundary; skip underscore-bearing internal IDs.
       if(i>0&&/[a-zA-Z0-9_]/.test(text[i-1])){i++;continue;}
-      if(!/[a-zA-Z0-9(√+\-−]/.test(text[i])){i++;continue;}
+      if(!/[a-zA-Z0-9(√Σ∑+\-−]/.test(text[i])){i++;continue;}
       try{
         const p=new Parser(text,i),a=p.expr();
         if(a?.rich&&p.i>i&&p.i-i<=500&&!/[a-zA-Z0-9_^]/.test(text[p.i]||'')){
