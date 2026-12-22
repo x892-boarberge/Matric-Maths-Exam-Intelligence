@@ -86,7 +86,8 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
             if i==0:
                 page.get_by_text("Can I walk you through a similar question?").wait_for()
                 frame,f=keyboard(page,teaching=True)
-                assert not frame.locator(".act.done").is_visible()
+                assert frame.locator(".act.done").is_visible()
+                pw.expect(page.get_by_role("button",name="Submit practice working")).to_be_enabled()
                 click(page,"walk")
                 assert page.locator(".teacher-example").is_visible()
                 expected=s.tutor_session["variant"][1]["demonstration"].splitlines()[0]
@@ -385,5 +386,70 @@ def test_linked_classroom_continuation_and_explore_controls(tmp_path,monkeypatch
             second=s.tutor_session["variant"][1]
             assert second["variant_set_id"]==first["variant_set_id"]
             assert s.tutor_session["anchor"].problem_id==family[1]
+        finally:
+            page.close()
+
+
+@pytest.mark.parametrize("teacher,walkthrough,submit_from", [
+    (0, False, "prominent"),
+    (0, True, "keyboard"),
+    (1, False, "prominent"),
+    (2, False, "keyboard"),
+])
+def test_variant_submission_in_every_classroom_phase(tmp_path, monkeypatch, browser, teacher, walkthrough, submit_from):
+    """Exercise the real V7 UI and native /grade route, including guided practice."""
+    from tutor.learner_feedback import _roots
+    with running(tmp_path, monkeypatch) as s:
+        page = browser.new_page(viewport={"width": 390, "height": 844})
+        # Select the first actual authorized variant so the wrong-sign case is reproducible.
+        page.add_init_script("Math.random = () => 0;")
+        try:
+            enter(page, s)
+            click(page, "go:classrooms")
+            click(page, f"class:{teacher}")
+            page.locator("#v7question").select_option("2025_P1_Q1.1.1")
+            click(page, "open")
+            if walkthrough:
+                click(page, "walk")
+                pw.expect(page.locator(".teacher-example")).to_be_visible()
+            frame, f = keyboard(page)
+            top = page.get_by_role("button", name="Submit practice working")
+            pw.expect(top).to_be_visible()
+            pw.expect(top).to_be_enabled()
+            pw.expect(frame.locator(".act.done")).to_be_visible()
+            # Empty submission must not manufacture a result or evidence record.
+            top.click()
+            pw.expect(page.locator("#v7error")).to_contain_text("Enter your mathematical working first")
+            assert call(s, "/v7/summary")[1]["variant_rehearsals"] == 0
+            item = s.tutor_session["variant"][1]
+            roots = _roots(item.get("expected_answer") or item.get("expected"))
+            root = next(r for r in roots if r and -r not in roots)
+            f.evaluate("(line) => window.MethodKeyboard.restoreWorking([line], '')", f"x={-root}")
+            submit = top if submit_from == "prominent" else frame.locator(".act.done")
+            with page.expect_response(lambda r: r.url.endswith("/grade")) as response:
+                submit.click()
+            result = response.value.json()
+            assert result["variant_id"] == item["variant_id"]
+            assert result["formative_only"] and not result["independent_assessment"]
+            assert result["mark"]["awarded"] < result["mark"]["total"]
+            assert result["instruction"]["heading"] == "Sign error in the root"
+            page.locator("#app[aria-busy=false]").wait_for(timeout=30000)
+            pw.expect(page.locator("#native-feedback")).to_contain_text("Sign error")
+            assert s.tutor_session["variant"][1]["variant_id"] == item["variant_id"]
+            pw.expect(top).to_be_enabled()
+            assert call(s, "/v7/summary")[1]["variant_rehearsals"] == 1
+            # Correct the same variant, not an unrelated prompt.
+            frame, _ = fill_current_variant(s, page)
+            with page.expect_response(lambda r: r.url.endswith("/grade")) as response:
+                top.click()
+            corrected = response.value.json()
+            assert corrected["variant_id"] == item["variant_id"]
+            assert corrected["mark"] == {"awarded": 2, "total": 2}
+            assert corrected["formative_only"] and not corrected["independent_assessment"]
+            page.locator("#app[aria-busy=false]").wait_for(timeout=30000)
+            assert s.tutor_session["variant"] is None
+            pw.expect(page.locator("#native-feedback")).to_contain_text("Method marks: 2 / 2")
+            summary = call(s, "/v7/summary")[1]
+            assert summary["variant_rehearsals"] == 2 and summary["typed_attempts"] == 0
         finally:
             page.close()

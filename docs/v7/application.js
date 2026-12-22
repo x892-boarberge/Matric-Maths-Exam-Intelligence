@@ -90,13 +90,13 @@
       k.setMode(examMode);
       if(value) k.restoreWorking(value.learner_lines_latex,value.sbc_message,value.notebook_rows);
       if(!examMode)teacherThreads.forEach((turns,line)=>showTeacherThread(k,line));
-      const teaching=lessonPhase==='offer'||lessonPhase==='walkthrough';
-      frame.contentDocument.body.classList.toggle('v7-teach',!examMode&&teaching);
+      // All classroom questions, including an offered or demonstrated
+      // variant, are assessable. Teaching never disables formative marking.
       frame.contentWindow.addEventListener('methodmarker:working-submit',e=>{
         if(epoch!==viewEpoch)return;
         working=e.detail;
         if(examMode)run(advanceExam);
-        else if(!teaching)run(markWorking);
+        else run(markWorking);
       });
       frame.contentWindow.addEventListener('methodmarker:comment',e=>{
         if(epoch!==viewEpoch||examMode)return;
@@ -110,6 +110,7 @@
       keyboardObserver=new ResizeObserver(fit);
       keyboardObserver.observe(frame.contentDocument.querySelector('.app'));
       window.addEventListener('resize',fit,{once:true});fit();frame.dataset.ready='true';frame.style.visibility='visible';frame.setAttribute('aria-busy','false');
+      const submit=el('lesson-submit');if(submit)submit.disabled=false;
     },{once:true});
   }
   function baseNav(){
@@ -235,7 +236,7 @@
       (detailed?'<details><summary>Answer-book working</summary><ol>'+(plan.display_steps||plan.steps).map(line=>'<li class="teacher-math">'+M(line)+'</li>').join('')+'</ol></details>':'')+'</div>';
   }
   function lessonContent(){
-    if(lessonPhase==='offer')return '<p>'+E(summaries.teach_first)+'</p>';
+    if(lessonPhase==='offer')return '<p>'+E(summaries.teach_first)+'</p><p class="muted">You can try this question yourself and submit your working, or ask me to teach it first.</p>';
     if(lessonPhase==='walkthrough')return '<p>'+M(lessonPlan?.principle||'Let’s look at this method together.')+'</p>'+workedExample(lessonPlan);
     if(lessonPhase==='intervention')return '<p>'+M(lessonPlan?.principle||'Let’s work on the step that needs attention.')+'</p>'+workedExample(lessonPlan);
     if(lessonPhase==='practice')return '<p>'+E(selectedClass===0?'Try this one yourself.':summaries[modes[selectedClass]])+'</p>'+(selectedClass!==0?'<p class="muted">Write your first mathematical step in the exercise book, or enter your idea in the teacher comment.</p>':'');
@@ -330,7 +331,7 @@
     if(frame?.dataset.ready!=='true')throw new Error('Wait for the keyboard to finish loading.');
     const w=capture();
     const k=frame.contentWindow.MethodKeyboard;
-    if(!w.learner_lines_latex.length){k.setStatus('Enter your mathematical working first.');return;}
+    if(!w.learner_lines_latex.length){k.setStatus('Enter your mathematical working first.');showError(new Error('Enter your mathematical working first.'));return;}
     try{assessment=await mark(current,w);}catch(e){k.setStatus('Could not mark your working. Try again.');throw e;}
     el('native-feedback').innerHTML=feedback(assessment);
     k.highlightLine(assessment.instruction?.line_number,assessment.instruction?.line_end);
@@ -411,7 +412,7 @@
     if(!seconds && !busy)run(finishExam);
   }
   setInterval(tick,500);
-  function notebookTools(){return '<div class="notebook-modes" aria-label="Exercise book input">'+B('Type','notebook:typed',true)+B('Handwrite','notebook:handwriting')+B('Graph','notebook:graph')+B('Board','notebook:teaching_board')+'</div>'+frameHtml()+'<div id="drawingtools" hidden><p class="notebook-drawing-question">'+E(notebookPrompt())+'</p><canvas id="v7canvas" width="900" height="520" aria-label="Drawing workspace"></canvas><div class="actions">'+B('Undo stroke','draw:undo')+B('Clear drawing','draw:clear')+B('Save drawing evidence','draw:save',true)+'</div><p class="muted">Drawings are saved separately; typed mathematical working is currently used for automatic assessment.</p><p id="drawstatus" role="status"></p></div>';}
+  function notebookTools(){return '<div class="notebook-modes" aria-label="Exercise book input">'+B('Type','notebook:typed',true)+B('Handwrite','notebook:handwriting')+B('Graph','notebook:graph')+B('Board','notebook:teaching_board')+'</div>'+(screen==='lesson'?'<div id="lesson-submit-row" class="actions"><button id="lesson-submit" class="primary" type="button" data-v7="lesson:submit" disabled>'+E(current?.variant_id?'Submit practice working':'Submit working')+'</button></div>':'')+frameHtml()+'<div id="drawingtools" hidden><p class="notebook-drawing-question">'+E(notebookPrompt())+'</p><canvas id="v7canvas" width="900" height="520" aria-label="Drawing workspace"></canvas><div class="actions">'+B('Undo stroke','draw:undo')+B('Clear drawing','draw:clear')+B('Save drawing evidence','draw:save',true)+'</div><p class="muted">Drawings are saved separately; typed mathematical working is currently used for automatic assessment.</p><p id="drawstatus" role="status"></p></div>';}
   function setNotebookMode(mode){
     const frame=el('methodkeyboard'),panel=el('drawingtools');
     if(mode!=='typed'){
@@ -420,6 +421,7 @@
       drawState.kind=mode;drawState.strokes=drawState.byKind[mode]||[];drawState.paint();
     }
     frame.hidden=mode!=='typed';panel.hidden=mode==='typed';
+    const submitRow=el('lesson-submit-row');if(submitRow)submitRow.hidden=mode!=='typed';
     document.querySelectorAll('.notebook-modes button').forEach(b=>{b.classList.toggle('primary',b.dataset.v7==='notebook:'+mode);b.setAttribute('aria-pressed',String(b.dataset.v7==='notebook:'+mode));});
   }
   function mountDrawing(){
@@ -499,6 +501,7 @@
     if(a.startsWith('transition:')){const [,id,status]=a.split(':');await api('/v7/transition',{id,status});return render();}
     if(a==='open')return openQuestion(selection);
     if(a==='teacher:focus'){const field=el('methodkeyboard')?.contentDocument?.getElementById('sbc');if(field){field.scrollIntoView({block:'center'});field.focus();}return;}
+    if(a==='lesson:submit'&&screen==='lesson')return markWorking();
     if(a==='walk')return startWalkthrough();
     if(a==='teach:next'||a==='teach:all'){
       if(!['walkthrough','intervention'].includes(lessonPhase)||!lessonPlan)return;
