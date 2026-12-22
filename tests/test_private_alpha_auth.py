@@ -51,3 +51,18 @@ def test_empty_registry_and_immutable_mapping():
     assert registry.authenticate(header("tester-01", "t"*40)) is None
     with pytest.raises(TypeError):
         registry.digests["tester-01"] = digest("t"*40)
+
+
+def test_admission_limit_is_configurable():
+    entries = {f"tester-{i:02d}": digest(str(i)*40).hex() for i in range(1, 21)}
+    with pytest.raises(ValueError):
+        auth.CredentialRegistry.from_config(digest("f"*40), json.dumps(entries))
+    registry = auth.CredentialRegistry.from_config(digest("f"*40), json.dumps(entries), max_testers=20)
+    assert len(registry.digests) == 21
+    assert registry.authenticate(header("tester-20", "20"*40)) == auth.Principal("tester-20", False)
+
+
+@pytest.mark.parametrize("limit", [-1, True, 1001, "15"])
+def test_invalid_admission_limits(limit):
+    with pytest.raises(ValueError):
+        auth.CredentialRegistry.from_config(digest("f"*40), "{}", max_testers=limit)
