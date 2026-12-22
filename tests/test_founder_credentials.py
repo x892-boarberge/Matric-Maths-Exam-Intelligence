@@ -195,3 +195,15 @@ def test_setup_fails_explicitly_when_persistence_unavailable(simulated_windows, 
     with pytest.raises(credentials.CredentialStoreError):
         credentials.setup_credentials()
     assert "All three credentials are saved" not in capsys.readouterr().out
+
+
+def test_explicit_production_rehearsal_reads_reserved_only(simulated_windows,monkeypatch,capsys):
+    simulated_windows.values[credentials._PRODUCTION_TARGET]="synthetic-prod"
+    assert credentials.reserved_production_token()=="synthetic-prod"
+    assert simulated_windows.reads==[credentials._PRODUCTION_TARGET]
+    assert "synthetic-prod" not in capsys.readouterr().out
+
+
+def test_production_rehearsal_requires_existing_key(simulated_windows):
+    with pytest.raises(credentials.CredentialStoreError,match="No reserved Production key"):
+        credentials.reserved_production_token()

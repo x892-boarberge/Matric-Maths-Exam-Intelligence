@@ -267,6 +267,11 @@ def teaching_context(anchor, variant=None):
             "explanations":explanations,"quadratic":q,"prompt":prompt,"expected":expected}
 
 
+def _asks_transposition(text):
+    # Common learner spellings: transpose, transporse, tranporse, tranpose.
+    return bool(re.search(r"\btran(?:s)?po\w*|chang\w*\s+(?:the\s+)?sign|mov\w*\s+.{0,35}(?:side|across)", text.lower()))
+
+
 def answer_comment(ctx, comment, active, mode, history):
     """Answer supported intentions in context, never certify marks."""
     t=comment.lower().strip().lstrip("#").strip()
@@ -276,7 +281,7 @@ def answer_comment(ctx, comment, active, mode, history):
            "interactive_hybrid":"Let's work through it together. "}[mode]
     if re.search(r"\b(thank|thanks|thank you|i understand|i get it now)\b",t):
         return "You're welcome. Try the next step in your notebook and I'll help if you get stuck.",True
-    transpose=bool(re.search(r"transp[o\w]*|transpor|chang\w*\s+(?:the\s+)?sign|mov\w*\s+.{0,35}(?:side|across)",t))
+    transpose=_asks_transposition(t)
     if q and q["kind"]=="formula":
         a,b,c,r=(q[k] for k in ("a","b","c","rhs"))
         wrong=(str(a) if a!=1 else "")+"x^2"+("+" if r>0 else "-")+str(abs(r))+"x"+("+" if c>=0 else "-")+str(abs(c))+"=0"
@@ -299,13 +304,24 @@ def answer_comment(ctx, comment, active, mode, history):
                 return (style+"Yes, your teacher is right. You have both correct roots already. "
                         f"The transposition is the intermediate step: x{_signed(h)}=0 and separately x{_signed(k)}=0. "
                         "Apply the inverse operation to both sides of each equation. That explains the signs in your answer; join the roots with 'or'."),True
-            response=(style+"Your teacher is right: transpose the constant only after setting each factor equal to zero. "
-                      f"From x{_signed(h)}=0, {'subtract' if h>0 else 'add'} {abs(h)} on BOTH sides. "
-                      f"The first root is x={-h}. Now use the inverse operation on x{_signed(k)}=0.")
-            # If the learner has already written both correct roots, respond
-            # to their actual work instead of asking them to repeat it.
-            response+=" What do you get for the second root?"
-            return response,True
+            split_h=_normal(f"x{_signed(h)}=0")
+            split_k=_normal(f"x{_signed(k)}=0")
+            # Explicitly recognize the student's actual intermediate line,
+            # including either order of the two equations.
+            split_both=compact in {split_h+"or"+split_k,split_k+"or"+split_h}
+            if split_both:
+                return (style+"Yes! You have correctly set each factor equal to zero. This is exactly where you transpose. "
+                        f"From x{_signed(h)}=0, {'subtract' if h>0 else 'add'} {abs(h)} on both sides; x = {-h}. "
+                        f"From x{_signed(k)}=0, {'subtract' if k>0 else 'add'} {abs(k)} on both sides. "
+                        "What do you get for that second root? Join your roots with 'or'."),True
+            for n in (h,k):
+                if compact==_normal(f"x{_signed(n)}=0"):
+                    return (style+"Yes, this is the isolation step. "
+                            f"{'Subtract' if n>0 else 'Add'} {abs(n)} on both sides of x{_signed(n)}=0. "
+                            "Now write x on its own. Remember the other factor as well."),True
+            return (style+"First set each factor equal to zero, then transpose the constants separately. "
+                    f"From x{_signed(h)}=0, {'subtract' if h>0 else 'add'} {abs(h)} on both sides. "
+                    f"Apply the inverse operation to x{_signed(k)}=0 too. What roots do you obtain?"),True
         if re.search(r"zero|factor|bracket",t):
             return (style+ctx["principle"]+f" Start with x{_signed(h)}=0 or x{_signed(k)}=0. "
                     "Solve each linear equation by applying the same operation to both sides."),True
@@ -348,13 +364,13 @@ def accepts_advisory(ctx, comment, text):
             vals=re.findall(rf"(?<![a-z]){name}=([+-]?\d+)(?![\d.])",compact)
             if any(int(v)!=q[name] for v in vals):
                 return False
-        if re.search(r"transp\w*|mov\w*\s+.{0,35}(?:side|across)|standard form",t):
+        if _asks_transposition(t) or "standard form" in t:
             term=f"{abs(q['rhs'])}x"
             operation="add" if q["rhs"]<0 else "subtract"
             return (term in compact and operation in compact and
                     (_normal(q["standard"]) in compact or f"b={q['b']}" in compact or f"b=+{q['b']}" in compact))
         if re.search(r"coefficient|\bformula\b|a\s*,\s*b",t):
             return all(re.search(rf"{name}=\+?{q[name]}(?!\d)",compact) for name in ("a","b","c")) and ("4ac" in compact or "quadraticformula" in compact)
-    elif q["kind"]=="factors" and re.search(r"transp\w*",t):
+    elif q["kind"]=="factors" and _asks_transposition(t):
         return any(word in compact for word in ("factor","bracket")) and any(word in compact for word in ("subtract","add","inverse"))
     return True

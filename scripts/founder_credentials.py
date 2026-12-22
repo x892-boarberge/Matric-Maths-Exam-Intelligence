@@ -150,6 +150,17 @@ def freeai_token(role, *, no_save=False, replace=False):
 
 
 
+def reserved_production_token():
+    """Explicit local founder rehearsal opt-in only; never provision production."""
+    if sys.platform != "win32":
+        raise CredentialStoreError("Production-key rehearsal requires the local Windows vault")
+    key=_WindowsVault().read(_PRODUCTION_TARGET)
+    if not key:
+        raise CredentialStoreError("No reserved Production key; first run scripts/founder_credentials.py")
+    print("FreeAI Production: loaded for explicit synthetic founder testing only.", flush=True)
+    return key
+
+
 def setup_credentials(*, replace=()):
     """Provision all three local entries without launching any provider.
 

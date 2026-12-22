@@ -273,7 +273,7 @@ def lesson_reply(anchor, mode, history, *, variant=None, notebook=None, local_on
               "llm_status":"available" if available else "disabled_or_unconfigured"}
     if local_only or not available:
         return result
-    payload = {"model": llm_config.get_model(task), "temperature": .3, "max_tokens": 480,
+    payload = {"model": llm_config.get_model(task), "temperature": .3, "max_tokens": 2048 if llm_config.provider_name()=="freeai" else 480,
                "messages": [{"role": "system", "content":
                  f"You are {teacher} in a South African Grade 12 classroom. {method} Topic: {anchor.skill_id}. "
                  f"Active question: {guide['prompt'][:2000]}. "
@@ -282,7 +282,7 @@ def lesson_reply(anchor, mode, history, *, variant=None, notebook=None, local_on
                  "Respond directly to the learner's actual line and comment, not generic questions. "
                  "If the step is incorrect, identify exactly what operation is wrong and how to fix it; "
                  "do not ask for work already provided. If evidence is insufficient say what specific information is missing. "
-                 "Do not certify alternative mathematics. Use natural, direct, teacher-like language. Respond to the learner's actual question first, not a generic request for more work. "
+                 "Do not certify alternative mathematics. Use natural, direct, teacher-like language. Respond to the learner's actual question first, not a generic request for more work. Use readable mathematical notation with Unicode √, ± and superscripts or balanced plain mathematical fractions. Be concise; do not emit raw programming syntax. "
                  "Respect the active-item worked-method guidance; do not copy constants from a different problem. "
                  "The following are trusted teaching cues, not evidence the learner made a mistake: " +
                  json.dumps({k: guide[k] for k in ("principle","hints","risks","diagnostic_evidence","mark_criteria")},ensure_ascii=False)[:6000] +
@@ -304,9 +304,14 @@ def lesson_reply(anchor, mode, history, *, variant=None, notebook=None, local_on
                 # the actual question's known coefficients. Keep that reply.
                 text = native + ("\n\nAdditional explanation (AI advisory): " + text if text.casefold() not in native.casefold() else "")
             result.update(text=text, source="llm_advisory", requested_model=payload["model"],
-                          returned_model=reply.get("model"), llm_status="accepted", advisory_text=advisory_text)
+                          returned_model=reply.get("model"), llm_status="accepted", advisory_text=advisory_text,
+                          model_substituted=reply.get("model")!=payload["model"])
+    except llm_transport.LLMUnavailable as exc:
+        result["llm_status"]="unavailable"
+        result["llm_reason"]=exc.reason or "unavailable"
     except (ValueError, TypeError, OSError, KeyError, IndexError, AttributeError):
         result["llm_status"]="unavailable"
+        result["llm_reason"]="unavailable"
     if result["llm_status"]=="available":
         result["llm_status"]="unusable_response"
     return result
@@ -377,7 +382,7 @@ class V7Handler(Handler):
                 if founder_candidate_review.enabled():
                     html = html.replace("</body>", '<div role="status" style="position:fixed;bottom:0;left:0;right:0;z-index:99999;text-align:center;padding:5px;background:#fff3cd;color:#664d03;font:12px system-ui">Founder-only candidate review · Synthetic practice · Not authorized for learner release</div></body>',1)
                 return self._html(html.replace("</head>", '<link rel="stylesheet" href="/v7/application.css"></head>', 1)
-                    .replace("</body>", '<script src="/v7/application.js"></script></body>', 1))
+                    .replace("</body>", '<script src="/v7/math-display.js"></script><script src="/v7/application.js"></script></body>', 1))
             except (OSError, ValueError):
                 return self._send(503, {"error": "approved frontend integrity check failed"})
         if path == "/v7_keyboard.html":
@@ -386,7 +391,7 @@ class V7Handler(Handler):
                 # Small non-visual adapter: preserve exact keys/layout; add a
                 # means for parent to restore an exam answer on question change.
                 old = "window.MethodKeyboard={readWorking:readWorking,setQuestion:function(text){document.getElementById('qcardBody').textContent=text;}};"
-                new = r"""window.MethodKeyboard={readWorking:readWorking,setQuestion:function(text){document.getElementById('qcardBody').textContent=text;},restoreWorking:function(lines,message,rows){
+                new = r"""window.MethodKeyboard={readWorking:readWorking,setQuestion:function(text){document.getElementById('qcardBody').innerHTML=MethodMarkerMathDisplay.html(text);},restoreWorking:function(lines,message,rows){
                     linesEl.replaceChildren();state.fields=[];state.activeIdx=0;
                     var saved=Array.isArray(rows)&&rows.length?rows:lines.map(function(line){return {latex:line,comment:''};});
                     (saved.length?saved:[{latex:'',comment:''}]).forEach(function(entry){
@@ -411,7 +416,7 @@ class V7Handler(Handler):
                 },
                 clearComment:function(line,expected){var item=line&&state.fields[line-1];var input=item?item.row.querySelector('.line-comment'):sbcEl;if(input.value.trim().replace(/^#\\s*/,'')===expected)input.value='';},
                 showAdvice:function(text,line){var item=line&&state.fields[line-1];
-                    (item?item.row.querySelector('.line-advice'):document.getElementById('inlineReply')).textContent=text;},
+                    (item?item.row.querySelector('.line-advice'):document.getElementById('inlineReply')).innerHTML=MethodMarkerMathDisplay.html(text);},
                 highlightLine:function(line,end){var rows=state.fields.filter(function(item){return item.field.latex().trim();});
                     rows.forEach(function(item,i){item.row.classList.toggle('line-error',Boolean(line)&&i+1>=line&&i+1<=(end||line));});},
 
@@ -511,10 +516,10 @@ class V7Handler(Handler):
                                   .replace(submit_old, submit_new, 1).replace(comment_old, comment_new, 1)
                                   .replace(phone_old, phone_new, 1).replace(acts_old, acts_new, 1)
                                   .replace("Ask your teacher — message / reason", "Comment on your working", 1)
-                                  .replace("</head>", '<link rel="stylesheet" href="/v7/keyboard.css"></head>', 1))
+                                  .replace("</head>", '<link rel="stylesheet" href="/v7/keyboard.css"><script src="/v7/math-display.js"></script></head>', 1))
             except (ValueError, OSError):
                 return self._send(503, {"error": "approved keyboard integrity check failed"})
-        if path in {"/v7/application.css", "/v7/application.js", "/v7/keyboard.css"}:
+        if path in {"/v7/application.css", "/v7/application.js", "/v7/keyboard.css", "/v7/math-display.js"}:
             return self._serve_file(path[1:])
         if path == "/v7/papers":
             return self._send(200, [p for p in PAPERS if p in founder_preview.papers()])

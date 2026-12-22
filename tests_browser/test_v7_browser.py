@@ -82,7 +82,7 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
             assert s.tutor_session["variant"] is not None
             assert "Practice variants" not in page.locator("main").inner_text()
             assert page.locator("#variant").count()==0
-            assert page.locator(".teacher-board .question").inner_text() == s.tutor_session["variant"][1]["variant_question"]
+            assert page.locator(".teacher-board .question").inner_text() == page.evaluate("(q)=>MethodMarkerMathDisplay.typography(q)", s.tutor_session["variant"][1]["variant_question"])
             if i==0:
                 page.get_by_text("Can I walk you through a similar question?").wait_for()
                 frame,f=keyboard(page,teaching=True)
@@ -92,7 +92,7 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
                 expected=s.tutor_session["variant"][1]["demonstration"].splitlines()[0]
                 assert "Where you earn marks" in page.locator(".teacher-example").inner_text()
                 page.locator(".teacher-example summary",has_text="Answer-book working").click()
-                assert expected in page.locator(".teacher-example").inner_text()
+                assert page.evaluate("(q)=>MethodMarkerMathDisplay.typography(q)", expected) in page.locator(".teacher-example").inner_text()
                 click(page,"original")
                 assert_original_page(page)
                 frame,f=keyboard(page)
@@ -275,7 +275,9 @@ def test_transposition_live_pending_and_notebook_thread(tmp_path,monkeypatch,bro
             click(page,"teach:next")
             pw.expect(board).to_contain_text("a = 5, b =")
             click(page,"teach:all")
-            pw.expect(board).to_contain_text("± √(b² − 4ac)")
+            pw.expect(board.locator("math mfrac").first).to_be_visible()
+            pw.expect(board.locator("math msqrt").first).to_be_visible()
+            assert "sqrt(" not in board.inner_text()
             pw.expect(board).to_contain_text("Common mistakes to avoid")
             click(page,"original")
             frame,f=keyboard(page)
@@ -297,3 +299,32 @@ def test_transposition_live_pending_and_notebook_thread(tmp_path,monkeypatch,bro
             assert call(s,"/v7/summary")[1]["typed_attempts"]==0
         finally:
             release.set();page.close()
+
+
+
+def test_classroom_next_previous_and_textbook_math(tmp_path,monkeypatch,browser):
+    with running(tmp_path,monkeypatch) as s:
+        page=browser.new_page(viewport={"width":1200,"height":850})
+        try:
+            enter(page,s);click(page,"go:classrooms");click(page,"class:0")
+            page.locator("#v7question").select_option("2025_P1_Q1.1.1")
+            click(page,"open")
+            pw.expect(page.locator(".classroom-navigation")).to_contain_text("Question 1.1.1")
+            click(page,"walk")
+            click(page,"lesson:next")
+            pw.expect(page.locator(".classroom-navigation")).to_contain_text("Question 1.1.2")
+            assert s.tutor_session["anchor"].problem_id=="2025_P1_Q1.1.2"
+            # Remain in the same classroom; no topic picker needed.
+            assert page.locator("#v7question").count()==0
+            click(page,"walk");click(page,"teach:all")
+            pw.expect(page.locator(".teacher-example math mfrac").first).to_be_visible()
+            pw.expect(page.locator(".teacher-example math msqrt").first).to_be_visible()
+            page.locator(".teacher-example summary",has_text="Answer-book working").click()
+            assert "sqrt(" not in page.locator(".teacher-example").inner_text()
+            click(page,"lesson:next")
+            pw.expect(page.locator(".classroom-navigation")).to_contain_text("Question 1.1.3")
+            click(page,"lesson:prev")
+            pw.expect(page.locator(".classroom-navigation")).to_contain_text("Question 1.1.2")
+            assert s.tutor_session["anchor"].problem_id=="2025_P1_Q1.1.2"
+        finally:
+            page.close()

@@ -188,3 +188,11 @@ def get_call_budget():
         return max(0,min(100000,int(_tier_setting("MAX_CALLS","200"))))
     except ValueError:
         return 0
+
+
+def approved_classroom_substitution(task, actual):
+    """Bounded founder-only routing flexibility, never a diagnosis or research override."""
+    return (provider_name()=="freeai" and _tier.get()=="free" and _input_scope.get()=="synthetic"
+            and task in {"classroom","inline"}
+            and _flag(_tier_setting("ALLOW_CLASSROOM_MODEL_SUBSTITUTION"))
+            and actual in {_BEAM,_GLYPH,_NEMOTRON})

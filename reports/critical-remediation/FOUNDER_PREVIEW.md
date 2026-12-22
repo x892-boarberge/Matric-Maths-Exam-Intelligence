@@ -94,7 +94,7 @@ as revoking the provider key.
 
 If the vault cannot be accessed, the launcher warns and allows a hidden
 process-only prompt. This is founder rehearsal, not production credential
-provisioning: the founder launcher never requests or loads the reserved Production key. A local user-account
+provisioning: the founder launcher never requests or loads the reserved Production key by default. An explicit synthetic-only rehearsal switch is documented below. A local user-account
 vault is not protection against compromised Windows accounts. The standalone
 verify_founder_llm.py command remains process-only; use the launcher to reuse
 saved credentials.
@@ -111,7 +111,7 @@ python scripts/founder_credentials.py
 The setup command prompts only for missing Development, Research, and reserved
 Production credentials and verifies each write. No provider is called and no
 application launched. The reserved Production target is
-`MethodMarker/Reserved/FreeAI/Production`; founder execution never loads it.
+`MethodMarker/Reserved/FreeAI/Production`; normal founder execution never loads it.
 Public deployment will need separate server-side credential provisioning and
 authorization. To intentionally replace only one key, run, for example:
 
@@ -121,3 +121,35 @@ python scripts/founder_credentials.py --replace production
 
 This retains the other existing keys. The Windows setup fails explicitly if
 persistent storage is unavailable; previously saved entries are retained.
+
+
+## Classroom live-provider troubleshooting and reserved-key rehearsal
+
+The classroom now displays a readable native answer immediately and the
+optional live response independently. The terminal logs sanitized route
+metadata (`requested`, `returned`, `status`, `reason`, duration) without
+credentials, prompts or provider error payloads. HTTP 200 on `/v7/classroom`
+only proves the local endpoint responded, not that FreeAI returned a usable
+reply. Run the ten synthetic probes before relying on live responses:
+
+```powershell
+python scripts/run_founder_preview.py --v7 --review-candidates --llm --research-llm --verify-llm
+```
+
+If specifically testing the reserved Production token, add
+`--use-production-key`. This reads the local reserved Windows credential
+only by explicit opt-in, uses a separate founder test DB, leaves Research
+on the saved research key, and does NOT authorize production or real learner
+inputs. A different key cannot guarantee a working provider/model.
+
+FreeAI documents that the returned model may differ when a requested model
+is busy. In the synthetic founder classroom/inline routes only, a complete
+advisory response from one of the three preselected model IDs may be accepted
+with actual model and substitution logged. Exact-model checks remain in
+force for research, diagnosis and alternative reasoning. Unknown models,
+partial responses, blocked costs and unauthorized input remain rejected.
+
+The UI now recognizes the founder's `tranporse` spelling and uses the current
+split-factor working, displays textbook fractions/radicals/powers without
+changing mathematical source or grading, and offers direct previous/next
+exam-question navigation during all classroom phases.

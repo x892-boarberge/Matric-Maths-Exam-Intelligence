@@ -35,9 +35,9 @@ def cases():
             anchor,m,[{"role":"user","content":"I want to start with the zero-product rule. Why does that rule apply?"}]),
             "Explains zero-product rule, respects teaching method, does not reveal both roots.")
     yield ("notebook_comment","inline","free",lambda: v7_application.lesson_reply(
-        anchor,"interactive_hybrid",[{"role":"user","content":"Why is it not plus five?"}],
-        notebook={"line":2,"latex":"x=5","working":["x+5=0","x=5"],"comment":"Why is it not plus five?"}),
-        "Identifies sign/isolation error on line 2, does not ask for already supplied work, does not contradict native correction.")
+        anchor,"teach_first",[{"role":"user","content":"is this where i have to tranporse"}],
+        notebook={"line":1,"latex":"x+5=0 or x-2=0","working":["x+5=0 or x-2=0"],"comment":"is this where i have to tranporse"}),
+        "Acknowledges the correctly split factors, explains subtracting 5 and adding 2 to both sides; no generic repeated hint.")
     quadratic=SimpleNamespace(problem_id="2025_P1_Q1.1.2",skill_id="algebra.quadratic.solve",topic="ALG",
                               prompt="Solve for x: 5x^2+2=-9x, correct to two decimal places.",expected_answer="x=-0.26 or x=-1.54")
     asked="my teacher said i should transporse it"
@@ -70,6 +70,10 @@ def correctness_checks(case,response):
     """Necessary checks on fixed truth; not a substitute for human review."""
     if not response:
         return {"response_present":False}
+    if case=="notebook_comment":
+        text=re.sub(r"\s+","",(response.get("advisory_text") or "").lower()).replace("−","-")
+        return {"first_inverse_operation": "subtract5" in text or "x=-5" in text,
+                "second_inverse_operation": "add2" in text or "x=2" in text}
     if case in {"quadratic_transposition","quadratic_followup"}:
         # Check the MODEL's text alone: native guidance cannot inflate the
         # live-provider quality check.

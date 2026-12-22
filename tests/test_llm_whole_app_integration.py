@@ -278,3 +278,27 @@ def test_task_specific_freeai_deadlines_and_safe_failure_reason(configured,monke
         with patch.object(transport,"request_json",return_value={"model":NEMOTRON}):
             assert llm_coach.ask_tanaka("help")["source"]=="native_fallback"
         assert "reason=requested_model_not_confirmed" in caplog.text
+
+
+def test_shortlisted_substitution_is_only_opt_in_synthetic_classroom(configured,monkeypatch,caplog):
+    monkeypatch.setenv("MATRICMATH_LLM_FREE_ALLOW_CLASSROOM_MODEL_SUBSTITUTION","1")
+    history=[{"role":"user","content":"Please explain the rule."}]
+    def alternate(url,key,payload,timeout):
+        return mock_response(payload,"Subtract 5 from both sides of the factor equation.",model=GLYPH)
+    with caplog.at_level(logging.INFO,logger="methodmarker.llm"), cfg.input_scope("synthetic"),patch.object(transport,"request_json",side_effect=alternate):
+        assert classroom_teacher.classroom_reply(history)["source"]=="llm_advisory"
+        assert "reason=accepted_shortlisted_substitute" in caplog.text
+        # Same response is rejected for other tasks and non-shortlisted models.
+        with pytest.raises(transport.LLMUnavailable):
+            transport.post(cfg.get_url(),cfg.get_key(),{"model":cfg.get_model("alternative")},10,task="alternative")
+    with cfg.input_scope("synthetic"),patch.object(transport,"request_json",side_effect=lambda u,k,p,t:mock_response(p,"text",model="unknown/model")):
+        assert classroom_teacher.classroom_reply(history)["source"]=="native_fallback"
+
+
+def test_safe_exception_reason_not_provider_text(configured):
+    from urllib.error import HTTPError
+    with cfg.input_scope("synthetic"), patch.object(transport,"request_json",side_effect=HTTPError("https://example.invalid",401,"private server payload",{},None)):
+        with pytest.raises(transport.LLMUnavailable) as exc:
+            transport.post(cfg.get_url(),cfg.get_key(),{"model":cfg.get_model("classroom")},10,task="classroom")
+        assert exc.value.reason=="authentication"
+        assert str(exc.value)=="provider_unavailable"

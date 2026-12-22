@@ -1,14 +1,15 @@
 """Isolated founder rehearsal: historical papers, native marking and optional AI."""
 import argparse
 import os
+import logging
 from pathlib import Path
 import sys
 import webbrowser
 
 try:
-    from .founder_credentials import freeai_token, hidden_token, CredentialStoreError
+    from .founder_credentials import freeai_token, hidden_token, reserved_production_token, CredentialStoreError
 except ImportError:  # Direct script invocation on Windows and other platforms.
-    from founder_credentials import freeai_token, hidden_token, CredentialStoreError
+    from founder_credentials import freeai_token, hidden_token, reserved_production_token, CredentialStoreError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -21,6 +22,7 @@ def main():
     credentials = parser.add_mutually_exclusive_group()
     credentials.add_argument("--replace-keys", action="store_true", help="Replace saved founder FreeAI keys for the requested roles")
     credentials.add_argument("--no-save-keys", action="store_true", help="Do not read or save any credentials; hidden process-only prompts")
+    parser.add_argument("--use-production-key", action="store_true", help="Explicitly test the reserved FreeAI Production key on synthetic founder V7 inputs only")
     parser.add_argument("--research-llm", action="store_true", help="Separate synthetic research provider")
     parser.add_argument("--premium", action="store_true", help="Use OpenAI for coaching (billed)")
     parser.add_argument("--provider", choices=("freeai", "deepseek"), default="freeai")
@@ -30,6 +32,8 @@ def main():
     parser.add_argument("--port", type=int, default=None)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
+    if args.use_production_key and (not args.v7 or not args.llm or args.premium or args.provider!="freeai" or args.replace_keys or args.no_save_keys or not args.research_llm):
+        parser.error("--use-production-key requires --v7 --llm --research-llm with FreeAI and saved credentials; not for public deployment")
     if (args.replace_keys or args.no_save_keys) and not args.llm:
         parser.error("credential options require --llm")
     if args.verify_llm and (not args.llm or not args.v7 or args.premium or args.provider!="freeai"):
@@ -56,14 +60,24 @@ def main():
     os.environ["USE_LLM_FALLBACK"] = "true" if args.llm else "false"
     if args.llm:
         print("Use artificial learner inputs only. No names, school identifiers, or actual learner histories.")
+        # Transport emits only route metadata, never the key, prompt or response.
+        route_logger=logging.getLogger("methodmarker.llm")
+        if not route_logger.handlers:
+            handler=logging.StreamHandler()
+            handler.setFormatter(logging.Formatter("%(message)s"))
+            route_logger.addHandler(handler)
+        route_logger.setLevel(logging.INFO)
         try:
-            key = (freeai_token("development", no_save=args.no_save_keys, replace=args.replace_keys)
+            key = (reserved_production_token() if args.use_production_key else
+                   freeai_token("development", no_save=args.no_save_keys, replace=args.replace_keys)
                    if provider == "freeai" else hidden_token(f"{provider} API token (hidden, this process only): "))
         except CredentialStoreError as exc:
             parser.error(str(exc))
         prefix = "MATRICMATH_LLM_" + tier.upper() + "_"
         os.environ.update({prefix+"PROVIDER": provider, prefix+"KEY": key,
                            prefix+"MAX_CALLS": "50"})
+        if provider == "freeai":
+            os.environ[prefix+"ALLOW_CLASSROOM_MODEL_SUBSTITUTION"]="1"
         if provider == "deepseek":
             os.environ[prefix+"ALLOW_BILLED_PROVIDER"] = "1"
         if args.research_llm:
@@ -97,6 +111,8 @@ def main():
     from tutor.schema_migrations import create_fresh_database
     from tutor.drill_server import create_server
     mode = "offline" if not args.llm else tier + "_" + provider
+    if args.use_production_key:
+        mode="production_key_rehearsal_"+mode
     if args.review_candidates:
         print("Founder-only synthetic candidate review. No production authorization; separate database.")
         mode = "candidate_review_" + mode

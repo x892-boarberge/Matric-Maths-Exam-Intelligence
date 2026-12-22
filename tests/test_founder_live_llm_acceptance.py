@@ -24,6 +24,8 @@ def test_harness_routes_all_ten_cases_and_does_not_certify_quality(monkeypatch):
             content=json.dumps({"misconception_id":mid,"evidence":"x=5"})
         elif "Identify the earliest evidenced" in system:
             content=json.dumps({"line":2,"quote":"x=5","explanation":"Subtract 5 from both sides.","next_step":"x=-5"})
+        elif "tranporse" in " ".join(m["content"] for m in payload["messages"]):
+            content="Yes, your factors are correctly split. Subtract 5 from both sides of the first factor equation and add 2 to both sides of the second."
         elif "Active question: Solve for x: 5x^2+2=-9x" in system:
             content="Add 9x to both sides: 5x^2+9x+2=0. In the quadratic formula a=5, b=9, c=2."
         elif "follow-up checks" in system:

@@ -18,6 +18,9 @@ _FREEAI_BLOCKED=set()
 
 class LLMUnavailable(ValueError):
     """Stable, non-secret error code; never include provider error payload."""
+    def __init__(self, message, *, reason=None):
+        super().__init__(message)
+        self.reason=reason
 
 
 class NoRedirect(request.HTTPRedirectHandler):
@@ -77,10 +80,11 @@ def post(url,key,payload,timeout,*,task,data_class="learner"):
         raw_model=data.get("model")
         if isinstance(raw_model,str) and re.fullmatch(r"[A-Za-z0-9._:/-]{1,150}",raw_model) and not (key and key in raw_model):
             actual=raw_model
-        if llm_config.provider_name()=="freeai" and actual!=requested:
-            raise LLMUnavailable("requested_model_not_confirmed")
         if data.get("error"):
             raise LLMUnavailable("provider_error")
+        substituted=llm_config.provider_name()=="freeai" and actual!=requested
+        if substituted and not llm_config.approved_classroom_substitution(task, actual):
+            raise LLMUnavailable("requested_model_not_confirmed")
         choices=data.get("choices")
         if not isinstance(choices,list) or not choices or not isinstance(choices[0],dict):
             raise LLMUnavailable("malformed_response")
@@ -94,7 +98,7 @@ def post(url,key,payload,timeout,*,task,data_class="learner"):
         if finish=="stop" and (not isinstance(content,str) or not content.strip()):
             raise LLMUnavailable("empty_response")
         status="ok"
-        reason="accepted"
+        reason="accepted_shortlisted_substitute" if substituted else "accepted"
         return data
     except (error.URLError,OSError,ValueError,TypeError,UnicodeError) as exc:
         if isinstance(exc,error.HTTPError) and exc.code in {401,402,403,429} and llm_config.provider_name()=="freeai":
@@ -115,7 +119,7 @@ def post(url,key,payload,timeout,*,task,data_class="learner"):
             reason="timeout"
         # HTTP errors or provider exceptions can contain data/keys. Never
         # propagate provider messages into app output or logs.
-        raise LLMUnavailable("provider_unavailable") from None
+        raise LLMUnavailable("provider_unavailable",reason=reason) from None
     finally:
         # Only server-configured task/model routing metadata, no prompt,
         # response, learner ID, endpoint query, raw exception or credential.

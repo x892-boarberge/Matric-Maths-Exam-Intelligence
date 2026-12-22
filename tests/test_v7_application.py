@@ -441,3 +441,31 @@ def test_irrelevant_or_wrong_live_advice_does_not_replace_native_transposition(m
         assert "add 9x" in r["text"]
         assert r["llm_status"]==("accepted" if text.startswith("Add") else "quality_check_failed")
         assert not r["assessment_eligible"]
+
+
+def test_founder_exact_tranporse_at_split_factors(tmp_path,monkeypatch):
+    with running(tmp_path,monkeypatch) as s:
+        _,q=call(s,"/next_question?question_id=2025_P1_Q1.1.1")
+        comment="is this where i have to tranporse"
+        line="x+5=0 or x-2=0"
+        code,r=call(s,"/v7/classroom",{"session_id":q["session_id"],"mode":"teach_first",
+              "history":[{"role":"user","content":comment}],
+              "notebook":{"line":1,"latex":line,"working":[line],"comment":comment},
+              "local_only":True})
+        assert code==200 and r["grounded_reply"]
+        assert "exactly where you transpose" in r["text"]
+        assert "subtract 5" in r["text"] and "add 2" in r["text"]
+        assert "x = -5" in r["text"] and not r["assessment_eligible"]
+        assert call(s,"/v7/summary")[1]["typed_attempts"]==0
+        assert call(s,"/v7/math-display.js")[0]==200
+
+
+def test_safe_provider_reason_survives_classroom_transport(monkeypatch):
+    anchor=founder_preview.historical_anchor("2025_P1_Q1.1.1")
+    monkeypatch.setattr(v7_application.llm_config,"can_send",lambda task:True)
+    def fail(*a,**kw):
+        raise llm_transport.LLMUnavailable("provider_unavailable",reason="authentication")
+    monkeypatch.setattr(llm_transport,"post",fail)
+    r=v7_application.lesson_reply(anchor,"teach_first",[{"role":"user","content":"is this where i have to tranporse"}])
+    assert r["llm_status"]=="unavailable" and r["llm_reason"]=="authentication"
+    assert "subtract 5" in r["text"]
