@@ -750,12 +750,14 @@ class V7Handler(Handler):
             return self._send(400, {"error": "invalid or disallowed request"})
 
 
-def create_v7_server(*, store_path, operations_path, port=8779, synthetic_llm=False, provider_tier="free", candidate_review=False):
+def create_v7_server(*, store_path, operations_path, port=8779, synthetic_llm=False, provider_tier="free", candidate_review=False, learner_id="v7-founder"):
+    if not isinstance(learner_id, str) or not learner_id or len(learner_id) > 128:
+        raise ValueError("invalid learner identity")
     if Path(store_path).resolve() == Path(operations_path).resolve():
         raise ValueError("operations must be separate from learner store")
     verified_source(APPROVED_HTML, SOURCE_SHA256)
     verified_source(APPROVED_KEYBOARD, KEYBOARD_SHA256)
-    server = create_server(port=port, store_path=store_path, learner_id="v7-founder",
+    server = create_server(port=port, store_path=store_path, learner_id=learner_id,
                            synthetic_llm=synthetic_llm, provider_tier=provider_tier, founder_preview=True)
     try:
         server.v7_candidate_review = candidate_review is True
