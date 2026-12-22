@@ -1,0 +1,52 @@
+name: MethodMarker private founder hosting
+on:
+  push:
+    branches: [research/mm-founder-hosting]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docker-founder-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Build exact revision and official exam page assets
+        run: docker build --tag methodmarker-founder:ci .
+      - name: Actual V7 gateway tests under free-tier memory limit
+        run: |
+          docker run --rm --memory=512m --memory-swap=512m --cpus=1 \
+            -v "$PWD/tests_deploy:/app/tests_deploy:ro" methodmarker-founder:ci \
+            python -m pytest -q tests_deploy/test_hosted_founder.py
+      - name: Verify container boot, restricted HTTP surface and persistent state
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker volume create mm-founder-ci-state
+          # Disposable synthetic password; no live provider credentials.
+          password=synthetic_ci_only_000000000000000000000000
+          start() {
+            docker run --detach --name mm-founder-ci --memory=512m --memory-swap=512m --cpus=1 \
+              --mount source=mm-founder-ci-state,target=/state \
+              --publish 127.0.0.1:18080:8080 \
+              -e MM_FOUNDER_ORIGIN=https://founder.example.invalid \
+              -e RAILWAY_VOLUME_MOUNT_PATH=/state -e MM_FOUNDER_PASSWORD="$password" \
+              -e MM_FOUNDER_ENABLE_LLM=0 methodmarker-founder:ci
+            for i in {1..60}; do
+              if curl -fsS -H 'Host: healthcheck.railway.app' http://127.0.0.1:18080/healthz >/dev/null; then return 0; fi
+              sleep 1
+            done
+            docker logs mm-founder-ci
+            return 1
+          }
+          trap 'docker rm --force mm-founder-ci >/dev/null 2>&1 || true; docker volume rm mm-founder-ci-state >/dev/null 2>&1 || true' EXIT
+          start
+          export MM_CI_PASSWORD="$password"
+          python scripts/smoke_hosted_founder_container.py
+          docker stats --no-stream mm-founder-ci
+          docker rm --force mm-founder-ci
+          start
+          python scripts/smoke_hosted_founder_container.py --after-restart
+          docker stats --no-stream mm-founder-ci
