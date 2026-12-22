@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+from copy import deepcopy
 import io
 import re
 import random
@@ -392,7 +393,73 @@ class V7Handler(Handler):
 
     def do_POST(self):
         with founder_candidate_review.scope(getattr(self.server,"v7_candidate_review",False)):
+            if urlsplit(self.path).path == "/v7/classroom":
+                # Preserve the founder shell's exact host/origin checks. Only
+                # this read-only route may release the session lock for coaching.
+                if not self._founder_host_allowed() or self.headers.get("Origin") not in {
+                    f"http://127.0.0.1:{self.server.server_port}",
+                    f"http://localhost:{self.server.server_port}",
+                }:
+                    return self._send(403, {"error": "same-origin loopback required"})
+                return self._post_classroom()
             return super().do_POST()
+
+    @staticmethod
+    def _variant_available(anchor, variant):
+        if not variant:
+            return True
+        digest, item = variant
+        current_digest, items = founder_preview.selected_variants(anchor)
+        return current_digest == digest and item in items
+
+    def _post_classroom(self):
+        """Snapshot verified question context, without serializing model I/O."""
+        try:
+            length = int(self.headers.get("Content-Length", "0") or 0)
+            if not 0 < length <= 128000:
+                return self._send(413, {"error": "request too large"})
+            body = json.loads(self.rfile.read(length))
+            if (not isinstance(body, dict)
+                    or not {"session_id","mode","history"} <= set(body)
+                    or not set(body) <= {"session_id","mode","history","notebook","local_only"}
+                    or type(body.get("local_only", False)) is not bool):
+                raise ValueError("unexpected classroom fields")
+            with self.server.tutor_session_lock:
+                session = self.server.tutor_session
+                current_id = session["anchor"].problem_id
+                if current_id in SOURCE_REVIEW or not any(current_id.startswith(p + "_Q") for p in PAPERS):
+                    return self._send(409, {"error": "select an eligible historical question first"})
+                if session["id"] != body["session_id"]:
+                    return self._send(409, {"error": "question changed; reopen the question"})
+                anchor = deepcopy(session["anchor"])
+                variant = deepcopy(session.get("variant"))
+                if not self._variant_available(anchor, variant):
+                    return self._send(409, {"error": "variant no longer authorized"})
+                tier, scope = self.server.tutor_provider_tier, self.server.tutor_llm_input_scope
+            local = body.get("local_only", False)
+            # Bound concurrent external calls, without delaying native guidance.
+            slots = self.server.tutor_llm_slots
+            acquired = not local and slots.acquire(blocking=False)
+            try:
+                with llm_config.provider_scope(tier), llm_config.input_scope(scope):
+                    result = lesson_reply(anchor, body["mode"], body["history"],
+                        variant=variant[1] if variant else None, notebook=body.get("notebook"),
+                        local_only=local or not acquired)
+                    if not local and not acquired and result["llm_status"] == "available":
+                        result["llm_status"] = "busy"
+            finally:
+                if acquired:
+                    slots.release()
+            # A changed question or subsequently revoked pool must not receive
+            # the old advice even if the remote request has already completed.
+            with self.server.tutor_session_lock:
+                if self.server.tutor_session["id"] != body["session_id"]:
+                    return self._send(409, {"error": "question changed; reopen the question"})
+                if not self._variant_available(anchor, variant):
+                    return self._send(409, {"error": "variant no longer authorized"})
+                return self._send(200, result)
+        except (ValueError, TypeError, KeyError):
+            return self._send(400, {"error": "invalid or disallowed request"})
 
     def _html(self, html):
         data = html.encode("utf-8")
@@ -627,11 +694,11 @@ class V7Handler(Handler):
 
     def _post(self):
         path = urlsplit(self.path).path
-        if path in {"/grade", "/ask", "/classroom", "/v7/classroom", "/v7/lesson"}:
+        if path in {"/grade", "/ask", "/classroom", "/v7/lesson"}:
             current_id = self.server.tutor_session["anchor"].problem_id
             if current_id in SOURCE_REVIEW or not any(current_id.startswith(p + "_Q") for p in PAPERS):
                 return self._send(409, {"error": "select an eligible historical question first"})
-        if path not in {"/v7/classroom", "/v7/lesson", "/v7/records", "/v7/transition"}:
+        if path not in {"/v7/lesson", "/v7/records", "/v7/transition"}:
             return super()._post()
         try:
             length = int(self.headers.get("Content-Length", "0") or 0)
@@ -679,21 +746,6 @@ class V7Handler(Handler):
                 if not saved:
                     return self._send(503, {"error": "Could not open the lesson."})
                 return self._send(200, lesson)
-            if (not {"session_id","mode","history"} <= set(body)
-                    or not set(body) <= {"session_id","mode","history","notebook","local_only"}
-                    or type(body.get("local_only",False)) is not bool):
-                raise ValueError("unexpected classroom fields")
-            session = self.server.tutor_session
-            if session["id"] != body["session_id"]:
-                return self._send(409, {"error": "question changed; reopen the question"})
-            if session.get("variant"):
-                digest, item = session["variant"]
-                current_digest, items = founder_preview.selected_variants(session["anchor"])
-                if current_digest != digest or item not in items:
-                    return self._send(409, {"error": "variant no longer authorized"})
-            with llm_config.provider_scope(self.server.tutor_provider_tier), llm_config.input_scope(self.server.tutor_llm_input_scope):
-                return self._send(200, lesson_reply(session["anchor"], body["mode"], body["history"],
-                    variant=session["variant"][1] if session.get("variant") else None, notebook=body.get("notebook"), local_only=body.get("local_only",False)))
         except (ValueError, TypeError, KeyError):
             return self._send(400, {"error": "invalid or disallowed request"})
 

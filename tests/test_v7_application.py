@@ -551,3 +551,61 @@ def test_salt_actual_wrong_root_and_rejects_abusive_provider(monkeypatch):
     r = v7_application.lesson_reply(anchor, "explore_first", [{"role": "user", "content": "What is the zero-product rule?"}])
     assert r["llm_status"] == "quality_check_failed"
     assert "idiot" not in r["text"]
+
+
+def test_classroom_provider_wait_does_not_block_native_or_question_change(tmp_path, monkeypatch):
+    """Real concurrent HTTP requests; never wait for provider to free session."""
+    from concurrent.futures import ThreadPoolExecutor
+    entered, release = threading.Event(), threading.Event()
+    with running(tmp_path, monkeypatch) as s:
+        monkeypatch.setattr(v7_application.llm_config, "can_send", lambda task: task == "inline")
+        def delayed(*args, **kwargs):
+            entered.set()
+            assert release.wait(12)
+            return {"model": "test", "choices": [{"message": {"content": "Good, use the zero-product rule."}}]}
+        monkeypatch.setattr(llm_transport, "post", delayed)
+        _, q = call(s, "/next_question?question_id=2025_P1_Q1.1.1")
+        note = {"line": 1, "latex": "x+5=0 or x-2=0", "working": ["x+5=0 or x-2=0"], "comment": "Is this relevant?"}
+        body = {"session_id": q["session_id"], "mode": "explore_first",
+                "history": [{"role": "user", "content": note["comment"]}], "notebook": note}
+        assert call(s, "/v7/classroom", body, origin=False)[0] == 403
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            remote = pool.submit(call, s, "/v7/classroom", body)
+            try:
+                assert entered.wait(5)
+                local_note = {"line": 2, "latex": "x=-5 or x=2", "working": [note["latex"], "x=-5 or x=2"],
+                              "comment": "this is so fucken hard"}
+                follow = {**body, "notebook": local_note, "local_only": True,
+                          "history": [*body["history"], {"role": "assistant", "content": "Good, set each factor to zero."},
+                                      {"role": "user", "content": local_note["comment"]}]}
+                code, reply = pool.submit(call, s, "/v7/classroom", follow).result(timeout=4)
+                assert code == 200 and "Both roots" in reply["text"]
+                assert not remote.done()
+                code, new_q = pool.submit(call, s, "/next_question?question_id=2025_P1_Q1.1.2").result(timeout=4)
+                assert code == 200 and new_q["session_id"] != q["session_id"]
+            finally:
+                release.set()
+            assert remote.result(timeout=5)[0] == 409
+        assert call(s, "/v7/summary")[1]["typed_attempts"] == 0
+
+
+def test_classroom_remote_capacity_returns_native_and_keeps_authorization(tmp_path, monkeypatch):
+    with running(tmp_path, monkeypatch) as s:
+        monkeypatch.setattr(v7_application.llm_config, "can_send", lambda task: True)
+        def forbidden(*args, **kwargs):
+            pytest.fail("Occupied slots must not call the provider")
+        monkeypatch.setattr(llm_transport, "post", forbidden)
+        _, q = call(s, "/next_question?question_id=2025_P1_Q1.1.1")
+        body = {"session_id": q["session_id"], "mode": "teach_first",
+                "history": [{"role": "user", "content": "How do I begin?"}]}
+        assert s.tutor_llm_slots.acquire(blocking=False)
+        assert s.tutor_llm_slots.acquire(blocking=False)
+        try:
+            code, result = call(s, "/v7/classroom", body)
+            assert code == 200 and result["llm_status"] == "busy"
+            assert not result["mathematical_authority"]
+            assert call(s, "/v7/classroom", {**body, "local_only": True})[1]["llm_status"] == "available"
+            assert call(s, "/v7/classroom", {**body, "session_id": "stale"})[0] == 409
+        finally:
+            s.tutor_llm_slots.release()
+            s.tutor_llm_slots.release()
