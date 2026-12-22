@@ -392,8 +392,8 @@ class V7Handler(Handler):
                 },
                 showAdvice:function(text,line){var item=line&&state.fields[line-1];
                     (item?item.row.querySelector('.line-advice'):document.getElementById('inlineReply')).textContent=text;},
-                highlightLine:function(line){var rows=state.fields.filter(function(item){return item.field.latex().trim();});
-                    rows.forEach(function(item,i){item.row.classList.toggle('line-error',i+1===line);});},
+                highlightLine:function(line,end){var rows=state.fields.filter(function(item){return item.field.latex().trim();});
+                    rows.forEach(function(item,i){item.row.classList.toggle('line-error',Boolean(line)&&i+1>=line&&i+1<=(end||line));});},
 
                 setBusy:function(value){
                     document.getElementById('sendInline').disabled=Boolean(value);

@@ -88,7 +88,7 @@ def grade_submission(store, learner_id, session_id, anchor, learner_lines,
                   for s in (assessment.marking or {}).get("steps", [])]
     feedback = build_feedback(anchor.prompt, anchor.expected_answer, plain, d, assessment.marking,
                               exact_answer=assessment.exact_answer, complete=assessment.full_method,
-                              info=info)
+                              info=info, question_id=anchor.problem_id, skill_id=anchor.skill_id)
     return {
         "instruction": feedback,
         "attempt_id": recorded, "match": match, "raw_lines": expanded,

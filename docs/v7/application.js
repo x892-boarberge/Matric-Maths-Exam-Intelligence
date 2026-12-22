@@ -113,8 +113,11 @@
     const score=r.method_assessed&&r.mark?'Method marks: '+r.mark.awarded+' / '+r.mark.total:'Method marks unavailable';
     const tips=[...new Set(r.presentation?.feedback||[])];
     const instruction=r.instruction;
+    const start=instruction?.display_line_number||instruction?.line_number;
+    const end=instruction?.display_line_end||instruction?.line_end||start;
+    const evidenceLabel=start===end?'Line '+start:'Lines '+start+'–'+end;
     const diagnosis=instruction?'<strong>'+E(instruction.heading)+'</strong>'+
-      (instruction.line_number?'<p class="working-quote">Line '+E(instruction.display_line_number||instruction.line_number)+': '+E(instruction.quote)+'</p>':'')+
+      (instruction.line_number?'<p class="working-quote">'+E(evidenceLabel)+': '+E(instruction.quote)+'</p>':'')+
       '<p>'+E(instruction.explanation)+'</p>'+
       (instruction.correction?'<p><strong>Correction:</strong> '+E(instruction.correction)+'</p>':'')+
       (instruction.next_step?'<p>'+E(instruction.next_step)+'</p>':''):'<p>'+E(r.diagnosis||'Working reviewed.')+'</p>';
@@ -234,6 +237,7 @@
     if(result.instruction?.line_number&&w.notebook_rows){
       const mapping=w.notebook_rows.map((r,i)=>r.latex.trim()?i+1:null).filter(i=>i!==null);
       result.instruction.display_line_number=mapping[result.instruction.line_number-1];
+      if(result.instruction.line_end)result.instruction.display_line_end=mapping[result.instruction.line_end-1];
     }
     return result;
   }
@@ -245,7 +249,7 @@
     if(!w.learner_lines_latex.length){k.setStatus('Enter your mathematical working first.');return;}
     try{assessment=await mark(current,w);}catch(e){k.setStatus('Could not mark your working. Try again.');throw e;}
     el('native-feedback').innerHTML=feedback(assessment);
-    k.highlightLine(assessment.instruction?.line_number);
+    k.highlightLine(assessment.instruction?.line_number,assessment.instruction?.line_end);
     k.setStatus('Working assessed.');
     updateLessonActions();
     if(current.variant_id&&assessment.match==='MATCH'){

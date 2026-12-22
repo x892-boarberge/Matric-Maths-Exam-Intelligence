@@ -121,7 +121,7 @@ def arithmetic_feedback(lines):
     return None
 
 
-def build_feedback(prompt, expected, lines, diagnosis, marking, *, exact_answer, complete, variant=False, info=None):
+def build_feedback(prompt, expected, lines, diagnosis, marking, *, exact_answer, complete, variant=False, info=None, question_id=None, skill_id=None):
     # Respect the assessed method. Do not diagnose an old, corrected mistake
     # merely because an earlier line happened to contain a bad value.
     if not (complete and exact_answer):
@@ -141,6 +141,11 @@ def build_feedback(prompt, expected, lines, diagnosis, marking, *, exact_answer,
         response = _feedback("native_diagnosis", info.get("name") or "Mathematical misconception",
                              str(explanation or "The native diagnosis identified a misconception in this method."),
                              next_step=str(info.get("intervention") or "Rework the identified mathematical principle."))
+        if question_id:
+            from .diagnosis_evidence_span import locate
+            span = locate(question_id, skill_id, prompt, lines, diagnosis, expected=expected)
+            if span:
+                response.update(span)
         if not variant:
             from .diagnosis import get_teaching
             # Historical CLI teaching is tied to the confirmed native ID,

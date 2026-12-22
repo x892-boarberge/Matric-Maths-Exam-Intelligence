@@ -94,3 +94,78 @@ def test_arithmetic_error_is_specific_across_topics():
     assert r["correction"]=="5 + 3 = 8."
     assert f.arithmetic_feedback(["5+3=9","5+3=8"]) is None
     assert f.arithmetic_feedback(["5/3=1.67","x=2"]) is None
+
+
+@pytest.mark.parametrize("qid,wrong,mid", [
+    ("2024_P1_Q3.3", ["r_n=3/128", "n=9"], "M_2024_P1_Q3_DIAMETER_RADIUS"),
+    ("2025_P1_Q2.1.1", ["Equate adjacent differences", "T2-T1 = T3-T2", "t=5"], "M_SEQ_TYPE_CONFUSION"),
+    ("2025_P1_Q2.1.3", ["a=8; r=-2", "S_inf=a/(1-r)", "S_inf=24"], "M_SEQ_INFINITY"),
+    ("2025_P1_Q2.2.2", ["n=117-k", "S_n=n/2[2a+(n-1)d]", "k=22"], "M_SEQ_SIGMA_COUNT"),
+])
+def test_native_evidence_span_replays_confirmed_rule(qid, wrong, mid, monkeypatch):
+    from tutor.diagnosis import diagnose
+    from tutor.diagnosis_evidence_span import locate
+    from tutor.drill import misconception_info
+    monkeypatch.setenv("MATRICMATH_LLM_OFF", "1")
+    a=founder_preview.historical_anchor(qid)
+    lines=["My working", *wrong, "I am unsure"]
+    d=diagnose(a.skill_id, "\n".join(lines), a.expected_answer, a.prompt,
+               question_id=qid, learner_lines=lines)
+    assert d.misconception_id==mid, d
+    span=locate(qid,a.skill_id,a.prompt,lines,d)
+    assert span and span["quote"]=="\n".join(lines[span["line_number"]-1:span["line_end"]])
+    assert len(span["quote"])<len("\n".join(lines))
+    r=f.build_feedback(a.prompt,a.expected_answer,lines,d,{},exact_answer=False,
+                       complete=False,question_id=qid,skill_id=a.skill_id,info=misconception_info(mid))
+    assert r["location_kind"]=="confirmed_evidence_span"
+    assert r["status"]=="native_diagnosis"
+    assert r["explanation"]==d.explanation
+    # Changing the question context cannot inherit the prior diagnosis.
+    assert locate("unrelated",a.skill_id,a.prompt,lines,d) is None
+
+
+@pytest.mark.parametrize("qid", ["2024_P1_Q12.1", "2024_P1_Q12.2", "2024_P1_Q12.3",
+                                "2025_P1_Q4.3", "2025_P1_Q4.5", "2025_P1_Q8.2.1"])
+def test_real_variant_localized_existing_misconceptions(qid, monkeypatch):
+    from tutor.variant_assessment import assess_variant
+    from tutor.drill import misconception_info
+    monkeypatch.setenv("MATRICMATH_LLM_OFF", "1")
+    a=founder_preview.historical_anchor(qid)
+    _,variants=founder_preview.selected_variants(a)
+    v=next(v for v in variants if v.get("misconception_examples"))
+    for example in v["misconception_examples"]:
+        lines=example["working"]
+        result=assess_variant(a,v,lines)
+        d=result.diagnosis
+        assert d.misconception_id==(example.get("expected_misconception_id") or example["misconception_id"])
+        r=f.build_feedback(v["variant_question"],result.expected_answer,lines,d,result.marking,
+                           exact_answer=result.answer_correct,complete=result.method_complete,
+                           variant=True,info=misconception_info(d.misconception_id),
+                           question_id=qid,skill_id=a.skill_id)
+        assert r["location_kind"]=="confirmed_evidence_span"
+        assert r["quote"]=="\n".join(lines[r["line_number"]-1:r["line_end"]])
+    demonstration=v["demonstration"]
+    correct=assess_variant(a,v,demonstration.splitlines() if isinstance(demonstration,str) else demonstration)
+    assert correct.method_complete and correct.diagnosis.misconception_id is None
+
+
+@pytest.mark.parametrize("latex,plain", [
+    (r"r_{n}=\frac{3}{128}", "r_n=3/128"),
+    (r"x=-\frac{3}{4}", "x=-3/4"),
+    (r"x=\frac{-3}{4}", "x=-3/4"),
+    (r"x=\frac{3}{6}", "x=3/6"),
+    (r"x=\frac{3}{0}", "x=(3)/(0)"),
+    (r"2\frac{3}{128}", "2(3)/(128)"),
+    (r"r_n=5(1/2)^{n-1}", "r_n=5(1/2)^(n-1)"),
+    (r"x^{4}", "x^4"),
+    (r"x^{2x+1}", "x^(2x+1)"),
+    (r"x=\frac{3}{4}\text{ or }x=\frac{-1}{2}", "x=3/4 or x=-1/2"),
+])
+def test_keyboard_transport_preserves_mathematical_notation(latex,plain):
+    from tutor.drill import _latex_to_plain
+    assert _latex_to_plain(latex)==plain
+
+
+def test_keyboard_keeps_multiletter_subscript_label():
+    from tutor.drill import _latex_to_plain
+    assert _latex_to_plain(r"r_{target}=\frac{3}{128}")=="r_target=3/128"

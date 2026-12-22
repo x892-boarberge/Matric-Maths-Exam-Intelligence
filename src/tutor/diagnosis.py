@@ -3004,6 +3004,37 @@ def _diagnose_finance_p1_q7_1_work(question_id, learner_lines, prompt="", *, ski
     )
 
 
+def _diagnose_inverse_visible_work(question_id, learner_lines, prompt="", *, expected_answer="", learner_response=""):
+    """Shared explicit inverse evidence; no marking, fallback model or persistence."""
+    nr = _norm(learner_response)
+    if (
+        str(question_id or "") == "2025_P1_Q4.3"
+        and len([line for line in (learner_lines or []) if str(line).strip()]) >= 2
+        and _fn_inverse_wrong_base(nr, expected_answer, prompt)
+    ):
+        return DiagnosisResult(
+            error_type=ErrorType.PROCEDURAL,
+            misconception_id="M_INVERSE_WRONG_BASE",
+            confidence=0.85,
+            rule_id="D_2025_P1_Q4_3_VISIBLE_WRONG_EXPONENT",
+            explanation="The written inverse has the wrong exponent sign after the variables were swapped.",
+        )
+    if str(question_id or "") == "2025_P1_Q4.5":
+        graph_lines = [str(line).strip() for line in (learner_lines or []) if str(line).strip()]
+        graph_work = "\n".join(graph_lines).lower()
+        wrong_direction = bool(re.search(r"increas|rises? (?:to|from) the right|curve goes up", graph_work))
+        shape_evidence = bool(re.search(r"\(\s*0\s*[;,]\s*1\s*\)|y\s*[- ]?intercept", graph_work))
+        if len(graph_lines) >= 2 and wrong_direction and shape_evidence:
+            return DiagnosisResult(
+                error_type=ErrorType.PROCEDURAL,
+                misconception_id="M_2025_P1_Q4_5_GRAPH_SHAPE",
+                confidence=0.88,
+                rule_id="D_2025_P1_Q4_5_VISIBLE_WRONG_EXPONENTIAL_SHAPE",
+                explanation="The points are consistent with the inverse, but a base between 0 and 1 gives a decreasing exponential curve.",
+            )
+    return None
+
+
 def diagnose(skill_id: str, learner_response: str, expected_answer: str,
              prompt: str = "", *, question_id=None, learner_lines=None,
              accepted_as_full: bool = False) -> DiagnosisResult:
@@ -3275,18 +3306,11 @@ def diagnose(skill_id: str, learner_response: str, expected_answer: str,
                 rule_id="D_2025_P1_Q4_3_EQUIVALENT_FINAL_FORM",
                 explanation="The final inverse is mathematically equivalent to the expected exponential form.",
             )
-    if (
-        str(question_id or "") == "2025_P1_Q4.3"
-        and len([line for line in (learner_lines or []) if str(line).strip()]) >= 2
-        and _fn_inverse_wrong_base(nr, expected_answer, prompt)
-    ):
-        return DiagnosisResult(
-            error_type=ErrorType.PROCEDURAL,
-            misconception_id="M_INVERSE_WRONG_BASE",
-            confidence=0.85,
-            rule_id="D_2025_P1_Q4_3_VISIBLE_WRONG_EXPONENT",
-            explanation="The written inverse has the wrong exponent sign after the variables were swapped.",
-        )
+    if str(question_id or "") == "2025_P1_Q4.3":
+        supported = _diagnose_inverse_visible_work(question_id, learner_lines, prompt,
+                                                   expected_answer=expected_answer, learner_response=learner_response)
+        if supported is not None:
+            return supported
     if str(question_id or "") == "2025_P1_Q4.3":
         lines = [str(line).strip() for line in (learner_lines or []) if str(line).strip()]
         if (
@@ -3302,18 +3326,10 @@ def diagnose(skill_id: str, learner_response: str, expected_answer: str,
             )
 
     if str(question_id or "") == "2025_P1_Q4.5":
-        graph_lines = [str(line).strip() for line in (learner_lines or []) if str(line).strip()]
-        graph_work = "\n".join(graph_lines).lower()
-        wrong_direction = bool(re.search(r"increas|rises? (?:to|from) the right|curve goes up", graph_work))
-        shape_evidence = bool(re.search(r"\(\s*0\s*[;,]\s*1\s*\)|y\s*[- ]?intercept", graph_work))
-        if len(graph_lines) >= 2 and wrong_direction and shape_evidence:
-            return DiagnosisResult(
-                error_type=ErrorType.PROCEDURAL,
-                misconception_id="M_2025_P1_Q4_5_GRAPH_SHAPE",
-                confidence=0.88,
-                rule_id="D_2025_P1_Q4_5_VISIBLE_WRONG_EXPONENTIAL_SHAPE",
-                explanation="The points are consistent with the inverse, but a base between 0 and 1 gives a decreasing exponential curve.",
-            )
+        supported = _diagnose_inverse_visible_work(question_id, learner_lines, prompt,
+                                                   expected_answer=expected_answer, learner_response=learner_response)
+        if supported is not None:
+            return supported
         return DiagnosisResult(
             error_type=ErrorType.UNKNOWN,
             misconception_id=None,

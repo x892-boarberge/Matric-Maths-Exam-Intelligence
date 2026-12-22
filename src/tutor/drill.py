@@ -397,9 +397,16 @@ def _latex_to_plain(s: str) -> str:
     while rt.search(out):
         out = rt.sub(r"sqrt(\1)", out)
 
-    # ^{x} → ^x  and  _{x} → _x
-    out = _re_latex.sub(r"\^\{([^{}]*)\}", r"^\1", out)
-    out = _re_latex.sub(r"_\{([^{}]*)\}", r"_\1", out)
+    # Keep compound exponents grouped: x^{n-1} is x^(n-1), not x^n-1.
+    # Simple exponents/subscripts retain the existing native notation.
+    def grouped(match):
+        operator, content = match.groups()
+        if (operator == "_" and _re_latex.fullmatch(r"[A-Za-z][A-Za-z_0-9]*", content)
+                or _re_latex.fullmatch(r"[+-]?(?:\d+(?:\.\d+)?|[A-Za-z])", content)
+                or _re_latex.fullmatch(r"\([^()]+\)", content)):
+            return operator + content
+        return operator + "(" + content + ")"
+    out = _re_latex.sub(r"(\^|_)\{([^{}]*)\}", grouped, out)
 
     # \text{...} → the text itself
     out = _re_latex.sub(r"\\text\{([^{}]*)\}", r"\1", out)
@@ -414,7 +421,22 @@ def _latex_to_plain(s: str) -> str:
 
     # collapse whitespace
     out = _re_latex.sub(r"\s+", " ", out).strip()
-    return out
+    # Normalize only a complete isolated numeric fraction/assignment. The
+    # CLI predicates often recognize 3/128 but MathQuill produces (3)/(128).
+    # Never drop parentheses inside a compound expression, merge adjacent
+    # factors, reduce fractions, or evaluate a zero denominator.
+    scalar = _re_latex.compile(
+        r"(?P<label>[A-Za-z][A-Za-z_0-9]*\s*=\s*)?"
+        r"(?P<outer>[+-]?)\s*\((?P<num>[+-]?\d+)\)\s*/\s*\((?P<den>[1-9]\d*)\)"
+    )
+    pieces = _re_latex.split(r"(\s+or\s+|;\s*)", out)
+    for i in range(0, len(pieces), 2):
+        m = scalar.fullmatch(pieces[i].strip())
+        if m:
+            numerator = m["num"]
+            negative = (m["outer"] == "-") != numerator.startswith("-")
+            pieces[i] = (m["label"] or "") + ("-" if negative else "") + numerator.lstrip("+-") + "/" + m["den"]
+    return "".join(pieces)
 
 
 SITTING_SIZE = 5

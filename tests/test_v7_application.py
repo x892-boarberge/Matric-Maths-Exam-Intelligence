@@ -284,3 +284,17 @@ def test_structured_inline_reaches_configured_model(tmp_path,monkeypatch):
         assert status==200 and r["source"]=="llm_advisory" and captured["task"]=="inline"
         assert "(x+5)(x-2)=0" in captured["payload"]["messages"][-1]["content"]
         assert call(s,"/v7/summary")[1]["typed_attempts"]==0
+
+
+def test_historical_diameter_error_has_confirmed_working_range(tmp_path, monkeypatch):
+    with running(tmp_path,monkeypatch) as s:
+        _,q=call(s,"/next_question?question_id=2024_P1_Q3.3")
+        code,r=call(s,"/grade",{"session_id":q["session_id"],"attempt_id":"diameter-span",
+            "learner_lines_latex":[r"r_n=\frac{3}{128}","n=9"]})
+        assert code==200, r
+        assert r["misconception_id"]=="M_2024_P1_Q3_DIAMETER_RADIUS"
+        i=r["instruction"]
+        assert i["location_kind"]=="confirmed_evidence_span"
+        assert (i["line_number"],i["line_end"])==(1,2)
+        assert "diameter" in i["explanation"]
+        assert r["mark"]["awarded"]<r["mark"]["total"]

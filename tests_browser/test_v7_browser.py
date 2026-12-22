@@ -220,3 +220,30 @@ def test_timed_exam_uses_real_question_and_delays_feedback(tmp_path, monkeypatch
         assert "Method marks: 2 / 2" in page.locator('[data-testid="native-result"]').inner_text()
         assert call(s,"/v7/summary")[1]["typed_attempts"]==1
         page.close()
+
+
+def test_working_evidence_range_is_shown_in_actual_notebook(tmp_path, monkeypatch, browser):
+    with running(tmp_path, monkeypatch) as s:
+        page=browser.new_page(viewport={"width":1280,"height":900})
+        try:
+            enter(page,s)
+            click(page,"go:classrooms")
+            click(page,"class:1")
+            page.locator("#v7paper").select_option("2024_P1")
+            page.locator("#app[aria-busy=false]").wait_for()
+            page.locator("#v7question").select_option("2024_P1_Q3.3")
+            click(page,"open")
+            assert s.tutor_session["variant"] is None # known blocked pool stays blocked
+            frame,f=keyboard(page)
+            f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')", [r"r_n=\frac{3}{128}","n=9"])
+            with page.expect_response(lambda res:res.url.endswith("/grade")) as pending:
+                frame.locator(".act.done").click()
+            result=pending.value.json()
+            assert result["instruction"]["location_kind"]=="confirmed_evidence_span",result
+            assert result["instruction"]["line_number"]==1 and result["instruction"]["line_end"]==2
+            page.locator("#app[aria-busy=false]").wait_for()
+            pw.expect(page.locator(".working-quote")).to_contain_text("Lines 1–2")
+            pw.expect(page.locator("#native-feedback")).to_contain_text("diameter")
+            assert frame.locator(".line-error").count()==2
+        finally:
+            page.close()

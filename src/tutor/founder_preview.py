@@ -141,7 +141,8 @@ def assess_variant_rehearsal(store, learner_id, session_id, anchor, digest, item
         "Check the variant-specific method.")
     feedback = build_feedback(item["variant_question"], result.expected_answer, plain, d, marking,
                               exact_answer=result.answer_correct, complete=result.method_complete,
-                              variant=True, info=drill.misconception_info(d.misconception_id))
+                              variant=True, info=drill.misconception_info(d.misconception_id),
+                              question_id=anchor.problem_id, skill_id=anchor.skill_id)
     response = {
         "instruction": feedback,
         "step_diagnosis": [feedback] if feedback["line_number"] is not None else [],
