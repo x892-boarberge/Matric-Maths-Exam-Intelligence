@@ -145,7 +145,8 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
                 assert pending.value.json()["mark"]=={"awarded":2,"total":2}
                 page.locator("#app[aria-busy=false]").wait_for()
                 assert "Method marks: 2 / 2" in page.locator('[data-testid="native-result"]').inner_text()
-                assert "Next question" in page.locator("#lesson-actions").inner_text()
+                pw.expect(page.locator(".classroom-navigation [data-v7='lesson:next']")).to_have_text("Next exam question")
+                pw.expect(page.locator(".classroom-navigation [data-v7='lesson:next']")).to_be_enabled()
                 assert call(s,"/v7/summary")[1]["typed_attempts"] == 2
             else:
                 assert ("What would you try first?" if i==1 else "What is your first step?") in page.locator("#lesson-content").inner_text()
@@ -329,5 +330,32 @@ def test_classroom_next_previous_and_textbook_math(tmp_path,monkeypatch,browser)
             click(page,"lesson:prev")
             pw.expect(page.locator(".classroom-navigation")).to_contain_text("Question 1.1.2")
             assert s.tutor_session["anchor"].problem_id=="2025_P1_Q1.1.2"
+        finally:
+            page.close()
+
+
+def test_examiner_gp_linked_set_and_clean_notation(tmp_path,monkeypatch,browser):
+    with running(tmp_path,monkeypatch,candidate_review=True) as s:
+        page=browser.new_page(viewport={"width":1200,"height":850})
+        try:
+            enter(page,s);click(page,"go:classrooms");click(page,"class:0")
+            page.locator("#v7question").select_option("2025_P1_Q2.1.1")
+            click(page,"open")
+            first=s.tutor_session["variant"][1]
+            assert "_EF_" in first["variant_id"]
+            linked=first["variant_set_id"]
+            click(page,"lesson:next")
+            second=s.tutor_session["variant"][1]
+            assert second["variant_set_id"]==linked
+            assert second["source_subquestion"]=="2.1.2"
+            board=page.locator(".teacher-board")
+            pw.expect(board.locator("math msub").first).to_be_visible()
+            pw.expect(board.locator("math msup").first).to_be_visible()
+            assert linked not in board.inner_text()
+            assert "linked set" not in board.inner_text()
+            click(page,"lesson:next")
+            third=s.tutor_session["variant"][1]
+            assert third["variant_set_id"]==linked
+            assert third["source_subquestion"]=="2.1.3"
         finally:
             page.close()

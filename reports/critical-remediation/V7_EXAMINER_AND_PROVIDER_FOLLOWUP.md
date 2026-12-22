@@ -43,3 +43,15 @@ global certification. Provider response aliases repair routing, not live
 educational quality. Rerun ten synthetic probes locally; the reported 0/10
 remains the last real run until then. Full protected regression and browser CI
 are separate gates and are not claimed passing here.
+
+## Local and CI verification
+Final focused rerun (LLM routing, live-probe contracts, V7 HTTP, founder
+preview and reproducible examiner packet): 71 passed. Node MathML suite:
+6 passed. Previous Windows browser CI at 78e9ef5: 49 passed, 1 failed
+because an assertion still targeted the old practice-action container
+rather than the permanent classroom navigation. The assertion now checks
+the actual Next exam question button, and a browser journey checks linked
+set continuity and genuine MathML. Local Playwright browser engine is not
+installed; browser journeys must be verified by CI. Previous protected
+regression and dedicated pool authorization remain failed. No production
+authorization or public hosting.
