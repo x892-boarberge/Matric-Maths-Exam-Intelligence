@@ -453,3 +453,56 @@ def test_variant_submission_in_every_classroom_phase(tmp_path, monkeypatch, brow
             assert summary["variant_rehearsals"] == 2 and summary["typed_attempts"] == 0
         finally:
             page.close()
+
+
+def test_shared_teacher_conversation_current_work_and_late_reply(tmp_path, monkeypatch, browser):
+    """Line comments and general chat project one ledger, even during provider latency."""
+    import threading
+    from tutor import v7_application, llm_transport
+    entered, release = threading.Event(), threading.Event()
+    with running(tmp_path, monkeypatch) as s:
+        monkeypatch.setattr(v7_application.llm_config, "can_send", lambda task: task == "inline")
+        def delayed(*args, **kwargs):
+            entered.set()
+            release.wait(15)
+            return {"model": "test", "choices": [{"message": {"content": "Good, the zero-product step is relevant. Check each factor."}}]}
+        monkeypatch.setattr(llm_transport, "post", delayed)
+        page = browser.new_page(viewport={"width": 1300, "height": 900})
+        requests = []
+        page.on("request", lambda r: requests.append(r.post_data_json)
+                if r.url.endswith("/v7/classroom") and r.method == "POST" else None)
+        try:
+            enter(page, s); click(page, "go:classrooms"); click(page, "class:1")
+            page.locator("#v7question").select_option("2025_P1_Q1.1.1")
+            click(page, "open"); click(page, "original")
+            frame, f = keyboard(page)
+            f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')",
+                       ["x+5=0 or x-2=0", "x=-5 or x=2"])
+            frame.locator(".line-comment").first.fill("is this step relevant")
+            frame.locator(".line-send").first.click()
+            pw.expect(frame.locator("#sendInline")).to_be_enabled()
+            assert entered.wait(5)
+            pw.expect(frame.locator("#inlineReply")).to_contain_text("is this step relevant")
+            first_reply = requests[0]["history"][0]["content"]
+            frame.locator("#sbc").fill("this is so fucken hard")
+            frame.locator("#sendInline").click()
+            pw.expect(frame.locator("#inlineReply")).to_contain_text("Both roots")
+            second = [r for r in requests if r.get("local_only")][-1]
+            assert second["notebook"]["line"] == 2
+            assert second["history"][0]["content"] == first_reply
+            assert second["history"][1]["role"] == "assistant"
+            # Completing the first external call cannot rewrite already-seen history.
+            with page.expect_response(lambda r: r.url.endswith("/v7/classroom") and not r.request.post_data_json.get("local_only")):
+                release.set()
+            frame.locator(".line-comment").nth(1).fill("i said its hard bro")
+            frame.locator(".line-send").nth(1).click()
+            pw.expect(frame.locator(".line-advice").nth(1)).to_contain_text("explaining it the same way is not helping")
+            pw.expect(frame.locator("#inlineReply")).to_contain_text("i said its hard bro")
+            last = [r for r in requests if r.get("local_only")][-1]
+            assert len(last["history"]) == 5
+            assert last["history"][1] == second["history"][1]
+            assert "Good, the zero-product step is relevant" not in frame.locator("#inlineReply").inner_text()
+            assert call(s, "/v7/summary")[1]["typed_attempts"] == 0
+        finally:
+            release.set()
+            page.close()

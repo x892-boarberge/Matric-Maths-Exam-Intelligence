@@ -50,8 +50,8 @@
       '</svg><figcaption>f (solid) and g (dashed). Schematic graph of the practice question.</figcaption></figure>';
   }
   const err = e => E(e.message || 'Request failed');
-  let screen='home', selectedClass=0, papers=[], paper='2025_P1', rows=[], selection='', selectedTopic='', current=null, history=[], variants=[], working=null, assessment=null, busy=false, exam=null, researchTab='Overview', drawState=null, draftKind='application';
-  let teacherThreads=new Map(), lessonStep=1, currentLinkedSet='', completedMethods=new Set();
+  let screen='home', selectedClass=0, papers=[], paper='2025_P1', rows=[], selection='', selectedTopic='', current=null, variants=[], working=null, assessment=null, busy=false, exam=null, researchTab='Overview', drawState=null, draftKind='application';
+  let teacherTurns=[], lessonStep=1, currentLinkedSet='', completedMethods=new Set();
   let viewEpoch=0, lastError='', gradeIds=new Map(), usedVariants=new Set(), lessonPhase='original', lessonPlan=null, preceding=null, precedingMessage='', keyboardObserver=null;
   const initial = {learner_lines_latex:[],sbc_message:'',tab_used:'Basic'};
   const api = async(path, body) => {
@@ -89,7 +89,7 @@
       k.setQuestion(notebookPrompt());
       k.setMode(examMode);
       if(value) k.restoreWorking(value.learner_lines_latex,value.sbc_message,value.notebook_rows);
-      if(!examMode)teacherThreads.forEach((turns,line)=>showTeacherThread(k,line));
+      if(!examMode)showTeacherThread(k);
       // All classroom questions, including an offered or demonstrated
       // variant, are assessable. Teaching never disables formative marking.
       frame.contentWindow.addEventListener('methodmarker:working-submit',e=>{
@@ -165,7 +165,7 @@
     }
     if(variantId){usedVariants.add(variantId);currentLinkedSet=variants.find(v=>v.variant_id===variantId)?.variant_set_id||"";}
     lessonPhase=phase;lessonPlan=null;lessonStep=1;preceding=prior;precedingMessage=message;
-    history=[];teacherThreads=new Map();working=structuredClone(initial);assessment=null;drawState=null;screen='lesson';
+    teacherTurns=[];working=structuredClone(initial);assessment=null;drawState=null;screen='lesson';
     renderLesson();
     if(phase==='intervention'){
       try{
@@ -265,11 +265,13 @@
     paint('<div class="classroom-heading"><div class="teacher-identity"><img src="'+t.img+'" alt=""><div><h2>'+E(t.name)+'</h2><small>'+E(t.method)+'</small></div></div>'+'</div>'+classroomNavigation()+'<div class="v7class-grid"><section class="panel teacher-board"><h2>'+E(title)+'</h2>'+questionContent(current)+(rows.find(r=>r.question_id===selection)?.linked_guidance?'<p class="linked-guidance">'+M(rows.find(r=>r.question_id===selection).linked_guidance)+'</p>':'')+'<div id="dialogue" aria-live="polite"><div id="lesson-content">'+lessonContent()+'</div></div><div id="lesson-actions" class="actions">'+lessonActions()+'</div></section><section class="panel notebook"><div id="native-feedback" aria-live="polite">'+(precedingMessage?'<p class="learning-transition">'+E(precedingMessage)+'</p>':'')+feedback(currentFeedback)+'</div>'+notebookTools()+'</section></div>');
     mountKeyboard(working);mountDrawing();
   }
-  function showTeacherThread(k,line){
-    const turns=teacherThreads.get(line)||[];
+  function showTeacherThread(k){
     const name=faculty[selectedClass].name;
-    const text=turns.slice(-4).map(t=>'You: '+t.question+'\n'+name+': '+(t.reply||'Thinking…')).join('\n\n');
-    k.showAdvice(text,line||null);
+    const render=(turns,all)=>turns.map(t=>'You'+(all&&t.line?' (line '+t.line+')':'')+': '+t.question+'\n'+name+': '+(t.reply||'Thinking…')).join('\n\n');
+    for(const line of new Set(teacherTurns.filter(t=>t.line).map(t=>t.line))){
+      k.showAdvice(render(teacherTurns.filter(t=>t.line===line).slice(-4),false),line);
+    }
+    k.showAdvice(render(teacherTurns.slice(-8),true),null);
   }
   async function askInline(detail){
     if(!current||!detail?.message?.trim())return;
@@ -280,37 +282,35 @@
     if(!k)return;
     const sid=current.session_id, epoch=viewEpoch, line=detail.inline?detail.active_line:0;
     const stillHere=()=>current?.session_id===sid&&viewEpoch===epoch;
-    const turn={question:detail.message.replace(/^#\s*/,''),reply:'',pending:false,status:''};
-    const turns=teacherThreads.get(line)||[];turns.push(turn);teacherThreads.set(line,turns);
-    k.setBusy(true);showTeacherThread(k,line);
+    if(teacherTurns.at(-1)?.reply==='')return;
+    const question=detail.message.replace(/^#\s*/,'');
+    const msg=question+'\nAbout line '+detail.active_line+
+      (detail.active_latex?': '+detail.active_latex:'')+
+      (detail.working?.length?'\nMy working: '+detail.working.join(' ; '):'');
+    const proposed=[...teacherTurns.slice(-8).flatMap(t=>[
+      {role:'user',content:t.context},{role:'assistant',content:t.reply.slice(0,2000)}
+    ]),{role:'user',content:msg.slice(0,2000)}];
+    const turn={line,question,context:msg.slice(0,2000),reply:'',pending:false};
+    teacherTurns.push(turn);
+    k.setBusy(true);showTeacherThread(k);
     try{
-      const msg=turn.question+'\nAbout line '+detail.active_line+
-        (detail.active_latex?': '+detail.active_latex:'')+
-        (detail.working?.length?'\nMy working: '+detail.working.join(' ; '):'');
-      const proposed=[...history.slice(-16),{role:'user',content:msg.slice(0,2000)}];
-      // General comments and per-line comments carry the same actual working.
+      // Both entry points are views of the same chronological conversation.
       const request={session_id:sid,mode:modes[selectedClass],history:proposed,notebook:{
         line:detail.active_line,latex:(detail.active_latex||'').slice(0,1000),working:(detail.working||[]).slice(0,100).map(x=>x.slice(0,1000)),comment:turn.question.slice(0,1000)}};
       const local=await api('/v7/classroom',{...request,local_only:true});
-      if(!stillHere())return;
       turn.reply=local.text;turn.pending=local.llm_status==='available';
-      history=[...proposed,{role:'assistant',content:local.text.slice(0,2000)}];
-      k.clearComment(line||null,turn.question);k.setBusy(false);showTeacherThread(k,line);
-      // Local teaching arrives immediately. Optional remote enrichment does
-      // not block the notebook, feedback or another learner question.
+      if(!stillHere())return;
+      k.clearComment(line||null,turn.question);k.setBusy(false);showTeacherThread(k);
+      // Never rewrite a reply that a later learner turn has already seen.
       if(turn.pending){
-        const version=history;
         api('/v7/classroom',request).then(reply=>{
-          if(!stillHere())return;
           turn.pending=false;
-          if(reply.llm_status==='accepted') {
-            turn.reply=reply.text;
-            if(history===version)history=[...proposed,{role:'assistant',content:reply.text.slice(0,2000)}];
-          }
-          showTeacherThread(k,line);
-        }).catch(()=>{if(stillHere()){turn.pending=false;showTeacherThread(k,line);}});
+          if(!stillHere()||teacherTurns.at(-1)!==turn)return;
+          if(reply.llm_status==='accepted')turn.reply=reply.text;
+          showTeacherThread(k);
+        }).catch(()=>{turn.pending=false;});
       }
-    }catch(e){if(stillHere()){turn.reply='I could not read that comment just now. Please try again.';showTeacherThread(k,line);}}
+    }catch(e){turn.reply='I could not read that comment just now. Please try again.';if(stillHere())showTeacherThread(k);}
     finally{if(stillHere())k.setBusy(false);}
   }
   async function mark(q,w){

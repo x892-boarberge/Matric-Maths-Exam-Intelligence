@@ -498,3 +498,56 @@ def test_examiner_gp_linked_sets_rehearsal_end_to_end(tmp_path, monkeypatch):
         code,res=call(s,"/grade",{"session_id":q["session_id"],"learner_lines_latex":v["misconception_examples"][0]["working"],"attempt_id":"gp-fingerprint-error"})
         assert code==200 and res["misconception_id"]==v["misconception_examples"][0]["expected_misconception_id"]
         assert res["mark"]["awarded"]<3 and res["intervention"]["intervention_id"]
+
+
+@pytest.mark.parametrize("mode", tuple(v7_application.MODES))
+def test_salt_frustration_continues_across_notebook_and_general_chat(tmp_path, monkeypatch, mode):
+    from tutor.salt_check import is_seasoned
+    from tutor.v7_human_moments import human_kind
+    assert human_kind("its so fucken hard") == "frustrated"
+    assert human_kind("i said its hard bro") == "frustrated"
+    assert human_kind("hello, can we start?") is None
+    assert human_kind("you are a stupid teacher") == "hostile"
+    with running(tmp_path, monkeypatch) as s:
+        _, q = call(s, "/next_question?question_id=2025_P1_Q1.1.1")
+        monkeypatch.setattr(v7_application.llm_config, "can_send", lambda task: True)
+        def forbidden(*args, **kwargs):
+            pytest.fail("Human moments must not require an external model")
+        monkeypatch.setattr(llm_transport, "post", forbidden)
+        lines = ["x+5=0 or x-2=0", "x=-5 or x=2"]
+        history = []
+        replies = []
+        for line, comment in [(1, "its so fucken hard"), (2, "this is so fucken hard"),
+                              (2, "i said its hard bro")]:
+            history.append({"role": "user", "content": comment + "\nAbout line " + str(line)})
+            status, reply = call(s, "/v7/classroom", {
+                "session_id": q["session_id"], "mode": mode, "history": history,
+                "notebook": {"line": line, "latex": lines[line-1], "working": lines, "comment": comment}})
+            assert status == 200 and reply["llm_status"] == "not_needed"
+            assert not reply["assessment_eligible"] and not reply["mathematical_authority"]
+            assert is_seasoned(reply["text"])[0]
+            assert "I hear you" in reply["text"]
+            history.append({"role": "assistant", "content": reply["text"]})
+            replies.append(reply["text"])
+        assert "valid step" in replies[0]
+        assert "Both roots" in replies[1] and "Both roots" in replies[2]
+        assert "explaining it the same way is not helping" in replies[2]
+        assert len(set(replies)) == 3
+        assert call(s, "/v7/summary")[1]["typed_attempts"] == 0
+
+
+def test_salt_actual_wrong_root_and_rejects_abusive_provider(monkeypatch):
+    anchor = founder_preview.historical_anchor("2025_P1_Q1.1.1")
+    monkeypatch.setattr(v7_application.llm_config, "can_send", lambda task: True)
+    note = {"line": 2, "latex": "x=-2", "working": ["x-2=0", "x=-2"], "comment": "this is so hard"}
+    r = v7_application.lesson_reply(anchor, "explore_first", [{"role": "user", "content": note["comment"]}], notebook=note)
+    assert "Add 2 to both sides" in r["text"] and "x = 2" in r["text"]
+    note["comment"] = "you are a stupid teacher"
+    r = v7_application.lesson_reply(anchor, "explore_first", [{"role": "user", "content": note["comment"]}], notebook=note)
+    assert r["llm_status"] == "not_needed" and "stupid" not in r["text"]
+    assert "Add 2 to both sides" in r["text"]
+    monkeypatch.setattr(llm_transport, "post", lambda *a, **kw: {
+        "model": "test", "choices": [{"message": {"content": "You are an idiot. Set each bracket equal to zero."}}]})
+    r = v7_application.lesson_reply(anchor, "explore_first", [{"role": "user", "content": "What is the zero-product rule?"}])
+    assert r["llm_status"] == "quality_check_failed"
+    assert "idiot" not in r["text"]
