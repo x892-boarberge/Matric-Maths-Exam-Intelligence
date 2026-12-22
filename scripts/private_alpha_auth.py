@@ -11,8 +11,9 @@ import secrets
 from types import MappingProxyType
 from typing import Mapping
 
-MAX_TESTERS = 15
-_NAME = re.compile(r"tester-(?:0[1-9]|1[0-5])")
+DEFAULT_MAX_TESTERS = 15
+MAX_STATIC_TESTERS = 1000  # Configuration registry only; not a public identity store.
+_NAME = re.compile(r"tester-[0-9]{2,12}")
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 _PASSWORD = re.compile(rb"[A-Za-z0-9_-]{32,128}")
 
@@ -37,20 +38,22 @@ class CredentialRegistry:
     digests: Mapping[str, bytes]
 
     @classmethod
-    def from_config(cls, founder_digest: bytes, tester_json: str):
+    def from_config(cls, founder_digest: bytes, tester_json: str, *, max_testers: int = DEFAULT_MAX_TESTERS):
+        if type(max_testers) is not int or not 0 <= max_testers <= MAX_STATIC_TESTERS:
+            raise ValueError("Invalid admission limit")
         if not isinstance(founder_digest, bytes) or len(founder_digest) != 32:
             raise ValueError("Invalid founder digest")
-        if len(tester_json) > 4096:
+        if len(tester_json) > 100000:
             raise ValueError("Credential configuration too large")
         try:
             entries = json.loads(tester_json, object_pairs_hook=_unique_object)
         except (ValueError, TypeError):
             raise ValueError("Invalid tester credential configuration") from None
-        if not isinstance(entries, dict) or len(entries) > MAX_TESTERS:
+        if not isinstance(entries, dict) or len(entries) > max_testers:
             raise ValueError("Invalid tester count")
         digests = {"founder": founder_digest}
         for name, digest in entries.items():
-            if not _NAME.fullmatch(name) or not isinstance(digest, str) or not _DIGEST.fullmatch(digest):
+            if not _NAME.fullmatch(name) or int(name[7:]) == 0 or not isinstance(digest, str) or not _DIGEST.fullmatch(digest):
                 raise ValueError("Invalid tester credential entry")
             raw = bytes.fromhex(digest)
             if raw in digests.values():
