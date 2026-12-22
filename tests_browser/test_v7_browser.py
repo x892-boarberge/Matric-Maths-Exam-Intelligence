@@ -90,6 +90,8 @@ def test_v7_classrooms_and_responsive_submission(tmp_path, monkeypatch, browser)
                 click(page,"walk")
                 assert page.locator(".teacher-example").is_visible()
                 expected=s.tutor_session["variant"][1]["demonstration"].splitlines()[0]
+                assert "Where you earn marks" in page.locator(".teacher-example").inner_text()
+                page.locator(".teacher-example summary",has_text="Answer-book working").click()
                 assert expected in page.locator(".teacher-example").inner_text()
                 click(page,"original")
                 assert_original_page(page)
@@ -247,3 +249,51 @@ def test_working_evidence_range_is_shown_in_actual_notebook(tmp_path, monkeypatc
             assert frame.locator(".line-error").count()==2
         finally:
             page.close()
+
+
+def test_transposition_live_pending_and_notebook_thread(tmp_path,monkeypatch,browser):
+    """A real browser: immediate native teaching while a model is waiting."""
+    import threading
+    from tutor import v7_application,llm_transport
+    release=threading.Event(); entered=threading.Event()
+    with running(tmp_path,monkeypatch) as s:
+        monkeypatch.setattr(v7_application.llm_config,"can_send",lambda task: task=="inline")
+        def delayed(*args,**kw):
+            entered.set()
+            release.wait(15)
+            return {"model":"test","choices":[{"message":{"content":"Add 9x to both sides: 5x^2+9x+2=0. Then use the quadratic formula with a=5, b=9, c=2."}}]}
+        monkeypatch.setattr(llm_transport,"post",delayed)
+        page=browser.new_page(viewport={"width":1300,"height":900})
+        try:
+            enter(page,s);click(page,"go:classrooms");click(page,"class:0")
+            page.locator("#v7question").select_option("2025_P1_Q1.1.2")
+            click(page,"open");click(page,"walk")
+            board=page.locator(".teacher-example")
+            pw.expect(board).to_contain_text("Where you earn marks")
+            pw.expect(board).to_contain_text("Step 1 of 5")
+            assert "a = 5, b =" not in board.inner_text()
+            click(page,"teach:next")
+            pw.expect(board).to_contain_text("a = 5, b =")
+            click(page,"teach:all")
+            pw.expect(board).to_contain_text("± √(b² − 4ac)")
+            pw.expect(board).to_contain_text("Common mistakes to avoid")
+            click(page,"original")
+            frame,f=keyboard(page)
+            f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')",["5x^2-9x+2=0"])
+            frame.locator("#sbc").fill("my teacher said i should transporse it")
+            frame.locator("#sendInline").click()
+            pw.expect(frame.locator("#inlineReply")).to_contain_text("add 9x")
+            pw.expect(frame.locator("#inlineReply")).to_contain_text("wrong sign")
+            pw.expect(frame.locator("#sendInline")).to_be_enabled()
+            assert entered.wait(3)
+            release.set()
+            pw.expect(frame.locator("#inlineReply")).to_contain_text("Additional explanation")
+            # A follow-up on the same comment box preserves the earlier turn.
+            f.evaluate("(lines) => window.MethodKeyboard.restoreWorking(lines, '')",["5x^2+9x+2=0"])
+            frame.locator("#sbc").fill("How do I identify a, b, c?")
+            frame.locator("#sendInline").click()
+            pw.expect(frame.locator("#inlineReply")).to_contain_text("a = 5, b = 9, c = 2")
+            pw.expect(frame.locator("#inlineReply")).to_contain_text("my teacher said i should transporse it")
+            assert call(s,"/v7/summary")[1]["typed_attempts"]==0
+        finally:
+            release.set();page.close()

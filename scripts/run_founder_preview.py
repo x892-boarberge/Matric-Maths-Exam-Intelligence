@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--llm", action="store_true", help="Synthetic inputs only")
-    parser.add_argument("--verify-llm", action="store_true", help="Run eight fixed FreeAI synthetic quality probes before V7 starts")
+    parser.add_argument("--verify-llm", action="store_true", help="Run ten fixed FreeAI synthetic quality probes before V7 starts")
     parser.add_argument("--research-llm", action="store_true", help="Separate synthetic research provider")
     parser.add_argument("--premium", action="store_true", help="Use OpenAI for coaching (billed)")
     parser.add_argument("--provider", choices=("freeai", "deepseek"), default="freeai")
@@ -71,7 +71,7 @@ def main():
         if temporary:
             os.environ.update({research_prefix+"PROVIDER":"freeai",research_prefix+"KEY":key,
                                research_prefix+"MAX_CALLS":"1"})
-        print("Starting eight synthetic LLM quality probes; the classroom opens afterward.",flush=True)
+        print("Starting ten synthetic LLM quality probes; the classroom opens afterward.",flush=True)
         try:
             report=evaluate()
             write_report(report,ROOT/"results/founder-live-llm.json",

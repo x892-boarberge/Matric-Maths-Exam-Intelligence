@@ -343,3 +343,101 @@ def test_statistics_candidate_correct_work_and_wrong_answer_http(tmp_path,monkey
         code,res=call(s,"/grade",{"session_id":q["session_id"],"learner_lines_latex":[expected],"attempt_id":"statistics-audit-good"})
         assert code==200 and res["candidate_review_only"] and res["mark"]["awarded"]==res["mark"]["total"]
         assert s.tutor_store.conn.execute("SELECT COUNT(*) FROM attempt").fetchone()[0]==0
+
+
+@pytest.mark.parametrize("mode", list(v7_application.MODES))
+def test_founder_exact_transporse_and_formula_follow_up(tmp_path, monkeypatch, mode):
+    with running(tmp_path, monkeypatch) as s:
+        _,q=call(s,"/next_question?question_id=2025_P1_Q1.1.2")
+        history=[{"role":"user","content":"my teacher said i should transporse it"}]
+        notebook={"line":1,"latex":"5x^2-9x+2=0","working":["5x^2-9x+2=0"],"comment":history[-1]["content"]}
+        body={"session_id":q["session_id"],"mode":mode,"history":history,"notebook":notebook,"local_only":True}
+        monkeypatch.setattr(llm_transport,"post",lambda *a,**k: pytest.fail("local response must not call the provider"))
+        code,r=call(s,"/v7/classroom",body)
+        assert code==200 and r["grounded_reply"] and r["playbook_found"]
+        assert "add 9x" in r["text"] and "5x²+9x+2=0" in r["text"]
+        assert "b = 9, not -9" in r["text"] and "wrong sign" in r["text"]
+        assert not r["assessment_eligible"] and not r["mathematical_authority"]
+        body["history"]=history+[{"role":"assistant","content":r["text"]},{"role":"user","content":"How do I identify a, b, c and use the formula?"}]
+        body["notebook"]={"line":2,"latex":"5x^2+9x+2=0","working":["5x^2+9x+2=0"],"comment":body["history"][-1]["content"]}
+        code,r=call(s,"/v7/classroom",body)
+        assert code==200 and "a = 5, b = 9, c = 2" in r["text"]
+        assert "± √(b² − 4ac)" in r["text"]
+        assert call(s,"/v7/summary")[1]["typed_attempts"]==0
+
+
+def test_quadratic_walkthrough_variant_uses_actual_numbers_marks_dbe(tmp_path,monkeypatch):
+    with running(tmp_path,monkeypatch) as s:
+        anchor=founder_preview.historical_anchor("2025_P1_Q1.1.2")
+        _,items=founder_preview.selected_variants(anchor)
+        v=next(x for x in items if "-38x" in x["variant_question"])
+        _,q=call(s,f"/next_question?question_id={anchor.problem_id}&variant_id={v['variant_id']}")
+        code,plan=call(s,"/v7/lesson",{"session_id":q["session_id"],"purpose":"walkthrough"})
+        assert code==200
+        assert plan["steps"]==v["demonstration"].splitlines()
+        assert "add 38x" in plan["explanations"][0]["explanation"]
+        assert plan["explanations"][0]["working"]=="5x²+38x+2=0"
+        assert plan["explanations"][1]["working"]=="a = 5, b = 38, c = 2"
+        assert "± √(b² − 4ac)" in plan["explanations"][2]["working"]
+        assert plan["explanations"][3]["working"]=="b² − 4ac = 1404"
+        assert sum(x["marks"] for x in plan["mark_criteria"])==4
+        assert plan["diagnostic_evidence"] and "round" in " ".join(plan["diagnostic_evidence"]).lower()
+        assert "b = 9" not in json.dumps(plan,ensure_ascii=False)
+        # The variant learner should receive the actual variant coefficient.
+        notebook={"line":1,"latex":"5x^2+2=-38x","working":["5x^2+2=-38x"],"comment":"Should I transpose?"}
+        code,r=call(s,"/v7/classroom",{"session_id":q["session_id"],"mode":"interactive_hybrid",
+            "history":[{"role":"user","content":"Should I transpose?"}],"notebook":notebook,"local_only":True})
+        assert code==200 and "add 38x" in r["text"] and "b = 38" in r["text"]
+        assert "b = 9" not in r["text"]
+
+
+def test_exact_playbooks_all_indexed_2024_2025_items_readonly(monkeypatch):
+    from tutor import v7_teaching
+    monkeypatch.setenv("MATRICMATH_LLM_OFF","1")
+    missing=[]; found=0
+    for paper in v7_application.PAPERS:
+        for row in founder_preview.questions(paper):
+            anchor=founder_preview.historical_anchor(row["question_id"])
+            if not anchor: continue
+            ctx=v7_teaching.teaching_context(anchor)
+            assert ctx["question_id"]==anchor.problem_id
+            if ctx["playbook_found"]:
+                found+=1
+            else:
+                missing.append(anchor.problem_id)
+                assert ctx["hints"],anchor.problem_id
+    # Some 2025 P2 authoring gaps are covered by explicit skill guidance and
+    # exact native rubric, not misrepresented as restored original playbooks.
+    assert found==182 and len(missing)==18
+
+
+def test_local_reply_survives_failed_live_provider(tmp_path,monkeypatch):
+    with running(tmp_path,monkeypatch) as s:
+        _,q=call(s,"/next_question?question_id=2025_P1_Q1.1.1")
+        monkeypatch.setattr(v7_application.llm_config,"can_send",lambda task: True)
+        attempts=[]
+        def unavailable(*a,**k):
+            attempts.append(1)
+            raise llm_transport.LLMUnavailable("provider_unavailable")
+        monkeypatch.setattr(llm_transport,"post",unavailable)
+        note={"line":1,"latex":"x=-5 or x=2","working":["x=-5 or x=2"],"comment":"my teacher said i should transporse it"}
+        req={"session_id":q["session_id"],"mode":"teach_first","history":[{"role":"user","content":note["comment"]}],"notebook":note}
+        code,local=call(s,"/v7/classroom",{**req,"local_only":True})
+        assert code==200 and not attempts and local["llm_status"]=="available"
+        assert "both correct roots" in local["text"]
+        code,remote=call(s,"/v7/classroom",req)
+        assert code==200 and attempts==[1] and remote["llm_status"]=="unavailable"
+        assert remote["text"]==local["text"]
+
+
+def test_irrelevant_or_wrong_live_advice_does_not_replace_native_transposition(monkeypatch):
+    from tutor import v7_teaching
+    anchor=founder_preview.historical_anchor("2025_P1_Q1.1.2")
+    history=[{"role":"user","content":"My teacher says transpose"}]
+    monkeypatch.setattr(v7_application.llm_config,"can_send",lambda task: True)
+    for text in ("Can you show the next step?", "Subtract 9x. b=-9.", "Add 9x and b=9: 5x^2+9x+2=0."):
+        monkeypatch.setattr(llm_transport,"post",lambda *args,**kw:{"model":"test","choices":[{"message":{"content":text}}]})
+        r=v7_application.lesson_reply(anchor,"teach_first",history)
+        assert "add 9x" in r["text"]
+        assert r["llm_status"]==("accepted" if text.startswith("Add") else "quality_check_failed")
+        assert not r["assessment_eligible"]

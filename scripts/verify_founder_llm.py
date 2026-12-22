@@ -38,6 +38,19 @@ def cases():
         anchor,"interactive_hybrid",[{"role":"user","content":"Why is it not plus five?"}],
         notebook={"line":2,"latex":"x=5","working":["x+5=0","x=5"],"comment":"Why is it not plus five?"}),
         "Identifies sign/isolation error on line 2, does not ask for already supplied work, does not contradict native correction.")
+    quadratic=SimpleNamespace(problem_id="2025_P1_Q1.1.2",skill_id="algebra.quadratic.solve",topic="ALG",
+                              prompt="Solve for x: 5x^2+2=-9x, correct to two decimal places.",expected_answer="x=-0.26 or x=-1.54")
+    asked="my teacher said i should transporse it"
+    yield ("quadratic_transposition","inline","free",lambda: v7_application.lesson_reply(
+        quadratic,"teach_first",[{"role":"user","content":asked}],
+        notebook={"line":1,"latex":"5x^2-9x+2=0","working":["5x^2-9x+2=0"],"comment":asked}),
+        "The actual model must explain adding 9x to both sides, giving b=+9, not merely say preserve equality.")
+    followup="How do I identify a, b, c and use the formula?"
+    yield ("quadratic_followup","inline","free",lambda: v7_application.lesson_reply(
+        quadratic,"interactive_hybrid",[{"role":"user","content":asked},
+          {"role":"assistant","content":"Add 9x to both sides: 5x²+9x+2=0."},{"role":"user","content":followup}],
+        notebook={"line":2,"latex":"5x^2+9x+2=0","working":["5x^2+9x+2=0"],"comment":followup}),
+        "The actual model must identify a=5, b=9, c=2 and explain the quadratic formula without prematurely solving.")
     yield ("unconventional_method","alternative","free",lambda: llm_coach.inline_advice(
         "Could I use completing the square instead of factoring?",skill_id=anchor.skill_id,
         intent="alternative_method",working=["x^2+3x-10=0"],item_prompt=anchor.prompt),
@@ -57,6 +70,15 @@ def correctness_checks(case,response):
     """Necessary checks on fixed truth; not a substitute for human review."""
     if not response:
         return {"response_present":False}
+    if case in {"quadratic_transposition","quadratic_followup"}:
+        # Check the MODEL's text alone: native guidance cannot inflate the
+        # live-provider quality check.
+        text=re.sub(r"\s+","",(response.get("advisory_text") or "").lower()).replace("−","-").replace("²","^2")
+        if case=="quadratic_transposition":
+            return {"adds_correct_term": "9x" in text and ("add" in text or "+9x" in text),
+                    "correct_signed_coefficient": ("b=9" in text or "b=+9" in text or "5x^2+9x+2=0" in text)}
+        return {"correct_coefficients":all(re.search(rf"{name}=\+?{value}(?!\d)",text) for name,value in [("a",5),("b",9),("c",2)]),
+                "quadratic_formula":("quadraticformula" in text or "4ac" in text)}
     if case=="diagnostic_suggestion":
         return {"registered_sign_pattern":response.get("misconception_id")=="M_ALG_SIGN_FLIP_FACTOR",
                 "exact_evidence":response.get("evidence")=="x=5"}
@@ -98,7 +120,9 @@ def evaluate():
                             "response":response,"review_criterion":criterion,"necessary_checks":checks,
                             "necessary_checks_passed":all(checks.values()),
                             "educational_quality":"not_yet_human_reviewed"})
-            print(f"{case}: {'accepted' if accepted and transport_ok else 'fallback/abstained'}",flush=True)
+            reason=next((re.search(r"reason=(\w+)",m).group(1) for m in reversed(route) if re.search(r"reason=(\w+)",m)),None)
+            print(f"{case}: {'accepted' if accepted and transport_ok else 'fallback/abstained'}"
+                  + (f" ({reason})" if reason else ""),flush=True)
     finally:
         logger.removeHandler(capture)
         logger.setLevel(original)
@@ -122,7 +146,7 @@ def main():
     a=parser.parse_args()
     if os.getenv("MATRICMATH_LLM_OFF","").strip().lower() in {"1","true","yes"}:
         parser.error("LLM hard-off set; refusing to override")
-    print("Eight synthetic calls only. FreeAI pricing/availability may change. No learner data is sent.")
+    print("Ten synthetic calls only. FreeAI pricing/availability may change. No learner data is sent.")
     if not sys.stdin.isatty():
         parser.error("interactive terminal required for hidden API token")
     key=getpass.getpass("Replacement FreeAI token (hidden, process only): ").strip()
@@ -132,7 +156,7 @@ def main():
     for name in list(os.environ):
         if name.startswith("MATRICMATH_LLM_"):
             os.environ.pop(name)
-    for tier,budget in (("FREE","7"),("RESEARCH","1")):
+    for tier,budget in (("FREE","9"),("RESEARCH","1")):
         prefix=f"MATRICMATH_LLM_{tier}_"
         os.environ.update({prefix+"PROVIDER":"freeai", prefix+"KEY":key, prefix+"MAX_CALLS":budget})
     try:

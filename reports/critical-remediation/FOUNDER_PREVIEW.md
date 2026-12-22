@@ -46,8 +46,9 @@ From the new delivery revision, run:
 python scripts/run_founder_preview.py --v7 --review-candidates --llm --verify-llm
 ```
 
-This prompts for a replacement FreeAI token without echo, performs eight fixed
-synthetic probes (three teaching modes, inline notebook, unconventional method,
+This prompts for a replacement FreeAI token without echo, performs ten fixed
+synthetic probes (three teaching modes, inline notebook, exact quadratic transposition,
+coefficient/formula follow-up, unconventional method,
 registered misconception suggestion, learner-facing diagnosis, research
 follow-up), and then opens V7. Add `--research-llm` if you want a separate
 research token and ongoing synthetic research calls. Without that flag, the
