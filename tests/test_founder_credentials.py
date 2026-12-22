@@ -152,3 +152,46 @@ def test_launcher_only_retrieves_credentials_when_llm_requested(monkeypatch, tmp
         launcher.main()
     assert received == ([("development", {"no_save": False, "replace": True}),
                          ("research", {"no_save": False, "replace": True})] if enabled else [])
+
+
+def test_three_key_setup_saves_reserved_production_without_runtime_access(
+    simulated_windows, monkeypatch, capsys
+):
+    keys = iter(["synthetic-dev", "synthetic-res", "synthetic-prod"])
+    monkeypatch.setattr(credentials, "hidden_token", lambda prompt: next(keys))
+    credentials.setup_credentials()
+    assert simulated_windows.values == {
+        credentials._TARGETS["development"]: "synthetic-dev",
+        credentials._TARGETS["research"]: "synthetic-res",
+        credentials._PRODUCTION_TARGET: "synthetic-prod",
+    }
+    # All existing entries skip the hidden prompt on rerun.
+    credentials.setup_credentials()
+    assert len(simulated_windows.writes) == 3
+    with pytest.raises(KeyError):
+        credentials.freeai_token("production")
+    assert len(simulated_windows.writes) == 3
+    out = capsys.readouterr().out
+    assert "All three credentials are saved" in out
+    assert "synthetic-prod" not in out
+
+
+def test_setup_can_replace_production_only(simulated_windows, monkeypatch):
+    for role, target in credentials._SETUP_TARGETS.items():
+        simulated_windows.values[target] = "synthetic-" + role
+    monkeypatch.setattr(credentials, "hidden_token", lambda prompt: "synthetic-replacement")
+    credentials.setup_credentials(replace=["production"])
+    assert simulated_windows.writes == [credentials._PRODUCTION_TARGET]
+    assert simulated_windows.values[credentials._PRODUCTION_TARGET] == "synthetic-replacement"
+    assert simulated_windows.values[credentials._TARGETS["development"]] == "synthetic-development"
+    assert simulated_windows.values[credentials._TARGETS["research"]] == "synthetic-research"
+
+
+def test_setup_fails_explicitly_when_persistence_unavailable(simulated_windows, monkeypatch, capsys):
+    def fail(*args):
+        raise credentials.CredentialStoreError("vault unavailable")
+    monkeypatch.setattr(simulated_windows, "write", fail)
+    monkeypatch.setattr(credentials, "hidden_token", lambda prompt: "synthetic-only")
+    with pytest.raises(credentials.CredentialStoreError):
+        credentials.setup_credentials()
+    assert "All three credentials are saved" not in capsys.readouterr().out

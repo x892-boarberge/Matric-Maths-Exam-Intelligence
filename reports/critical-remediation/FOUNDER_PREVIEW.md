@@ -94,7 +94,30 @@ as revoking the provider key.
 
 If the vault cannot be accessed, the launcher warns and allows a hidden
 process-only prompt. This is founder rehearsal, not production credential
-provisioning: no Production key is requested or saved. A local user-account
+provisioning: the founder launcher never requests or loads the reserved Production key. A local user-account
 vault is not protection against compromised Windows accounts. The standalone
 verify_founder_llm.py command remains process-only; use the launcher to reuse
 saved credentials.
+
+
+### Optional one-time setup of all three FreeAI keys
+
+On Windows, run:
+
+```powershell
+python scripts/founder_credentials.py
+```
+
+The setup command prompts only for missing Development, Research, and reserved
+Production credentials and verifies each write. No provider is called and no
+application launched. The reserved Production target is
+`MethodMarker/Reserved/FreeAI/Production`; founder execution never loads it.
+Public deployment will need separate server-side credential provisioning and
+authorization. To intentionally replace only one key, run, for example:
+
+```powershell
+python scripts/founder_credentials.py --replace production
+```
+
+This retains the other existing keys. The Windows setup fails explicitly if
+persistent storage is unavailable; previously saved entries are retained.

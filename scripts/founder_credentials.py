@@ -1,4 +1,4 @@
-"""Local Windows Credential Manager for *founder* FreeAI keys only.
+"""Local Windows Credential Manager for founder keys and reserved production storage.
 
 No plaintext file, command-line secret, registry entry, browser storage or
 third-party package. The Win32 API uses the current Windows user's vault.
@@ -6,6 +6,7 @@ Non-Windows systems keep the existing process-only hidden prompt.
 """
 from __future__ import annotations
 
+import argparse
 import ctypes
 from ctypes import wintypes
 import getpass
@@ -16,6 +17,8 @@ _TARGETS = {
     "development": "MethodMarker/Founder/FreeAI/Development",
     "research": "MethodMarker/Founder/FreeAI/Research",
 }
+_PRODUCTION_TARGET = "MethodMarker/Reserved/FreeAI/Production"
+_SETUP_TARGETS = {**_TARGETS, "production": _PRODUCTION_TARGET}
 _CRED_TYPE_GENERIC = 1
 _CRED_PERSIST_LOCAL_MACHINE = 2
 _ERROR_NOT_FOUND = 1168
@@ -84,7 +87,7 @@ class _WindowsVault:
         buffer = (ctypes.c_ubyte * len(blob)).from_buffer(blob)
         try:
             c = _Credential(Type=_CRED_TYPE_GENERIC, TargetName=target,
-                            Comment="MethodMarker founder rehearsal only",
+                            Comment="MethodMarker local FreeAI credential",
                             CredentialBlobSize=len(blob), CredentialBlob=ctypes.cast(buffer, ctypes.POINTER(ctypes.c_ubyte)),
                             Persist=_CRED_PERSIST_LOCAL_MACHINE, UserName="MethodMarker")
             if not self.api.CredWriteW(ctypes.byref(c), 0):
@@ -144,3 +147,46 @@ def freeai_token(role, *, no_save=False, replace=False):
         except CredentialStoreError:
             print(f"FreeAI {label}: could not verify saving; using a process-only token for this launch.", flush=True)
     return value
+
+
+
+def setup_credentials(*, replace=()):
+    """Provision all three local entries without launching any provider.
+
+    Production is held in a separate reserved target; freeai_token() only
+    recognizes founder roles. A failed vault operation must not claim success.
+    """
+    if sys.platform != "win32":
+        raise CredentialStoreError("Persistent key setup requires Windows Credential Manager")
+    if not set(replace).issubset(_SETUP_TARGETS):
+        raise CredentialStoreError("Unknown credential role")
+    vault = _WindowsVault()
+    for role, target in _SETUP_TARGETS.items():
+        label = role.capitalize()
+        if role not in replace and vault.read(target) is not None:
+            print(f"FreeAI {label}: already saved; unchanged.", flush=True)
+            continue
+        value = hidden_token(f"FreeAI {label} token (hidden; saved in Windows Credential Manager): ")
+        try:
+            vault.write(target, value)
+            if vault.read(target) != value:
+                raise CredentialStoreError("Credential Manager verification failed")
+            print(f"FreeAI {label}: saved and verified in Windows Credential Manager.", flush=True)
+        finally:
+            del value
+    print("All three credentials are saved. Production is reserved; no API calls or deployment performed.", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Save all three MethodMarker FreeAI keys locally; do not launch the app.")
+    parser.add_argument("--replace", action="append", choices=tuple(_SETUP_TARGETS), default=[],
+                        help="Replace only this role; may be repeated. Other existing keys are retained.")
+    args = parser.parse_args()
+    try:
+        setup_credentials(replace=args.replace)
+    except CredentialStoreError as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()
