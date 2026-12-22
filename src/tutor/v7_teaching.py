@@ -333,7 +333,8 @@ def answer_comment(ctx, comment, active, mode, history):
                     f"Apply the inverse operation to x{_signed(k)}=0 too. What roots do you obtain?"),True
         if re.search(r"zero|factor|bracket|principle|rule behind",t):
             return (style+ctx["principle"]+f" If neither factor were zero, their product would not be zero. Here x{_signed(h)}=0 or x{_signed(k)}=0. "
-                    "We isolate x by applying the same inverse operation to both sides of each equation. That preserves equality."),True
+                    "We isolate x by applying the same inverse operation to both sides of each equation. That preserves equality."
+                    + (" Which bracket would you solve first, and what inverse operation would you use?" if mode=="explore_first" else "")),True
     if transpose:
         hint=ctx["hints"][0] if ctx["hints"] else ctx["principle"]
         if hint:

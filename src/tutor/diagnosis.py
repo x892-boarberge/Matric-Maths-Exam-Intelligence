@@ -2759,8 +2759,13 @@ def _diagnose_2025_p1_q2_work(question_id, learner_lines, prompt=""):
         # examination transcription and the variant's sigma notation are valid.
         upper = re.search(r"(?:sum|[Σ∑])\s*_?\s*\(p\s*=\s*k\)\s*\^\s*\(?(\d+)\)?|"
                           r"sum\s+from\s+p\s*=\s*k\s+to\s+(\d+)", str(prompt), re.I)
-        if upper:
-            u = int(upper.group(1) or upper.group(2))
+        # Legacy callers supply the exact historical question ID but omit
+        # its prompt. Preserve that protected fixture; do not guess the
+        # upper bound from any unknown nonempty prompt or variant ID.
+        historical_without_prompt = (str(question_id) == "2025_P1_Q2.2.2"
+                                     and not str(prompt or "").strip())
+        if upper or historical_without_prompt:
+            u = int(upper.group(1) or upper.group(2)) if upper else 117
             states_term_count = bool(re.search(
                 rf"(?:\bn\b|number\s+of\s+terms|terms)\s*=\s*{u}\s*-\s*k\b", raw
             ))

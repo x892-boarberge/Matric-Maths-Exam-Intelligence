@@ -3,8 +3,8 @@ from types import SimpleNamespace
 import pytest
 
 from scripts.stage_linked_ap_loan_review import PACKET, build, AP, LOAN, GRAPHS
+from tests.test_v7_application import running, call  # establishes the launcher import path on Windows
 from tutor import founder_preview, founder_candidate_review, linked_teaching, v7_application, v7_teaching
-from tests.test_v7_application import running, call
 
 
 def test_candidate_packet_reproduces_independent_math_and_all_native_controls():
@@ -62,3 +62,20 @@ def test_diagram_bound_to_current_graph_variant_and_no_answer_labels(tmp_path,mo
         assert set(d["diagram"])=={"kind","h","k","a","b","x","y"}
         assert d["diagram"]["a"]*(d["diagram"]["x"]-d["diagram"]["h"])**2+d["diagram"]["k"]==pytest.approx(d["diagram"]["y"])
         assert call(server,"/v7/variant-diagram?session_id=stale")[0]==409
+
+
+def test_sigma_count_legacy_fixture_and_variant_bound_are_both_preserved():
+    from tutor.diagnosis import _diagnose_2025_p1_q2_work
+    historical = _diagnose_2025_p1_q2_work("2025_P1_Q2.2.2", ["n=117-k", "k=22"])
+    assert historical.misconception_id == "M_SEQ_SIGMA_COUNT"
+    assert historical.explanation == ("Your term count leaves out one endpoint. From p=k through p=117 inclusive, "
+                                      "the number of terms is 117-k+1 = 118-k.")
+    for qid in ("2025_P1_Q2.2.2", "2025_P1_Q2.2.2_APEF_01"):
+        prompt = "Given Σ_(p=k)^(42) (2p - 1) = 1715."
+        bad = _diagnose_2025_p1_q2_work(qid, ["n=42-k", "k=9"], prompt)
+        assert bad.misconception_id == "M_SEQ_SIGMA_COUNT"
+        assert "43-k" in bad.explanation
+        assert _diagnose_2025_p1_q2_work(qid, ["n=43-k", "k=9"], prompt) is None
+        assert _diagnose_2025_p1_q2_work(qid, ["n=117-k", "k=9"], prompt) is None
+        assert _diagnose_2025_p1_q2_work(qid, ["n=117-k", "k=9"], "Unparsed variant prompt") is None
+    assert _diagnose_2025_p1_q2_work("2025_P1_Q2.2.2_APEF_01", ["n=117-k", "k=9"]) is None
