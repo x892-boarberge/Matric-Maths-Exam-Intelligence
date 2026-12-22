@@ -25,7 +25,7 @@ python scripts/run_founder_preview.py --llm --premium --accept-billed-provider
 python scripts/run_founder_preview.py --llm --provider deepseek --accept-billed-provider
 ```
 
-Tokens are prompted without echo and kept only in process environment. No real API calls were made in local verification; provider connectivity, charges, latency and response quality remain unverified. Use a replacement for any token previously exposed. No learner identifiers or actual learner work may be sent in this synthetic rehearsal. Separate SQLite stores and browser checklist keys distinguish baseline and provider modes. Server-side tier cannot be selected by a browser request. Same-origin loopback checks and session-ID validation protect against cross-origin posts and stale question submissions.
+FreeAI founder tokens are prompted without echo and saved by the launcher in the current Windows user’s Credential Manager by default (see below). Runtime copies are held in the process environment; they are not put in source code, a plaintext file or the browser. Non-Windows or unavailable-vault sessions, and billed-provider tokens, use process-only prompts. No real API calls were made in local verification; provider connectivity, charges, latency and response quality remain unverified. Use a replacement for any token previously exposed. No learner identifiers or actual learner work may be sent in this synthetic rehearsal. Separate SQLite stores and browser checklist keys distinguish baseline and provider modes. Server-side tier cannot be selected by a browser request. Same-origin loopback checks and session-ID validation protect against cross-origin posts and stale question submissions.
 
 ## Research evidence
 
@@ -46,7 +46,7 @@ From the new delivery revision, run:
 python scripts/run_founder_preview.py --v7 --review-candidates --llm --verify-llm
 ```
 
-This prompts for a replacement FreeAI token without echo, performs ten fixed
+On Windows, this loads the saved Development token or prompts once to save it without echo, performs ten fixed
 synthetic probes (three teaching modes, inline notebook, exact quadratic transposition,
 coefficient/formula follow-up, unconventional method,
 registered misconception suggestion, learner-facing diagnosis, research
@@ -66,3 +66,35 @@ All 150 original Q1.2–1.6 items were independently recalculated, and 600
 native correct-form/wrong-answer/ambiguous controls passed. The new subsets
 do not have complete explicit misconception-positive and intervention
 validation, nor trusted signatures; they are founder synthetic rehearsal only.
+
+
+## Keep your founder FreeAI keys across restarts on Windows
+
+The launcher stores FreeAI founder Development and Research tokens as separate
+generic credentials in your current Windows user account, on this machine.
+No additional Python package is needed. Use your existing valid keys if you
+still have them; otherwise create replacements once and enter them in the
+hidden prompts on first launch:
+
+```powershell
+python scripts/run_founder_preview.py --v7 --review-candidates --llm --research-llm --verify-llm
+```
+
+Look for `saved and verified in Windows Credential Manager` for each role.
+At your next launch the same command will say `loaded from Windows Credential Manager`.
+You can omit `--verify-llm` to skip the ten synthetic preflight calls.
+
+For intentional replacement after revocation or expiry, add `--replace-keys`
+to the command (this replaces the requested FreeAI roles). To avoid the vault
+entirely, add `--no-save-keys` instead. You can remove saved entries using
+Control Panel > Credential Manager > Windows Credentials > Generic Credentials.
+The names are `MethodMarker/Founder/FreeAI/Development` and
+`MethodMarker/Founder/FreeAI/Research`. Deleting a local entry is not the same
+as revoking the provider key.
+
+If the vault cannot be accessed, the launcher warns and allows a hidden
+process-only prompt. This is founder rehearsal, not production credential
+provisioning: no Production key is requested or saved. A local user-account
+vault is not protection against compromised Windows accounts. The standalone
+verify_founder_llm.py command remains process-only; use the launcher to reuse
+saved credentials.

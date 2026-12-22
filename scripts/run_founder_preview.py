@@ -1,10 +1,14 @@
 """Isolated founder rehearsal: historical papers, native marking and optional AI."""
 import argparse
-import getpass
 import os
 from pathlib import Path
 import sys
 import webbrowser
+
+try:
+    from .founder_credentials import freeai_token, hidden_token, CredentialStoreError
+except ImportError:  # Direct script invocation on Windows and other platforms.
+    from founder_credentials import freeai_token, hidden_token, CredentialStoreError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -14,6 +18,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--llm", action="store_true", help="Synthetic inputs only")
     parser.add_argument("--verify-llm", action="store_true", help="Run ten fixed FreeAI synthetic quality probes before V7 starts")
+    credentials = parser.add_mutually_exclusive_group()
+    credentials.add_argument("--replace-keys", action="store_true", help="Replace saved founder FreeAI keys for the requested roles")
+    credentials.add_argument("--no-save-keys", action="store_true", help="Do not read or save any credentials; hidden process-only prompts")
     parser.add_argument("--research-llm", action="store_true", help="Separate synthetic research provider")
     parser.add_argument("--premium", action="store_true", help="Use OpenAI for coaching (billed)")
     parser.add_argument("--provider", choices=("freeai", "deepseek"), default="freeai")
@@ -23,6 +30,8 @@ def main():
     parser.add_argument("--port", type=int, default=None)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
+    if (args.replace_keys or args.no_save_keys) and not args.llm:
+        parser.error("credential options require --llm")
     if args.verify_llm and (not args.llm or not args.v7 or args.premium or args.provider!="freeai"):
         parser.error("--verify-llm requires --v7 --llm with FreeAI")
     if args.review_candidates and not args.v7:
@@ -47,18 +56,21 @@ def main():
     os.environ["USE_LLM_FALLBACK"] = "true" if args.llm else "false"
     if args.llm:
         print("Use artificial learner inputs only. No names, school identifiers, or actual learner histories.")
-        key = getpass.getpass(f"{provider} API token (hidden, this process only): ").strip()
-        if not key:
-            parser.error("API token required")
+        try:
+            key = (freeai_token("development", no_save=args.no_save_keys, replace=args.replace_keys)
+                   if provider == "freeai" else hidden_token(f"{provider} API token (hidden, this process only): "))
+        except CredentialStoreError as exc:
+            parser.error(str(exc))
         prefix = "MATRICMATH_LLM_" + tier.upper() + "_"
         os.environ.update({prefix+"PROVIDER": provider, prefix+"KEY": key,
                            prefix+"MAX_CALLS": "50"})
         if provider == "deepseek":
             os.environ[prefix+"ALLOW_BILLED_PROVIDER"] = "1"
         if args.research_llm:
-            research_key = getpass.getpass("FreeAI research token (hidden, this process only): ").strip()
-            if not research_key:
-                parser.error("research token required")
+            try:
+                research_key = freeai_token("research", no_save=args.no_save_keys, replace=args.replace_keys)
+            except CredentialStoreError as exc:
+                parser.error(str(exc))
             os.environ.update({"MATRICMATH_LLM_RESEARCH_PROVIDER": "freeai",
                                "MATRICMATH_LLM_RESEARCH_KEY": research_key,
                                "MATRICMATH_LLM_RESEARCH_MAX_CALLS": "20"})
