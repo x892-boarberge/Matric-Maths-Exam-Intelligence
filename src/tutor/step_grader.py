@@ -462,6 +462,27 @@ def grade_steps(question_id: str, learner_lines: list[str], csv_path: Path | Non
         else:
             r["match_status"] = "NOT_MATCHED"
 
+    # DBE November 2024 P2 memo, printed page 3: Q1.1 explicitly awards
+    # full marks for the correct equation alone; Q1.3 allows a correct
+    # prediction alone (calculator). This is not evidence of unseen working.
+    submitted = [line.strip() for line in learner_lines if line.strip()]
+    if csv_path is None and len(submitted) == 1 and question_id in {"2024_P2_Q1.1", "2024_P2_Q1.3"}:
+        from decimal import Decimal
+        from .statistical_work_evidence import coefficients
+        line = submitted[0].replace("−", "-").replace(",", ".")
+        if question_id == "2024_P2_Q1.1":
+            answer_only_correct = coefficients(line) == (Decimal("39.46"), Decimal("-0.59"))
+        else:
+            answer_only_correct = bool(re.fullmatch(r"(?:y(?:_hat)?\s*=\s*|ŷ\s*=\s*)?22\.350*", line))
+        if answer_only_correct:
+            total = sum(s["marks"] for s in g_steps)
+            for r in results:
+                if not r["matched"]:
+                    r["match_status"] = "MEMO_ANSWER_ONLY"
+            return {"question_id": question_id, "total_marks": total, "awarded_marks": total,
+                    "steps": results, "feedback": f"Full marks: {total}/{total} (official answer-only rule)",
+                    "awarded_basis": "official_answer_only"}
+
     total = sum(s["marks"] for s in g_steps)
     missing = [r for r in results if r["match_status"] == "NOT_MATCHED"]
     uncertain = [r for r in results if r["match_status"] == "UNCERTAIN"]

@@ -18,9 +18,12 @@ def main():
     parser.add_argument("--provider", choices=("freeai", "deepseek"), default="freeai")
     parser.add_argument("--accept-billed-provider", action="store_true")
     parser.add_argument("--v7", action="store_true", help="Approved MethodMarker V7 application")
+    parser.add_argument("--review-candidates", action="store_true", help="Isolated synthetic founder review of the audited Paper 2 and corrected Q3.3 candidates; not release authorization")
     parser.add_argument("--port", type=int, default=None)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
+    if args.review_candidates and not args.v7:
+        parser.error("--review-candidates requires --v7")
     if args.port is None:
         args.port = 8779 if args.v7 else 8765
     if not 1024 <= args.port <= 65535:
@@ -59,6 +62,9 @@ def main():
     from tutor.schema_migrations import create_fresh_database
     from tutor.drill_server import create_server
     mode = "offline" if not args.llm else tier + "_" + provider
+    if args.review_candidates:
+        print("Founder-only synthetic candidate review. No production authorization; separate database.")
+        mode = "candidate_review_" + mode
     db = ROOT / "data/learner_store" / (("v7_founder_" if args.v7 else "founder_test_") + mode + ".db")
     if not db.exists():
         create_fresh_database(db)
@@ -66,7 +72,7 @@ def main():
         from tutor.v7_application import create_v7_server
         server = create_v7_server(port=args.port, store_path=db,
                                   operations_path=db.with_name("v7_operations_" + mode + ".db"),
-                                  synthetic_llm=args.llm, provider_tier=tier)
+                                  synthetic_llm=args.llm, provider_tier=tier, candidate_review=args.review_candidates)
     else:
         server = create_server(port=args.port, store_path=db, learner_id="founder-rehearsal",
                                synthetic_llm=args.llm, provider_tier=tier, founder_preview=True)

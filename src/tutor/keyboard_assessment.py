@@ -30,7 +30,7 @@ def grade_submission(store, learner_id, session_id, anchor, learner_lines,
     d = assessment.diagnosis
     selection = select_intervention_with_source(d)[0] if d.misconception_id else None
     if assessment.total:
-        match = ("MATCH" if assessment.full_method and not d.misconception_id
+        match = ("MATCH" if assessment.full_credit and not d.misconception_id
                  else "PARTIAL" if assessment.awarded else "NO_MATCH")
     else:
         match = assessment.answer.kind.value.upper()
@@ -38,6 +38,8 @@ def grade_submission(store, learner_id, session_id, anchor, learner_lines,
         message = d.explanation
     elif assessment.full_method:
         message = "Full method. All memo steps shown."
+    elif assessment.full_credit:
+        message = "Full marks under the official answer-only rule. Intermediate working was not demonstrated."
     elif assessment.exact_answer and assessment.total:
         message = "Answer matches the memo, but the method is incomplete."
     elif assessment.exact_answer:
@@ -87,7 +89,7 @@ def grade_submission(store, learner_id, session_id, anchor, learner_lines,
                    "status": s.get("match_status"), "first_form": None}
                   for s in (assessment.marking or {}).get("steps", [])]
     feedback = build_feedback(anchor.prompt, anchor.expected_answer, plain, d, assessment.marking,
-                              exact_answer=assessment.exact_answer, complete=assessment.full_method,
+                              exact_answer=assessment.exact_answer, complete=assessment.full_credit,
                               info=info, question_id=anchor.problem_id, skill_id=anchor.skill_id)
     return {
         "instruction": feedback,

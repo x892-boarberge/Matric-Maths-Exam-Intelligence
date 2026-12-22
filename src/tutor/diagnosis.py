@@ -3072,6 +3072,11 @@ def diagnose(skill_id: str, learner_response: str, expected_answer: str,
             explanation="Response matches expected answer after normalisation.",
         )
 
+    from .statistical_work_evidence import diagnose_regression_swap
+    regression_diagnosis = diagnose_regression_swap(skill_id, prompt, expected_answer, learner_lines)
+    if regression_diagnosis is not None:
+        return regression_diagnosis
+
     question_diagnosis = _diagnose_2025_p1_q1_work(
         question_id, learner_lines, prompt=prompt
     )

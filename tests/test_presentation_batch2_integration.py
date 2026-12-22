@@ -39,7 +39,7 @@ def test_three_states_and_exact_catalogue(rid, skill, prompt, memo, bad, good):
 
 def test_full_catalogue_count_and_no_duplicate_feedback():
     assert set(RULES)=={c[0] for c in CASES}
-    assert len(catalogue()) == 210 and len(SUPPORTED_RULES) == 16
+    assert len(catalogue()) == 210 and len(SUPPORTED_RULES) == 40
     money=assess_presentation("finance.compound","Calculate amount.","R12.30",["R12.3"])
     assert st(money,"PR_FIN_009")==st(money,"PR_CHECK_004")=="triggered"
     assert len(money["feedback"])==1

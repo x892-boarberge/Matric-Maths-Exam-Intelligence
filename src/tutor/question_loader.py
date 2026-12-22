@@ -386,6 +386,14 @@ def load_year_questions(year, paper=None):
     mapped = pd.read_csv(map_path)
     mapped["_q"] = mapped["question_number"].apply(_normalise)
     mapped["_s"] = mapped["subquestion"].apply(_normalise)
+    # Source reconciliation: DBE Nov 2024 P2 printed p.3. The OCR
+    # incorrectly indexed the Q1.1 equation a second time under Q1.4.
+    # Remove only that exact duplicate, never arbitrary duplicate items.
+    if int(year) == 2024:
+        wrong_q14 = ((mapped["paper"] == "P2") & (mapped["_q"] == "1") &
+                     (mapped["_s"] == "1.4") & mapped["question_text"].fillna("").str.contains(
+                         "Determine the equation of the least squares regression line for the data", regex=False))
+        mapped = mapped.loc[~wrong_q14].copy()
     memo["_q"] = memo["question_number"].apply(_normalise)
     memo["_s"] = memo["subquestion"].apply(_normalise)
     if len(overrides) > 0:
@@ -546,6 +554,12 @@ def subquestion_info(problem_id):
 
 # --- Manual prompt overrides for garbled OCR (added 2026-11-02) ---
 PROMPT_OVERRIDES = {
+    ("2024", "2", "1", "1.1"): '15 rugby players: x (weight in kg) = 34, 32, 40, 27, 33, 28, 27, 55, 39, 44, 30, 57, 28, 32, 31; y (push-ups per minute) = 26, 21, 6, 20, 16, 26, 23, 7, 18, 14, 17, 8, 28, 25, 20. Determine the equation of the least squares regression line for the data.',
+    ("2024", "2", "1", "1.2"): '15 rugby players: x (weight in kg) = 34, 32, 40, 27, 33, 28, 27, 55, 39, 44, 30, 57, 28, 32, 31; y (push-ups per minute) = 26, 21, 6, 20, 16, 26, 23, 7, 18, 14, 17, 8, 28, 25, 20. Write down the correlation coefficient.',
+    ("2024", "2", "1", "1.3"): '15 rugby players: x (weight in kg) = 34, 32, 40, 27, 33, 28, 27, 55, 39, 44, 30, 57, 28, 32, 31; y (push-ups per minute) = 26, 21, 6, 20, 16, 26, 23, 7, 18, 14, 17, 8, 28, 25, 20. The regression line sets the minimum target. Predict the number of push-ups for a team member who weighs 29 kg.',
+    ("2024", "2", "1", "1.4"): '15 rugby players: x (weight in kg) = 34, 32, 40, 27, 33, 28, 27, 55, 39, 44, 30, 57, 28, 32, 31; y (push-ups per minute) = 26, 21, 6, 20, 16, 26, 23, 7, 18, 14, 17, 8, 28, 25, 20. Write down the mean number of push-ups for the given data.',
+    ("2024", "2", "1", "1.5"): '15 rugby players: x (weight in kg) = 34, 32, 40, 27, 33, 28, 27, 55, 39, 44, 30, 57, 28, 32, 31; y (push-ups per minute) = 26, 21, 6, 20, 16, 26, 23, 7, 18, 14, 17, 8, 28, 25, 20. After training each player can do 5 more push-ups per minute. How does this influence the standard deviation?',
+    ("2024", "2", "1", "1.6"): '15 rugby players: x (weight in kg) = 34, 32, 40, 27, 33, 28, 27, 55, 39, 44, 30, 57, 28, 32, 31; y (push-ups per minute) = 26, 21, 6, 20, 16, 26, 23, 7, 18, 14, 17, 8, 28, 25, 20. Using the regression line as the minimum target, determine the maximum possible increase in push-ups needed by any team member.',
     ("2025", "1", "4", "4.1"): "Calculate the value of t. Point (3; t) lies on f(x) = log base 1/3 of x.",
     ("2025", "1", "4", "4.2"): "Write down the coordinates of A, the x-intercept of f.",
     ("2025", "1", "4", "4.3"): "Determine the equation of f-inverse, the inverse of f, in the form y = ...",

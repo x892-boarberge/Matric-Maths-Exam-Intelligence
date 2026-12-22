@@ -72,8 +72,7 @@ def test_q1_source_pages_marks_and_official_answers():
     answer_rows = _csv_rows(ROOT / "data/processed/memo_answers/memo_answers_2024_P2.csv")
     answer_skills = {row["subquestion"]: row["skill_id"] for row in answer_rows if row["question_number"] == "1"}
     for sub in SUBS:
-        if sub != "1.4":
-            assert answer_skills[sub] == RUNTIME_SKILLS[sub]
+        assert answer_skills[sub] == RUNTIME_SKILLS[sub]
     assert {sub: playbook["subquestions"][sub]["memo_marks_total"] for sub in SUBS} == OFFICIAL_MARKS
     assert playbook["source_diagram_review"]["review_status"].startswith("The original examination page")
     assert playbook["source_diagram_review"]["data_table"]["x_values"] == [34, 32, 40, 27, 33, 28, 27, 55, 39, 44, 30, 57, 28, 32, 31]
@@ -193,7 +192,6 @@ def test_q1_pool_has_30_distinct_exact_skill_variants_and_full_method_marks(sub)
             assert variant["expected_answer"] == f"increase={p['largest_shortfall']}"
 
 
-@pytest.mark.xfail(strict=True, reason="Integrator-owned memo_answers row 2024_P2_Q1.4 is mislabeled as a prediction at x=36; no shared mapping was changed.")
 def test_shared_answer_map_q14_labels_the_official_mean_question():
     rows = _csv_rows(ROOT / "data/processed/memo_answers/memo_answers_2024_P2.csv")
     row = next(row for row in rows if row["question_number"] == "1" and row["subquestion"] == "1.4")
@@ -207,7 +205,6 @@ def test_shared_step_mark_q14_describes_a_mean():
     assert "mean" in row["step_description"].lower()
 
 
-@pytest.mark.xfail(strict=True, reason="The shared runtime answer mapping identifies Q1.4 as stats.regression.predict, but the official question and authored content assess stats.mean.")
 def test_shared_q14_skill_identity_matches_official_mean_content():
     rows = _csv_rows(ROOT / "data/processed/memo_answers/memo_answers_2024_P2.csv")
     row = next(row for row in rows if row["question_number"] == "1" and row["subquestion"] == "1.4")

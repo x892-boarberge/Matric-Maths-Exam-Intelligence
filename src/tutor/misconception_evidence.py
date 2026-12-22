@@ -9,7 +9,7 @@ import re
 # labels. Do not make any of these authoritative from topic keywords alone.
 CONTEXT_REQUIRED = frozenset({
     "M_STAT_CUMULATIVE_AS_FREQ", "M_STAT_MEDIAN_POSITION",
-    "M_STAT_SD_INTERVAL", "M_BOXPLOT_RANGE_NOT_IQR",
+    "M_STAT_SD_INTERVAL", "M_BOXPLOT_RANGE_NOT_IQR", "M_STAT_LEAST_SQUARES_SWAP",
     "M_TRIG_REDUCTION_SIGN", "M_TRIG_AMPLITUDE_PERIOD",
     "M_AGEO_BRACKETS_NEG", "M_AGEO_CIRCLE_FORM",
     "M_EUCL_SIMILARITY_ORDER", "M_TRIG_GENERAL_INCOMPLETE",
@@ -91,6 +91,9 @@ def _negative_coordinate(prompt, working):
 
 def has_contextual_evidence(mid, skill, prompt, expected, response, lines=None):
     working="\n".join(map(str,lines)) if lines else str(response)
+    if mid == "M_STAT_LEAST_SQUARES_SWAP":
+        from .statistical_work_evidence import swap_evidence
+        return swap_evidence(skill, prompt, expected, lines) is not None
     if mid == "M_BOXPLOT_RANGE_NOT_IQR":
         return _iqr_range(str(prompt),str(expected),working)
     if mid == "M_STAT_CUMULATIVE_AS_FREQ":

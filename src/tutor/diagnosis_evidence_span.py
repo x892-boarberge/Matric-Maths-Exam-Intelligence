@@ -29,6 +29,10 @@ def locate(question_id, skill_id, prompt, lines, confirmed, *, expected=""):
     if not confirmed.misconception_id or not question_id or not lines or len(lines) > 100:
         return None
 
+    if confirmed.rule_id == "D_STAT_EXPLICIT_COEFFICIENT_SWAP":
+        from .statistical_work_evidence import swap_evidence
+        return swap_evidence(skill_id, prompt, expected, lines)
+
     def same(candidate):
         return (candidate is not None and candidate.misconception_id == confirmed.misconception_id
                 and candidate.rule_id == confirmed.rule_id)

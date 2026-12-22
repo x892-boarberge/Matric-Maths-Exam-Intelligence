@@ -1,0 +1,882 @@
+{
+  "schema_version": 1,
+  "pool_id": "2024_P2_Q1.1_S7",
+  "source": {
+    "year": 2024,
+    "paper": "P2",
+    "question_id": "2024_P2_Q1",
+    "subquestion": "1.1",
+    "exam_document": "data/raw/exams/2024_nov_p2_exam_maths.pdf",
+    "exam_printed_page": 3,
+    "marking_source": "data/raw/memos/2024_nov_p2_memo_maths.pdf",
+    "memo_printed_pages": [
+      3
+    ],
+    "official_marks": 3,
+    "pool_authoring_note": "Thirty distinct five-pair datasets with a least-squares line; the first is synthetic and does not replace the official source values. Each dataset is generated with a zero-sum residual orthogonal to x."
+  },
+  "variant_authoring_provenance": "synthetic_exact_skill_variants_independently_checked_against_declared_parameters",
+  "activation_status": "UNSIGNED_REVIEW_ONLY",
+  "variants": [
+    {
+      "source_year": 2024,
+      "source_paper": "P2",
+      "source_question_id": "2024_P2_Q1",
+      "source_subquestion": "1.1",
+      "variant_set_id": "2024_P2_Q1_REG_01",
+      "variant_id": "2024_P2_Q1.1_SET_01",
+      "skill_id": "stats.regression.equation",
+      "parameters": {
+        "x_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "y_values": [
+          28,
+          26,
+          22,
+          16,
+          8
+        ],
+        "expected_a": 35,
+        "expected_b": -0.5
+      },
+      "variant_question": "The paired data are x=10, 20, 30, 40, 50 and y=28, 26, 22, 16, 8. Determine the least-squares line y_hat=a+bx, giving a and b to two decimal places.",
+      "expected_answer": "y_hat=35.00 - 0.50x",
+      "demonstration": "a=35.00\r\nb=-0.50\r\ny_hat=35.00 - 0.50x",
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State the y-intercept a to two decimal places",
+          "marks": 1,
+          "forms": [
+            "a=35.00"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State the gradient b to two decimal places",
+          "marks": 1,
+          "forms": [
+            "b=-0.50"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Write the least-squares equation",
+          "marks": 1,
+          "forms": [
+            "y_hat=35.00 - 0.50x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "diagram_status": "No diagram needed; all exact paired values are stated in the question.",
+      "alternative_working": [
+        "mean x=30",
+        "mean y=20",
+        "b=Sxy/Sxx=-500/1000=-0.50",
+        "b=-0.50",
+        "a=mean y-b(mean x)=20-(-1/2)(30)=35.00",
+        "a=35.00",
+        "y_hat=35.00 - 0.50x"
+      ],
+      "misconception_examples": [
+        {
+          "expected_misconception_id": "M_STAT_LEAST_SQUARES_SWAP",
+          "working": [
+            "a=-0.50",
+            "b=35.00",
+            "y_hat=-0.50 + 35.00x"
+          ],
+          "provenance": "synthetic coefficient interchange; independently verified"
+        }
+      ]
+    },
+    {
+      "source_year": 2024,
+      "source_paper": "P2",
+      "source_question_id": "2024_P2_Q1",
+      "source_subquestion": "1.1",
+      "variant_set_id": "2024_P2_Q1_REG_04",
+      "variant_id": "2024_P2_Q1.1_SET_04",
+      "skill_id": "stats.regression.equation",
+      "parameters": {
+        "x_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "y_values": [
+          34,
+          35,
+          34,
+          31,
+          26
+        ],
+        "expected_a": 38,
+        "expected_b": -0.2
+      },
+      "variant_question": "The paired data are x=10, 20, 30, 40, 50 and y=34, 35, 34, 31, 26. Determine the least-squares line y_hat=a+bx, giving a and b to two decimal places.",
+      "expected_answer": "y_hat=38.00 - 0.20x",
+      "demonstration": "a=38.00\r\nb=-0.20\r\ny_hat=38.00 - 0.20x",
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State the y-intercept a to two decimal places",
+          "marks": 1,
+          "forms": [
+            "a=38.00"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State the gradient b to two decimal places",
+          "marks": 1,
+          "forms": [
+            "b=-0.20"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Write the least-squares equation",
+          "marks": 1,
+          "forms": [
+            "y_hat=38.00 - 0.20x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "diagram_status": "No diagram needed; all exact paired values are stated in the question.",
+      "alternative_working": [
+        "mean x=30",
+        "mean y=32",
+        "b=Sxy/Sxx=-200/1000=-0.20",
+        "b=-0.20",
+        "a=mean y-b(mean x)=32-(-1/5)(30)=38.00",
+        "a=38.00",
+        "y_hat=38.00 - 0.20x"
+      ],
+      "misconception_examples": [
+        {
+          "expected_misconception_id": "M_STAT_LEAST_SQUARES_SWAP",
+          "working": [
+            "a=-0.20",
+            "b=38.00",
+            "y_hat=-0.20 + 38.00x"
+          ],
+          "provenance": "synthetic coefficient interchange; independently verified"
+        }
+      ]
+    },
+    {
+      "source_year": 2024,
+      "source_paper": "P2",
+      "source_question_id": "2024_P2_Q1",
+      "source_subquestion": "1.1",
+      "variant_set_id": "2024_P2_Q1_REG_06",
+      "variant_id": "2024_P2_Q1.1_SET_06",
+      "skill_id": "stats.regression.equation",
+      "parameters": {
+        "x_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "y_values": [
+          39,
+          43,
+          45,
+          45,
+          43
+        ],
+        "expected_a": 40,
+        "expected_b": 0.1
+      },
+      "variant_question": "The paired data are x=10, 20, 30, 40, 50 and y=39, 43, 45, 45, 43. Determine the least-squares line y_hat=a+bx, giving a and b to two decimal places.",
+      "expected_answer": "y_hat=40.00 + 0.10x",
+      "demonstration": "a=40.00\r\nb=0.10\r\ny_hat=40.00 + 0.10x",
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State the y-intercept a to two decimal places",
+          "marks": 1,
+          "forms": [
+            "a=40.00"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State the gradient b to two decimal places",
+          "marks": 1,
+          "forms": [
+            "b=0.10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Write the least-squares equation",
+          "marks": 1,
+          "forms": [
+            "y_hat=40.00 + 0.10x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "diagram_status": "No diagram needed; all exact paired values are stated in the question.",
+      "alternative_working": [
+        "mean x=30",
+        "mean y=43",
+        "b=Sxy/Sxx=100/1000=0.10",
+        "b=0.10",
+        "a=mean y-b(mean x)=43-(1/10)(30)=40.00",
+        "a=40.00",
+        "y_hat=40.00 + 0.10x"
+      ],
+      "misconception_examples": [
+        {
+          "expected_misconception_id": "M_STAT_LEAST_SQUARES_SWAP",
+          "working": [
+            "a=0.10",
+            "b=40.00",
+            "y_hat=0.10 + 40.00x"
+          ],
+          "provenance": "synthetic coefficient interchange; independently verified"
+        }
+      ]
+    },
+    {
+      "source_year": 2024,
+      "source_paper": "P2",
+      "source_question_id": "2024_P2_Q1",
+      "source_subquestion": "1.1",
+      "variant_set_id": "2024_P2_Q1_REG_10",
+      "variant_id": "2024_P2_Q1.1_SET_10",
+      "skill_id": "stats.regression.equation",
+      "parameters": {
+        "x_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "y_values": [
+          47,
+          55,
+          61,
+          65,
+          67
+        ],
+        "expected_a": 44,
+        "expected_b": 0.5
+      },
+      "variant_question": "The paired data are x=10, 20, 30, 40, 50 and y=47, 55, 61, 65, 67. Determine the least-squares line y_hat=a+bx, giving a and b to two decimal places.",
+      "expected_answer": "y_hat=44.00 + 0.50x",
+      "demonstration": "a=44.00\r\nb=0.50\r\ny_hat=44.00 + 0.50x",
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State the y-intercept a to two decimal places",
+          "marks": 1,
+          "forms": [
+            "a=44.00"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State the gradient b to two decimal places",
+          "marks": 1,
+          "forms": [
+            "b=0.50"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Write the least-squares equation",
+          "marks": 1,
+          "forms": [
+            "y_hat=44.00 + 0.50x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "diagram_status": "No diagram needed; all exact paired values are stated in the question.",
+      "alternative_working": [
+        "mean x=30",
+        "mean y=59",
+        "b=Sxy/Sxx=500/1000=0.50",
+        "b=0.50",
+        "a=mean y-b(mean x)=59-(1/2)(30)=44.00",
+        "a=44.00",
+        "y_hat=44.00 + 0.50x"
+      ],
+      "misconception_examples": [
+        {
+          "expected_misconception_id": "M_STAT_LEAST_SQUARES_SWAP",
+          "working": [
+            "a=0.50",
+            "b=44.00",
+            "y_hat=0.50 + 44.00x"
+          ],
+          "provenance": "synthetic coefficient interchange; independently verified"
+        }
+      ]
+    },
+    {
+      "source_year": 2024,
+      "source_paper": "P2",
+      "source_question_id": "2024_P2_Q1",
+      "source_subquestion": "1.1",
+      "variant_set_id": "2024_P2_Q1_REG_18",
+      "variant_id": "2024_P2_Q1.1_SET_18",
+      "skill_id": "stats.regression.equation",
+      "parameters": {
+        "x_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "y_values": [
+          45,
+          51,
+          55,
+          57,
+          57
+        ],
+        "expected_a": 44,
+        "expected_b": 0.3
+      },
+      "variant_question": "The paired data are x=10, 20, 30, 40, 50 and y=45, 51, 55, 57, 57. Determine the least-squares line y_hat=a+bx, giving a and b to two decimal places.",
+      "expected_answer": "y_hat=44.00 + 0.30x",
+      "demonstration": "a=44.00\r\nb=0.30\r\ny_hat=44.00 + 0.30x",
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State the y-intercept a to two decimal places",
+          "marks": 1,
+          "forms": [
+            "a=44.00"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State the gradient b to two decimal places",
+          "marks": 1,
+          "forms": [
+            "b=0.30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Write the least-squares equation",
+          "marks": 1,
+          "forms": [
+            "y_hat=44.00 + 0.30x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "diagram_status": "No diagram needed; all exact paired values are stated in the question.",
+      "alternative_working": [
+        "mean x=30",
+        "mean y=53",
+        "b=Sxy/Sxx=300/1000=0.30",
+        "b=0.30",
+        "a=mean y-b(mean x)=53-(3/10)(30)=44.00",
+        "a=44.00",
+        "y_hat=44.00 + 0.30x"
+      ],
+      "misconception_examples": [
+        {
+          "expected_misconception_id": "M_STAT_LEAST_SQUARES_SWAP",
+          "working": [
+            "a=0.30",
+            "b=44.00",
+            "y_hat=0.30 + 44.00x"
+          ],
+          "provenance": "synthetic coefficient interchange; independently verified"
+        }
+      ]
+    },
+    {
+      "source_year": 2024,
+      "source_paper": "P2",
+      "source_question_id": "2024_P2_Q1",
+      "source_subquestion": "1.1",
+      "variant_set_id": "2024_P2_Q1_REG_22",
+      "variant_id": "2024_P2_Q1.1_SET_22",
+      "skill_id": "stats.regression.equation",
+      "parameters": {
+        "x_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "y_values": [
+          34,
+          33,
+          30,
+          25,
+          18
+        ],
+        "expected_a": 40,
+        "expected_b": -0.4
+      },
+      "variant_question": "The paired data are x=10, 20, 30, 40, 50 and y=34, 33, 30, 25, 18. Determine the least-squares line y_hat=a+bx, giving a and b to two decimal places.",
+      "expected_answer": "y_hat=40.00 - 0.40x",
+      "demonstration": "a=40.00\r\nb=-0.40\r\ny_hat=40.00 - 0.40x",
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State the y-intercept a to two decimal places",
+          "marks": 1,
+          "forms": [
+            "a=40.00"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State the gradient b to two decimal places",
+          "marks": 1,
+          "forms": [
+            "b=-0.40"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Write the least-squares equation",
+          "marks": 1,
+          "forms": [
+            "y_hat=40.00 - 0.40x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "diagram_status": "No diagram needed; all exact paired values are stated in the question.",
+      "alternative_working": [
+        "mean x=30",
+        "mean y=28",
+        "b=Sxy/Sxx=-400/1000=-0.40",
+        "b=-0.40",
+        "a=mean y-b(mean x)=28-(-2/5)(30)=40.00",
+        "a=40.00",
+        "y_hat=40.00 - 0.40x"
+      ],
+      "misconception_examples": [
+        {
+          "expected_misconception_id": "M_STAT_LEAST_SQUARES_SWAP",
+          "working": [
+            "a=-0.40",
+            "b=40.00",
+            "y_hat=-0.40 + 40.00x"
+          ],
+          "provenance": "synthetic coefficient interchange; independently verified"
+        }
+      ]
+    },
+    {
+      "source_year": 2024,
+      "source_paper": "P2",
+      "source_question_id": "2024_P2_Q1",
+      "source_subquestion": "1.1",
+      "variant_set_id": "2024_P2_Q1_REG_23",
+      "variant_id": "2024_P2_Q1.1_SET_23",
+      "skill_id": "stats.regression.equation",
+      "parameters": {
+        "x_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "y_values": [
+          36,
+          36,
+          34,
+          30,
+          24
+        ],
+        "expected_a": 41,
+        "expected_b": -0.3
+      },
+      "variant_question": "The paired data are x=10, 20, 30, 40, 50 and y=36, 36, 34, 30, 24. Determine the least-squares line y_hat=a+bx, giving a and b to two decimal places.",
+      "expected_answer": "y_hat=41.00 - 0.30x",
+      "demonstration": "a=41.00\r\nb=-0.30\r\ny_hat=41.00 - 0.30x",
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State the y-intercept a to two decimal places",
+          "marks": 1,
+          "forms": [
+            "a=41.00"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State the gradient b to two decimal places",
+          "marks": 1,
+          "forms": [
+            "b=-0.30"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Write the least-squares equation",
+          "marks": 1,
+          "forms": [
+            "y_hat=41.00 - 0.30x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "diagram_status": "No diagram needed; all exact paired values are stated in the question.",
+      "alternative_working": [
+        "mean x=30",
+        "mean y=32",
+        "b=Sxy/Sxx=-300/1000=-0.30",
+        "b=-0.30",
+        "a=mean y-b(mean x)=32-(-3/10)(30)=41.00",
+        "a=41.00",
+        "y_hat=41.00 - 0.30x"
+      ],
+      "misconception_examples": [
+        {
+          "expected_misconception_id": "M_STAT_LEAST_SQUARES_SWAP",
+          "working": [
+            "a=-0.30",
+            "b=41.00",
+            "y_hat=-0.30 + 41.00x"
+          ],
+          "provenance": "synthetic coefficient interchange; independently verified"
+        }
+      ]
+    },
+    {
+      "source_year": 2024,
+      "source_paper": "P2",
+      "source_question_id": "2024_P2_Q1",
+      "source_subquestion": "1.1",
+      "variant_set_id": "2024_P2_Q1_REG_25",
+      "variant_id": "2024_P2_Q1.1_SET_25",
+      "skill_id": "stats.regression.equation",
+      "parameters": {
+        "x_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "y_values": [
+          40,
+          42,
+          42,
+          40,
+          36
+        ],
+        "expected_a": 43,
+        "expected_b": -0.1
+      },
+      "variant_question": "The paired data are x=10, 20, 30, 40, 50 and y=40, 42, 42, 40, 36. Determine the least-squares line y_hat=a+bx, giving a and b to two decimal places.",
+      "expected_answer": "y_hat=43.00 - 0.10x",
+      "demonstration": "a=43.00\r\nb=-0.10\r\ny_hat=43.00 - 0.10x",
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State the y-intercept a to two decimal places",
+          "marks": 1,
+          "forms": [
+            "a=43.00"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State the gradient b to two decimal places",
+          "marks": 1,
+          "forms": [
+            "b=-0.10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Write the least-squares equation",
+          "marks": 1,
+          "forms": [
+            "y_hat=43.00 - 0.10x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "diagram_status": "No diagram needed; all exact paired values are stated in the question.",
+      "alternative_working": [
+        "mean x=30",
+        "mean y=40",
+        "b=Sxy/Sxx=-100/1000=-0.10",
+        "b=-0.10",
+        "a=mean y-b(mean x)=40-(-1/10)(30)=43.00",
+        "a=43.00",
+        "y_hat=43.00 - 0.10x"
+      ],
+      "misconception_examples": [
+        {
+          "expected_misconception_id": "M_STAT_LEAST_SQUARES_SWAP",
+          "working": [
+            "a=-0.10",
+            "b=43.00",
+            "y_hat=-0.10 + 43.00x"
+          ],
+          "provenance": "synthetic coefficient interchange; independently verified"
+        }
+      ]
+    },
+    {
+      "source_year": 2024,
+      "source_paper": "P2",
+      "source_question_id": "2024_P2_Q1",
+      "source_subquestion": "1.1",
+      "variant_set_id": "2024_P2_Q1_REG_26",
+      "variant_id": "2024_P2_Q1.1_SET_26",
+      "skill_id": "stats.regression.equation",
+      "parameters": {
+        "x_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "y_values": [
+          43,
+          47,
+          49,
+          49,
+          47
+        ],
+        "expected_a": 44,
+        "expected_b": 0.1
+      },
+      "variant_question": "The paired data are x=10, 20, 30, 40, 50 and y=43, 47, 49, 49, 47. Determine the least-squares line y_hat=a+bx, giving a and b to two decimal places.",
+      "expected_answer": "y_hat=44.00 + 0.10x",
+      "demonstration": "a=44.00\r\nb=0.10\r\ny_hat=44.00 + 0.10x",
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State the y-intercept a to two decimal places",
+          "marks": 1,
+          "forms": [
+            "a=44.00"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State the gradient b to two decimal places",
+          "marks": 1,
+          "forms": [
+            "b=0.10"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Write the least-squares equation",
+          "marks": 1,
+          "forms": [
+            "y_hat=44.00 + 0.10x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "diagram_status": "No diagram needed; all exact paired values are stated in the question.",
+      "alternative_working": [
+        "mean x=30",
+        "mean y=47",
+        "b=Sxy/Sxx=100/1000=0.10",
+        "b=0.10",
+        "a=mean y-b(mean x)=47-(1/10)(30)=44.00",
+        "a=44.00",
+        "y_hat=44.00 + 0.10x"
+      ],
+      "misconception_examples": [
+        {
+          "expected_misconception_id": "M_STAT_LEAST_SQUARES_SWAP",
+          "working": [
+            "a=0.10",
+            "b=44.00",
+            "y_hat=0.10 + 44.00x"
+          ],
+          "provenance": "synthetic coefficient interchange; independently verified"
+        }
+      ]
+    },
+    {
+      "source_year": 2024,
+      "source_paper": "P2",
+      "source_question_id": "2024_P2_Q1",
+      "source_subquestion": "1.1",
+      "variant_set_id": "2024_P2_Q1_REG_30",
+      "variant_id": "2024_P2_Q1.1_SET_30",
+      "skill_id": "stats.regression.equation",
+      "parameters": {
+        "x_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "y_values": [
+          51,
+          59,
+          65,
+          69,
+          71
+        ],
+        "expected_a": 48,
+        "expected_b": 0.5
+      },
+      "variant_question": "The paired data are x=10, 20, 30, 40, 50 and y=51, 59, 65, 69, 71. Determine the least-squares line y_hat=a+bx, giving a and b to two decimal places.",
+      "expected_answer": "y_hat=48.00 + 0.50x",
+      "demonstration": "a=48.00\r\nb=0.50\r\ny_hat=48.00 + 0.50x",
+      "step_scheme": [
+        {
+          "index": 1,
+          "desc": "State the y-intercept a to two decimal places",
+          "marks": 1,
+          "forms": [
+            "a=48.00"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 2,
+          "desc": "State the gradient b to two decimal places",
+          "marks": 1,
+          "forms": [
+            "b=0.50"
+          ],
+          "method_group": "A",
+          "is_final": false,
+          "match_mode": "keyword"
+        },
+        {
+          "index": 3,
+          "desc": "Write the least-squares equation",
+          "marks": 1,
+          "forms": [
+            "y_hat=48.00 + 0.50x"
+          ],
+          "method_group": "A",
+          "is_final": true,
+          "match_mode": "keyword"
+        }
+      ],
+      "diagram_status": "No diagram needed; all exact paired values are stated in the question.",
+      "alternative_working": [
+        "mean x=30",
+        "mean y=63",
+        "b=Sxy/Sxx=500/1000=0.50",
+        "b=0.50",
+        "a=mean y-b(mean x)=63-(1/2)(30)=48.00",
+        "a=48.00",
+        "y_hat=48.00 + 0.50x"
+      ],
+      "misconception_examples": [
+        {
+          "expected_misconception_id": "M_STAT_LEAST_SQUARES_SWAP",
+          "working": [
+            "a=0.50",
+            "b=48.00",
+            "y_hat=0.50 + 48.00x"
+          ],
+          "provenance": "synthetic coefficient interchange; independently verified"
+        }
+      ]
+    }
+  ]
+}

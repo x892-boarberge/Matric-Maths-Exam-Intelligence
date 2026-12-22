@@ -1,0 +1,38 @@
+{
+  "objective_id": "TO_STAT_REGRESSION_COEFFICIENTS",
+  "skill_id": "stats.regression.equation",
+  "question_id": null,
+  "trigger_misconception": "M_STAT_LEAST_SQUARES_SWAP",
+  "dbe_source": {
+    "source_label": "DBE Diagnostic Report 2024",
+    "source_dataset": "data/processed/diagnostics/diagnostic_errors_v9.csv",
+    "source_document": "data/raw/diagnostic_reports/2024_maths_diagnostic_part1.pdf",
+    "year": 2024,
+    "paper": "P2",
+    "question_number": "1",
+    "subquestion_ref": "1.1",
+    "source_section": "errors",
+    "page_reference_status": "not recorded in processed row",
+    "documented_error_summary": "Candidates reportedly interchanged a and b, failed to round both coefficients to two decimal places, or entered paired data incorrectly and obtained nearby values."
+  },
+  "authoring_provenance": "educator_authored_from_official_exam_memo_and_dbe_diagnostic",
+  "authoring_note": "Shared objective adapted from the 2024 source-linked lesson; hypothetical examples, no claim of individual observed learner response. Year-independent.",
+  "lesson": {
+    "concept": "Find and interpret the least-squares line in the form ŷ=a+bx.",
+    "why": "The line estimates the response y from an input x. The intercept a and gradient b have different roles and must be placed correctly.",
+    "example": {
+      "problem": "A calculator reports a=31.42 and b=−0.27 for a paired dataset. Write the regression line to two decimal places.",
+      "work": [
+        "a is the y-intercept; b is the gradient.",
+        "Substitute in ŷ=a+bx: ŷ=31.42+(−0.27)x=31.42−0.27x."
+      ],
+      "provenance": "hypothetical_educator_authored_example"
+    },
+    "probe": {
+      "problem": "A calculator reports a=18.90, b=0.35. Write the regression equation.",
+      "hint": "a is the constant; b is the coefficient of x.",
+      "expected": "ŷ=18.90+0.35x"
+    }
+  },
+  "learner_message": "Keep each x paired with its y. Label the intercept a and gradient b, round both to two decimal places, then write ŷ=a+bx."
+}

@@ -155,6 +155,8 @@ def build_feedback(prompt, expected, lines, diagnosis, marking, *, exact_answer,
                 response["teaching"] = teaching
         return response
     if complete:
+        if (marking or {}).get("awarded_basis") == "official_answer_only":
+            return _feedback("correct", "Answer accepted", "The official memorandum awards full marks for this correct answer alone. No intermediate method has been inferred.")
         return _feedback("correct", "Method accepted", "Your submitted method meets the marking criteria.")
     missed = next((s.get("desc") for s in (marking or {}).get("steps", [])
                    if s.get("match_status") in {"NOT_MATCHED", "UNCERTAIN"} and s.get("desc")), None)

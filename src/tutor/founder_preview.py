@@ -77,7 +77,8 @@ def selected_variants(anchor):
 
     resolved = verified_pool_path(ROOT / "data/processed/tutor/variant_pools", anchor)
     if not resolved:
-        return None, []
+        from .founder_candidate_review import selected
+        return selected(anchor)
     pool_path, items = resolved
     try:
         digest = hashlib.sha256(pool_path.read_bytes()).hexdigest()
@@ -143,7 +144,10 @@ def assess_variant_rehearsal(store, learner_id, session_id, anchor, digest, item
                               exact_answer=result.answer_correct, complete=result.method_complete,
                               variant=True, info=drill.misconception_info(d.misconception_id),
                               question_id=anchor.problem_id, skill_id=anchor.skill_id)
+    from .founder_candidate_review import enabled as candidate_review_enabled
+    candidate_review = candidate_review_enabled()
     response = {
+        "candidate_review_only": candidate_review,
         "instruction": feedback,
         "step_diagnosis": [feedback] if feedback["line_number"] is not None else [],
         "attempt_id": attempt_id, "match": "MATCH" if result.method_complete else "PARTIAL" if awarded else "NO_MATCH",
@@ -167,7 +171,7 @@ def assess_variant_rehearsal(store, learner_id, session_id, anchor, digest, item
              "synthetic_founder_rehearsal": True}
     event_id = "evt_founder_variant_" + hashlib.sha256(attempt_id.encode()).hexdigest()
     if not store.log_event(learner_id, anchor.skill_id, anchor.problem_id,
-                           "FOUNDER_VARIANT_REHEARSAL", json.dumps(audit, sort_keys=True),
+                           "FOUNDER_CANDIDATE_REVIEW" if candidate_review else "FOUNDER_VARIANT_REHEARSAL", json.dumps(audit, sort_keys=True),
                            session_id, event_id):
         raise ValueError("conflicting variant rehearsal identity")
     return response

@@ -13,11 +13,11 @@ from tutor import founder_preview, schema_migrations, v7_application, llm_transp
 
 
 @contextmanager
-def running(tmp_path, monkeypatch):
+def running(tmp_path, monkeypatch, *, candidate_review=False):
     db = tmp_path / "learner.db"
     schema_migrations.create_fresh_database(db)
     monkeypatch.setenv("MATRICMATH_LLM_OFF", "1")
-    s = v7_application.create_v7_server(store_path=db, operations_path=tmp_path/"operations.db", port=0)
+    s = v7_application.create_v7_server(store_path=db, operations_path=tmp_path/"operations.db", port=0, candidate_review=candidate_review)
     t = threading.Thread(target=s.serve_forever, daemon=True)
     t.start()
     try:
@@ -60,8 +60,8 @@ def test_sources_and_papers(tmp_path, monkeypatch):
             assert all(x["source_pages"] for x in rows)
             counts[p] = len(rows)
             assert call(s, f"/founder/exam?paper={p}")[1].startswith(b"%PDF-")
-        assert counts == {"2025_P1":49,"2025_P2":53,"2024_P1":49,"2024_P2":48}
-        assert call(s, "/next_question?question_id=2024_P2_Q1.1")[0] == 409
+        assert counts == {"2025_P1":49,"2025_P2":53,"2024_P1":49,"2024_P2":49}
+        assert call(s, "/next_question?question_id=2024_P2_Q1.1")[0] == 200
         assert call(s, "/v7/questions?paper=2016_P1")[0] == 400
 
 
@@ -163,8 +163,8 @@ def test_official_page_route(tmp_path, monkeypatch):
             "/v7/question-page?paper=2025_P2&page=../3",
         ):
             assert call(s, path)[0] == 400
-        # Rendering source pages does not reopen blocked marking.
-        assert call(s, "/next_question?question_id=2024_P2_Q1.1")[0] == 409
+        # Source-reconciled historical marking is now available.
+        assert call(s, "/next_question?question_id=2024_P2_Q1.1")[0] == 200
 
 
 def test_teaching_walkthrough_is_bound_to_authorized_variant(tmp_path, monkeypatch):
@@ -298,3 +298,28 @@ def test_historical_diameter_error_has_confirmed_working_range(tmp_path, monkeyp
         assert (i["line_number"],i["line_end"])==(1,2)
         assert "diameter" in i["explanation"]
         assert r["mark"]["awarded"]<r["mark"]["total"]
+
+def test_isolated_candidate_review_paper2_end_to_end(tmp_path, monkeypatch):
+    from tutor.founder_candidate_review import QID, CANDIDATE
+    from tutor.variant_pool_identity import verified_pool_path
+    from tutor.drill_server import ROOT
+    anchor=founder_preview.historical_anchor(QID)
+    assert verified_pool_path(ROOT/"data/processed/tutor/variant_pools",anchor) is None
+    with running(tmp_path,monkeypatch,candidate_review=True) as s:
+        assert b"Founder-only candidate review" in call(s,"/")[1]
+        pool=json.loads(CANDIDATE.read_text())["variants"]
+        v=pool[0]
+        code,q=call(s,f"/next_question?question_id={QID}&variant_id={v['variant_id']}")
+        assert code==200 and q["problem_id"]==QID
+        work=v["misconception_examples"][0]["working"]
+        code,res=call(s,"/grade",{"session_id":q["session_id"],"learner_lines_latex":work,"attempt_id":"candidate-review-1"})
+        assert code==200 and res["candidate_review_only"] and res["formative_only"]
+        assert res["misconception_id"]=="M_STAT_LEAST_SQUARES_SWAP"
+        assert res["instruction"]["quote"]=="\n".join(work)
+        assert res["mark"]["awarded"]<res["mark"]["total"]
+        assert res["intervention"]["intervention_id"]
+        assert not res["independent_assessment"]
+        assert s.tutor_store.conn.execute("SELECT COUNT(*) FROM learner_events WHERE event_type='FOUNDER_CANDIDATE_REVIEW'").fetchone()[0]==1
+        assert s.tutor_store.conn.execute("SELECT COUNT(*) FROM attempt").fetchone()[0]==0
+    assert founder_preview.selected_variants(anchor)==(None,[])
+    assert verified_pool_path(ROOT/"data/processed/tutor/variant_pools",anchor) is None

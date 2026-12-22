@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 import uuid
 from urllib.parse import urlsplit, parse_qs
 
-from . import llm_config, founder_preview, llm_transport
+from . import llm_config, founder_preview, llm_transport, founder_candidate_review
 from .drill_server import Handler, ROOT, create_server
 
 APPROVED_HTML = ROOT / "_tmp_v7_reference_view.html"
@@ -22,7 +22,7 @@ APPROVED_KEYBOARD = ROOT / "docs/v7/keyboard.approved.html"
 SOURCE_SHA256 = "f79ac1a775c674539e51e5709616e5b1aca78f365c76545d581426f8c347c38d"
 KEYBOARD_SHA256 = "3f478cc22d5fc1670b39690f576acf5f3e90f451f220deaef3b69dce1643e711"
 PAPERS = ("2025_P1", "2025_P2", "2024_P1", "2024_P2")
-SOURCE_REVIEW = {"2024_P2_Q1.1": "Indexed prompt is inconsistent with the official paper. Consult the PDF; assessment is temporarily blocked pending source reconciliation."}
+SOURCE_REVIEW = {}  # Q1.1 reconciled with DBE November 2024 P2, printed page 3.
 # Original November DBE papers. The final page in each is the formula
 # sheet. Include continuation pages, not just the first page of a question.
 _LAST_QUESTION_PAGE = {"2024_P1": 9, "2024_P2": 13, "2025_P1": 11, "2025_P2": 14}
@@ -341,6 +341,14 @@ def verified_source(path, digest):
 
 class V7Handler(Handler):
     """Reuse founder's host/origin, session and model-scope controls."""
+    def do_GET(self):
+        with founder_candidate_review.scope(getattr(self.server,"v7_candidate_review",False)):
+            return super().do_GET()
+
+    def do_POST(self):
+        with founder_candidate_review.scope(getattr(self.server,"v7_candidate_review",False)):
+            return super().do_POST()
+
     def _html(self, html):
         data = html.encode("utf-8")
         self.send_response(200)
@@ -357,6 +365,8 @@ class V7Handler(Handler):
         if path in {"/", "/index.html"}:
             try:
                 html = verified_source(APPROVED_HTML, SOURCE_SHA256)
+                if founder_candidate_review.enabled():
+                    html = html.replace("</body>", '<div role="status" style="position:fixed;bottom:0;left:0;right:0;z-index:99999;text-align:center;padding:5px;background:#fff3cd;color:#664d03;font:12px system-ui">Founder-only candidate review · Synthetic practice · Not authorized for learner release</div></body>',1)
                 return self._html(html.replace("</head>", '<link rel="stylesheet" href="/v7/application.css"></head>', 1)
                     .replace("</body>", '<script src="/v7/application.js"></script></body>', 1))
             except (OSError, ValueError):
@@ -629,7 +639,7 @@ class V7Handler(Handler):
             return self._send(400, {"error": "invalid or disallowed request"})
 
 
-def create_v7_server(*, store_path, operations_path, port=8779, synthetic_llm=False, provider_tier="free"):
+def create_v7_server(*, store_path, operations_path, port=8779, synthetic_llm=False, provider_tier="free", candidate_review=False):
     if Path(store_path).resolve() == Path(operations_path).resolve():
         raise ValueError("operations must be separate from learner store")
     verified_source(APPROVED_HTML, SOURCE_SHA256)
@@ -637,6 +647,7 @@ def create_v7_server(*, store_path, operations_path, port=8779, synthetic_llm=Fa
     server = create_server(port=port, store_path=store_path, learner_id="v7-founder",
                            synthetic_llm=synthetic_llm, provider_tier=provider_tier, founder_preview=True)
     try:
+        server.v7_candidate_review = candidate_review is True
         server.v7_operations = LocalOperations(operations_path)
         server.RequestHandlerClass = V7Handler
         return server
