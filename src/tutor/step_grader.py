@@ -272,6 +272,11 @@ def _tokens(s: str) -> list[str]:
 def _line_matches(line: str, forms: list[str], is_final: bool = False, mode: str = "exact") -> bool:
     if mode == "point_on_curve":
         return _point_on_power_curve(line, forms)
+    if mode in {"keyword", "exact"}:
+        normalized = _norm(line)
+        if not any(normalized == _norm(f) for f in forms):
+            if re.search(r"\b(?:not|never|incorrect|wrong|invalid|false|rejected|cannot)\b", normalized):
+                return False
     if mode == "keyword":
         nline = _norm(line)
         if not nline:
@@ -283,8 +288,11 @@ def _line_matches(line: str, forms: list[str], is_final: bool = False, mode: str
             if not nf:
                 continue
             nf_compact = re.sub(r"\s+", "", nf)
-            if nf_compact and nf_compact in nline_compact:
-                return True
+            if nf_compact:
+                prefix = r"(?<![\d.])" if nf_compact[0].isdigit() else ""
+                suffix = r"(?!\d|\.\d)" if nf_compact[-1].isdigit() else ""
+                if re.search(prefix + re.escape(nf_compact) + suffix, nline_compact):
+                    return True
         return False
 
     if (is_final and mode == "exact" and forms
