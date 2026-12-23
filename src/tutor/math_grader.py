@@ -634,7 +634,7 @@ def m_proof_keywords(a: str, b: str):
 
     overlap = len(ta & tb) / max(len(ta), len(tb))
     if overlap >= 0.8:
-        return True, min(0.85, 0.75 + (overlap - 0.8)), "proof keyword overlap"
+        return True, min(0.69, 0.75 + (overlap - 0.8)), "proof keyword overlap; reasoning unverified"
     return False, 0.0, ""
 
 
@@ -708,6 +708,9 @@ def grade(learner_text: str, expected_text: str,
                 continue
             if ok and conf > best[0]:
                 best = (conf, (name, reason))
+
+    if best[1] and best[1][0] == "proof_keywords":
+        return GradeResult(MatchKind.UNCERTAIN, best[0], best[1][0], best[1][1])
 
     if best[1] and best[0] >= uncertain_threshold:
         # Partial-answer guard: if expected has N roots and learner has < N,
